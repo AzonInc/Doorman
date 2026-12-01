@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
+import { CAMPAIGN_URL } from '../campaign'
 import IconMicrophone from '~icons/fluent-emoji/studio-microphone'
 
 defineProps<{
   // Also link to the background section on the audio extension page
   more?: boolean
 }>()
-
-const CAMPAIGN_URL = 'https://gofund.me/9fb01a16e'
 
 const { lang } = useData()
 
