@@ -5,6 +5,8 @@ description: Explore the complete history of PCB revisions, including new featur
 # Audio Extension Changelog
 This page highlights the new features, improvements, and changes made in each revision.
 
+<AudioCampaign more />
+
 ## 2.3.0 <Badge type="warning" text="Next" />
 - Replace `TLV9002IDSGR` with `TS972IQT` for more output current
 

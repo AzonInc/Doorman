@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Doorman S3")
-		(date "2026-05-20")
+		(date "2026-11-12")
 		(rev "2.2.1")
 		(comment 1 "Compatible with TCS (DE), Koch (CH), Scantron (DK), Niko, JUNG (DE) and SIEDLE (DE)")
 		(comment 3 "For TC:BUS and IN-HOME-BUS based intercom systems")
@@ -23415,7 +23415,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5576393"
+		(property "LCSC" "C7468371"
 			(at 121.92 49.53 0)
 			(effects
 				(font
@@ -23424,7 +23424,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "AC1206FR-7W62RL"
+		(property "MPN" "FRP1206F62R0TS"
 			(at 121.92 49.53 0)
 			(effects
 				(font

@@ -7,6 +7,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AudioCampaign: typeof import('./.vitepress/theme/components/AudioCampaign.vue')['default']
     ContactModal: typeof import('./.vitepress/theme/components/ContactModal.vue')['default']
     IconIcRoundOtherHouses: typeof import('~icons/ic/round-other-houses')['default']
     IconLineMdUploadingLoop: typeof import('~icons/line-md/uploading-loop')['default']

@@ -5,7 +5,7 @@ description: Explore the complete history of PCB revisions, including new featur
 # Core Board Changelog
 This page highlights the new features, improvements, and changes made in each revision.
 
-## 2.2.1 <Badge type="warning" text="Next" />
+## 2.2.1 <Badge type="tip" text="Current" />
 - Changed Q3 and Q5 to IRLML0040
 - Changed R4 and R14 to 0 ohm bridge
 
@@ -30,7 +30,7 @@ This page highlights the new features, improvements, and changes made in each re
 Using D9 together with D3 causes issues when reading bus data. After removing D9, bus data can be read reliably again.
 Removing D4 as well significantly improves the bus signal quality; however, it also introduces severe instability in the `SIEDLE:IN-HOME-BUS` RX circuit.
 
-## 2.0.0 <Badge type="tip" text="Current" />
+## 2.0.0
 - Added `SIEDLE:IN-HOME-BUS` communication circuit
 - Added a 2x7-pin extension board connector exposing selected GPIOs, 3.3V, GND and Bus lines
 - Redesigned `TC:BUS` communication circuit

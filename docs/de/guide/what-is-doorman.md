@@ -39,6 +39,12 @@ Du hast gerade deinen Doorman erhalten? Geh direkt zur [Quickstart](getting-star
 - SIEDLE:IN-HOME-BUS Kommunikation für Funktionen wie das Öffnen der Haustür und das Erkennen der Klingel
 - Kann als Nuki Bridge mit dem [Nuki Bridge Addon](firmware/nuki-bridge) verwendet werden.
 
+## Was ist mit Audio?
+
+Mithören und Sprechen über deine Gegensprechanlage ist noch in Entwicklung. Du kannst dabei helfen:
+
+<AudioCampaign more />
+
 ## Möchtest du auch einen?
 
 Wenn du an einem Doorman S3 interessiert bist, nutze einfach den Button unten, um eine **unverbindliche Anfrage** zu senden.
