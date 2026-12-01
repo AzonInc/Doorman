@@ -26,6 +26,10 @@ ControllerDisconnectedTrigger = homekit_ns.class_("ControllerDisconnectedTrigger
 PairedCondition = homekit_ns.class_("PairedCondition", automation.Condition, cg.Parented.template(HomeKitBridgeComponent))
 ConnectedCondition = homekit_ns.class_("ConnectedCondition", automation.Condition, cg.Parented.template(HomeKitBridgeComponent))
 
+HOMEKIT_SDK_REPO = "https://github.com/espressif/esp-homekit-sdk"
+# First commit with ESP-IDF 6 support
+HOMEKIT_SDK_REF = "3b1229f99476cb720f4117a9fd733bb29b0560ab"
+
 CONF_HAP_ID = "hap_id"
 CONF_TASK_STACK_SIZE = "task_stack_size"
 CONF_SETUP_CODE = "setup_code"
@@ -117,38 +121,38 @@ CONFIG_SCHEMA = cv.All(
 async def to_code(config):
     add_idf_component(
         name="esp_hap_core",
-        repo="https://github.com/rednblkx/esp-homekit-sdk",
-        ref="upstream",
+        repo=HOMEKIT_SDK_REPO,
+        ref=HOMEKIT_SDK_REF,
         path="components/homekit/esp_hap_core"
     )
     add_idf_component(
         name="esp_hap_apple_profiles",
-        repo="https://github.com/rednblkx/esp-homekit-sdk",
-        ref="upstream",
+        repo=HOMEKIT_SDK_REPO,
+        ref=HOMEKIT_SDK_REF,
         path="components/homekit/esp_hap_apple_profiles"
     )
     add_idf_component(
         name="esp_hap_extras",
-        repo="https://github.com/rednblkx/esp-homekit-sdk",
-        ref="upstream",
+        repo=HOMEKIT_SDK_REPO,
+        ref=HOMEKIT_SDK_REF,
         path="components/homekit/esp_hap_extras"
     )
     add_idf_component(
         name="esp_hap_platform",
-        repo="https://github.com/rednblkx/esp-homekit-sdk",
-        ref="upstream",
+        repo=HOMEKIT_SDK_REPO,
+        ref=HOMEKIT_SDK_REF,
         path="components/homekit/esp_hap_platform"
     )
     add_idf_component(
         name="hkdf-sha",
-        repo="https://github.com/rednblkx/esp-homekit-sdk",
-        ref="upstream",
+        repo=HOMEKIT_SDK_REPO,
+        ref=HOMEKIT_SDK_REF,
         path="components/homekit/hkdf-sha"
     )
     add_idf_component(
         name="mu_srp",
-        repo="https://github.com/rednblkx/esp-homekit-sdk",
-        ref="upstream",
+        repo=HOMEKIT_SDK_REPO,
+        ref=HOMEKIT_SDK_REF,
         path="components/homekit/mu_srp"
     )
 

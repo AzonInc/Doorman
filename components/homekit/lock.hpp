@@ -112,7 +112,6 @@ namespace esphome {
                         .serial_num = strdup_psram(std::to_string(entityPtr->get_object_id_hash()).c_str()),
                         .fw_rev = (char*)"1.0.0",
                         .hw_rev = NULL,
-                        .hw_finish = NULL,
                         .pv = (char*)"1.1.0",
                         .cid = HAP_CID_BRIDGE,
                         .identify_routine = acc_identify,
