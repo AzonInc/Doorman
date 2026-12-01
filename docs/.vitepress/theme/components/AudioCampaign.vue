@@ -30,25 +30,23 @@ const t = computed(() => lang.value.startsWith('de')
 
 <template>
   <aside class="audio-campaign" :aria-label="t.title">
-    <div class="icon" aria-hidden="true"><IconMicrophone /></div>
-    <div class="content">
-      <p class="title">{{ t.title }}</p>
-      <p class="text">
-        {{ t.text }}
-        <a v-if="more" class="more" :href="t.moreLink">{{ t.more }}</a>
-      </p>
+    <div class="layout">
+      <div class="icon" aria-hidden="true"><IconMicrophone /></div>
+      <div class="content">
+        <p class="title">{{ t.title }}</p>
+        <p class="text">
+          {{ t.text }}
+          <a v-if="more" class="more" :href="t.moreLink">{{ t.more }}</a>
+        </p>
+      </div>
+      <a class="button no-icon" :href="CAMPAIGN_URL" target="_blank" rel="noopener">{{ t.donate }}</a>
     </div>
-    <a class="button no-icon" :href="CAMPAIGN_URL" target="_blank" rel="noopener">{{ t.donate }}</a>
   </aside>
 </template>
 
 <style scoped>
 .audio-campaign {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
+  container-type: inline-size;
   margin: 24px 0;
   padding: 24px;
   border: 2px solid transparent;
@@ -61,6 +59,13 @@ const t = computed(() => lang.value.startsWith('de')
   box-shadow: 0 8px 32px rgba(189, 52, 254, 0.2);
 }
 
+.audio-campaign .layout {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px 24px;
+}
+
 .audio-campaign .icon {
   display: flex;
   flex-shrink: 0;
@@ -71,10 +76,6 @@ const t = computed(() => lang.value.startsWith('de')
   border-radius: 6px;
   font-size: 28px;
   background-color: var(--vp-c-default-soft);
-}
-
-.audio-campaign .content {
-  flex: 1 1 260px;
 }
 
 .audio-campaign .title {
@@ -100,6 +101,7 @@ const t = computed(() => lang.value.startsWith('de')
   line-height: 48px;
   font-size: 15px;
   font-weight: 600;
+  text-align: center;
   white-space: nowrap;
   text-decoration: none;
   color: #fff;
@@ -121,5 +123,34 @@ const t = computed(() => lang.value.startsWith('de')
 
 .audio-campaign .more:hover {
   color: var(--vp-c-brand-2);
+}
+
+/* Button moves below the text, aligned with its left edge */
+@container (max-width: 599px) {
+  .audio-campaign .layout {
+    grid-template-columns: auto 1fr;
+  }
+
+  .audio-campaign .icon {
+    align-self: start;
+  }
+
+  .audio-campaign .button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* Too narrow next to the icon column */
+@container (max-width: 359px) {
+  .audio-campaign .layout {
+    column-gap: 16px;
+  }
+
+  .audio-campaign .button {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    padding: 0 8px;
+  }
 }
 </style>
