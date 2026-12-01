@@ -46,7 +46,7 @@ jobs:
           sed -i "s/master/${{ github.ref_name }}/g" */guide/enclosure/3d-printing.md
           
           # Update schematics references
-          sed -i "s/@master/@${{ github.ref_name }}/g" */reference/schematics.md
+          sed -i "s/master/${{ github.ref_name }}/g" */reference/schematics.md
 
           # Update example references
           sed -i "s/master\.yaml/dev.yaml/g" */guide/firmware/customization.md
