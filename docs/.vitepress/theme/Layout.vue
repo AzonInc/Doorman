@@ -3,6 +3,7 @@ import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { nextTick, provide } from 'vue'
 import AudioCampaign from './components/AudioCampaign.vue'
+import AudioCampaignPopup from './components/AudioCampaignPopup.vue'
 
 const { isDark } = useData()
 
@@ -46,6 +47,9 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }: MouseEvent) => {
       <div class="home-campaign">
         <AudioCampaign class="home-campaign-card" more />
       </div>
+    </template>
+    <template #layout-bottom>
+      <AudioCampaignPopup />
     </template>
   </DefaultTheme.Layout>
 </template>
