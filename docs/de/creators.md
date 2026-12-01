@@ -92,6 +92,12 @@ Doorman basiert auf dem Code und den Informationen der folgenden Projekte und Pe
 <VPTeamMembers size="small" :members="mergedMembers" />
 
 
+### Doorman unterstützen
+
+Du kannst auch ohne Code etwas beitragen. Die größte offene Baustelle ist gerade die Audio Unterstützung:
+
+<AudioCampaign more />
+
 ### Projekte
 
 **[TCSIntercomArduino](https://github.com/atc1441/TCSintercomArduino)**\

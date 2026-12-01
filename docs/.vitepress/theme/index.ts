@@ -3,6 +3,7 @@ import Layout from './Layout.vue'
 import OrderPage from './OrderPage.vue'
 
 import ContactModal from './components/ContactModal.vue'
+import AudioCampaign from './components/AudioCampaign.vue'
 import LEDBadge from './components/LEDBadge.vue'
 
 //import { useData, useRoute } from 'vitepress';
@@ -22,6 +23,7 @@ export default {
     Layout: Layout,
     enhanceApp({ app }) {
         app.component('LEDBadge', LEDBadge)
+        app.component('AudioCampaign', AudioCampaign)
         app.component('ContactModal', ContactModal)
         app.component('orderpage', OrderPage)
 

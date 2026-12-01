@@ -2,6 +2,7 @@
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { nextTick, provide } from 'vue'
+import AudioCampaign from './components/AudioCampaign.vue'
 
 const { isDark } = useData()
 
@@ -40,10 +41,38 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }: MouseEvent) => {
 </script>
 
 <template>
-  <DefaultTheme.Layout />
+  <DefaultTheme.Layout>
+    <template #home-features-before>
+      <div class="home-campaign">
+        <AudioCampaign class="home-campaign-card" more />
+      </div>
+    </template>
+  </DefaultTheme.Layout>
 </template>
 
 <style>
+/* Same gutters as the feature cards below */
+.home-campaign {
+  padding: 0 24px 16px;
+}
+
+.home-campaign .home-campaign-card {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .home-campaign {
+    padding: 0 48px 16px;
+  }
+}
+
+@media (min-width: 960px) {
+  .home-campaign {
+    padding: 0 64px 16px;
+  }
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;

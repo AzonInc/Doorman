@@ -43,6 +43,12 @@ Just received your Doorman? Jump to the [Quickstart](getting-started) guide.
 - SIEDLE:IN-HOME-BUS communication for functions like opening the front door and detecting the doorbell
 - Can be used as a Nuki Bridge with the [Nuki Bridge Addon](firmware/nuki-bridge).
 
+## What about audio?
+
+Listening and talking through your intercom is still in development. You can help make it happen:
+
+<AudioCampaign more />
+
 ## Interested in a Doorman?
 
 If you'd like a fully assembled Doorman S3 unit, you can use the button below to submit a non-binding inquiry.

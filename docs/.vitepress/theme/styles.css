@@ -37,12 +37,15 @@
     animation: floatUpDown 5s ease-in-out infinite;
 }
 
+/* Animate "translate" in px and leave the centering to the theme's "transform":
+   percentages in an animated transform are resolved against the image size at
+   animation start, which is wrong while the image is still loading. */
 @keyframes floatUpDown {
     0%, 100% {
-      transform: translate(-50%, -45%);
+      translate: 0 14px;
     }
     50% {
-      transform: translate(-50%, -50%);
+      translate: 0 0;
     }
 }
 
