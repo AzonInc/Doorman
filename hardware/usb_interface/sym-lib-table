@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "usb_interface")(type "KiCad")(uri "${KIPRJMOD}/usb_interface.kicad_sym")(options "")(descr "Projektsymbole"))
+)
