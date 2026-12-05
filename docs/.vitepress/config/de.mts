@@ -212,7 +212,8 @@ function sidebarChangelog(): DefaultTheme.SidebarItem[] {
       text: 'Hardware',
       items: [
         { text: 'Doorman S3', link: 'hardware' },
-        { text: 'Audio Extension', link: 'hardware' }
+        { text: 'Audio Extension', link: 'hardware' },
+        { text: 'Smart Slot', link: 'hardware' }
       ]
     },
     {
