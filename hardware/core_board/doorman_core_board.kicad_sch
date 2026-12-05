@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Doorman S3")
-		(date "2026-11-12")
-		(rev "2.2.1")
+		(date "2026-12-05")
+		(rev "2.3.0")
 		(comment 1 "Compatible with TCS (DE), Koch (CH), Scantron (DK), Niko, JUNG (DE) and SIEDLE (DE)")
 		(comment 3 "For TC:BUS and IN-HOME-BUS based intercom systems")
 		(comment 4 "Intercom Gateway")
@@ -370,6 +370,185 @@
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Comparator:MCP6561x-LT"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -1.27 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "MCP6561x-LT"
+				(at -1.27 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-353_SC-70-5"
+				(at -2.54 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/MCP6561-1R-1U-2-4-1.8V-Low-Power-Push-Pull-Output-Comparator-DS20002139E.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Single 1.8V Low-Power Push-Pull Output Comparator, SC-70-5"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "cmp"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT?353*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MCP6561x-LT_0_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "MCP6561x-LT_1_1"
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
 					(name "~"
 						(effects
 							(font
@@ -7889,7 +8068,7 @@
 	)
 	(text "In-Home-Bus Carrier"
 		(exclude_from_sim no)
-		(at 173.99 132.842 0)
+		(at 173.99 135.382 0)
 		(effects
 			(font
 				(size 1.15 1.15)
@@ -7941,6 +8120,17 @@
 		)
 		(uuid "1a59495e-3f05-4443-825e-04bad08a1cf9")
 	)
+	(text "SCS Bus Data (Idle ~26-28V)\nPulse -5..6V / 34us, 9600 Baud\nRef = 0.91 x Avg (tau ~90ms)\nOut: Idle High, Pulse Low"
+		(exclude_from_sim no)
+		(at 167.386 274.828 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left bottom)
+		)
+		(uuid "33ea4a5d-90e8-4a07-9286-97bffc7e6fea")
+	)
 	(text "POWER\n"
 		(exclude_from_sim no)
 		(at 194.818 23.876 0)
@@ -7954,7 +8144,7 @@
 	)
 	(text "In-Home-Bus Data"
 		(exclude_from_sim no)
-		(at 175.006 91.44 0)
+		(at 175.006 87.63 0)
 		(effects
 			(font
 				(size 1.15 1.15)
@@ -7997,7 +8187,7 @@
 	)
 	(text "TC:BUS Data"
 		(exclude_from_sim no)
-		(at 119.888 91.44 0)
+		(at 121.158 87.63 0)
 		(effects
 			(font
 				(size 1.15 1.15)
@@ -8126,6 +8316,17 @@
 		)
 		(uuid "cf3883f3-4527-4d22-8278-b95ba656f835")
 	)
+	(text "SCS Bus Data"
+		(exclude_from_sim no)
+		(at 118.11 135.382 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left bottom)
+		)
+		(uuid "d959453a-ac31-4130-89a0-2b6cfddfc3bf")
+	)
 	(text "1+n (Idle 0V)\nLow 0V, High ~24V\n\nCan be used as fallback solution\nfor TC:BUS readings as well"
 		(exclude_from_sim no)
 		(at 123.698 272.034 0)
@@ -8192,10 +8393,22 @@
 		(uuid "ff2638f0-acb2-4220-bdf3-e961271f18b0")
 	)
 	(junction
+		(at 135.89 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "064dd2e3-ff86-451b-97f7-febc7737cfb3")
+	)
+	(junction
 		(at 67.31 41.91)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "07519358-1b9e-4051-8f57-e76ed1cb00b8")
+	)
+	(junction
+		(at 158.75 250.19)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0a43ca30-3f8f-4a9e-bd4b-29daa3767274")
 	)
 	(junction
 		(at 195.58 195.58)
@@ -8208,6 +8421,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "227dab47-a3d0-4767-9b41-c09c4c02f793")
+	)
+	(junction
+		(at 158.75 240.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "28842cd4-92ab-4be5-9ae7-ed6604e8d29a")
 	)
 	(junction
 		(at 116.84 259.08)
@@ -8228,7 +8447,13 @@
 		(uuid "428c1046-4f1d-4fca-80e9-af42faf21929")
 	)
 	(junction
-		(at 152.4 120.65)
+		(at 175.26 234.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "54f9a838-c132-42dd-bb97-aef4f2edc055")
+	)
+	(junction
+		(at 153.67 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "57d49a3f-4a3d-4dfc-8c9d-a10fac9574ca")
@@ -8240,7 +8465,7 @@
 		(uuid "5f42dfdf-6702-43dd-8e3f-e39fd51c742d")
 	)
 	(junction
-		(at 133.35 99.06)
+		(at 134.62 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "614ebe9a-cd0b-4c6f-ad89-34843c97573c")
@@ -8256,6 +8481,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6f807447-95ce-4757-8c71-4b6ce2159fd9")
+	)
+	(junction
+		(at 166.37 250.19)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6feda2dc-8186-4dfa-9a99-805bbbef1608")
 	)
 	(junction
 		(at 132.08 195.58)
@@ -8288,7 +8519,7 @@
 		(uuid "a2b1ab30-8f87-4c72-b1a5-934e46e2fd15")
 	)
 	(junction
-		(at 191.77 99.06)
+		(at 191.77 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "af2a0f82-ee9f-490e-8b1e-4ce35c8d3388")
@@ -8300,13 +8531,13 @@
 		(uuid "bcc31aa2-fc58-45bb-8b4f-d5329566af6c")
 	)
 	(junction
-		(at 191.77 139.7)
+		(at 191.77 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "be30d7d6-7260-44fb-8547-afd7ea07d274")
 	)
 	(junction
-		(at 140.97 99.06)
+		(at 142.24 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c6e757b7-2a5a-4754-8f84-7a4715ec40d0")
@@ -8318,13 +8549,7 @@
 		(uuid "cf1d6d76-74cd-4461-81bc-8a07920f3aef")
 	)
 	(junction
-		(at 114.3 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d9801a97-872b-4a04-94a2-9a3f067d6f63")
-	)
-	(junction
-		(at 152.4 105.41)
+		(at 153.67 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e039dc34-ee3d-4188-b9a1-e44f8eba0a82")
@@ -8336,7 +8561,7 @@
 		(uuid "e52236ce-7096-420c-a7a8-ada36c22be61")
 	)
 	(junction
-		(at 154.94 120.65)
+		(at 156.21 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e8250231-7002-43ab-a2f8-09d49bbf77c3")
@@ -8372,7 +8597,7 @@
 		(uuid "f994e918-d32b-4b73-a9f4-3ee177f9ffa7")
 	)
 	(junction
-		(at 154.94 105.41)
+		(at 156.21 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fc2a7d66-b569-4503-96ca-ea560491ad72")
@@ -8402,14 +8627,6 @@
 	(no_connect
 		(at 82.55 86.36)
 		(uuid "53124bf5-e36b-40ed-a443-42ce6f512148")
-	)
-	(no_connect
-		(at 52.07 99.06)
-		(uuid "631c83c5-69bd-4ad2-94a1-45d29008ec68")
-	)
-	(no_connect
-		(at 82.55 93.98)
-		(uuid "66164f2e-3e3e-4b58-9b92-92375d7385ac")
 	)
 	(no_connect
 		(at 82.55 109.22)
@@ -8465,13 +8682,23 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 99.06) (xy 124.46 99.06)
+			(xy 124.46 95.25) (xy 125.73 95.25)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "01de6ff9-667c-4db9-a08f-537620760952")
+	)
+	(wire
+		(pts
+			(xy 175.26 252.73) (xy 175.26 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02f842c9-0c3b-4db6-a869-b35a2832e9f9")
 	)
 	(polyline
 		(pts
@@ -8485,7 +8712,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 99.06) (xy 193.04 99.06)
+			(xy 191.77 95.25) (xy 193.04 95.25)
 		)
 		(stroke
 			(width 0)
@@ -8505,7 +8732,7 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 92.71) (xy 154.94 93.98)
+			(xy 156.21 88.9) (xy 156.21 90.17)
 		)
 		(stroke
 			(width 0)
@@ -8542,6 +8769,16 @@
 			(type default)
 		)
 		(uuid "0f983333-a4d5-45e5-9c25-b24ad7be088f")
+	)
+	(wire
+		(pts
+			(xy 156.21 240.03) (xy 158.75 240.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1044b476-08d4-4089-8853-8de0123b9e33")
 	)
 	(polyline
 		(pts
@@ -8585,7 +8822,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 124.46) (xy 200.66 125.73)
+			(xy 200.66 127) (xy 200.66 128.27)
 		)
 		(stroke
 			(width 0)
@@ -8595,7 +8832,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 139.7) (xy 182.88 139.7)
+			(xy 187.96 142.24) (xy 191.77 142.24)
 		)
 		(stroke
 			(width 0)
@@ -8715,6 +8952,16 @@
 	)
 	(wire
 		(pts
+			(xy 135.89 142.24) (xy 135.89 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22035335-ded7-420d-bcf9-2403b279d49d")
+	)
+	(wire
+		(pts
 			(xy 165.1 186.69) (xy 165.1 191.77)
 		)
 		(stroke
@@ -8775,7 +9022,7 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 99.06) (xy 147.32 99.06)
+			(xy 142.24 95.25) (xy 148.59 95.25)
 		)
 		(stroke
 			(width 0)
@@ -8812,16 +9059,6 @@
 			(type dash)
 		)
 		(uuid "3354e26b-fb9d-46f7-9efd-85f395d773dc")
-	)
-	(wire
-		(pts
-			(xy 190.5 99.06) (xy 191.77 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "355b7703-72b0-4b63-960b-394aafbb804a")
 	)
 	(wire
 		(pts
@@ -8905,13 +9142,23 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 83.82) (xy 154.94 85.09)
+			(xy 156.21 80.01) (xy 156.21 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "38c0c3ef-9169-4f76-89a1-f4a657a8d2d4")
+	)
+	(wire
+		(pts
+			(xy 166.37 247.65) (xy 166.37 250.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38c3949f-37ea-401e-bca2-4c73cd9f7f79")
 	)
 	(wire
 		(pts
@@ -8965,7 +9212,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 133.35) (xy 200.66 134.62)
+			(xy 200.66 135.89) (xy 200.66 137.16)
 		)
 		(stroke
 			(width 0)
@@ -8975,13 +9222,23 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 105.41) (xy 152.4 105.41)
+			(xy 156.21 101.6) (xy 153.67 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "43b02ef0-6f6d-42f1-a4e8-abd0293f1efd")
+	)
+	(wire
+		(pts
+			(xy 144.78 127) (xy 144.78 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45ee5618-4cb9-49d6-9146-cae1bd4cce78")
 	)
 	(wire
 		(pts
@@ -9002,6 +9259,16 @@
 			(type default)
 		)
 		(uuid "4832e40b-8cd7-47fe-9ddf-762a55ee99b3")
+	)
+	(wire
+		(pts
+			(xy 166.37 250.19) (xy 166.37 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "495495ee-e5e6-497c-af5b-9546ea69caf4")
 	)
 	(wire
 		(pts
@@ -9115,7 +9382,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 139.7) (xy 193.04 139.7)
+			(xy 191.77 142.24) (xy 193.04 142.24)
 		)
 		(stroke
 			(width 0)
@@ -9125,7 +9392,17 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 99.06) (xy 133.35 99.06)
+			(xy 135.89 142.24) (xy 137.16 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5185672c-682f-4063-8f0d-b552ae6af0d3")
+	)
+	(wire
+		(pts
+			(xy 133.35 95.25) (xy 134.62 95.25)
 		)
 		(stroke
 			(width 0)
@@ -9135,7 +9412,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 92.71) (xy 200.66 93.98)
+			(xy 200.66 88.9) (xy 200.66 90.17)
 		)
 		(stroke
 			(width 0)
@@ -9155,7 +9432,7 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 105.41) (xy 154.94 109.22)
+			(xy 156.21 101.6) (xy 156.21 105.41)
 		)
 		(stroke
 			(width 0)
@@ -9205,7 +9482,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 139.7) (xy 191.77 140.97)
+			(xy 191.77 142.24) (xy 191.77 143.51)
 		)
 		(stroke
 			(width 0)
@@ -9225,7 +9502,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 99.06) (xy 182.88 99.06)
+			(xy 189.23 95.25) (xy 191.77 95.25)
 		)
 		(stroke
 			(width 0)
@@ -9263,6 +9540,26 @@
 		)
 		(uuid "5b2dfd43-b6cc-410a-ba6c-bde590bd45d0")
 	)
+	(wire
+		(pts
+			(xy 207.01 234.95) (xy 207.01 242.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c010b6f-697a-4813-b158-dab6fbe93185")
+	)
+	(wire
+		(pts
+			(xy 185.42 245.11) (xy 186.69 245.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5de28462-6e69-4c62-b111-465a1b34a5c7")
+	)
 	(polyline
 		(pts
 			(xy 107.95 71.12) (xy 107.95 160.02)
@@ -9282,6 +9579,16 @@
 			(type dash)
 		)
 		(uuid "603838f8-afa8-40a3-84cf-29dcc771e568")
+	)
+	(wire
+		(pts
+			(xy 175.26 233.68) (xy 175.26 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60a07c27-63da-46cf-a36f-96193e7d264b")
 	)
 	(polyline
 		(pts
@@ -9375,7 +9682,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 116.84) (xy 152.4 120.65)
+			(xy 153.67 113.03) (xy 153.67 116.84)
 		)
 		(stroke
 			(width 0)
@@ -9395,7 +9702,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 148.59) (xy 200.66 144.78)
+			(xy 200.66 151.13) (xy 200.66 147.32)
 		)
 		(stroke
 			(width 0)
@@ -9445,7 +9752,7 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 121.92) (xy 154.94 120.65)
+			(xy 156.21 118.11) (xy 156.21 116.84)
 		)
 		(stroke
 			(width 0)
@@ -9475,6 +9782,26 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 151.13) (xy 144.78 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74ab502d-eeab-4824-8c56-40fe2c3a9668")
+	)
+	(wire
+		(pts
+			(xy 207.01 259.08) (xy 207.01 247.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75bcad04-9b0c-4752-8a16-5cafb481fa21")
+	)
+	(wire
+		(pts
 			(xy 163.83 195.58) (xy 165.1 195.58)
 		)
 		(stroke
@@ -9495,7 +9822,7 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 120.65) (xy 140.97 110.49)
+			(xy 142.24 116.84) (xy 142.24 106.68)
 		)
 		(stroke
 			(width 0)
@@ -9555,7 +9882,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 120.65) (xy 140.97 120.65)
+			(xy 153.67 116.84) (xy 142.24 116.84)
 		)
 		(stroke
 			(width 0)
@@ -9572,6 +9899,16 @@
 			(type default)
 		)
 		(uuid "7d32a191-c2df-4da7-bcff-2d9df283abbe")
+	)
+	(wire
+		(pts
+			(xy 166.37 247.65) (xy 170.18 247.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ebb115e-19fd-475e-a217-618f2d1478b3")
 	)
 	(wire
 		(pts
@@ -9605,23 +9942,13 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 104.14) (xy 154.94 105.41)
+			(xy 156.21 100.33) (xy 156.21 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "817776ca-a77f-4efe-b26f-830fb3eeb155")
-	)
-	(wire
-		(pts
-			(xy 114.3 57.15) (xy 114.3 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "836cafe8-b4f8-4dfc-a326-1e325db69325")
 	)
 	(wire
 		(pts
@@ -9665,7 +9992,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 121.92) (xy 133.35 107.95)
+			(xy 134.62 118.11) (xy 134.62 104.14)
 		)
 		(stroke
 			(width 0)
@@ -9683,6 +10010,26 @@
 		)
 		(uuid "8d798595-1a30-49d6-b74a-4957df9dd0fe")
 	)
+	(wire
+		(pts
+			(xy 158.75 250.19) (xy 166.37 250.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8dc37777-20b7-4a22-9dfc-065cdfb688ae")
+	)
+	(wire
+		(pts
+			(xy 175.26 234.95) (xy 207.01 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fbabbb5-0645-49df-a9af-c6c556b570db")
+	)
 	(polyline
 		(pts
 			(xy 105.41 166.37) (xy 16.51 166.37)
@@ -9695,16 +10042,6 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 50.8) (xy 114.3 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "91dffad2-0345-4a62-bee3-25cc9937193f")
-	)
-	(wire
-		(pts
 			(xy 129.54 29.21) (xy 129.54 38.1)
 		)
 		(stroke
@@ -9712,6 +10049,16 @@
 			(type default)
 		)
 		(uuid "937f2f47-8bd7-4d5b-b593-9a314b6a24f9")
+	)
+	(wire
+		(pts
+			(xy 158.75 240.03) (xy 166.37 240.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94f66135-2074-4709-98a3-663ec24a6f18")
 	)
 	(wire
 		(pts
@@ -9752,6 +10099,16 @@
 			(type default)
 		)
 		(uuid "9aea9954-2a48-4dcb-9ee5-957a33066170")
+	)
+	(wire
+		(pts
+			(xy 132.08 142.24) (xy 135.89 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b1279da-8d31-4306-8a76-a5a1b54d57ac")
 	)
 	(wire
 		(pts
@@ -9835,7 +10192,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 83.82) (xy 200.66 85.09)
+			(xy 200.66 80.01) (xy 200.66 81.28)
 		)
 		(stroke
 			(width 0)
@@ -9845,7 +10202,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 107.95) (xy 200.66 104.14)
+			(xy 200.66 104.14) (xy 200.66 100.33)
 		)
 		(stroke
 			(width 0)
@@ -9855,7 +10212,7 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 120.65) (xy 152.4 120.65)
+			(xy 156.21 116.84) (xy 153.67 116.84)
 		)
 		(stroke
 			(width 0)
@@ -9995,7 +10352,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 99.06) (xy 191.77 100.33)
+			(xy 191.77 95.25) (xy 191.77 96.52)
 		)
 		(stroke
 			(width 0)
@@ -10025,23 +10382,13 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 116.84) (xy 154.94 120.65)
+			(xy 156.21 113.03) (xy 156.21 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "bfc8cd39-6279-4b46-8c35-48a8c4ddc442")
-	)
-	(wire
-		(pts
-			(xy 190.5 139.7) (xy 191.77 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c22410d5-c030-4beb-9019-71fc551cb4a2")
 	)
 	(wire
 		(pts
@@ -10095,13 +10442,33 @@
 	)
 	(wire
 		(pts
-			(xy 148.59 105.41) (xy 152.4 105.41)
+			(xy 144.78 135.89) (xy 144.78 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb25c34e-70da-4589-ad35-a4b98442bd6e")
+	)
+	(wire
+		(pts
+			(xy 149.86 101.6) (xy 153.67 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "cbc56663-0115-40a1-8543-b1fb9820d6c3")
+	)
+	(wire
+		(pts
+			(xy 158.75 259.08) (xy 158.75 257.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbfcf63c-0b10-42c8-95a3-9f6138d6c6c5")
 	)
 	(wire
 		(pts
@@ -10115,6 +10482,16 @@
 	)
 	(wire
 		(pts
+			(xy 166.37 240.03) (xy 166.37 242.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cebb4da2-47ba-4451-b3a3-d8747a6c48e9")
+	)
+	(wire
+		(pts
 			(xy 129.54 45.72) (xy 129.54 49.53)
 		)
 		(stroke
@@ -10122,6 +10499,16 @@
 			(type default)
 		)
 		(uuid "cf5d1367-f06a-490f-ac66-66f3a7853b20")
+	)
+	(wire
+		(pts
+			(xy 166.37 242.57) (xy 170.18 242.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0f06f55-3ae7-488d-91d5-7f3e7b6e41b0")
 	)
 	(wire
 		(pts
@@ -10135,7 +10522,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 99.06) (xy 140.97 99.06)
+			(xy 134.62 95.25) (xy 142.24 95.25)
 		)
 		(stroke
 			(width 0)
@@ -10145,7 +10532,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 105.41) (xy 152.4 109.22)
+			(xy 153.67 101.6) (xy 153.67 105.41)
 		)
 		(stroke
 			(width 0)
@@ -10205,13 +10592,33 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 99.06) (xy 140.97 100.33)
+			(xy 158.75 250.19) (xy 158.75 252.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de1bcc4b-4ffd-49b5-bf44-dec50c38322e")
+	)
+	(wire
+		(pts
+			(xy 142.24 95.25) (xy 142.24 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "dff27c0c-531f-47b2-a67b-70655e95e039")
+	)
+	(wire
+		(pts
+			(xy 158.75 248.92) (xy 158.75 250.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e160c254-bb08-4d97-9a77-3d3fcca05ab5")
 	)
 	(wire
 		(pts
@@ -10325,6 +10732,16 @@
 	)
 	(wire
 		(pts
+			(xy 175.26 234.95) (xy 175.26 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f002b021-e9fc-43e3-a83b-9d7905cf592d")
+	)
+	(wire
+		(pts
 			(xy 77.47 191.77) (xy 77.47 193.04)
 		)
 		(stroke
@@ -10395,7 +10812,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 100.33) (xy 133.35 99.06)
+			(xy 134.62 96.52) (xy 134.62 95.25)
 		)
 		(stroke
 			(width 0)
@@ -10442,6 +10859,16 @@
 			(type default)
 		)
 		(uuid "fb171083-ca5c-46e1-9898-aaf1aa7d23ee")
+	)
+	(wire
+		(pts
+			(xy 158.75 241.3) (xy 158.75 240.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe0823b6-c512-4737-93ff-56d8ea3d5afe")
 	)
 	(wire
 		(pts
@@ -10512,6 +10939,28 @@
 			(justify left bottom)
 		)
 		(uuid "c62f0461-5161-4825-b016-3b1dcec6a36c")
+	)
+	(global_label "BUS_TX_SCS"
+		(shape output)
+		(at 132.08 142.24 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0020473c-597a-4864-8919-898131293037")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 113.371 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
 	)
 	(global_label "BUS_WIRE1"
 		(shape bidirectional)
@@ -10658,6 +11107,50 @@
 		(uuid "2ffaa3e3-1e33-4c0f-8922-df59c1739342")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.8623 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BUS_VOLTAGE"
+		(shape input)
+		(at 156.21 240.03 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "36e33b34-68c6-4789-a4a8-26698c627d67")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 156.21 240.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BUS_RX_SCS"
+		(shape output)
+		(at 186.69 245.11 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "37636ee9-121c-40de-922d-7a4a0983eaeb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 201.5889 245.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10931,6 +11424,28 @@
 			)
 		)
 	)
+	(global_label "BUS_RX_SCS"
+		(shape input)
+		(at 52.07 99.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6ca1bc22-959e-4bb1-b403-4d7555e12132")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 52.07 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "BUS_TX_TC"
 		(shape output)
 		(at 52.07 88.9 180)
@@ -10977,7 +11492,7 @@
 	)
 	(global_label "BUS_TX_IHB"
 		(shape output)
-		(at 181.61 99.06 180)
+		(at 189.23 95.25 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10987,7 +11502,7 @@
 		)
 		(uuid "77f2c313-a6a5-4c63-819d-dea8e52d9326")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 167.4972 99.06 0)
+			(at 175.1172 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10997,9 +11512,31 @@
 			)
 		)
 	)
+	(global_label "BUS_TX_SCS"
+		(shape output)
+		(at 82.55 93.98 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "839c0bf0-398f-49e6-8c3b-7c9c45ee3f83")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 97.1465 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "BUS_TX_IHB_CAR"
 		(shape output)
-		(at 181.61 139.7 180)
+		(at 187.96 142.24 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11009,7 +11546,7 @@
 		)
 		(uuid "87d9f55c-e79c-4b05-9575-180cc4b0eba3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.901 139.7 0)
+			(at 169.251 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11109,7 +11646,7 @@
 	)
 	(global_label "BUS_TX_TC"
 		(shape output)
-		(at 123.19 99.06 180)
+		(at 124.46 95.25 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11119,7 +11656,7 @@
 		)
 		(uuid "9208e4da-e49a-4d09-b29e-fe0d352e9aa4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 110.0449 99.06 0)
+			(at 111.3149 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11990,7 +12527,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:IRLML0030")
-		(at 198.12 99.06 0)
+		(at 198.12 95.25 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11998,7 +12535,7 @@
 		(dnp no)
 		(uuid "03dc292e-0c6f-4947-8f17-d9d40a000933")
 		(property "Reference" "Q5"
-			(at 203.454 98.0439 0)
+			(at 203.454 94.2339 0)
 			(effects
 				(font
 					(size 1 1)
@@ -12007,7 +12544,7 @@
 			)
 		)
 		(property "Value" "IRLML0040"
-			(at 203.454 99.568 0)
+			(at 203.454 95.758 0)
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -12016,7 +12553,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 203.2 100.965 0)
+			(at 203.2 97.155 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12027,7 +12564,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
-			(at 203.2 102.87 0)
+			(at 203.2 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12037,7 +12574,7 @@
 			)
 		)
 		(property "Description" "-55℃~+150℃ 1 N-channel 1.3W 2.5V 266pF 29pF 3.6A 3.9nC 40V 56mΩ@10V SOT-23 MOSFETs ROHS"
-			(at 198.12 99.06 0)
+			(at 198.12 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12046,7 +12583,7 @@
 			)
 		)
 		(property "MPN" "IRLML0040"
-			(at 198.12 99.06 0)
+			(at 198.12 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12055,7 +12592,7 @@
 			)
 		)
 		(property "Package" "SOT-23"
-			(at 198.12 99.06 0)
+			(at 198.12 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12064,7 +12601,7 @@
 			)
 		)
 		(property "LCSC" "C5364305"
-			(at 198.12 99.06 0)
+			(at 198.12 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12117,7 +12654,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 184.658 182.88 90)
 			(effects
 				(font
@@ -12135,7 +12672,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 182.88 182.88 0)
 			(effects
 				(font
@@ -12144,7 +12681,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25741"
 			(at 182.88 182.88 0)
 			(effects
 				(font
@@ -12153,7 +12690,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0402WGF1003TCE"
 			(at 182.88 182.88 0)
 			(effects
 				(font
@@ -12162,7 +12699,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 182.88 182.88 0)
 			(effects
 				(font
@@ -12439,6 +12976,228 @@
 			(project "doorman"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "#PWR012")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 158.75 245.11 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "068915e8-f6ca-4e95-a890-fb4af031e948")
+		(property "Reference" "R28"
+			(at 154.178 245.364 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100K"
+			(at 158.75 245.11 90)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 160.528 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0402"
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 158.75 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "05a95449-8fcf-4eea-853b-24d15e413428")
+		)
+		(pin "2"
+			(uuid "6398425d-a71e-48b1-9682-0267278b3127")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -13249,35 +14008,34 @@
 		)
 	)
 	(symbol
-		(lib_name "GND_7")
-		(lib_id "power:GND")
-		(at 114.3 57.15 0)
+		(lib_id "Device:R")
+		(at 144.78 132.08 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0dd8bdfe-20ef-413c-93f4-a3bc661bfba0")
-		(property "Reference" "#PWR046"
-			(at 114.3 63.5 0)
+		(uuid "0db1b2af-5f61-4cb3-84cf-17880c01465b")
+		(property "Reference" "R33"
+			(at 149.606 131.572 0)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
-				(hide yes)
+				(justify left)
 			)
 		)
-		(property "Value" "GND"
-			(at 114.3 62.23 0)
+		(property "Value" "100R"
+			(at 144.78 132.08 90)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 			)
 		)
-		(property "Footprint" ""
-			(at 114.3 57.15 0)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 146.558 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13286,7 +14044,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 57.15 0)
+			(at 144.78 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13294,8 +14052,160 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 114.3 57.15 0)
+		(property "Description" "-55℃~+155℃ 100Ω 750mW Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C844642"
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CRCW1206100RFKEAHP"
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "1206"
+			(at 148.336 133.096 0)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 144.78 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 144.78 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13304,12 +14214,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e040eab-9972-476f-9f77-70ea7b7073a4")
+			(uuid "5824d4ce-a0a6-42bc-8b47-3b056c3f9806")
+		)
+		(pin "2"
+			(uuid "66dd519d-a4fd-47c3-8e55-f7666bbf6bed")
 		)
 		(instances
-			(project "doorman"
+			(project "doorman_core_board"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "#PWR046")
+					(reference "R33")
 					(unit 1)
 				)
 			)
@@ -13317,7 +14230,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_BJT:BC817")
-		(at 152.4 99.06 0)
+		(at 153.67 95.25 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13325,7 +14238,7 @@
 		(dnp no)
 		(uuid "0e06fc20-93cc-4a47-b904-7d4c45bbe639")
 		(property "Reference" "Q2"
-			(at 158.496 98.806 0)
+			(at 159.766 94.996 0)
 			(effects
 				(font
 					(size 1 1)
@@ -13333,7 +14246,7 @@
 			)
 		)
 		(property "Value" "BC817-40"
-			(at 160.782 100.33 0)
+			(at 162.052 96.52 0)
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -13341,7 +14254,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 157.48 100.965 0)
+			(at 158.75 97.155 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13352,7 +14265,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BC818-D.pdf"
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13362,7 +14275,7 @@
 			)
 		)
 		(property "Description" "-65℃~+150℃ 1 NPN 100MHz 100nA 250 345mW 45V 500mA 5V 700mV NPN SOT-23 Bipolar (BJT) ROHS"
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13371,7 +14284,7 @@
 			)
 		)
 		(property "Package" "SOT-23"
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13380,7 +14293,7 @@
 			)
 		)
 		(property "MPN" "BC817-40,215"
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13389,7 +14302,7 @@
 			)
 		)
 		(property "LCSC" "C52801"
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13398,7 +14311,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13407,7 +14320,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13416,7 +14329,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13425,7 +14338,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13434,7 +14347,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13443,7 +14356,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13452,7 +14365,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13461,7 +14374,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13470,7 +14383,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13479,7 +14392,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13488,7 +14401,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13497,7 +14410,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13506,7 +14419,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13515,7 +14428,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 152.4 99.06 0)
+			(at 153.67 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13543,7 +14456,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 191.77 144.78 0)
+		(at 191.77 147.32 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13552,7 +14465,7 @@
 		(dnp no)
 		(uuid "0e499c6b-7b45-4099-9359-7a07fec47824")
 		(property "Reference" "R24"
-			(at 196.342 145.034 0)
+			(at 196.342 147.574 0)
 			(effects
 				(font
 					(size 1 1)
@@ -13561,15 +14474,15 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 191.77 144.78 90)
+			(at 191.77 147.32 90)
 			(effects
 				(font
 					(size 1 1)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 193.548 144.78 90)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 193.548 147.32 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13578,7 +14491,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13586,8 +14499,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
-			(at 191.77 144.78 0)
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13595,8 +14508,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
-			(at 191.77 144.78 0)
+		(property "LCSC" "C25744"
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13604,8 +14517,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 191.77 144.78 0)
+		(property "MPN" "0402WGF1002TCE"
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13613,8 +14526,8 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
-			(at 191.77 144.78 0)
+		(property "Package" "0402"
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13623,7 +14536,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13632,7 +14545,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13641,7 +14554,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13650,7 +14563,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13659,7 +14572,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13668,7 +14581,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13677,7 +14590,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13686,7 +14599,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13695,7 +14608,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13704,7 +14617,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13713,7 +14626,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13722,7 +14635,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13731,7 +14644,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13740,7 +14653,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 191.77 144.78 0)
+			(at 191.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13764,231 +14677,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 186.69 139.7 90)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0fec4f55-350e-415e-9194-14260a7fbf8a")
-		(property "Reference" "R14"
-			(at 187.96 141.732 90)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0"
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 186.69 137.922 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
-			(at 186.69 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "-55℃~+155℃ 0Ω 50V 62.5mW Thick Film Resistor ±1% ±800ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 186.69 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17168"
-			(at 186.69 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF0000TCE"
-			(at 186.69 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Package" "0402"
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Capacitance" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Voltage Rated" ""
-			(at 186.69 139.7 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "932765c0-cfad-4f4c-a7a8-185cfbeaaa34")
-		)
-		(pin "2"
-			(uuid "cff22ef2-240c-466a-a441-8361ab4f2061")
-		)
-		(instances
-			(project "doorman_core_board"
-				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "R14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_name "GND_1")
 		(lib_id "power:GND")
-		(at 154.94 121.92 0)
+		(at 156.21 118.11 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13997,7 +14688,7 @@
 		(dnp no)
 		(uuid "124f8607-77bc-46bf-babb-1193bcc6ba6d")
 		(property "Reference" "#PWR039"
-			(at 154.94 128.27 0)
+			(at 156.21 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14006,7 +14697,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 154.94 125.984 0)
+			(at 156.21 122.174 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14014,7 +14705,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 121.92 0)
+			(at 156.21 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14023,7 +14714,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 121.92 0)
+			(at 156.21 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14032,7 +14723,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 154.94 121.92 0)
+			(at 156.21 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14122,7 +14813,7 @@
 	(symbol
 		(lib_name "GND_1")
 		(lib_id "power:GND")
-		(at 191.77 107.95 0)
+		(at 191.77 104.14 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14131,7 +14822,7 @@
 		(dnp no)
 		(uuid "146b8cd9-0eaf-4112-b706-24bab5402788")
 		(property "Reference" "#PWR047"
-			(at 191.77 114.3 0)
+			(at 191.77 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14140,7 +14831,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 191.77 112.014 0)
+			(at 191.77 108.204 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14148,7 +14839,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 191.77 107.95 0)
+			(at 191.77 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14157,7 +14848,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 191.77 107.95 0)
+			(at 191.77 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14166,7 +14857,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 191.77 107.95 0)
+			(at 191.77 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14181,228 +14872,6 @@
 			(project "doorman_core_board"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "#PWR047")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Small")
-		(at 114.3 53.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "147066cf-4872-4fd3-b6bf-a3100092267b")
-		(property "Reference" "C8"
-			(at 116.332 52.832 0)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1uF"
-			(at 116.332 54.61 0)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "1uF 50V X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C1848"
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "CL31B105KBHNNNE"
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Package" "1206"
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Capacitance" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Voltage Rated" ""
-			(at 114.3 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "9b6ccd81-045d-4403-a29d-18af6343aae0")
-		)
-		(pin "2"
-			(uuid "ec167761-aa2e-4218-b688-8b7fd9bc003a")
-		)
-		(instances
-			(project "doorman"
-				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -14772,7 +15241,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 133.858 201.93 90)
 			(effects
 				(font
@@ -14790,7 +15259,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 132.08 201.93 0)
 			(effects
 				(font
@@ -14799,7 +15268,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
 			(at 132.08 201.93 0)
 			(effects
 				(font
@@ -14808,7 +15277,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "0402WGF1002TCE"
 			(at 132.08 201.93 0)
 			(effects
 				(font
@@ -14817,7 +15286,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 132.08 201.93 0)
 			(effects
 				(font
@@ -15036,7 +15505,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 200.66 129.54 0)
+		(at 200.66 132.08 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15045,7 +15514,7 @@
 		(dnp no)
 		(uuid "2417a039-bfc3-4149-845e-faba38a96916")
 		(property "Reference" "R13"
-			(at 205.486 129.032 0)
+			(at 205.486 131.572 0)
 			(effects
 				(font
 					(size 1 1)
@@ -15054,7 +15523,7 @@
 			)
 		)
 		(property "Value" "200R"
-			(at 200.66 129.54 90)
+			(at 200.66 132.08 90)
 			(effects
 				(font
 					(size 1 1)
@@ -15062,7 +15531,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 202.438 129.54 90)
+			(at 202.438 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15071,7 +15540,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15080,7 +15549,7 @@
 			)
 		)
 		(property "Description" "-55℃~+155℃ 200V 200Ω 500mW Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15089,7 +15558,7 @@
 			)
 		)
 		(property "LCSC" "C2765758"
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15098,7 +15567,7 @@
 			)
 		)
 		(property "MPN" "HP06W2F2000T5E"
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15107,7 +15576,7 @@
 			)
 		)
 		(property "Package" "1206"
-			(at 204.216 130.556 0)
+			(at 204.216 133.096 0)
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -15115,7 +15584,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15124,7 +15593,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15133,7 +15602,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15142,7 +15611,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15151,7 +15620,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15160,7 +15629,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15169,7 +15638,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15178,7 +15647,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15187,7 +15656,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15196,7 +15665,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15205,7 +15674,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15214,7 +15683,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15223,7 +15692,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15232,7 +15701,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 200.66 129.54 0)
+			(at 200.66 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15725,6 +16194,72 @@
 		)
 	)
 	(symbol
+		(lib_name "GND_1")
+		(lib_id "power:GND")
+		(at 207.01 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2a8e04d3-357e-4600-8106-530a8d6eed09")
+		(property "Reference" "#PWR074"
+			(at 207.01 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 207.01 263.144 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 207.01 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 207.01 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 207.01 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7935931d-c201-44f1-9f17-163c0c08a1ef")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR074")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 201.93 46.99 270)
 		(unit 1)
@@ -15996,8 +16531,110 @@
 		)
 	)
 	(symbol
+		(lib_id "Transistor_FET:IRLML0030")
+		(at 142.24 142.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2b035e4d-6ced-4e93-8685-f0afb901bb44")
+		(property "Reference" "Q4"
+			(at 147.574 141.224 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "IRLML0040"
+			(at 147.574 142.7481 0)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 147.32 144.145 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+			(at 147.32 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "-55℃~+150℃ 1 N-channel 1.3W 2.5V 266pF 29pF 3.6A 3.9nC 40V 56mΩ@10V SOT-23 MOSFETs ROHS"
+			(at 142.24 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C5364305"
+			(at 142.24 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "IRLML0040"
+			(at 142.24 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "SOT-23"
+			(at 142.24 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bedfa86c-e6a1-400d-a311-adfea4af5683")
+		)
+		(pin "2"
+			(uuid "cc97e5ca-7bf4-46f3-9f52-6856184d00c4")
+		)
+		(pin "3"
+			(uuid "1e1417a5-8993-4d6b-ae7a-3eb41b48b3a2")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "Q4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
-		(at 152.4 113.03 0)
+		(at 153.67 109.22 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16006,7 +16643,7 @@
 		(dnp no)
 		(uuid "2b685efb-e4e5-4c6e-a853-e9b5463c5f14")
 		(property "Reference" "R8"
-			(at 149.86 113.03 0)
+			(at 151.13 109.22 0)
 			(effects
 				(font
 					(size 1 1)
@@ -16014,7 +16651,7 @@
 			)
 		)
 		(property "Value" "1R2"
-			(at 152.4 113.03 90)
+			(at 153.67 109.22 90)
 			(effects
 				(font
 					(size 1 1)
@@ -16022,7 +16659,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 154.178 113.03 90)
+			(at 155.448 109.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16031,7 +16668,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16040,7 +16677,7 @@
 			)
 		)
 		(property "Description" "-55℃~+155℃ 1.2Ω 125mW 150V Thick Film Resistor ±1% ±200ppm/℃ 0805 Chip Resistor - Surface Mount ROHS"
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16049,7 +16686,7 @@
 			)
 		)
 		(property "LCSC" "C17381"
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16058,7 +16695,7 @@
 			)
 		)
 		(property "MPN" "0805W8F120KT5E"
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16067,7 +16704,7 @@
 			)
 		)
 		(property "Package" "0805"
-			(at 152.4 113.03 90)
+			(at 153.67 109.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16076,7 +16713,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16085,7 +16722,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16094,7 +16731,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16103,7 +16740,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16112,7 +16749,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16121,7 +16758,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16130,7 +16767,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16139,7 +16776,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16148,7 +16785,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16157,7 +16794,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16166,7 +16803,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16175,7 +16812,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16184,7 +16821,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16193,7 +16830,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 152.4 113.03 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16276,6 +16913,228 @@
 			(project "doorman_core_board"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "#PWR065")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 166.37 255.27 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "31570f99-d16f-49c8-b35f-2399f2254824")
+		(property "Reference" "R29"
+			(at 170.942 255.27 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1M"
+			(at 166.37 255.27 90)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 168.148 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "-55℃~+155℃ 1MΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C26083"
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1004TCE"
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0402"
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 166.37 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "851d4b2a-185d-474c-ab54-8993e0f15502")
+		)
+		(pin "2"
+			(uuid "84b4103b-4244-4db7-8cba-2c1ce860648c")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -17026,7 +17885,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 200.66 88.9 0)
+		(at 200.66 85.09 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -17035,7 +17894,7 @@
 		(dnp no)
 		(uuid "3ab7f48e-49a6-42c6-b6b5-776d995d4688")
 		(property "Reference" "R15"
-			(at 205.232 88.138 0)
+			(at 205.232 84.328 0)
 			(effects
 				(font
 					(size 1 1)
@@ -17044,7 +17903,7 @@
 			)
 		)
 		(property "Value" "10R"
-			(at 200.66 88.9 90)
+			(at 200.66 85.09 90)
 			(effects
 				(font
 					(size 1 1)
@@ -17052,7 +17911,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 202.438 88.9 90)
+			(at 202.438 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17061,7 +17920,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17070,7 +17929,7 @@
 			)
 		)
 		(property "Description" "-55℃~+155℃ 10Ω 750mW Thick Film Resistor ±1% ±200ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17079,7 +17938,7 @@
 			)
 		)
 		(property "LCSC" "C873921"
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17088,7 +17947,7 @@
 			)
 		)
 		(property "MPN" "SR1206FR-7T10RL"
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17097,7 +17956,7 @@
 			)
 		)
 		(property "Package" "1206"
-			(at 203.962 89.662 0)
+			(at 203.962 85.852 0)
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -17105,7 +17964,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17114,7 +17973,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17123,7 +17982,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17132,7 +17991,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17141,7 +18000,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17150,7 +18009,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17159,7 +18018,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17168,7 +18027,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17177,7 +18036,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17186,7 +18045,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17195,7 +18054,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17204,7 +18063,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17213,7 +18072,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17222,7 +18081,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 200.66 88.9 0)
+			(at 200.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17247,7 +18106,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 200.66 83.82 0)
+		(at 200.66 80.01 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -17256,7 +18115,7 @@
 		(fields_autoplaced yes)
 		(uuid "3c18d75c-10e1-41a7-8661-20162aa4ed10")
 		(property "Reference" "#PWR048"
-			(at 200.66 87.63 0)
+			(at 200.66 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17265,7 +18124,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 200.66 78.74 0)
+			(at 200.66 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17273,7 +18132,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 200.66 83.82 0)
+			(at 200.66 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17282,7 +18141,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 200.66 83.82 0)
+			(at 200.66 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17291,7 +18150,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 200.66 83.82 0)
+			(at 200.66 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17715,6 +18574,139 @@
 		)
 	)
 	(symbol
+		(lib_name "GND_1")
+		(lib_id "power:GND")
+		(at 144.78 151.13 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "43677f3b-f05a-44dd-a022-1209f7527040")
+		(property "Reference" "#PWR054"
+			(at 144.78 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 144.78 155.194 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 144.78 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9c64ca1b-e087-4bda-bbcf-cf4f9da24ae7")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "+3.3V_3")
+		(lib_id "power:+3.3V")
+		(at 175.26 233.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4570e645-30e6-4864-98b3-7719809fe227")
+		(property "Reference" "#PWR073"
+			(at 175.26 237.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 175.26 229.616 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 175.26 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "942479d5-2aa3-4c3d-b3f0-57e36aae718a")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR073")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_name "GND_7")
 		(lib_id "power:GND")
 		(at 270.51 78.74 0)
@@ -17782,7 +18774,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_BJT:BC847BPN")
-		(at 143.51 105.41 0)
+		(at 144.78 101.6 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -17791,7 +18783,7 @@
 		(dnp no)
 		(uuid "4971c67f-9a89-4399-9b63-2343bad26623")
 		(property "Reference" "Q1"
-			(at 148.336 107.188 0)
+			(at 149.606 103.378 0)
 			(effects
 				(font
 					(size 1 1)
@@ -17800,7 +18792,7 @@
 			)
 		)
 		(property "Value" "BC847BPN"
-			(at 148.336 109.22 0)
+			(at 149.606 105.41 0)
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -17809,7 +18801,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
-			(at 138.43 102.87 0)
+			(at 139.7 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17818,7 +18810,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BC847BPN.pdf"
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17827,7 +18819,7 @@
 			)
 		)
 		(property "Description" "-65℃~+150℃ 1 NPN + 1 PNP 100MHz 100mA 100mV 15nA 200 220mW 45V 5V NPN+PNP TSSOP-6(SOT-363) Bipolar (BJT) ROHS"
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17836,7 +18828,7 @@
 			)
 		)
 		(property "MPN" "BC847BPN,115 "
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17845,7 +18837,7 @@
 			)
 		)
 		(property "LCSC" "C8655"
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17854,7 +18846,7 @@
 			)
 		)
 		(property "Package" "SOT-363"
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17863,7 +18855,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17872,7 +18864,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17881,7 +18873,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17890,7 +18882,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17899,7 +18891,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17908,7 +18900,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17917,7 +18909,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17926,7 +18918,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17935,7 +18927,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17944,7 +18936,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17953,7 +18945,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17962,7 +18954,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17971,7 +18963,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17980,7 +18972,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 143.51 105.41 0)
+			(at 144.78 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18042,7 +19034,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 166.878 201.93 90)
 			(effects
 				(font
@@ -18060,7 +19052,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 165.1 201.93 0)
 			(effects
 				(font
@@ -18069,7 +19061,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
 			(at 165.1 201.93 0)
 			(effects
 				(font
@@ -18078,7 +19070,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "0402WGF1002TCE"
 			(at 165.1 201.93 0)
 			(effects
 				(font
@@ -18087,7 +19079,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 165.1 201.93 0)
 			(effects
 				(font
@@ -18264,7 +19256,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 118.618 201.93 90)
 			(effects
 				(font
@@ -18282,7 +19274,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 116.84 201.93 0)
 			(effects
 				(font
@@ -18291,7 +19283,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
 			(at 116.84 201.93 0)
 			(effects
 				(font
@@ -18300,7 +19292,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "0402WGF1002TCE"
 			(at 116.84 201.93 0)
 			(effects
 				(font
@@ -18309,7 +19301,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 116.84 201.93 0)
 			(effects
 				(font
@@ -18683,6 +19675,72 @@
 		)
 	)
 	(symbol
+		(lib_name "GND_1")
+		(lib_id "power:GND")
+		(at 158.75 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "52c1bc2a-a4fc-44e6-8fd8-1e3236267e4b")
+		(property "Reference" "#PWR071"
+			(at 158.75 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 158.75 263.144 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 158.75 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 158.75 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 158.75 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9909b7fa-1e55-4d27-b9a4-4ad7c7f7b43b")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR071")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_name "+3.3V_3")
 		(lib_id "power:+3.3V")
 		(at 67.31 30.48 0)
@@ -18881,6 +19939,228 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 135.89 147.32 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "59445291-4167-4eda-85b5-6ddf32a83801")
+		(property "Reference" "R32"
+			(at 140.462 147.574 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10K"
+			(at 135.89 147.32 90)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 137.668 147.32 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0402"
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 135.89 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4ef795df-4cbf-47ac-bf79-0eeef450b31b")
+		)
+		(pin "2"
+			(uuid "395ba670-a598-4ade-95ed-480000713271")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "R32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 40.64 41.91 270)
 		(unit 1)
@@ -18905,7 +20185,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 40.64 41.91 0)
 			(effects
 				(font
@@ -18923,7 +20203,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "50V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 40.64 41.91 0)
 			(effects
 				(font
@@ -18932,7 +20212,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C1525"
 			(at 40.64 41.91 0)
 			(effects
 				(font
@@ -18941,7 +20221,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 40.64 41.91 0)
 			(effects
 				(font
@@ -18950,7 +20230,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 40.64 41.91 90)
 			(effects
 				(font
@@ -19133,7 +20413,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 179.07 49.53 0)
 			(effects
 				(font
@@ -19151,7 +20431,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "50V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 179.07 49.53 0)
 			(effects
 				(font
@@ -19160,7 +20440,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C1525"
 			(at 179.07 49.53 0)
 			(effects
 				(font
@@ -19169,7 +20449,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 179.07 49.53 0)
 			(effects
 				(font
@@ -19178,7 +20458,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 179.07 49.53 90)
 			(effects
 				(font
@@ -19641,7 +20921,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 45.212 34.29 90)
 			(effects
 				(font
@@ -19659,7 +20939,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 46.99 34.29 0)
 			(effects
 				(font
@@ -19668,7 +20948,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
 			(at 46.99 34.29 0)
 			(effects
 				(font
@@ -19677,7 +20957,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "0402WGF1002TCE"
 			(at 46.99 34.29 0)
 			(effects
 				(font
@@ -19686,7 +20966,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 46.99 34.29 0)
 			(effects
 				(font
@@ -20578,7 +21858,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:IRLML0030")
-		(at 198.12 139.7 0)
+		(at 198.12 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20586,7 +21866,7 @@
 		(dnp no)
 		(uuid "6e3bdc55-7b0f-400a-9850-6cc8338a1ab1")
 		(property "Reference" "Q3"
-			(at 203.454 138.684 0)
+			(at 203.454 141.224 0)
 			(effects
 				(font
 					(size 1 1)
@@ -20595,7 +21875,7 @@
 			)
 		)
 		(property "Value" "IRLML0040"
-			(at 203.454 140.2081 0)
+			(at 203.454 142.7481 0)
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -20604,7 +21884,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 203.2 141.605 0)
+			(at 203.2 144.145 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20615,7 +21895,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
-			(at 203.2 143.51 0)
+			(at 203.2 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20625,7 +21905,7 @@
 			)
 		)
 		(property "Description" "-55℃~+150℃ 1 N-channel 1.3W 2.5V 266pF 29pF 3.6A 3.9nC 40V 56mΩ@10V SOT-23 MOSFETs ROHS"
-			(at 198.12 139.7 0)
+			(at 198.12 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20634,7 +21914,7 @@
 			)
 		)
 		(property "LCSC" "C5364305"
-			(at 198.12 139.7 0)
+			(at 198.12 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20643,7 +21923,7 @@
 			)
 		)
 		(property "MPN" "IRLML0040"
-			(at 198.12 139.7 0)
+			(at 198.12 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20652,7 +21932,7 @@
 			)
 		)
 		(property "Package" "SOT-23"
-			(at 198.12 139.7 0)
+			(at 198.12 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21612,7 +22892,7 @@
 	(symbol
 		(lib_name "GND_1")
 		(lib_id "power:GND")
-		(at 133.35 121.92 0)
+		(at 134.62 118.11 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -21621,7 +22901,7 @@
 		(dnp no)
 		(uuid "772423cb-4773-43e6-aac3-ecfe34af705d")
 		(property "Reference" "#PWR050"
-			(at 133.35 128.27 0)
+			(at 134.62 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21630,7 +22910,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 133.35 125.984 0)
+			(at 134.62 122.174 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21638,7 +22918,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 133.35 121.92 0)
+			(at 134.62 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21647,7 +22927,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 121.92 0)
+			(at 134.62 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21656,7 +22936,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 133.35 121.92 0)
+			(at 134.62 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21678,7 +22958,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 133.35 104.14 0)
+		(at 134.62 100.33 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -21687,7 +22967,7 @@
 		(dnp no)
 		(uuid "782a5e2e-56a0-4395-a7aa-7fb749a98f7e")
 		(property "Reference" "R23"
-			(at 131.826 104.14 0)
+			(at 133.096 100.33 0)
 			(effects
 				(font
 					(size 1 1)
@@ -21696,15 +22976,15 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 133.35 104.14 90)
+			(at 134.62 100.33 90)
 			(effects
 				(font
 					(size 1 1)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 135.128 104.14 90)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 136.398 100.33 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21713,7 +22993,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21721,8 +23001,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
-			(at 133.35 104.14 0)
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21730,8 +23010,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
-			(at 133.35 104.14 0)
+		(property "LCSC" "C25744"
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21739,8 +23019,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 133.35 104.14 0)
+		(property "MPN" "0402WGF1002TCE"
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21748,8 +23028,8 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
-			(at 133.35 104.14 0)
+		(property "Package" "0402"
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21758,7 +23038,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21767,7 +23047,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21776,7 +23056,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21785,7 +23065,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21794,7 +23074,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21803,7 +23083,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21812,7 +23092,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21821,7 +23101,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21830,7 +23110,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21839,7 +23119,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21848,7 +23128,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21857,7 +23137,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21866,7 +23146,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21875,7 +23155,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 133.35 104.14 0)
+			(at 134.62 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21967,7 +23247,7 @@
 	(symbol
 		(lib_name "GND_1")
 		(lib_id "power:GND")
-		(at 200.66 148.59 0)
+		(at 200.66 151.13 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -21976,7 +23256,7 @@
 		(dnp no)
 		(uuid "7b4a491f-2cca-4aee-aedb-0ac2ebe3455c")
 		(property "Reference" "#PWR044"
-			(at 200.66 154.94 0)
+			(at 200.66 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21985,7 +23265,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 200.66 152.654 0)
+			(at 200.66 155.194 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21993,7 +23273,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 200.66 148.59 0)
+			(at 200.66 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22002,7 +23282,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 200.66 148.59 0)
+			(at 200.66 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22011,7 +23291,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 200.66 148.59 0)
+			(at 200.66 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22396,7 +23676,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 197.358 201.93 90)
 			(effects
 				(font
@@ -22414,7 +23694,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 195.58 201.93 0)
 			(effects
 				(font
@@ -22423,7 +23703,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25741"
 			(at 195.58 201.93 0)
 			(effects
 				(font
@@ -22432,7 +23712,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0402WGF1003TCE"
 			(at 195.58 201.93 0)
 			(effects
 				(font
@@ -22441,7 +23721,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 195.58 201.93 0)
 			(effects
 				(font
@@ -22724,7 +24004,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 128.27 99.06 90)
+		(at 129.54 95.25 90)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -22733,7 +24013,7 @@
 		(dnp no)
 		(uuid "85fbd99d-af2a-49e8-b5af-5c66c8965858")
 		(property "Reference" "R2"
-			(at 129.54 101.092 90)
+			(at 130.81 97.282 90)
 			(effects
 				(font
 					(size 1 1)
@@ -22742,7 +24022,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1 1)
@@ -22750,7 +24030,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 128.27 97.282 90)
+			(at 129.54 93.472 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22759,7 +24039,7 @@
 			)
 		)
 		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
-			(at 128.27 99.06 0)
+			(at 129.54 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22768,7 +24048,7 @@
 			)
 		)
 		(property "Description" "-55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 128.27 99.06 0)
+			(at 129.54 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22777,7 +24057,7 @@
 			)
 		)
 		(property "LCSC" "C11702"
-			(at 128.27 99.06 0)
+			(at 129.54 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22786,7 +24066,7 @@
 			)
 		)
 		(property "MPN" "0402WGF1001TCE"
-			(at 128.27 99.06 0)
+			(at 129.54 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22795,7 +24075,7 @@
 			)
 		)
 		(property "Package" "0402"
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22804,7 +24084,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22813,7 +24093,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22822,7 +24102,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22831,7 +24111,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22840,7 +24120,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22849,7 +24129,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22858,7 +24138,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22867,7 +24147,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22876,7 +24156,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22885,7 +24165,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22894,7 +24174,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22903,7 +24183,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22912,7 +24192,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22921,7 +24201,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 128.27 99.06 90)
+			(at 129.54 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23585,7 +24865,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 154.94 83.82 0)
+		(at 156.21 80.01 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -23594,7 +24874,7 @@
 		(fields_autoplaced yes)
 		(uuid "96b6ee78-3402-4098-92fb-f02b0c546b85")
 		(property "Reference" "#PWR037"
-			(at 154.94 87.63 0)
+			(at 156.21 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23603,7 +24883,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 154.94 78.74 0)
+			(at 156.21 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23611,7 +24891,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 83.82 0)
+			(at 156.21 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23620,7 +24900,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 83.82 0)
+			(at 156.21 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23629,7 +24909,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 154.94 83.82 0)
+			(at 156.21 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25128,6 +26408,226 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 158.75 255.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a7b48b97-0662-4744-b6b6-356e786bf284")
+		(property "Reference" "C9"
+			(at 153.67 254.762 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 153.67 256.54 0)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 158.75 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 158.75 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "1uF 25V X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 158.75 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 158.75 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL05A105KA5NQNC"
+			(at 158.75 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0402"
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 158.75 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9926e140-5107-4a8a-9f35-3b69eb0a0f2c")
+		)
+		(pin "2"
+			(uuid "32514039-bf56-45fb-abaa-8881c588fae2")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VBUS")
 		(at 229.87 185.42 180)
 		(unit 1)
@@ -25187,6 +26687,73 @@
 			(project "doorman_core_board"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "#PWR057")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "GND_1")
+		(lib_id "power:GND")
+		(at 135.89 151.13 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a99f4209-c392-48f3-a06c-5b1be3b65913")
+		(property "Reference" "#PWR051"
+			(at 135.89 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 135.89 155.194 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 135.89 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 135.89 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 135.89 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8ed1b839-566d-4969-ba78-02d1a7dd1706")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -25546,6 +27113,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VBUS")
+		(at 144.78 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ade5e89b-9a01-442d-bf66-2596c00381da")
+		(property "Reference" "#PWR052"
+			(at 144.78 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 144.78 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 144.78 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8e33b07e-534b-4e87-8dee-7290209b6efe")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 58.42 226.06 0)
 		(unit 1)
@@ -25613,7 +27246,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 200.66 124.46 0)
+		(at 200.66 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -25622,7 +27255,7 @@
 		(fields_autoplaced yes)
 		(uuid "b2768f60-0d3a-435c-9d36-c2ff698889f9")
 		(property "Reference" "#PWR056"
-			(at 200.66 128.27 0)
+			(at 200.66 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25631,7 +27264,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 200.66 119.38 0)
+			(at 200.66 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25639,7 +27272,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 200.66 124.46 0)
+			(at 200.66 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25648,7 +27281,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 200.66 124.46 0)
+			(at 200.66 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25657,7 +27290,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 200.66 124.46 0)
+			(at 200.66 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25790,7 +27423,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10uF ±10% 50V Ceramic Capacitor X7R 1206"
+		(property "Description" "10uF 50V X5R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 142.24 53.34 0)
 			(effects
 				(font
@@ -25799,7 +27432,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C89632"
+		(property "LCSC" "C13585"
 			(at 142.24 53.34 0)
 			(effects
 				(font
@@ -25808,7 +27441,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31B106KBHNNNE"
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 142.24 53.34 0)
 			(effects
 				(font
@@ -25962,6 +27595,111 @@
 			(project "doorman"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Comparator:MCP6561x-LT")
+		(at 177.8 245.11 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b38e5a52-6e6a-4ab4-8696-5576537548dd")
+		(property "Reference" "U5"
+			(at 177.8 251.46 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MCP6561T-E/LT"
+			(at 177.8 253.365 0)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-353_SC-70-5"
+			(at 177.8 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/MCP6561-1R-1U-2-4-1.8V-Low-Power-Push-Pull-Output-Comparator-DS20002139E.pdf"
+			(at 177.8 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single 1.8V Low-Power Push-Pull Output Comparator, SC-70-5"
+			(at 177.8 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C144221"
+			(at 177.8 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MCP6561T-E/LT"
+			(at 177.8 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "SC-70-5"
+			(at 177.8 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f47cf8c2-b2f4-41e1-aaaa-7201a2769112")
+		)
+		(pin "2"
+			(uuid "a48eda04-e3f4-4215-8e8b-774993a22169")
+		)
+		(pin "3"
+			(uuid "5af978a4-98d2-427c-8c3a-02eceb907499")
+		)
+		(pin "4"
+			(uuid "3d9051b1-ec9e-4df4-b0db-5e3411773203")
+		)
+		(pin "5"
+			(uuid "4c9c3143-0fcf-4b6b-a9b8-d1596b51ebfc")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -27072,6 +28810,228 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 207.01 245.11 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cd8faf64-c931-4f60-b5ea-731a7ec2c529")
+		(property "Reference" "C10"
+			(at 208.915 244.094 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 208.915 245.872 0)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 207.01 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 207.01 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 207.01 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 207.01 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 207.01 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0402"
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 207.01 245.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1c8911d7-dde3-4f93-b260-15de8eac6a30")
+		)
+		(pin "2"
+			(uuid "02f5c226-cda6-424b-937d-ce07ba551d86")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 142.24 29.21 0)
 		(unit 1)
@@ -27164,7 +29124,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 170.18 193.802 90)
 			(effects
 				(font
@@ -27182,7 +29142,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 170.18 195.58 0)
 			(effects
 				(font
@@ -27191,7 +29151,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25741"
 			(at 170.18 195.58 0)
 			(effects
 				(font
@@ -27200,7 +29160,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0402WGF1003TCE"
 			(at 170.18 195.58 0)
 			(effects
 				(font
@@ -27209,7 +29169,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 170.18 195.58 0)
 			(effects
 				(font
@@ -27606,7 +29566,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 36.83 194.818 90)
 			(effects
 				(font
@@ -27624,7 +29584,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "100mW Thick Film Resistors 75V ±100ppm/℃ ±1% 470Ω 0603  Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 470Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 36.83 193.04 0)
 			(effects
 				(font
@@ -27633,7 +29593,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23179"
+		(property "LCSC" "C25117"
 			(at 36.83 193.04 0)
 			(effects
 				(font
@@ -27642,7 +29602,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF4700T5E"
+		(property "MPN" "0402WGF4700TCE"
 			(at 36.83 193.04 0)
 			(effects
 				(font
@@ -27651,7 +29611,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 36.83 193.04 90)
 			(effects
 				(font
@@ -28067,228 +30027,6 @@
 			(project "doorman_core_board"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "J11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 186.69 99.06 90)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d4d82bf4-decd-43c9-a0a8-39834f4abc14")
-		(property "Reference" "R4"
-			(at 187.96 101.092 90)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0"
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 186.69 97.282 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
-			(at 186.69 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "-55℃~+155℃ 0Ω 50V 62.5mW Thick Film Resistor ±1% ±800ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 186.69 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17168"
-			(at 186.69 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF0000TCE"
-			(at 186.69 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Package" "0402"
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Capacitance" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Voltage Rated" ""
-			(at 186.69 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7f5c786c-c798-49b2-98cd-17c0addc7213")
-		)
-		(pin "2"
-			(uuid "221e203c-c57e-42d6-ae19-f6121873333c")
-		)
-		(instances
-			(project "doorman_core_board"
-				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -28881,34 +30619,34 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 191.77 104.14 0)
-		(mirror y)
+		(lib_name "GND_1")
+		(lib_id "power:GND")
+		(at 175.26 259.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "db04cc5f-eb71-44e5-9aae-3ffb7e4c71b5")
-		(property "Reference" "R21"
-			(at 196.342 104.394 0)
+		(uuid "da439b40-ed18-4bd6-b677-14aeb519ef35")
+		(property "Reference" "#PWR075"
+			(at 175.26 265.43 0)
 			(effects
 				(font
-					(size 1 1)
+					(size 1.27 1.27)
 				)
-				(justify left)
+				(hide yes)
 			)
 		)
-		(property "Value" "10K"
-			(at 191.77 104.14 90)
+		(property "Value" "GND"
+			(at 175.26 263.144 0)
 			(effects
 				(font
-					(size 1 1)
+					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 193.548 104.14 90)
+		(property "Footprint" ""
+			(at 175.26 259.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28917,7 +30655,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 191.77 104.14 0)
+			(at 175.26 259.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28925,8 +30663,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
-			(at 191.77 104.14 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 175.26 259.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28934,8 +30672,47 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
-			(at 191.77 104.14 0)
+		(pin "1"
+			(uuid "c420365d-0baa-47e7-a237-bc60703f9bbc")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR075")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 191.77 100.33 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "db04cc5f-eb71-44e5-9aae-3ffb7e4c71b5")
+		(property "Reference" "R21"
+			(at 196.342 100.584 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10K"
+			(at 191.77 100.33 90)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 193.548 100.33 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28943,8 +30720,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 191.77 104.14 0)
+		(property "Datasheet" ""
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28952,8 +30729,35 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
-			(at 191.77 104.14 0)
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 191.77 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 191.77 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 191.77 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0402"
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28962,7 +30766,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28971,7 +30775,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28980,7 +30784,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28989,7 +30793,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28998,7 +30802,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29007,7 +30811,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29016,7 +30820,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29025,7 +30829,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29034,7 +30838,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29043,7 +30847,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29052,7 +30856,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29061,7 +30865,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29070,7 +30874,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29079,7 +30883,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 191.77 104.14 0)
+			(at 191.77 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29105,7 +30909,7 @@
 	(symbol
 		(lib_name "GND_1")
 		(lib_id "power:GND")
-		(at 191.77 148.59 0)
+		(at 191.77 151.13 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -29114,7 +30918,7 @@
 		(dnp no)
 		(uuid "dd90d102-0e3d-4402-9510-ceb9f15982f2")
 		(property "Reference" "#PWR049"
-			(at 191.77 154.94 0)
+			(at 191.77 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29123,7 +30927,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 191.77 152.654 0)
+			(at 191.77 155.194 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29131,7 +30935,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 191.77 148.59 0)
+			(at 191.77 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29140,7 +30944,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 191.77 148.59 0)
+			(at 191.77 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29149,7 +30953,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 191.77 148.59 0)
+			(at 191.77 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29574,7 +31378,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 154.94 113.03 0)
+		(at 156.21 109.22 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -29583,7 +31387,7 @@
 		(dnp no)
 		(uuid "e59ea2c5-c3fc-4bc0-9460-b87010415d18")
 		(property "Reference" "R11"
-			(at 157.988 113.03 0)
+			(at 159.258 109.22 0)
 			(effects
 				(font
 					(size 1 1)
@@ -29591,7 +31395,7 @@
 			)
 		)
 		(property "Value" "1R2"
-			(at 154.94 113.03 90)
+			(at 156.21 109.22 90)
 			(effects
 				(font
 					(size 1 1)
@@ -29599,7 +31403,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 156.718 113.03 90)
+			(at 157.988 109.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29608,7 +31412,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29617,7 +31421,7 @@
 			)
 		)
 		(property "Description" "-55℃~+155℃ 1.2Ω 125mW 150V Thick Film Resistor ±1% ±200ppm/℃ 0805 Chip Resistor - Surface Mount ROHS"
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29626,7 +31430,7 @@
 			)
 		)
 		(property "LCSC" "C17381"
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29635,7 +31439,7 @@
 			)
 		)
 		(property "MPN" "0805W8F120KT5E"
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29644,7 +31448,7 @@
 			)
 		)
 		(property "Package" "0805"
-			(at 154.94 113.03 90)
+			(at 156.21 109.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29653,7 +31457,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29662,7 +31466,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29671,7 +31475,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29680,7 +31484,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29689,7 +31493,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29698,7 +31502,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29707,7 +31511,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29716,7 +31520,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29725,7 +31529,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29734,7 +31538,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29743,7 +31547,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29752,7 +31556,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29761,7 +31565,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29770,7 +31574,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 154.94 113.03 0)
+			(at 156.21 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29886,7 +31690,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 118.618 264.16 90)
 			(effects
 				(font
@@ -29904,7 +31708,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 116.84 264.16 0)
 			(effects
 				(font
@@ -29913,7 +31717,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
 			(at 116.84 264.16 0)
 			(effects
 				(font
@@ -29922,7 +31726,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "0402WGF1002TCE"
 			(at 116.84 264.16 0)
 			(effects
 				(font
@@ -29931,7 +31735,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 116.84 264.16 0)
 			(effects
 				(font
@@ -30638,7 +32442,7 @@
 	(symbol
 		(lib_name "GND_1")
 		(lib_id "power:GND")
-		(at 200.66 107.95 0)
+		(at 200.66 104.14 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -30647,7 +32451,7 @@
 		(dnp no)
 		(uuid "f3343dde-ce74-44a0-8721-6f64e16a43bb")
 		(property "Reference" "#PWR030"
-			(at 200.66 114.3 0)
+			(at 200.66 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30656,7 +32460,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 200.66 112.014 0)
+			(at 200.66 108.204 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30664,7 +32468,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 200.66 107.95 0)
+			(at 200.66 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30673,7 +32477,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 200.66 107.95 0)
+			(at 200.66 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30682,7 +32486,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 200.66 107.95 0)
+			(at 200.66 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30727,7 +32531,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 73.66 41.91 0)
 			(effects
 				(font
@@ -30745,7 +32549,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "50V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 73.66 41.91 0)
 			(effects
 				(font
@@ -30754,7 +32558,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C1525"
 			(at 73.66 41.91 0)
 			(effects
 				(font
@@ -30763,7 +32567,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 73.66 41.91 0)
 			(effects
 				(font
@@ -30772,7 +32576,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" "0603"
+		(property "Package" "0402"
 			(at 73.66 41.91 90)
 			(effects
 				(font
@@ -30924,7 +32728,7 @@
 	)
 	(symbol
 		(lib_id "Diode:BZV55C6V2")
-		(at 154.94 88.9 90)
+		(at 156.21 85.09 90)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -30933,7 +32737,7 @@
 		(dnp no)
 		(uuid "f5bb780f-c8c1-4967-b01d-8b9b15aa4959")
 		(property "Reference" "D7"
-			(at 152.4 88.392 90)
+			(at 153.67 84.582 90)
 			(effects
 				(font
 					(size 1 1)
@@ -30942,7 +32746,7 @@
 			)
 		)
 		(property "Value" "6.2V"
-			(at 152.4 89.916 90)
+			(at 153.67 86.106 90)
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -30951,7 +32755,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_MELF"
-			(at 159.385 88.9 0)
+			(at 160.655 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30960,7 +32764,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 88.9 0)
+			(at 156.21 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30969,7 +32773,7 @@
 			)
 		)
 		(property "Description" "1 Independent 10uA@3V 1W 2Ω 5.89V~6.51V 6.2V 700Ω MELF Zener Diodes ROHS"
-			(at 154.94 88.9 0)
+			(at 156.21 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30978,7 +32782,7 @@
 			)
 		)
 		(property "LCSC" "C841111"
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30987,7 +32791,7 @@
 			)
 		)
 		(property "MPN" "DL4735A"
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30996,7 +32800,7 @@
 			)
 		)
 		(property "Package" "MELF"
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31005,7 +32809,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31014,7 +32818,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31023,7 +32827,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31032,7 +32836,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31041,7 +32845,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31050,7 +32854,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31059,7 +32863,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31068,7 +32872,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31077,7 +32881,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31086,7 +32890,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31095,7 +32899,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31104,7 +32908,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31113,7 +32917,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31122,7 +32926,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 154.94 88.9 90)
+			(at 156.21 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31206,6 +33010,72 @@
 			(project "doorman_core_board"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "#PWR024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "GND_1")
+		(lib_id "power:GND")
+		(at 166.37 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f8413793-e7df-41bc-90a8-639d41c4bb67")
+		(property "Reference" "#PWR072"
+			(at 166.37 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 166.37 263.144 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 166.37 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 166.37 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 166.37 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0fb48d13-5512-483d-823b-29e3e285b4a9")
+		)
+		(instances
+			(project "doorman_core_board"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
