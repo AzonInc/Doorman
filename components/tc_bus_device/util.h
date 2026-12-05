@@ -4,14 +4,6 @@
 
 namespace esphome::tc_bus
 {
-    enum DeviceGroup {
-        DEVICE_GROUP_INDOOR_STATION_CLASSIC = 0,
-        DEVICE_GROUP_INDOOR_STATION_HANDSFREE = 1,
-        DEVICE_GROUP_OUTDOOR_STATION = 2,
-        DEVICE_GROUP_CONTROLLER = 4,
-        DEVICE_GROUP_EXTENSION = 6
-    };
-
     enum Model {
         MODEL_NONE,
 

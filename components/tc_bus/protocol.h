@@ -40,6 +40,14 @@ namespace esphome::tc_bus
         TELEGRAM_TYPE_REQUEST_VERSION
     };
 
+    enum DeviceGroup {
+        DEVICE_GROUP_INDOOR_STATION_CLASSIC = 0,
+        DEVICE_GROUP_INDOOR_STATION_HANDSFREE = 1,
+        DEVICE_GROUP_OUTDOOR_STATION = 2,
+        DEVICE_GROUP_CONTROLLER = 4,
+        DEVICE_GROUP_EXTENSION = 6
+    };
+
     struct TelegramData {
         uint32_t raw = 0;
         uint32_t serial_number = 0;
