@@ -54,6 +54,20 @@
             "problemMatcher": []
         },
         {
+            "label": "ESPHome: Compile & Upload - Doorman-S3 Configo",
+            "command": "esphome",
+            "args": [
+                "run",
+                "configo.yaml",
+                "--no-logs"
+            ],
+            "type": "shell",
+            "options": {
+                "cwd": "./firmware/"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "ESPHome: Compile & Upload - ESP32-S3 HA Standard",
             "command": "esphome",
             "args": [

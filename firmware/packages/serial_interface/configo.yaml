@@ -1,3 +1,6 @@
 # Configo Addon
 
+# Both read from the same serial port
+improv_serial: !remove
+
 configo:

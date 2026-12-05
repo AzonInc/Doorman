@@ -42,7 +42,13 @@ This release **will impact your current setup** and **requires** you to go throu
 - **send_telegram() return value**  
    Every `send_telegram()` function now returns the sent telegram as `TelegramData`. This will be the actual sent telegram after any modifications by the telegram builder.
 
+- **TC:BUS Serial**  
+   The [tc_bus_serial](https://doorman.azon.ai/reference/esphome-component-serial) component can be compiled again, ignores malformed telegrams and no longer blocks while no computer is connected. A dedicated UART can be used with `uart_id`.
+
 ### 🚨 Breaking Changes
+- **TC:BUS Serial and Improv**  
+   The `tc_bus_serial` component can no longer be combined with `improv_serial` on the logger port, because both would read from it. Remove `improv_serial` or set a `uart_id`.
+
 - **Interrupt based protocol Decoding**  
    Following the introduction of RMT-backed protocol decoding in 2026.1.0, the system has reverted to interrupt-based decoding.  
    This allows precise, real-time responses to protocol events and removes the need for `remote_transmitter` and `remote_receiver`. Instead, `rx_pin` and `tx_pin` will now be used.
