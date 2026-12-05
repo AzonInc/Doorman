@@ -5,6 +5,14 @@ description: Explore the complete history of PCB revisions, including new featur
 # Core Board Changelog
 This page highlights the new features, improvements, and changes made in each revision.
 
+## 2.3.0 <Badge type="warning" text="Next" />
+- Added `SCS` RX circuit (BTicino, Legrand, Tegui) with GPIO12, using an MCP6561 comparator (U5) against a filtered reference of the bus voltage
+- Added `SCS` TX circuit with GPIO38, using Q4 (IRLML0040) and a 100 ohm load (R33)
+- Changed most signal resistors and small capacitors to 0402
+- Changed C4 to a JLCPCB basic part
+- Removed R4 and R14 0 ohm bridges
+- Removed C8
+
 ## 2.2.1 <Badge type="tip" text="Current" />
 - Changed Q3 and Q5 to IRLML0040
 - Changed R4 and R14 to 0 ohm bridge
