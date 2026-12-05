@@ -20,39 +20,23 @@ namespace esphome::configo
 
         this->setup_transport_();
         this->base_component_->register_remote_listener(this);
+
+        // Always log the fixed key, so it shows even at a raised logger level
+        ESP_LOGW(TAG, "Serial number 0x%05" PRIX32 ", Key: %s", DEVICE_SERIAL, DEVICE_KEY);
     }
 
     void ConfigoComponent::dump_config()
     {
         ESP_LOGCONFIG(TAG, "Configo Interface:");
-        ESP_LOGCONFIG(TAG, "  Serial Number: %" PRIu32 " (0x%05" PRIX32 ")", this->serial_number_, this->serial_number_);
+        ESP_LOGCONFIG(TAG, "  Serial Number: %" PRIu32 " (0x%05" PRIX32 ")", DEVICE_SERIAL, DEVICE_SERIAL);
+        ESP_LOGCONFIG(TAG, "  Key: %s", DEVICE_KEY);
         ESP_LOGCONFIG(TAG, "  Product Code: %s", this->product_);
-
-        char key[11];
-        this->compute_key_(key);
-        ESP_LOGCONFIG(TAG, "  Key: %s", key);
-
         this->dump_transport_(TAG);
     }
 
     void ConfigoComponent::loop()
     {
         this->poll_transport_();
-    }
-
-    void ConfigoComponent::compute_key_(char key[11])
-    {
-        static const char ALPHABET[] = "ahrensburg";
-
-        // Each of the first 10 digits of (serial * 4194988117) indexes into the alphabet
-        char digits[21];
-        const int len = snprintf(digits, sizeof(digits), "%llu", static_cast<unsigned long long>(this->serial_number_) * 4194988117ULL);
-
-        for (int i = 0; i < 10; i++)
-        {
-            key[i] = (i < len) ? ALPHABET[digits[i] - '0'] : '?';
-        }
-        key[10] = '\0';
     }
 
     // Bus -> Configo Software
@@ -89,7 +73,7 @@ namespace esphome::configo
 
             // Serial Number (5), SW Version (2), Product (2)
             char response[16];
-            const int size = snprintf(response, sizeof(response), ".%05" PRIX32 "%s%s", this->serial_number_, DEVICE_SW_VER, this->product_);
+            const int size = snprintf(response, sizeof(response), ".%05" PRIX32 "%s%s", DEVICE_SERIAL, DEVICE_SW_VER, this->product_);
             this->send_frame_(response, size, false);
             return;
         }

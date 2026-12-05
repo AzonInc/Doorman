@@ -9,6 +9,16 @@
 
 namespace esphome::configo
 {
+    // Fixed device identity reported to the Configo Software.
+    //
+    // The Configo Software derives its unlock key from the serial number, so the
+    // serial number and its key belong together and are fixed here. Enter DEVICE_KEY
+    // in the Configo Software for this device; it is also logged on boot.
+    //   Serial number: 0xCAFFE (831486)
+    //   Key:           enrrauerrg
+    static constexpr uint32_t DEVICE_SERIAL = 0xCAFFE;
+    static constexpr const char *DEVICE_KEY = "enrrauerrg";
+
     // SW Version 1.0
     static constexpr const char *DEVICE_SW_VER = "10";
 
@@ -21,7 +31,6 @@ namespace esphome::configo
         bool on_receive(const tc_bus::TelegramData &telegram_data, tc_bus::TelegramSource source) override;
 
         void set_base_component(tc_bus::TCBusComponent *base_component) { this->base_component_ = base_component; }
-        void set_serial_number(uint32_t serial_number) { this->serial_number_ = serial_number; }
         void set_product(const char *product) { this->product_ = product; }
 
         // Fire when a telegram is received from the bus / sent to the bus
@@ -31,13 +40,9 @@ namespace esphome::configo
     protected:
         void on_frame_(const char *payload, size_t length) override;
 
-        // Derives the key that the Configo Software expects for our serial number
-        void compute_key_(char key[11]);
-
         tc_bus::TCBusComponent *base_component_{nullptr};
         Trigger<> received_trigger_;
         Trigger<> sent_trigger_;
         const char *product_{""};
-        uint32_t serial_number_{0};
     };
 }

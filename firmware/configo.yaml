@@ -51,7 +51,8 @@ tc_bus:
     mode: OUTPUT
 
 configo:
-  serial_number: 0x12345
+  # The serial number is fixed to 0xCAFFE; enter the key "enrrauerrg" in the
+  # Configo Software. The firmware also logs it on boot.
   product: FBI1200
   # Blink the RGB LED green on telegrams from the bus, blue on telegrams to the bus
   on_received:

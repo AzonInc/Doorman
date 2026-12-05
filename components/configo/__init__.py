@@ -18,7 +18,6 @@ MULTI_CONF = False
 CONF_ON_RECEIVED = "on_received"
 CONF_ON_SENT = "on_sent"
 CONF_PRODUCT = "product"
-CONF_SERIAL_NUMBER = "serial_number"
 
 # Product codes as reported to the Configo Software
 PRODUCTS = {
@@ -34,9 +33,6 @@ CONFIG_SCHEMA = cv.All(
     cv.Schema(
         {
             cv.GenerateID(): cv.declare_id(ConfigoComponent),
-            cv.Optional(CONF_SERIAL_NUMBER, default=0x12345): cv.hex_int_range(
-                min=0, max=0xFFFFF
-            ),
             cv.Optional(CONF_PRODUCT, default="FBI1200"): cv.one_of(
                 *PRODUCTS, upper=True
             ),
@@ -58,7 +54,6 @@ async def to_code(config):
     await cg.register_component(var, config)
     await setup_serial_transport(var, config)
 
-    cg.add(var.set_serial_number(config[CONF_SERIAL_NUMBER]))
     cg.add(var.set_product(PRODUCTS[config[CONF_PRODUCT]]))
 
     if CONF_ON_RECEIVED in config:
