@@ -26,6 +26,7 @@ jobs:
         run: |
           cp hardware/core_board/bom/ibom.html output/core_board_ibom.html
           cp hardware/extension_audio/bom/ibom.html output/extension_audio_ibom.html
+          cp hardware/smart_slot/bom/ibom.html output/smart_slot_ibom.html
 
       - name: Download Webserver Bundle
         uses: actions/download-artifact@v8
