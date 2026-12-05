@@ -1,0 +1,103 @@
+# Doorman Configo Interface
+# Minimal firmware which connects the TCS Configo Software to the TC:BUS via USB.
+# No Wi-Fi, no OTA and no other features. Can be flashed via USB only.
+
+substitutions:
+  name: "doorman-configo"
+  friendly_name: "Doorman Configo"
+  rx_pin: "GPIO9"
+  tx_pin: "GPIO8"
+  led_pin: "GPIO1"
+  rgb_led_pin: "GPIO2"
+  # Doorman S3 rev 2.x.x uses sk6812, earlier boards use ws2812
+  rgb_led_type: "sk6812"
+
+esphome:
+  name: "${name}"
+  friendly_name: "${friendly_name}"
+  min_version: "2026.11.0"
+  on_boot:
+    # Dim red status LED shows the interface is powered
+    - output.set_level:
+        id: red_status_led
+        level: 15%
+
+# Doorman S3, all revisions
+esp32:
+  variant: esp32s3
+  flash_size: 4MB
+  cpu_frequency: 240MHz
+  toolchain: esp-idf
+  flash_mode: dio
+  framework:
+    type: esp-idf
+    version: recommended
+
+# Configo uses the same USB port, so only log what is really important
+logger:
+  level: WARN
+  hardware_uart: USB_SERIAL_JTAG
+
+external_components:
+  - source:
+      type: local
+      path: "../components"
+
+tc_bus:
+  rx_pin: ${rx_pin}
+  tx_pin:
+    number: ${tx_pin}
+    drive_strength: 40mA
+    mode: OUTPUT
+
+configo:
+  serial_number: 0x12345
+  product: FBI1200
+  # Blink the RGB LED green on telegrams from the bus, blue on telegrams to the bus
+  on_received:
+    - script.execute: blink_rgb_received
+  on_sent:
+    - script.execute: blink_rgb_sent
+
+# Red status LED, dimmable via PWM, held at a low level as a power indicator
+output:
+  - platform: ledc
+    id: red_status_led
+    pin: ${led_pin}
+
+# RGB status LED
+light:
+  - platform: esp32_rmt_led_strip
+    id: rgb_status_led
+    internal: true
+    pin: ${rgb_led_pin}
+    num_leds: 1
+    chipset: ${rgb_led_type}
+    channel_colors: GRB
+    use_psram: false
+    default_transition_length: 0s
+    restore_mode: ALWAYS_OFF
+
+script:
+  - id: blink_rgb_received
+    mode: restart
+    then:
+      - light.turn_on:
+          id: rgb_status_led
+          red: 0%
+          green: 100%
+          blue: 0%
+          brightness: 60%
+      - delay: 80ms
+      - light.turn_off: rgb_status_led
+  - id: blink_rgb_sent
+    mode: restart
+    then:
+      - light.turn_on:
+          id: rgb_status_led
+          red: 0%
+          green: 0%
+          blue: 100%
+          brightness: 60%
+      - delay: 80ms
+      - light.turn_off: rgb_status_led

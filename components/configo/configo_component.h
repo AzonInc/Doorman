@@ -1,69 +1,43 @@
 #pragma once
 
+#include "esphome/core/automation.h"
 #include "esphome/core/component.h"
-#include "esphome/core/defines.h"
-#include "esphome/core/helpers.h"
 
-#include "esphome/components/tc_bus/tc_bus.h"
 #include "esphome/components/tc_bus/protocol.h"
-
-#include <vector>
-
-#ifdef USE_ARDUINO
-#include <HardwareSerial.h>
-#endif
-#ifdef USE_ESP_IDF
-#include <driver/uart.h>
-#if defined(USE_ESP32_VARIANT_ESP32C3) || defined(USE_ESP32_VARIANT_ESP32C6) || defined(USE_ESP32_VARIANT_ESP32S3) || \
-    defined(USE_ESP32_VARIANT_ESP32H2)
-#include <driver/usb_serial_jtag.h>
-#include <hal/usb_serial_jtag_ll.h>
-#endif
-#if defined(USE_ESP32_VARIANT_ESP32S2) || defined(USE_ESP32_VARIANT_ESP32S3)
-#include <esp_private/usb_console.h>
-#endif
-#endif
+#include "esphome/components/tc_bus/serial_transport.h"
+#include "esphome/components/tc_bus/tc_bus.h"
 
 namespace esphome::configo
 {
-    // Serial Number in decimal 
-    // 0x12345 in HEX
-    constexpr uint32_t DEVICE_SERIAL = 74565;
-
     // SW Version 1.0
-    constexpr char DEVICE_SW_VER[]   = "10";
+    static constexpr const char *DEVICE_SW_VER = "10";
 
-    // Product
-    // 00: PC1-I
-    // 01: FBI1200
-    // 10: FBI1210
-    constexpr char DEVICE_PRODUCT[]  = "01";
-
-    class ConfigoComponent : public Component, public tc_bus::TCBusRemoteListener {
+    class ConfigoComponent : public Component, public tc_bus::TCBusRemoteListener, public tc_bus::SerialTransport
+    {
     public:
-      void setup() override;
-      void loop() override;
-      void dump_config() override;
-      bool on_receive(tc_bus::TelegramData telegram_data, bool received) override;
+        void setup() override;
+        void loop() override;
+        void dump_config() override;
+        bool on_receive(const tc_bus::TelegramData &telegram_data, tc_bus::TelegramSource source) override;
 
-      void set_base_component(tc_bus::TCBusComponent *base_component) { this->base_component_ = base_component; }
+        void set_base_component(tc_bus::TCBusComponent *base_component) { this->base_component_ = base_component; }
+        void set_serial_number(uint32_t serial_number) { this->serial_number_ = serial_number; }
+        void set_product(const char *product) { this->product_ = product; }
+
+        // Fire when a telegram is received from the bus / sent to the bus
+        Trigger<> *get_received_trigger() { return &this->received_trigger_; }
+        Trigger<> *get_sent_trigger() { return &this->sent_trigger_; }
 
     protected:
-      tc_bus::TCBusComponent *base_component_{nullptr};
+        void on_frame_(const char *payload, size_t length) override;
 
-      bool parse_configo_byte_(uint8_t byte);
-      optional<uint8_t> read_byte_();
-      void write_data_(std::vector<uint8_t> &data, bool linebreak = false);
+        // Derives the key that the Configo Software expects for our serial number
+        void compute_key_(char key[11]);
 
-    #ifdef USE_ARDUINO
-      Stream *hw_serial_{nullptr};
-    #endif
-    #ifdef USE_ESP_IDF
-      uart_port_t uart_num_;
-    #endif
-
-      std::vector<uint8_t> rx_buffer_;
-      uint32_t last_read_byte_{0};
-      bool waitingForResponse_ = false;
+        tc_bus::TCBusComponent *base_component_{nullptr};
+        Trigger<> received_trigger_;
+        Trigger<> sent_trigger_;
+        const char *product_{""};
+        uint32_t serial_number_{0};
     };
 }
