@@ -1,4 +1,4 @@
-27072181985876347
+27074034543183708
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -60332,6 +60332,13 @@ WSON-8_L2.0-W2.0-P0.65-BL-EP
 0
 9
 9
+Doorman
+X2SON-8_L1.4-W0.8-P0.50-BL
+TI DTM0008A X2SON-8, 1.35x0.8mm, pitch 0.5mm; land pattern per TI 4224755/B (10/2022), rotated 90deg to LCSC/EasyEDA orientation
+X2SON DTM0008A TCA9536
+0
+8
+8
 Doorman
 doorman-s3-2
 

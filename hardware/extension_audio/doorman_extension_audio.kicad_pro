@@ -607,7 +607,8 @@
       "+3.3V": "rgb(255, 153, 0)",
       "AUDIO_IN_P": "rgb(255, 0, 255)",
       "AVDD": "rgb(255, 153, 0)",
-      "Net-(D1-K)": "rgb(255, 0, 255)"
+      "Net-(D1-K)": "rgb(255, 0, 255)",
+      "Net-(Q3-C)": "rgb(255, 0, 255)"
     },
     "netclass_assignments": null,
     "netclass_patterns": [
