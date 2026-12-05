@@ -4,6 +4,7 @@
 #include "queue.h"
 
 #include "esphome/core/application.h"
+#include "esphome/core/automation.h"
 #include "esphome/core/defines.h"
 #include "esphome/core/log.h"
 #include "esphome/core/hal.h"

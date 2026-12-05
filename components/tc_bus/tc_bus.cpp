@@ -165,19 +165,25 @@ namespace esphome::tc_bus
                 if(this->address_discovery_as_cnt_ == 1)
                 {
                     this->entrance_address_ = this->address_discovery_as_[0];
-                    this->entrance_address_number_->publish_state(this->entrance_address_);
-
                     this->second_entrance_address_ = 63; // Reset to default invalid address
-                    this->second_entrance_address_number_->publish_state(this->second_entrance_address_);
                 }
                 else if(this->address_discovery_as_cnt_ >= 2)
                 {
                     this->entrance_address_ = this->address_discovery_as_[0];
-                    this->entrance_address_number_->publish_state(this->entrance_address_);
-
                     this->second_entrance_address_ = this->address_discovery_as_[1];
+                }
+
+                #ifdef USE_NUMBER
+                if (this->entrance_address_number_ != nullptr)
+                {
+                    this->entrance_address_number_->publish_state(this->entrance_address_);
+                }
+                if (this->second_entrance_address_number_ != nullptr)
+                {
                     this->second_entrance_address_number_->publish_state(this->second_entrance_address_);
                 }
+                #endif
+
                 save_preferences();
             }
             else
