@@ -25,7 +25,7 @@ The `scs_bus_device` Number Input platform offers the following configuration op
 The address is the decimal value of the two address bytes of a telegram sent by your indoor station, for example `91066088` → `0x0660` = `1632`. It is stored in flash.
 
 ::: tip
-While the address is not set, the log shows the address of every indoor station that starts a session. Ring your doorbell and look for `Session started by indoor station ...`.
+The Doorman firmware learns the address with the setup mode, like with TC:BUS: turn it on and ring at the entrance.
 :::
 
 ## Binary Sensors

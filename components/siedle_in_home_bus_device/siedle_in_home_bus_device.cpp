@@ -97,12 +97,6 @@ namespace esphome::siedle_in_home_bus
         const uint8_t destination = msg.get_destination();
         const uint8_t source = msg.get_source();
 
-        if (type == MESSAGE_TYPE_DOOR_CALL && !this->has_address())
-        {
-            ESP_LOGI(TAG, "Door call for indoor station 0x%02X (%u). Set this as the address if it is your indoor station.",
-                     destination, destination);
-        }
-
         // Door opener sent by the indoor station to a door station
         if (type == MESSAGE_TYPE_OPEN_DOOR && (!this->has_address() || source == this->address_))
         {

@@ -114,11 +114,6 @@ namespace esphome::scs_bus
                 this->in_session_ = true;
                 this->session_started_ = millis();
             }
-            else if (!this->has_address())
-            {
-                ESP_LOGI(TAG, "Session started by indoor station 0x%04X (%u). Set this as the address if it is your indoor station.",
-                         telegram_data.address, telegram_data.address);
-            }
         }
         else if (telegram_data.type == TELEGRAM_TYPE_STOP_TALKING &&
                  (own || telegram_data.address == this->session_entrance_))

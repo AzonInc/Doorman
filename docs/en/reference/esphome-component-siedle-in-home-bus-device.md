@@ -27,7 +27,7 @@ The `siedle_in_home_bus_device` Number Input platform offers the following confi
 Addresses are `0`–`31`. The value is stored in flash.
 
 ::: tip
-While the address is not set, the log shows the destination of every door call. Ring your doorbell and look for `Door call for indoor station ...`.
+The Doorman firmware learns the address with the setup mode, like with TC:BUS: turn it on and ring at the entrance.
 :::
 
 ## Binary Sensors
