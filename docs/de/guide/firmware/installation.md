@@ -25,7 +25,7 @@ export default {
                     name: 'TC:BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Gegensprechanlagen von TCS, Koch und anderen Marken, die den TC:BUS nutzen. Wähle das, wenn du unsicher bist.',
+                    details: 'Gegensprechanlagen von TCS und Koch sowie baugleiche Modelle von Niko, Scantron und ältere von Jung, die den TC:BUS nutzen. Wähle das, wenn du unsicher bist.',
                 },
                 {
                     key: 'scs-bus',
@@ -36,7 +36,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Gegensprechanlagen von BTicino, Legrand und Tegui, die den SCS Bus nutzen.',
-                    requirement: 'Core Board ab Revision <code>2.3.0</code>',
+                    requirement: '*Benötigt Core Board Revision 2.3.0 oder neuer.',
                 },
                 {
                     key: 'siedle-in-home-bus',
@@ -47,7 +47,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Gegensprechanlagen von Siedle, die den In-Home-Bus nutzen.',
-                    requirement: 'Core Board ab Revision <code>2.2.x</code>',
+                    requirement: '*Benötigt Core Board Revision 2.2.x oder neuer.',
                 },
                 {
                     key: 'siedle-1n',
@@ -58,7 +58,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Gegensprechanlagen von Siedle mit 1+n-Technik, z.B. HTS 711 oder HTS 811. Die Tür wird über das Relais geöffnet.',
-                    requirement: 'Core Board ab Revision <code>2.2.x</code>',
+                    requirement: '*Benötigt Core Board Revision 2.2.x oder neuer.',
                 },
             ],
             variant: '',
@@ -426,7 +426,7 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
                 <div v-if="option.brand" class="fw_overline">{{ option.brand }}</div>
                 <div class="title" v-html="option.title || option.name"></div>
                 <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
-                <div v-if="option.requirement" class="fw_requirement"><icon-ph-cpu-bold class="fw_inline_icon" /> <span v-html="option.requirement"></span></div>
+                <div v-if="option.requirement" class="fw_requirement"><i>{{ option.requirement }}</i></div>
             </span>
         </label>
     </div>

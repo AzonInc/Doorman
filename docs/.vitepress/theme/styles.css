@@ -456,17 +456,8 @@ video
 
 .fw_wizard .firmware_option .fw_requirement
 {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--vp-c-divider);
-    line-height: 20px;
-    font-size: 12px;
+    line-height: 24px;
+    font-size: 14px;
     font-weight: 500;
-    color: var(--vp-c-text-3);
-}
-
-.fw_wizard .firmware_option .fw_requirement code
-{
-    font-size: 11px;
     color: var(--vp-c-text-3);
 }

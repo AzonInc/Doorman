@@ -29,7 +29,7 @@ export default {
                     name: 'TC:BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by TCS, Koch and other brands that use the TC:BUS. Choose this if you are unsure.',
+                    details: 'Intercoms by TCS and Koch, as well as rebranded Niko, Scantron and older Jung models that use the TC:BUS. Choose this if you are unsure.',
                 },
                 {
                     key: 'scs-bus',
@@ -40,7 +40,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Intercoms by BTicino, Legrand and Tegui that use the SCS bus.',
-                    requirement: 'Core board <code>2.3.0</code> or later',
+                    requirement: '*Requires Core Board revision 2.3.0 or newer.',
                 },
                 {
                     key: 'siedle-in-home-bus',
@@ -51,7 +51,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Intercoms by Siedle that use the In-Home bus.',
-                    requirement: 'Core board <code>2.2.x</code> or later',
+                    requirement: '*Requires Core Board revision 2.2.x or newer.',
                 },
                 {
                     key: 'siedle-1n',
@@ -62,7 +62,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. The door is opened with the relay.',
-                    requirement: 'Core board <code>2.2.x</code> or later',
+                    requirement: '*Requires Core Board revision 2.2.x or newer.',
                 },
             ],
             variant: '',
@@ -430,7 +430,7 @@ This guided process ensures seamless integration with the Home Assistant API and
                 <div v-if="option.brand" class="fw_overline">{{ option.brand }}</div>
                 <div class="title" v-html="option.title || option.name"></div>
                 <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
-                <div v-if="option.requirement" class="fw_requirement"><icon-ph-cpu-bold class="fw_inline_icon" /> <span v-html="option.requirement"></span></div>
+                <div v-if="option.requirement" class="fw_requirement"><i>{{ option.requirement }}</i></div>
             </span>
         </label>
     </div>
