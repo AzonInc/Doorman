@@ -286,7 +286,7 @@ video
 {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     padding: 0 12px;
     margin-bottom: -1px;
     border-bottom: 2px solid transparent;
@@ -315,6 +315,16 @@ video
 {
     color: var(--vp-c-text-1);
     border-bottom-color: var(--vp-c-brand-1);
+}
+
+.fw_wizard .fw_wizard_tabs a.done svg
+{
+    color: var(--vp-c-brand-1);
+}
+
+.fw_wizard .fw_wizard_intro
+{
+    margin: 20px 0;
 }
 
 .fw_inline_icon

@@ -18,6 +18,7 @@ declare module 'vue' {
     IconMdiChevronRight: typeof import('~icons/mdi/chevron-right')['default']
     IconMdiPackageVariantPlus: typeof import('~icons/mdi/package-variant-plus')['default']
     IconMdiPencilOutline: typeof import('~icons/mdi/pencil-outline')['default']
+    IconMdiPuzzleOutline: typeof import('~icons/mdi/puzzle-outline')['default']
     IconMdiTrafficCone: typeof import('~icons/mdi/traffic-cone')['default']
     IconMdiTransitConnectionVariant: typeof import('~icons/mdi/transit-connection-variant')['default']
     IconPhBarricadeBold: typeof import('~icons/ph/barricade-bold')['default']

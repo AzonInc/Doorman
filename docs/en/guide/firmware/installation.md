@@ -19,6 +19,7 @@ export default {
             max_step: 0,
             step_titles: { platform: 'Which hardware do you use?', extension: 'Do you have an extension board?', bus: 'Which system does your intercom use?', integration: 'Do you use any smart home system?', variant: 'What about some extras?', summary: 'Let\'s summon the firmware spirits!' },
             step_labels: { platform: 'Hardware', extension: 'Extension', bus: 'System', integration: 'Smart Home', variant: 'Extras', summary: 'Install' },
+            step_descriptions: { platform: 'Choose the board you are going to flash. For a Doorman S3, the hardware revision tells you which option fits.', extension: 'Extension boards are plugged onto the Doorman S3. Choose <b>No Extension</b> if you only have the core board.', bus: 'Doorman has to know how your intercom communicates. Systems marked with the barrier icon are experimental.', integration: 'This decides how Doorman connects to your smart home. You can switch later by installing another firmware.', variant: 'Optional extras on top of the basic features.', summary: 'Check your selection, connect your Doorman via USB-C and start the installation.' },
             integration: '',
             bus_options: [
                 {
@@ -403,16 +404,12 @@ This guided process ensures seamless integration with the Home Assistant API and
 
 <div v-if="web_serial_available" class="fw_wizard">
     <div class="fw_wizard_tabs">
-        <a v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)"><icon-mdi-check v-if="index < step_index" class="fw_inline_icon" /> {{ step_labels[s] }}</a>
+        <a v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)"><icon-ph-cpu-bold v-if="s === 'platform'" class="fw_inline_icon" /><icon-mdi-puzzle-outline v-else-if="s === 'extension'" class="fw_inline_icon" /><icon-mdi-transit-connection-variant v-else-if="s === 'bus'" class="fw_inline_icon" /><icon-ic-round-other-houses v-else-if="s === 'integration'" class="fw_inline_icon" /><icon-mdi-package-variant-plus v-else-if="s === 'variant'" class="fw_inline_icon" /><icon-line-md-uploading-loop v-else class="fw_inline_icon" /> {{ step_labels[s] }}</a>
     </div>
-    <h5 class="firmware_title_row">
-        <icon-ph-cpu-bold v-if="current_step === 'platform'" />
-        <icon-mdi-package-variant-plus v-else-if="current_step === 'extension' || current_step === 'variant'" />
-        <icon-mdi-transit-connection-variant v-else-if="current_step === 'bus'" />
-        <icon-ic-round-other-houses v-else-if="current_step === 'integration'" />
-        <icon-line-md-uploading-loop v-else />
-        {{ step_titles[current_step] }}
-    </h5>
+    <div class="info custom-block fw_wizard_intro">
+        <p class="custom-block-title">{{ step_titles[current_step] }}</p>
+        <p v-html="step_descriptions[current_step]"></p>
+    </div>
     <div v-if="current_step !== 'summary'" class="firmware_option_row">
         <label class="firmware_option" v-for="option in step_options(current_step)" :key="current_step + option.key">
             <input type="radio" class="reset_default" :name="'fw_' + current_step" :disabled="is_option_disabled(current_step, option)" :checked="selection(current_step) === option.key" @change="select(current_step, option.key)">
