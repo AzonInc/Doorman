@@ -6,15 +6,15 @@
 # the bell button is pressed. The detection circuit of the core board triggers at
 # around 15.5 V and is read with the TC:BUS RX pin.
 #
-# The door is opened with the relay. Wire the relay of Doorman in parallel
-# to the door release button of your in-house telephone, the lock presses it.
+# The door is opened with the relay. Connect the relay of Doorman to the
+# door release contact c / Tö, the lock closes it.
 #
 # The storey call (ERT terminal) is detected with the ET input: 0 V idle, around 24 V while pressed.
 
 substitutions:
   # Device of the indoor station entities, used by the bus independent packages
   indoor_station_device_id: siedle_1n_general
-  # How long the door release button is pressed
+  # How long the door release contact is closed
   siedle_1n_door_press_duration: "500ms"
 
 esphome:
@@ -173,7 +173,7 @@ event:
       - "default"
 
 script:
-  # Presses the door release button of the in-house telephone with the relay
+  # Closes the door release contact (c / Tö) with the relay
   - id: siedle_1n_open_door
     mode: restart
     then:

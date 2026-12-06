@@ -19,7 +19,7 @@ The component is not yet verified on real hardware. The voltages differ between 
 :::
 
 ::: tip DOOR RELEASE
-The door is opened with the relay of Doorman. Wire the relay in parallel to the door release button of your in-house telephone, the `Entrance Door` lock of the Doorman firmware then presses the button for you. The component itself only reads the call line.
+The door is opened with the relay of Doorman. Connect the relay to the door release contact `c` / `Tö`, the `Entrance Door` lock of the Doorman firmware then closes that contact. The component itself only reads the call line.
 :::
 
 ## Configuration
@@ -70,6 +70,6 @@ The `SIEDLE:1+n` firmware for the Doorman S3 2.x.x uses the component like this:
 
 - **Entrance Doorbell**: detected with the call line on GPIO9. Connect terminal 7 and terminal 1 to the line terminals of Doorman.
 - **Apartment Doorbell**: the storey call, connect the ERT terminal to `ET` (0 V idle, around 24 V while pressed).
-- **Entrance Door**: a lock that presses the door release button of your in-house telephone with the relay.
+- **Entrance Door**: a lock that closes the door release contact `c` / `Tö` with the relay.
 
 Doorbell pattern events and Ring To Open work like with the bus systems. There is only one entrance door.
