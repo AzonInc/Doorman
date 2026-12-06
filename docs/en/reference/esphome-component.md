@@ -250,33 +250,35 @@ struct TelegramData {
 ```
 
 ## Telegram Types
-You can use telegram types in binary sensors and also when [sending telegrams](#sending-telegrams):
+You can use telegram types in binary sensors and also when [sending telegrams](#sending-telegrams). The examples use the serial number `0xC30BA` (`798906`) and the outdoor station address `0`.
 
-- door_call <Badge type="tip" text="TELEGRAM_TYPE_DOOR_CALL" />
-- floor_call <Badge type="tip" text="TELEGRAM_TYPE_FLOOR_CALL" />
-- internal_call <Badge type="tip" text="TELEGRAM_TYPE_INTERNAL_CALL" />
-- control_function <Badge type="tip" text="TELEGRAM_TYPE_CONTROL_FUNCTION" />
-- start_talking_door_call <Badge type="tip" text="TELEGRAM_TYPE_START_TALKING_DOOR_CALL" />
-- start_talking <Badge type="tip" text="TELEGRAM_TYPE_START_TALKING" />
-- stop_talking_door_call <Badge type="tip" text="TELEGRAM_TYPE_STOP_TALKING_DOOR_CALL" />
-- stop_talking <Badge type="tip" text="TELEGRAM_TYPE_STOP_TALKING" />
-- open_door <Badge type="tip" text="TELEGRAM_TYPE_OPEN_DOOR" />
-- open_door_long <Badge type="tip" text="TELEGRAM_TYPE_OPEN_DOOR_LONG" />
-- light <Badge type="tip" text="TELEGRAM_TYPE_LIGHT" />
-- door_opened <Badge type="tip" text="TELEGRAM_TYPE_DOOR_OPENED" />
-- door_closed <Badge type="tip" text="TELEGRAM_TYPE_DOOR_CLOSED" />
-- end_of_ringtone <Badge type="tip" text="TELEGRAM_TYPE_END_OF_RINGTONE" />
-- end_of_door_readiness <Badge type="tip" text="TELEGRAM_TYPE_END_OF_DOOR_READINESS" />
-- initialize_door_station <Badge type="tip" text="TELEGRAM_TYPE_INITIALIZE_DOOR_STATION" />
-- reset <Badge type="tip" text="TELEGRAM_TYPE_RESET" />
-- select_device_group <Badge type="tip" text="TELEGRAM_TYPE_SELECT_DEVICE_GROUP" />
-- select_device_group_reset <Badge type="tip" text="TELEGRAM_TYPE_SELECT_DEVICE_GROUP_RESET" />
-- search_devices <Badge type="tip" text="TELEGRAM_TYPE_SEARCH_DEVICES" />
-- found_device <Badge type="tip" text="TELEGRAM_TYPE_FOUND_DEVICE" />
-- found_device_subsystem <Badge type="tip" text="TELEGRAM_TYPE_FOUND_DEVICE_SUBSYSTEM" />
-- programming_mode <Badge type="tip" text="TELEGRAM_TYPE_PROGRAMMING_MODE" />
-- read_memory_block <Badge type="tip" text="TELEGRAM_TYPE_READ_MEMORY_BLOCK" />
-- select_memory_page <Badge type="tip" text="TELEGRAM_TYPE_SELECT_MEMORY_PAGE" />
-- select_device_memory_page <Badge type="tip" text="TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE" />
-- write_memory <Badge type="tip" text="TELEGRAM_TYPE_WRITE_MEMORY" />
-- request_version <Badge type="tip" text="TELEGRAM_TYPE_REQUEST_VERSION" />
+| Type | Example | Parameters | Description |
+|---|---------|------------|-------------|
+| `door_call` <Badge type="tip" text="TELEGRAM_TYPE_DOOR_CALL" /> | `0C30BA80` | `serial_number`, `address` | Outdoor station calls an indoor station |
+| `floor_call` <Badge type="tip" text="TELEGRAM_TYPE_FLOOR_CALL" /> | `1C30BA41` | `serial_number` | Apartment doorbell (floor call) of an indoor station |
+| `internal_call` <Badge type="tip" text="TELEGRAM_TYPE_INTERNAL_CALL" /> | `0C30BA40` | `serial_number`, `address` | Call between two indoor stations |
+| `control_function` <Badge type="tip" text="TELEGRAM_TYPE_CONTROL_FUNCTION" /> | `6C30BA08` | `serial_number`, `payload` | Control function, the payload is the function number |
+| `start_talking_door_call` <Badge type="tip" text="TELEGRAM_TYPE_START_TALKING_DOOR_CALL" /> | `3C30BA80` | `serial_number`, `address`, `payload` | Handset lifted during a door call, payload `1` = door readiness active |
+| `start_talking` <Badge type="tip" text="TELEGRAM_TYPE_START_TALKING" /> | `3C30BA40` | `serial_number`, `address`, `payload` | Handset lifted during an internal call, payload `1` = full duplex |
+| `stop_talking_door_call` <Badge type="tip" text="TELEGRAM_TYPE_STOP_TALKING_DOOR_CALL" /> | `3000` | `address` | Handset hung up after a door call |
+| `stop_talking` <Badge type="tip" text="TELEGRAM_TYPE_STOP_TALKING" /> | `3040` | `address` | Handset hung up after an internal call |
+| `open_door` <Badge type="tip" text="TELEGRAM_TYPE_OPEN_DOOR" /> | `1100` | `address`, `payload` | Door opener, payload `1` = door readiness active (`1180`) |
+| `open_door_long` <Badge type="tip" text="TELEGRAM_TYPE_OPEN_DOOR_LONG" /> | `1C30BA80` | `serial_number`, `address`, `payload` | Door opener with serial number. Sent as `open_door` if the serial number is `0` |
+| `light` <Badge type="tip" text="TELEGRAM_TYPE_LIGHT" /> | `1200` |  | Switches the hallway light |
+| `door_opened` <Badge type="tip" text="TELEGRAM_TYPE_DOOR_OPENED" /> | `2100` | `address` | Door of the outdoor station was opened |
+| `door_closed` <Badge type="tip" text="TELEGRAM_TYPE_DOOR_CLOSED" /> | `2180` | `address` | Door of the outdoor station was closed |
+| `end_of_ringtone` <Badge type="tip" text="TELEGRAM_TYPE_END_OF_RINGTONE" /> | `2200` | `address` | Ringtone has ended |
+| `end_of_door_readiness` <Badge type="tip" text="TELEGRAM_TYPE_END_OF_DOOR_READINESS" /> | `2400` | `address` | Door readiness has ended |
+| `initialize_door_station` <Badge type="tip" text="TELEGRAM_TYPE_INITIALIZE_DOOR_STATION" /> | `2800` | `address` | Outdoor station is initialized |
+| `reset` <Badge type="tip" text="TELEGRAM_TYPE_RESET" /> | `5100` |  | Resets the devices on the bus |
+| `select_device_group` <Badge type="tip" text="TELEGRAM_TYPE_SELECT_DEVICE_GROUP" /> | `5800` | `payload` | Selects a device group, the payload is the group |
+| `select_device_group_reset` <Badge type="tip" text="TELEGRAM_TYPE_SELECT_DEVICE_GROUP_RESET" /> | `5900` | `payload` | Resets the selection of a device group |
+| `search_devices` <Badge type="tip" text="TELEGRAM_TYPE_SEARCH_DEVICES" /> | `5200` |  | Searches for devices of the selected group |
+| `found_device` <Badge type="tip" text="TELEGRAM_TYPE_FOUND_DEVICE" /> | `5C30BA10` | `serial_number`, `address` | Answer of a device to `search_devices` |
+| `found_device_subsystem` <Badge type="tip" text="TELEGRAM_TYPE_FOUND_DEVICE_SUBSYSTEM" /> | `5C30BA40` | `serial_number`, `address` | Answer of a subsystem device to `search_devices`. Received only |
+| `programming_mode` <Badge type="tip" text="TELEGRAM_TYPE_PROGRAMMING_MODE" /> | `5040` | `payload` | Programming mode of the control unit, payload `1` = on (`5041`) |
+| `read_memory_block` <Badge type="tip" text="TELEGRAM_TYPE_READ_MEMORY_BLOCK" /> | `8400` | `address` | Reads a memory block, the address is the block number |
+| `select_memory_page` <Badge type="tip" text="TELEGRAM_TYPE_SELECT_MEMORY_PAGE" /> | `8100` | `address` | Selects a memory page, the address is the page |
+| `select_device_memory_page` <Badge type="tip" text="TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE" /> | `810C30BA` | `serial_number`, `address` | Selects a memory page of a device, the address is the page |
+| `write_memory` <Badge type="tip" text="TELEGRAM_TYPE_WRITE_MEMORY" /> | `8200ABCD` | `address`, `payload` | Writes two bytes (payload) to the memory address |
+| `request_version` <Badge type="tip" text="TELEGRAM_TYPE_REQUEST_VERSION" /> | `5C30BAC0` | `serial_number` | Requests the model and version of a device |
