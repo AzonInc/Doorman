@@ -340,31 +340,27 @@ video
     position: relative;
 }
 
-/* Marks experimental options in the top right corner */
+/* Marks experimental options with a tab in the top right corner.
+   It sits inside the padding of the card, so the title keeps its full width. */
 .fw_wizard .fw_experimental_corner
 {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 0;
+    right: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+    width: 40px;
+    height: 24px;
+    border-radius: 0 12px 0 12px;
     background-color: var(--vp-c-warning-soft);
     color: var(--vp-c-warning-1);
 }
 
 .fw_wizard .fw_experimental_corner svg
 {
-    width: 18px;
-    height: 18px;
-}
-
-.fw_wizard .firmware_option:has(.fw_experimental_corner) .title
-{
-    padding-right: 28px;
+    width: 16px;
+    height: 16px;
 }
 
 .fw_wizard .fw_experimental_inline
