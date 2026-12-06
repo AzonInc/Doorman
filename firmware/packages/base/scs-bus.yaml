@@ -20,6 +20,21 @@ esphome:
       name: "SCS:BUS Indoor Station"
       relation: via
 
+# Keep the transmitter transistors of the other bus circuits actively low,
+# so that none of them loads the line.
+output:
+  - platform: gpio
+    id: scs_bus_tc_tx_idle
+    pin: ${tc_tx_pin}
+
+  - platform: gpio
+    id: scs_bus_ihb_tx_idle
+    pin: ${ihb_tx_pin}
+
+  - platform: gpio
+    id: scs_bus_ihb_load_idle
+    pin: ${ihb_load_pin}
+
 # Setup SCS:BUS Component
 scs_bus:
   id: scs_bus_id

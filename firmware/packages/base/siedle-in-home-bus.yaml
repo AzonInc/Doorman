@@ -305,6 +305,16 @@ event:
 
 # Hallway light, switched with the light message of the indoor station
 output:
+  # Keep the transmitter transistors of the other bus circuits actively low,
+  # so that none of them loads the line.
+  - platform: gpio
+    id: siedle_in_home_bus_tc_tx_idle
+    pin: ${tc_tx_pin}
+
+  - platform: gpio
+    id: siedle_in_home_bus_scs_tx_idle
+    pin: ${scs_tx_pin}
+
   - platform: template
     type: binary
     id: hallway_light_output
