@@ -128,8 +128,8 @@ Defines the doors for which the central `Ring To Open` switch will toggle the [R
 - **Entrance**
 - **Second Entrance**
 - **Any Entrance**
-- **Apartment**
-- **Any Entrance & Apartment**
+- **Apartment** (Nuki Bridge firmware only)
+- **Any Entrance & Apartment** (Nuki Bridge firmware only)
 
 ### RTO: Entrance Door - Delay <Badge type="tip" text="rto_entrance_door_delay" />
 This sets the door opener delay used by the [Ring To Open](../guide/features/ring-to-open) automation.  

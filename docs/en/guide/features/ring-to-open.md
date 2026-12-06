@@ -13,6 +13,8 @@ This feature is especially useful during a party, allowing guests to enter the b
 ### How do I use it?
 You can activate or deactivate the Ring to Open function individually for each door.
 There are separate switches available, such as `RTO: Entrance Door`, `RTO: Second Entrance Door`, and `RTO: Apartment Door`.
+The apartment door is only available with the Nuki Bridge firmware, as it opens the Nuki lock.
+The entrance doors also work with the SCS:BUS and SIEDLE:IN-HOME-BUS firmware.
 
 You can also configure an additional trigger, like the function button or the external button.
 

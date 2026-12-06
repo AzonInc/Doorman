@@ -10,7 +10,31 @@ export default {
             baseUrl: '../../../firmware/release/',
             platform: '',
             extension: '',
+            bus: 'tc-bus',
             integration: '',
+            bus_options: [
+                {
+                    key: 'tc-bus',
+                    name: 'TC:BUS',
+                    icon: '',
+                    iconColor: '',
+                    details: 'Gegensprechanlagen von TCS, Koch und anderen Marken, die den TC:BUS nutzen. Wähle das, wenn du unsicher bist.',
+                },
+                {
+                    key: 'scs-bus',
+                    name: 'SCS:BUS',
+                    icon: '',
+                    iconColor: '',
+                    details: 'Gegensprechanlagen von BTicino, Legrand und Tegui, die den SCS Bus nutzen. <b>Experimentell</b>, benötigt das Core Board ab Revision <code>2.3.0</code>.',
+                },
+                {
+                    key: 'siedle-in-home-bus',
+                    name: 'SIEDLE:IN-HOME-BUS',
+                    icon: '',
+                    iconColor: '',
+                    details: 'Gegensprechanlagen von Siedle, die den In-Home-Bus nutzen. <b>Experimentell</b>.',
+                },
+            ],
             variant: '',
             platform_options: [
                 {
@@ -19,6 +43,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Empfohlen für den <b>Doorman S3</b> revision <code>2.x.x</code> mit Erweiterungs Board Connector.',
+                    buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus'],
                     extensions: [
                         {
                             key: 'none',
@@ -151,6 +176,17 @@ export default {
         variant(newVariant, oldVariant) {
             localStorage.setItem("fw_variant", newVariant);
         },
+        bus(newBus, oldBus) {
+            localStorage.setItem("fw_bus", newBus);
+            if (!this.is_variant_allowed(this.variant)) {
+                this.variant = 'standard';
+            }
+        },
+        available_buses(newBuses, oldBuses) {
+            if (!newBuses.includes(this.bus)) {
+                this.bus = 'tc-bus';
+            }
+        },
         valid_manifest(newVariant, oldVariant) {
             this.applyWebInstallOverrides();
         },
@@ -172,9 +208,20 @@ export default {
 
             return `${this.platform}-${this.extension}`;
         },
+        available_buses() {
+            // The other bus systems are only built for the plain core board
+            if (this.extension && this.extension !== 'none') {
+                return ['tc-bus'];
+            }
+            return this.selected_platform?.buses || ['tc-bus'];
+        },
+        platform_buses() {
+            return this.bus_options.filter(b => this.available_buses.includes(b.key));
+        },
         fw_string() {
             return [
                 this.platform_string,
+                ...(this.bus && this.bus !== 'tc-bus' ? [this.bus] : []),
                 this.integration,
                 this.variant
             ].join('.');
@@ -204,12 +251,19 @@ export default {
                 mqtt: ['nuki-bridge'],
                 homekit: ['nuki-bridge'],
             };
+            const incompat_bus = {
+                'scs-bus': ['nuki-bridge'],
+                'siedle-in-home-bus': ['nuki-bridge'],
+            };
             const incompat_extension = {
                 audio: ['nuki-bridge'],
             };
             return (variant) => {
                 if (this.extension && incompat_extension[this.extension]?.includes(variant)) {
                     return this.platform_extensions?.find(opt => opt.key === this.extension)?.name || this.extension;
+                }
+                if (this.bus && incompat_bus[this.bus]?.includes(variant)) {
+                    return this.bus_options.find(opt => opt.key === this.bus)?.name || this.bus;
                 }
                 if (this.integration && incompat_integration[this.integration]?.includes(variant)) {
                     return this.integration_options.find(opt => opt.key === this.integration)?.name || this.integration;
@@ -249,6 +303,9 @@ export default {
         }
         if (!this.integration && localStorage.getItem("fw_integration") != null) {
             this.integration = localStorage.getItem("fw_integration");
+        }
+        if (localStorage.getItem("fw_bus") != null && this.bus_options.find(b => b.key === localStorage.getItem("fw_bus"))) {
+            this.bus = localStorage.getItem("fw_bus");
         }
         if (!this.variant && localStorage.getItem("fw_variant") != null) {
             this.variant = localStorage.getItem("fw_variant");
@@ -291,6 +348,19 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
                     <div class="icon" v-if="fw_extension.icon" v-html="fw_extension.icon"></div>
                     <div class="title" v-html="fw_extension.name"></div>
                     <div class="details" v-html="fw_extension.details"></div>
+                </span>
+            </label>
+        </div>
+    </div>
+    <div v-if="platform && platform_buses.length > 1">
+        <h5 class="firmware_title_row"><icon-mdi-transit-connection-variant /> Welches Bussystem nutzt deine Gegensprechanlage?</h5>
+        <div class="firmware_option_row">
+            <label class="firmware_option" v-for="fw_bus in platform_buses" :key="fw_bus.key">
+                <input type="radio" class="reset_default" v-model="bus" :value="fw_bus.key">
+                <span class="checkmark">
+                    <div class="icon" v-if="fw_bus.icon" v-html="fw_bus.icon"></div>
+                    <div class="title" v-html="fw_bus.name"></div>
+                    <div class="details" v-html="fw_bus.details"></div>
                 </span>
             </label>
         </div>

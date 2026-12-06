@@ -13,6 +13,7 @@ declare module 'vue' {
     IconIcRoundOtherHouses: typeof import('~icons/ic/round-other-houses')['default']
     IconLineMdUploadingLoop: typeof import('~icons/line-md/uploading-loop')['default']
     IconMdiPackageVariantPlus: typeof import('~icons/mdi/package-variant-plus')['default']
+    IconMdiTransitConnectionVariant: typeof import('~icons/mdi/transit-connection-variant')['default']
     IconPhCpuBold: typeof import('~icons/ph/cpu-bold')['default']
     LEDBadge: typeof import('./.vitepress/theme/components/LEDBadge.vue')['default']
     ModelViewer: typeof import('./.vitepress/theme/components/ModelViewer.vue')['default']
