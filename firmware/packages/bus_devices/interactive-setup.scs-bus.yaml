@@ -1,6 +1,9 @@
 # Interactive Setup Addon (SCS:BUS)
 # Requires base/scs-bus.yaml.
 #
+# The second entrance is not part of the setup mode, set the
+# Second Entrance Door Station Address manually.
+#
 # Setup mode learns the addresses from a ring at the entrance:
 #   Step 1: door_call      -> Entrance Door Station Address
 #   Step 2: session_start  -> Indoor Station Address (answer of the indoor station)
@@ -37,6 +40,9 @@ switch:
           level: INFO
       - number.set:
           id: entrance_door_station_address
+          value: 65535
+      - number.set:
+          id: second_entrance_door_station_address
           value: 65535
       - number.set:
           id: indoor_station_address

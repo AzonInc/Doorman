@@ -6,6 +6,8 @@ select:
   - id: !extend relay_mode
     options:
       - "Entrance Door Opener"
+      - "Second Entrance Door Opener"
+      - "Any Door Opener"
 
 lock:
   - id: !extend entrance_door
@@ -13,13 +15,29 @@ lock:
       # Turn on internal relay
       - if:
           condition:
-            - lambda: return id(relay_mode)->current_option() == "Entrance Door Opener";
+            - lambda: return id(relay_mode)->current_option() == "Any Door Opener" || id(relay_mode)->current_option() == "Entrance Door Opener";
           then:
             - switch.turn_on: doorman_relay
     lock_action:
       # Turn off internal relay
       - if:
           condition:
-            - lambda: return id(relay_mode)->current_option() == "Entrance Door Opener";
+            - lambda: return id(relay_mode)->current_option() == "Any Door Opener" || id(relay_mode)->current_option() == "Entrance Door Opener";
+          then:
+            - switch.turn_off: doorman_relay
+
+  - id: !extend second_entrance_door
+    after_unlock_action:
+      # Turn on internal relay
+      - if:
+          condition:
+            - lambda: return id(relay_mode)->current_option() == "Any Door Opener" || id(relay_mode)->current_option() == "Second Entrance Door Opener";
+          then:
+            - switch.turn_on: doorman_relay
+    lock_action:
+      # Turn off internal relay
+      - if:
+          condition:
+            - lambda: return id(relay_mode)->current_option() == "Any Door Opener" || id(relay_mode)->current_option() == "Second Entrance Door Opener";
           then:
             - switch.turn_off: doorman_relay

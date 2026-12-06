@@ -2,6 +2,11 @@
 # Requires base/system.yaml and Core Board 2.1.0+.
 
 esphome:
+  on_boot:
+    - priority: 350.0
+      then:
+        - script.execute: set_unused_entities_internal
+
   devices:
     - id: siedle_in_home_bus_general
       name: "SIEDLE:IN-HOME-BUS"
@@ -43,9 +48,23 @@ number:
       device_id: siedle_in_home_bus_general
       name: "Entrance Door Station Address"
       icon: "mdi:counter"
+      on_value:
+        - script.execute: set_unused_entities_internal
       web_server:
         sorting_group_id: sorting_group_settings
         sorting_weight: -99
+
+    second_entrance_address:
+      id: second_entrance_door_station_address
+      device_id: siedle_in_home_bus_general
+      name: "Second Entrance Door Station Address"
+      icon: "mdi:counter"
+      disabled_by_default: true
+      on_value:
+        - script.execute: set_unused_entities_internal
+      web_server:
+        sorting_group_id: sorting_group_settings
+        sorting_weight: -98
 
   - platform: siedle_in_home_bus_device
     id: siedle_in_home_bus_is_numbers
@@ -67,9 +86,23 @@ lock:
     name: "Entrance Door"
     icon: mdi:door
     auto_lock: 5s
+    address: !lambda "return id(siedle_in_home_bus_id).get_entrance_address();"
     web_server:
       sorting_group_id: sorting_group_controls
       sorting_weight: 1
+
+  - platform: siedle_in_home_bus_device
+    siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station
+    id: second_entrance_door
+    device_id: siedle_in_home_bus_general
+    name: "Second Entrance Door"
+    icon: mdi:door
+    auto_lock: 5s
+    address: !lambda "return id(siedle_in_home_bus_id).get_second_entrance_address();"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_controls
+      sorting_weight: 2
 
 button:
   - platform: template
@@ -103,6 +136,23 @@ binary_sensor:
 
   - platform: siedle_in_home_bus_device
     siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station
+    id: second_entrance_doorbell
+    device_id: siedle_in_home_bus_general
+    name: "Second Entrance Doorbell"
+    icon: "mdi:doorbell"
+    type: door_call
+    # Not set would match any address, so use an address that never matches instead
+    address: !lambda |-
+      uint8_t address = id(siedle_in_home_bus_id).get_second_entrance_address();
+      return address == ADDRESS_ANY ? 0xFE : address;
+    auto_off: 3s
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 211
+
+  - platform: siedle_in_home_bus_device
+    siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station
     id: pick_up_phone
     device_id: siedle_in_home_bus_general
     name: "Pick up phone"
@@ -126,3 +176,14 @@ binary_sensor:
     web_server:
       sorting_group_id: sorting_group_diagnostics_listeners
       sorting_weight: 243
+
+script:
+  - id: set_unused_entities_internal
+    then:
+      - logger.log: "Running set_unused_entities_internal script"
+
+      # Set second entrance door internal if not used
+      - lambda: |-
+          bool internal = id(second_entrance_door_station_address).state == 255 || id(second_entrance_door_station_address).state == id(entrance_door_station_address).state;
+          id(second_entrance_door)->set_internal(internal);
+          id(second_entrance_doorbell)->set_internal(internal);

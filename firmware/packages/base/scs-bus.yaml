@@ -2,6 +2,11 @@
 # Requires base/system.yaml and Core Board 2.3.0+.
 
 esphome:
+  on_boot:
+    - priority: 350.0
+      then:
+        - script.execute: set_unused_entities_internal
+
   devices:
     - id: scs_bus_general
       name: "SCS:BUS"
@@ -38,9 +43,23 @@ number:
       device_id: scs_bus_general
       name: "Entrance Door Station Address"
       icon: "mdi:counter"
+      on_value:
+        - script.execute: set_unused_entities_internal
       web_server:
         sorting_group_id: sorting_group_settings
         sorting_weight: -99
+
+    second_entrance_address:
+      id: second_entrance_door_station_address
+      device_id: scs_bus_general
+      name: "Second Entrance Door Station Address"
+      icon: "mdi:counter"
+      disabled_by_default: true
+      on_value:
+        - script.execute: set_unused_entities_internal
+      web_server:
+        sorting_group_id: sorting_group_settings
+        sorting_weight: -98
 
   - platform: scs_bus_device
     id: scs_bus_is_numbers
@@ -72,9 +91,23 @@ lock:
     name: "Entrance Door"
     icon: mdi:door
     auto_lock: 5s
+    address: !lambda "return id(scs_bus_id).get_entrance_address();"
     web_server:
       sorting_group_id: sorting_group_controls
       sorting_weight: 1
+
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    id: second_entrance_door
+    device_id: scs_bus_general
+    name: "Second Entrance Door"
+    icon: mdi:door
+    auto_lock: 5s
+    address: !lambda "return id(scs_bus_id).get_second_entrance_address();"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_controls
+      sorting_weight: 2
 
 button:
   - platform: template
@@ -111,6 +144,23 @@ binary_sensor:
     web_server:
       sorting_group_id: sorting_group_diagnostics_listeners
       sorting_weight: 210
+
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    id: second_entrance_doorbell
+    device_id: scs_bus_general
+    name: "Second Entrance Doorbell"
+    icon: "mdi:doorbell"
+    type: door_call
+    # Not set would match any address, so use an address that never matches instead
+    address: !lambda |-
+      uint16_t address = id(scs_bus_id).get_second_entrance_address();
+      return address == ADDRESS_ANY ? 0xFFFE : address;
+    auto_off: 3s
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 211
 
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station
@@ -177,3 +227,14 @@ binary_sensor:
     web_server:
       sorting_group_id: sorting_group_diagnostics_listeners
       sorting_weight: 251
+
+script:
+  - id: set_unused_entities_internal
+    then:
+      - logger.log: "Running set_unused_entities_internal script"
+
+      # Set second entrance door internal if not used
+      - lambda: |-
+          bool internal = id(second_entrance_door_station_address).state == 65535 || id(second_entrance_door_station_address).state == id(entrance_door_station_address).state;
+          id(second_entrance_door)->set_internal(internal);
+          id(second_entrance_doorbell)->set_internal(internal);
