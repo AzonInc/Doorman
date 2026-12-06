@@ -1,0 +1,143 @@
+---
+description: Complete documentation for the SCS:BUS Device ESPHome component, including setup, configuration, and usage details.
+---
+
+# SCS:BUS Device Component <Badge type="tip" text="scs_bus_device" /> <Badge type="warning" text="Experimental" />
+This component extends the [SCS:BUS](./esphome-component-scs-bus) base component and represents a single device on the bus, usually the indoor station (monitor) of your apartment. It stores the address of the device and uses it to match received telegrams and to send telegrams in its name.
+
+## Configuration
+The `scs_bus_device` component offers the following configuration options:
+
+| Option       | Description                                       | Required | Default          |
+|--------------|---------------------------------------------------|----------|------------------|
+| `id`         | Unique ID for the component.                      | ✅ | |
+| `scs_bus_id` | ID of the related `scs_bus` instance.             | | |
+| `type`       | Device type. Available options: `indoor_station`. | | `indoor_station` |
+
+## Number Inputs
+The `scs_bus_device` Number Input platform offers the following configuration options:
+
+| Option              | Description                                            | Required | Default |
+|---------------------|--------------------------------------------------------|----------|---------|
+| `scs_bus_device_id` | ID of the related `scs_bus_device` instance.           | | |
+| `address`           | Address Number Input to set the address of the device. | | `65535` (not set) |
+
+The address is the decimal value of the two address bytes of a telegram sent by your indoor station, for example `91066088` → `0x0660` = `1632`. It is stored in flash.
+
+::: tip
+While the address is not set, the log shows the address of every indoor station that starts a session. Ring your doorbell and look for `Session started by indoor station ...`.
+:::
+
+## Binary Sensors
+The `scs_bus_device` Binary Sensor turns on when a telegram of the given type is received for the device and turns off again after `auto_off`.
+
+| Option              | Description                                                                                   | Required | Default        |
+|---------------------|-----------------------------------------------------------------------------------------------|----------|----------------|
+| `id`                | Unique ID for the binary sensor component.                                                    | ✅ | |
+| `scs_bus_device_id` | ID of the related `scs_bus_device` instance.                                                  | | |
+| `type`              | [Telegram type](./esphome-component-scs-bus#telegram-types) that triggers the binary sensor.  | ✅ | |
+| `address`           | Address to match. Not set = address of the device. `0xFFFF` matches any address. Templatable. | | device address |
+| `payload`           | Payload to match. Not set or `0xFF` matches any payload. Templatable.                         | | any |
+| `auto_off`          | Time period after which the sensor automatically turns off.                                   | | `3s` |
+| `icon`              | Icon to represent the sensor in the UI.                                                       | | `mdi:doorbell` |
+| `name`              | Name of the binary sensor.                                                                    | | `Doorbell` |
+
+::: tip NOTE
+An SCS telegram carries only one address. Telegrams sent by the outdoor station, such as `door_call`, carry the entrance address, so set `address` to the entrance address for those. While the device address is not set, sensors without `address` match any address.
+:::
+
+## Locks
+The `scs_bus_device` Lock platform represents the entrance door. Unlocking sends the door opener telegram and the lock shows as locked again after `auto_lock`.
+
+| Option              | Description                                   | Required | Default    |
+|---------------------|-----------------------------------------------|----------|------------|
+| `id`                | Unique ID for the lock component.             | | |
+| `scs_bus_device_id` | ID of the related `scs_bus_device` instance.  | | |
+| `auto_lock`         | Time until the lock is shown as locked again. | | `5s` |
+| `icon`              | Icon to represent the lock in the UI.         | | `mdi:door` |
+
+See [Open Door](#open-door) for the telegrams that are sent.
+
+## Actions
+### Sending Telegrams <Badge type="tip" text="scs_bus_device.send" />
+Sends a telegram with the address of the device.
+
+| Option    | Description                                                          | Required |
+|-----------|----------------------------------------------------------------------|----------|
+| `id`      | ID of the `scs_bus_device` instance.                                 | ✅ |
+| `type`    | [Telegram type](./esphome-component-scs-bus#telegram-types) to send. | ✅ |
+| `address` | Overrides the address of the device.                                 | |
+| `payload` | Overrides the default payload of the type.                           | |
+
+```yaml
+on_...:
+  - scs_bus_device.send:
+      id: scs_bus_indoor_station
+      type: start_talking
+```
+
+Nothing is sent and a warning is logged if neither `address` nor the address of the device is set.
+
+### Open Door <Badge type="tip" text="scs_bus_device.open_door" />
+Opens the entrance door.
+
+- Idle: sends `open_door` followed by `open_door_release` to the entrance address of the `scs_bus` component.
+- During a session of the device: sends `open_door_during_call` with the address of the device, as the original indoor stations do.
+
+```yaml
+on_...:
+  - scs_bus_device.open_door: scs_bus_indoor_station
+```
+
+A warning is logged if the entrance address is not set.
+
+## Setup Mode
+The component does not learn addresses on its own. The Doorman firmware ships the `bus_devices/interactive-setup.scs-bus.yaml` package, which adds a **Setup Mode** switch like the TC:BUS firmware:
+
+1. Turning on the setup mode clears both addresses. It also turns on automatically at boot while an address is not set.
+2. Ring at the entrance. The `door_call` telegram sets the **Entrance Door Station Address**.
+3. The indoor station that is called answers with `session_start`. This sets the **Indoor Station Address** and completes the setup.
+
+If no indoor station answers within 10 seconds, the setup mode ends and the indoor station address has to be entered manually.
+
+## Example YAML Configuration
+```yaml
+external_components:
+  - source: github://azoninc/doorman@master
+    components: [ scs_bus, scs_bus_device ]
+
+scs_bus:
+  id: scs_bus_id
+
+scs_bus_device:
+  - id: scs_bus_indoor_station
+    type: indoor_station
+
+number:
+  - platform: scs_bus
+    entrance_address:
+      name: "Entrance Door Station Address"
+
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    address:
+      name: "Indoor Station Address"
+
+lock:
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    name: "Entrance Door"
+
+binary_sensor:
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    name: "Entrance Doorbell"
+    type: door_call
+    address: !lambda "return id(scs_bus_id).get_entrance_address();"
+
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    name: "Pick up phone"
+    type: start_talking
+    auto_off: 0.2s
+```

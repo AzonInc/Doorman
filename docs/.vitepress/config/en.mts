@@ -161,6 +161,10 @@ function sidebarReference(): DefaultTheme.SidebarItem[] {
         { text: 'TC:BUS', link: 'esphome-component' },
         { text: 'TC:BUS Device', link: 'esphome-component-device' },
         { text: 'TC:BUS Serial', link: 'esphome-component-serial' },
+        { text: 'SCS:BUS', link: 'esphome-component-scs-bus' },
+        { text: 'SCS:BUS Device', link: 'esphome-component-scs-bus-device' },
+        { text: 'SIEDLE:IN-HOME-BUS', link: 'esphome-component-siedle-in-home-bus' },
+        { text: 'SIEDLE:IN-HOME-BUS Device', link: 'esphome-component-siedle-in-home-bus-device' },
         { text: 'Hardware', link: 'esphome-component-hardware' }
       ]
     },
