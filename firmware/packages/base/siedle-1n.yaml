@@ -2,8 +2,9 @@
 # Requires base/system.yaml, common/relay.yaml and Core Board 2.1.0+.
 #
 # 1+n is not a bus and carries no data. The door call is detected with the voltage of
-# the call line (terminal 7 against terminal 1): 15 to 18 V idle, around 24 V while
-# the bell button is pressed.
+# the call line (terminal 7 against terminal 1): around 15 V idle, around 24 V while
+# the bell button is pressed. The detection circuit of the core board triggers at
+# around 15.5 V and is read with the TC:BUS RX pin.
 #
 # The door opener is NOT sent over the line. Wire the relay of Doorman in parallel
 # to the door release button of your in-house telephone, the lock presses it.
@@ -13,9 +14,6 @@
 substitutions:
   # Device of the indoor station entities, used by the bus independent packages
   indoor_station_device_id: siedle_1n_general
-  # Line voltage = ADC voltage * multiplier + offset, same as the Bus Voltage sensor
-  siedle_1n_voltage_multiplier: "11.0"
-  siedle_1n_voltage_offset: "2.63"
   # How long the door release button is pressed
   siedle_1n_door_press_duration: "500ms"
 
@@ -58,38 +56,13 @@ output:
 # Setup SIEDLE:1+n Component
 siedle_1n:
   id: siedle_1n_id
-  sensor: doorman_bus_voltage
-  voltage_multiplier: ${siedle_1n_voltage_multiplier}
-  voltage_offset: ${siedle_1n_voltage_offset}
+  pin: ${tc_rx_pin}
   on_door_call:
     - if:
         condition:
           - switch.is_on: doorman_red_status_led_bus_activity
         then:
           - script.execute: blink_red_status_led
-
-# The voltages differ between installations. Watch the Bus Voltage sensor
-# while idle and while someone rings, and adjust the threshold if needed.
-number:
-  - platform: template
-    id: siedle_1n_call_voltage
-    device_id: siedle_1n_general
-    name: "Door Call Voltage"
-    icon: "mdi:sine-wave"
-    unit_of_measurement: "V"
-    optimistic: true
-    min_value: 6
-    max_value: 30
-    step: 0.1
-    initial_value: 21.5
-    restore_value: true
-    mode: box
-    entity_category: CONFIG
-    on_value:
-      - lambda: id(siedle_1n_id).set_call_voltage(x);
-    web_server:
-      sorting_group_id: sorting_group_settings
-      sorting_weight: -99
 
 lock:
   - platform: template

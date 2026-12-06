@@ -2,8 +2,8 @@
 
 #include "esphome/core/automation.h"
 #include "esphome/core/component.h"
+#include "esphome/core/hal.h"
 #include "esphome/core/helpers.h"
-#include "esphome/components/voltage_sampler/voltage_sampler.h"
 
 #include <vector>
 
@@ -11,11 +11,11 @@ namespace esphome::siedle_1n
 {
     // State of the call line (terminal 7 against terminal 1).
     // Siedle 1+n is not a bus and carries no data. The door station signals a door call
-    // with the line voltage: 15 to 18 V DC idle, around 24 V DC while the bell button is pressed.
+    // with the line voltage: around 15 V DC idle, around 24 V DC while the bell button is pressed.
+    // The detection circuit turns that into a digital signal.
     enum LineState : uint8_t
     {
         LINE_STATE_UNKNOWN = 0,
-        LINE_STATE_NOT_CONNECTED,
         LINE_STATE_IDLE,
         LINE_STATE_DOOR_CALL,
     };
@@ -36,16 +36,9 @@ namespace esphome::siedle_1n
             void dump_config() override;
             float get_setup_priority() const override { return setup_priority::DATA; }
 
-            void set_source(voltage_sampler::VoltageSampler *source) { this->source_ = source; }
-            void set_voltage_multiplier(float multiplier) { this->voltage_multiplier_ = multiplier; }
-            void set_voltage_offset(float offset) { this->voltage_offset_ = offset; }
-            void set_call_voltage(float voltage) { this->call_voltage_ = voltage; }
-            void set_min_voltage(float voltage) { this->min_voltage_ = voltage; }
+            void set_pin(GPIOPin *pin) { this->pin_ = pin; }
             void set_debounce_samples(uint8_t samples) { this->debounce_samples_ = samples; }
 
-            float get_call_voltage() const { return this->call_voltage_; }
-            // Last measured line voltage
-            float get_voltage() const { return this->voltage_; }
             LineState get_line_state() const { return this->state_; }
 
             void register_listener(Siedle1nListener *listener) { this->listeners_.push_back(listener); }
@@ -56,17 +49,11 @@ namespace esphome::siedle_1n
             }
 
         protected:
-            LineState classify_(float voltage) const;
             void set_state_(LineState state);
 
-            voltage_sampler::VoltageSampler *source_{nullptr};
-            float voltage_multiplier_{1.0f};
-            float voltage_offset_{0.0f};
-            float call_voltage_{21.5f};
-            float min_voltage_{5.0f};
-            uint8_t debounce_samples_{2};
+            GPIOPin *pin_{nullptr};
+            uint8_t debounce_samples_{3};
 
-            float voltage_{0.0f};
             LineState state_{LINE_STATE_UNKNOWN};
             LineState candidate_{LINE_STATE_UNKNOWN};
             uint8_t candidate_count_{0};

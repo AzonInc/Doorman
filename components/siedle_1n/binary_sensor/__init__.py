@@ -16,8 +16,6 @@ SensorType = siedle_1n_ns.enum("SensorType")
 SENSOR_TYPES = {
     # On while the bell button of the door station is pressed
     "door_call": SensorType.SENSOR_TYPE_DOOR_CALL,
-    # On while the line is connected
-    "connected": SensorType.SENSOR_TYPE_CONNECTED,
 }
 
 CONFIG_SCHEMA = (
@@ -25,7 +23,7 @@ CONFIG_SCHEMA = (
     .extend(
         {
             cv.GenerateID(CONF_SIEDLE_1N_ID): cv.use_id(Siedle1nComponent),
-            cv.Required(CONF_TYPE): cv.enum(SENSOR_TYPES, lower=True),
+            cv.Optional(CONF_TYPE, default="door_call"): cv.enum(SENSOR_TYPES, lower=True),
             # Turn off after this time, even if the state is still present (0s = follow the state)
             cv.Optional(CONF_AUTO_OFF, default="0s"): cv.positive_time_period_milliseconds,
         }
