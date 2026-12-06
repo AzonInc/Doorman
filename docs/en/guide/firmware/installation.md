@@ -15,6 +15,10 @@ export default {
             platform: '',
             extension: '',
             bus: 'tc-bus',
+            step_index: 0,
+            max_step: 0,
+            step_titles: { platform: 'Which hardware do you use?', extension: 'Do you have an extension board?', bus: 'Which system does your intercom use?', integration: 'Do you use any smart home system?', variant: 'What about some extras?', summary: 'Let\'s summon the firmware spirits!' },
+            step_labels: { platform: 'Hardware', extension: 'Extension', bus: 'System', integration: 'Smart Home', variant: 'Extras', summary: 'Install' },
             integration: '',
             bus_options: [
                 {
@@ -26,24 +30,27 @@ export default {
                 },
                 {
                     key: 'scs-bus',
+                    experimental: true,
                     name: 'SCS:BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by BTicino, Legrand and Tegui that use the SCS bus. <b>Experimental</b>, needs core board revision <code>2.3.0</code> or later.',
+                    details: 'Intercoms by BTicino, Legrand and Tegui that use the SCS bus. Needs core board revision <code>2.3.0</code> or later.',
                 },
                 {
                     key: 'siedle-in-home-bus',
+                    experimental: true,
                     name: 'SIEDLE:IN-HOME-BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by Siedle that use the In-Home bus. <b>Experimental</b>, needs core board revision <code>2.2.x</code> or later.',
+                    details: 'Intercoms by Siedle that use the In-Home bus. Needs core board revision <code>2.2.x</code> or later.',
                 },
                 {
                     key: 'siedle-1n',
+                    experimental: true,
                     name: 'SIEDLE:1+n',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. <b>Experimental</b>, needs core board revision <code>2.2.x</code> or later. The door is opened with the relay.',
+                    details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. Needs core board revision <code>2.2.x</code> or later. The door is opened with the relay.',
                 },
             ],
             variant: '',
@@ -201,6 +208,14 @@ export default {
         valid_manifest(newVariant, oldVariant) {
             this.applyWebInstallOverrides();
         },
+        current_step(newStep, oldStep) {
+            this.applyWebInstallOverrides();
+        },
+        steps(newSteps, oldSteps) {
+            if (this.step_index >= newSteps.length) {
+                this.step_index = newSteps.length - 1;
+            }
+        },
         manifest_file(newVariant, oldVariant) {
             this.applyWebInstallOverrides();
         }
@@ -228,6 +243,24 @@ export default {
         },
         platform_buses() {
             return this.bus_options.filter(b => this.available_buses.includes(b.key));
+        },
+        steps() {
+            const steps = ['platform'];
+            if (this.platform_extensions) steps.push('extension');
+            if (this.platform_buses.length > 1) steps.push('bus');
+            steps.push('integration', 'variant', 'summary');
+            return steps;
+        },
+        current_step() {
+            return this.steps[Math.min(this.step_index, this.steps.length - 1)];
+        },
+        can_continue() {
+            const value = this.selection(this.current_step);
+            const option = this.step_options(this.current_step).find(o => o.key === value);
+            return !!option && !this.is_option_disabled(this.current_step, option);
+        },
+        has_experimental() {
+            return this.steps.slice(0, -1).some(s => this.selected_option(s)?.experimental);
         },
         fw_string() {
             return [
@@ -290,10 +323,44 @@ export default {
         }
     },
     methods: {
+        step_options(step) {
+            return {
+                platform: this.platform_options,
+                extension: this.platform_extensions || [],
+                bus: this.platform_buses,
+                integration: this.integration_options,
+                variant: this.variant_options,
+            }[step] || [];
+        },
+        selection(step) {
+            return this[step];
+        },
+        select(step, key) {
+            this[step] = key;
+            // Later steps may depend on this choice
+            this.max_step = this.step_index;
+        },
+        selected_option(step) {
+            return this.step_options(step).find(o => o.key === this.selection(step));
+        },
+        is_option_disabled(step, option) {
+            return step === 'variant' && !this.is_variant_allowed(option.key);
+        },
+        next_step() {
+            if (!this.can_continue) return;
+            this.go_to(this.step_index + 1, true);
+        },
+        go_to(index, force = false) {
+            if (index < 0 || index >= this.steps.length) return;
+            if (!force && index > this.max_step) return;
+            this.step_index = index;
+            this.max_step = Math.max(this.max_step, index);
+        },
         async applyWebInstallOverrides() {
             await this.$nextTick();
 
             const button = this.$refs.webInstallBtn;
+            if (!button) return;
             button.overrides = {
                 checkSameFirmware(manifest, improvInfo) {
                     const manifestFirmware = manifest?.name?.toLowerCase() ?? '';
@@ -318,6 +385,9 @@ export default {
         if (!this.variant && localStorage.getItem("fw_variant") != null) {
             this.variant = localStorage.getItem("fw_variant");
         }
+        if (!this.variant) {
+            this.variant = 'standard';
+        }
     }
 }
 </script>
@@ -335,77 +405,53 @@ Connect your **Doorman S3** via USB-C and use the configuration assistant below 
 
 This guided process ensures seamless integration with the Home Assistant API and makes future community-driven updates easy to apply.
 
-<div v-if="web_serial_available">
-    <h5 class="firmware_title_row"><icon-ph-cpu-bold /> Which hardware do you use?</h5>
-    <div class="firmware_option_row">
-        <label class="firmware_option" v-for="fw_platform in platform_options" :key="fw_platform.key">
-            <input type="radio" class="reset_default" v-model="platform" :value="fw_platform.key">
+<div v-if="web_serial_available" class="fw_wizard">
+    <ol class="fw_wizard_steps">
+        <li v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)">
+            <span class="number"><icon-mdi-check-bold v-if="index < step_index" /><template v-else>{{ index + 1 }}</template></span>
+            <span class="label">{{ step_labels[s] }}</span>
+        </li>
+    </ol>
+    <h5 class="firmware_title_row">
+        <icon-ph-cpu-bold v-if="current_step === 'platform'" />
+        <icon-mdi-package-variant-plus v-else-if="current_step === 'extension' || current_step === 'variant'" />
+        <icon-mdi-transit-connection-variant v-else-if="current_step === 'bus'" />
+        <icon-ic-round-other-houses v-else-if="current_step === 'integration'" />
+        <icon-line-md-uploading-loop v-else />
+        {{ step_titles[current_step] }}
+        <span class="fw_wizard_count">Step {{ step_index + 1 }} of {{ steps.length }}</span>
+    </h5>
+    <div v-if="current_step !== 'summary'" class="firmware_option_row">
+        <label class="firmware_option" v-for="option in step_options(current_step)" :key="current_step + option.key">
+            <input type="radio" class="reset_default" :name="'fw_' + current_step" :disabled="is_option_disabled(current_step, option)" :checked="selection(current_step) === option.key" @change="select(current_step, option.key)">
             <span class="checkmark">
-                <div class="icon" v-if="fw_platform.icon" v-html="fw_platform.icon"></div>
-                <div class="title" v-html="fw_platform.name"></div>
-                <div class="details" v-html="fw_platform.details"></div>
+                <div class="icon" :style="{ 'background-color': option.iconColor }" v-if="option.icon" v-html="option.icon"></div>
+                <div class="title"><span v-html="option.name"></span><span v-if="option.experimental" class="fw_experimental"><icon-mdi-traffic-cone /> Experimental</span></div>
+                <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
             </span>
         </label>
     </div>
-    <div v-if="platform_extensions">
-        <h5 class="firmware_title_row"><icon-mdi-package-variant-plus /> Do you have an extension board?</h5>
-        <div class="firmware_option_row">
-            <label class="firmware_option" v-for="fw_extension in platform_extensions" :key="fw_extension.key">
-                <input type="radio" class="reset_default" v-model="extension" :value="fw_extension.key">
-                <span class="checkmark">
-                    <div class="icon" v-if="fw_extension.icon" v-html="fw_extension.icon"></div>
-                    <div class="title" v-html="fw_extension.name"></div>
-                    <div class="details" v-html="fw_extension.details"></div>
-                </span>
-            </label>
+    <div v-else>
+        <ul class="fw_wizard_summary">
+            <li v-for="(s, index) in steps.slice(0, -1)" :key="s">
+                <span class="label">{{ step_labels[s] }}</span>
+                <span class="value"><span v-html="selected_option(s)?.name"></span><span v-if="selected_option(s)?.experimental" class="fw_experimental"><icon-mdi-traffic-cone /> Experimental</span></span>
+                <a class="change" @click="go_to(index)"><icon-mdi-pencil-outline /> Change</a>
+            </li>
+        </ul>
+        <div v-if="has_experimental" class="warning custom-block">
+            <p class="custom-block-title"><icon-mdi-traffic-cone class="fw_inline_icon" /> EXPERIMENTAL</p>
+            <p>You selected an experimental option. It has not been tested much on real hardware yet, so expect bugs and missing features.</p>
         </div>
-    </div>
-    <div v-if="platform && platform_buses.length > 1">
-        <h5 class="firmware_title_row"><icon-mdi-transit-connection-variant /> Which system does your intercom use?</h5>
-        <div class="firmware_option_row">
-            <label class="firmware_option" v-for="fw_bus in platform_buses" :key="fw_bus.key">
-                <input type="radio" class="reset_default" v-model="bus" :value="fw_bus.key">
-                <span class="checkmark">
-                    <div class="icon" v-if="fw_bus.icon" v-html="fw_bus.icon"></div>
-                    <div class="title" v-html="fw_bus.name"></div>
-                    <div class="details" v-html="fw_bus.details"></div>
-                </span>
-            </label>
-        </div>
-    </div>
-    <div v-if="platform">
-        <h5 class="firmware_title_row"><icon-ic-round-other-houses /> Do you use any smart home system?</h5>
-        <div class="firmware_option_row">
-            <label class="firmware_option" v-for="fw_integration in integration_options" :key="fw_integration.key">
-                <input type="radio" class="reset_default" v-model="integration" :value="fw_integration.key">
-                <span class="checkmark">
-                    <div class="icon" :style="{ 'background-color': fw_integration.iconColor }" v-if="fw_integration.icon" v-html="fw_integration.icon"></div>
-                    <div class="title" v-html="fw_integration.name"></div>
-                    <div class="details" v-html="fw_integration.details"></div>
-                </span>
-            </label>
-        </div>
-    </div>
-    <div v-if="integration">
-        <h5 class="firmware_title_row"><icon-mdi-package-variant-plus /> What about some extras?</h5>
-        <div class="firmware_option_row">
-            <label class="firmware_option" v-for="fw_variant in variant_options" :key="fw_variant.key">
-                <input type="radio" class="reset_default" :disabled="!is_variant_allowed(fw_variant.key)" v-model="variant" :value="fw_variant.key">
-                <span class="checkmark">
-                    <div class="icon" v-if="fw_variant.icon" v-html="fw_variant.icon"></div>
-                    <div class="title" v-html="fw_variant.name"></div>
-                    <div class="details" v-html="is_variant_allowed(fw_variant.key) ? fw_variant.details : variant_incompatibility_message(fw_variant.key)"></div>
-                </span>
-            </label>
-        </div>
-    </div>
-    <div v-if="valid_manifest">
-        <h5 class="firmware_title_row"><icon-line-md-uploading-loop /> Let's summon the firmware spirits!</h5>
         <div v-if="notes" class="note custom-block">
             <p class="custom-block-title">NOTE</p>
             <p v-html="notes"></p>
         </div>
-        <esp-web-install-button :manifest="manifest_file">
+    </div>
+    <div class="fw_wizard_nav custom-layout">
+        <a class="btn alt" :class="{ hidden: step_index === 0 }" @click="go_to(step_index - 1)"><icon-mdi-chevron-left /> Back</a>
+        <a v-if="current_step !== 'summary'" class="btn" :class="{ disabled: !can_continue }" @click="next_step()">Next <icon-mdi-chevron-right /></a>
+        <esp-web-install-button v-else-if="valid_manifest" ref="webInstallBtn" :manifest="manifest_file">
             <button slot="activate">
                 <div class="custom-layout">
                     <a class="btn">Install or Update Firmware</a>

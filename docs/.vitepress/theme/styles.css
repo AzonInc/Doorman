@@ -268,3 +268,230 @@ video
     border-radius: 8px;
     overflow: hidden;
 }
+
+/* Firmware wizard */
+.fw_wizard
+{
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 16px;
+}
+
+.fw_wizard .fw_wizard_steps
+{
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+}
+
+.fw_wizard .fw_wizard_steps li
+{
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 3px solid var(--vp-c-default-soft);
+    color: var(--vp-c-text-3);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    transition: border-color 0.25s, color 0.25s;
+}
+
+.fw_wizard .fw_wizard_steps li.reachable
+{
+    cursor: pointer;
+}
+
+.fw_wizard .fw_wizard_steps li.done
+{
+    border-top-color: var(--vp-button-brand-bg);
+    color: var(--vp-c-text-2);
+}
+
+.fw_wizard .fw_wizard_steps li.active
+{
+    border-top-color: var(--vp-button-brand-bg);
+    color: var(--vp-c-text-1);
+    font-weight: 600;
+}
+
+.fw_wizard .fw_wizard_steps li .number
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--vp-c-default-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.fw_wizard .fw_wizard_steps li.active .number, .fw_wizard .fw_wizard_steps li.done .number
+{
+    background-color: var(--vp-button-brand-bg);
+    color: var(--vp-button-brand-text);
+}
+
+.fw_wizard .firmware_title_row
+{
+    margin-top: 28px;
+    font-size: 16px;
+}
+
+.fw_wizard .fw_wizard_count
+{
+    margin-left: auto;
+    color: var(--vp-c-text-3);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.fw_experimental
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+    padding: 0 8px;
+    border-radius: 10px;
+    background-color: var(--vp-c-warning-soft);
+    color: var(--vp-c-warning-1);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.fw_experimental svg, .fw_inline_icon
+{
+    display: inline;
+    height: 14px;
+    width: 14px;
+}
+
+.fw_wizard .fw_wizard_summary
+{
+    list-style: none;
+    margin: 0 0 16px 0;
+    padding: 0;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+}
+
+.fw_wizard .fw_wizard_summary li
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 20px;
+}
+
+.fw_wizard .fw_wizard_summary li + li
+{
+    border-top: 1px solid var(--vp-c-divider);
+}
+
+.fw_wizard .fw_wizard_summary .label
+{
+    flex: 0 0 110px;
+    color: var(--vp-c-text-2);
+    font-size: 14px;
+}
+
+.fw_wizard .fw_wizard_summary .value
+{
+    flex: 1 1 auto;
+    font-weight: 600;
+}
+
+.fw_wizard .fw_wizard_summary .change
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.fw_wizard .fw_wizard_summary .change svg
+{
+    display: inline;
+    height: 14px;
+}
+
+.fw_wizard .fw_wizard_nav
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+}
+
+.fw_wizard .fw_wizard_nav .btn
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.fw_wizard .fw_wizard_nav .btn svg
+{
+    display: inline;
+    height: 18px;
+}
+
+.fw_wizard .fw_wizard_nav .btn.alt
+{
+    border-color: var(--vp-button-alt-border);
+    color: var(--vp-button-alt-text);
+    background-color: var(--vp-button-alt-bg);
+}
+
+.fw_wizard .fw_wizard_nav .btn.alt:hover
+{
+    background-color: var(--vp-button-alt-hover-bg);
+}
+
+.fw_wizard .fw_wizard_nav .btn.hidden
+{
+    visibility: hidden;
+}
+
+.fw_wizard .fw_wizard_nav .btn.disabled
+{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .fw_wizard
+    {
+        padding: 16px;
+    }
+
+    .fw_wizard .fw_wizard_steps li .label
+    {
+        display: none;
+    }
+
+    .fw_wizard .fw_wizard_summary li
+    {
+        flex-wrap: wrap;
+    }
+}
