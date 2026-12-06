@@ -69,6 +69,14 @@ doorman-s3/send_tc_telegram
 ```
 :::
 
+### SCS:BUS and SIEDLE:IN-HOME-BUS
+The firmware for the other bus systems uses its own topics. The raw topic takes the 8 hex digits of a telegram.
+
+| Bus | Raw topic | Builder topic | Builder JSON keys |
+| :----- | :----- | :----- | :----- |
+| SCS:BUS | `doorman-s3/send_scs_telegram/raw` | `doorman-s3/send_scs_telegram` | `type`, `address`, `payload` |
+| SIEDLE:IN-HOME-BUS | `doorman-s3/send_siedle_message/raw` | `doorman-s3/send_siedle_message` | `type`, `destination`, `source` |
+
 ## Send a Indoor Station Telegram (Telegram Builder)
 Here's an example of how to use the telegram builder to send a telegram to the bus:
 ::: code-group
@@ -115,3 +123,6 @@ doorman-s3/last_telegram
 }
 ```
 :::
+
+With SCS:BUS the payload contains `telegram`, `type`, `command`, `address` and `payload`.
+With SIEDLE:IN-HOME-BUS it contains `telegram`, `type`, `command`, `destination`, `destination_bus`, `source` and `source_bus`.

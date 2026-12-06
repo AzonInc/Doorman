@@ -15,10 +15,10 @@ This release **will impact your current setup** and **requires** you to go throu
    The `tc_bus_device` component can now create virtual bus devices that can be used in the same way as physical bus devices. For example, you can create an indoor or outdoor station which can react to calls but also call other devices.
 
 - **SCS:BUS Support (experimental)**  
-   The new [`scs_bus`](../reference/esphome-component-scs-bus) and [`scs_bus_device`](../reference/esphome-component-scs-bus-device) components receive and send telegrams on the SCS bus used by BTicino, Legrand and Tegui door entry systems. They need core board revision 2.3.0 or later. The entrance and indoor station addresses are set at runtime, either by hand or with the setup mode: turn it on and ring at the entrance. A second entrance is supported like with TC:BUS. A ready-to-use configuration is available as `firmware/configurations/doorman-s3-rev2.scs-bus.ha.standard.master.yaml`. It has not been tested on real hardware yet.
+   The new [`scs_bus`](../reference/esphome-component-scs-bus) and [`scs_bus_device`](../reference/esphome-component-scs-bus-device) components receive and send telegrams on the SCS bus used by BTicino, Legrand and Tegui door entry systems. They need core board revision 2.3.0 or later. The entrance and indoor station addresses are set at runtime, either by hand or with the setup mode: turn it on and ring at the entrance. A second entrance is supported like with TC:BUS. Ready-to-use configurations for Home Assistant, MQTT, HomeKit and custom setups are available as `firmware/configurations/doorman-s3-rev2.scs-bus.<integration>.standard.master.yaml`. Doorbell pattern events and pre-open telegrams work like with TC:BUS. It has not been tested on real hardware yet.
 
 - **SIEDLE:IN-HOME-BUS Indoor Station (experimental)**  
-   The [`siedle_in_home_bus`](../reference/esphome-component-siedle-in-home-bus) component now knows named message types, and the new [`siedle_in_home_bus_device`](../reference/esphome-component-siedle-in-home-bus-device) component holds the address of your indoor station. The entrance and indoor station addresses are set at runtime, either by hand or with the setup mode: turn it on and ring at the entrance. A second entrance is supported like with TC:BUS. A ready-to-use configuration is available as `firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.ha.standard.master.yaml`.
+   The [`siedle_in_home_bus`](../reference/esphome-component-siedle-in-home-bus) component now knows named message types, and the new [`siedle_in_home_bus_device`](../reference/esphome-component-siedle-in-home-bus-device) component holds the address of your indoor station. The entrance and indoor station addresses are set at runtime, either by hand or with the setup mode: turn it on and ring at the entrance. A second entrance is supported like with TC:BUS. Ready-to-use configurations for Home Assistant, MQTT, HomeKit and custom setups are available as `firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.<integration>.standard.master.yaml`. Doorbell pattern events and pre-open telegrams work like with TC:BUS.
 
 ### ✨ Improvements
 - **Refactored Status LED Logic**  
@@ -60,10 +60,12 @@ This release **will impact your current setup** and **requires** you to go throu
    | `common/base.yaml` | `base/system.yaml` and `base/tc-bus.yaml` |
    | `common/relay.yaml` | `common/relay.yaml` and `common/relay.tc-bus.yaml` |
    | `api/homeassistant.yaml` | `api/homeassistant.yaml` and `api/homeassistant.tc-bus.yaml` |
+   | `api/mqtt.yaml` | `api/mqtt.yaml` and `api/mqtt.tc-bus.yaml` |
+   | `api/homekit.yaml` | `api/homekit.yaml` and `api/homekit.tc-bus.yaml` |
    | `bus_devices/interactive-setup.yaml` | `bus_devices/interactive-setup.tc-bus.yaml` |
    | `pattern_events/pattern-events.yaml` | `pattern_events/pattern-events.yaml` and `pattern_events/pattern-events.tc-bus.yaml` |
 
-   `common/base.yaml` and `bus_devices/interactive-setup.yaml` no longer exist, so the build fails. `common/relay.yaml` and `api/homeassistant.yaml` still exist but only contain the bus independent part. Without the new `tc-bus` packages, the door opener relay modes (only `Standalone` is left), the `send_tc_telegram` actions and the `esphome.doorman` event are missing without any error.  
+   `common/base.yaml` and `bus_devices/interactive-setup.yaml` no longer exist, so the build fails. The other packages still exist but only contain the bus independent part. Without the new `tc-bus` packages, the door opener relay modes (only `Standalone` is left), the `send_tc_telegram` actions and MQTT topics, the `esphome.doorman` event, the HomeKit accessories and the apartment doorbell patterns are missing without any error.  
    Please replace the `packages` section of your configuration with the one from the current [board configuration files](https://doorman.azon.ai/guide/firmware/installation#board-configuration-files).
 
 - **Renamed pin substitutions**  
