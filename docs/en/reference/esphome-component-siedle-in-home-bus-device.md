@@ -102,7 +102,7 @@ A warning is logged if the address (`0xFF`) or the address of the device is not 
 The component does not learn addresses on its own. The Doorman firmware ships the `bus_devices/interactive-setup.siedle-in-home-bus.yaml` package, which adds a **Setup Mode** switch like the TC:BUS firmware:
 
 1. Turning on the setup mode clears both addresses. It also turns on automatically at boot while an address is not set.
-2. Ring at the entrance. The `door_call` message is sent by the door station to your indoor station, so its source sets the **Entrance Door Station Address** and its destination sets the **Indoor Station Address**.
+2. Ring at the entrance. The `door_call` message is sent by the door station to your indoor station, so its source sets the **Entrance Station Address** and its destination sets the **Indoor Station Address**.
 
 ## Example YAML Configuration
 ```yaml
@@ -126,7 +126,7 @@ siedle_in_home_bus_device:
 number:
   - platform: siedle_in_home_bus
     entrance_address:
-      name: "Entrance Door Station Address"
+      name: "Entrance Station Address"
 
   - platform: siedle_in_home_bus_device
     siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station

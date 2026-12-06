@@ -12,6 +12,10 @@ esphome:
       name: "SCS:BUS"
       relation: child
 
+    - id: scs_bus_is
+      name: "SCS:BUS Indoor Station"
+      relation: via
+
 # Setup SCS:BUS Component
 scs_bus:
   id: scs_bus_id
@@ -41,7 +45,7 @@ number:
     entrance_address:
       id: entrance_door_station_address
       device_id: scs_bus_general
-      name: "Entrance Door Station Address"
+      name: "Entrance Station Address"
       icon: "mdi:counter"
       on_value:
         - script.execute: set_unused_entities_internal
@@ -52,7 +56,7 @@ number:
     second_entrance_address:
       id: second_entrance_door_station_address
       device_id: scs_bus_general
-      name: "Second Entrance Door Station Address"
+      name: "Second Entrance Station Address"
       icon: "mdi:counter"
       disabled_by_default: true
       on_value:
@@ -66,7 +70,7 @@ number:
     scs_bus_device_id: scs_bus_indoor_station
     address:
       id: indoor_station_address
-      device_id: scs_bus_general
+      device_id: scs_bus_is
       name: "Indoor Station Address"
       icon: "mdi:counter"
       web_server:
@@ -92,6 +96,10 @@ lock:
     icon: mdi:door
     auto_lock: 5s
     address: !lambda "return id(scs_bus_id).get_entrance_address();"
+    before_unlock_action:
+      - script.execute:
+          id: send_telegram_chain
+          telegram_list: !lambda "return id(entrance_door_before_open_cmds).state;"
     web_server:
       sorting_group_id: sorting_group_controls
       sorting_weight: 1
@@ -104,6 +112,10 @@ lock:
     icon: mdi:door
     auto_lock: 5s
     address: !lambda "return id(scs_bus_id).get_second_entrance_address();"
+    before_unlock_action:
+      - script.execute:
+          id: send_telegram_chain
+          telegram_list: !lambda "return id(second_entrance_door_before_open_cmds).state;"
     disabled_by_default: true
     web_server:
       sorting_group_id: sorting_group_controls
@@ -113,7 +125,7 @@ button:
   - platform: template
     id: video_button
     device_id: scs_bus_general
-    name: "Video"
+    name: "Video Button"
     icon: "mdi:cctv"
     on_press:
       - if:
@@ -125,7 +137,7 @@ button:
                 address: !lambda "return id(scs_bus_id).get_entrance_address();"
           else:
             - logger.log:
-                format: "Cannot send, the Entrance Door Station Address is not set"
+                format: "Cannot send, the Entrance Station Address is not set"
                 level: WARN
     web_server:
       sorting_group_id: sorting_group_controls
@@ -135,12 +147,12 @@ binary_sensor:
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station
     id: entrance_doorbell
-    device_id: scs_bus_general
+    device_id: scs_bus_is
     name: "Entrance Doorbell"
     icon: "mdi:doorbell"
     type: door_call
     address: !lambda "return id(scs_bus_id).get_entrance_address();"
-    auto_off: 3s
+    auto_off: 0.2s
     web_server:
       sorting_group_id: sorting_group_diagnostics_listeners
       sorting_weight: 210
@@ -148,7 +160,7 @@ binary_sensor:
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station
     id: second_entrance_doorbell
-    device_id: scs_bus_general
+    device_id: scs_bus_is
     name: "Second Entrance Doorbell"
     icon: "mdi:doorbell"
     type: door_call
@@ -156,7 +168,7 @@ binary_sensor:
     address: !lambda |-
       uint16_t address = id(scs_bus_id).get_second_entrance_address();
       return address == ADDRESS_ANY ? 0xFFFE : address;
-    auto_off: 3s
+    auto_off: 0.2s
     disabled_by_default: true
     web_server:
       sorting_group_id: sorting_group_diagnostics_listeners
@@ -165,7 +177,7 @@ binary_sensor:
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station
     id: pick_up_phone
-    device_id: scs_bus_general
+    device_id: scs_bus_is
     name: "Pick up phone"
     icon: "mdi:phone-check"
     type: start_talking
@@ -178,7 +190,7 @@ binary_sensor:
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station
     id: hang_up_phone
-    device_id: scs_bus_general
+    device_id: scs_bus_is
     name: "Hang up phone"
     icon: "mdi:phone-remove"
     type: stop_talking
@@ -191,7 +203,7 @@ binary_sensor:
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station
     id: session_timeout
-    device_id: scs_bus_general
+    device_id: scs_bus_is
     name: "Session Timeout"
     icon: "mdi:timer-off-outline"
     type: stop_talking
@@ -205,7 +217,7 @@ binary_sensor:
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station
     id: video_session
-    device_id: scs_bus_general
+    device_id: scs_bus_is
     name: "Video Session Started"
     icon: "mdi:cctv"
     type: session_start
@@ -218,7 +230,7 @@ binary_sensor:
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station
     id: favourite_button
-    device_id: scs_bus_general
+    device_id: scs_bus_is
     name: "Favourite Button"
     icon: "mdi:star-outline"
     type: favourite
@@ -237,4 +249,108 @@ script:
       - lambda: |-
           bool internal = id(second_entrance_door_station_address).state == 65535 || id(second_entrance_door_station_address).state == id(entrance_door_station_address).state;
           id(second_entrance_door)->set_internal(internal);
+          id(second_entrance_door_before_open_cmds)->set_internal(internal);
           id(second_entrance_doorbell)->set_internal(internal);
+          id(second_entrance_doorbell_pattern)->set_internal(internal);
+
+  # Sends a list of raw telegrams separated by ";" (8 hex digits each, e.g. 98A06FA4)
+  - id: send_telegram_chain
+    parameters:
+      telegram_list: string
+    then:
+      - lambda: |-
+          size_t start = 0;
+
+          while (start <= telegram_list.length()) {
+              size_t end = telegram_list.find(';', start);
+              if (end == std::string::npos) end = telegram_list.length();
+
+              std::string token = telegram_list.substr(start, end - start);
+
+              // Remove non-hex characters
+              token.erase(std::remove_if(token.begin(), token.end(), [](char c) {
+                  return !std::isxdigit(static_cast<unsigned char>(c));
+              }), token.end());
+
+              if (token.length() == 8) {
+                  unsigned long number = std::strtoul(token.c_str(), nullptr, 16);
+                  id(scs_bus_id)->send_telegram((uint32_t) number);
+              }
+
+              start = end + 1;
+          }
+
+# Raw telegrams that are sent before the door opener, separated by ";"
+text:
+  - platform: template
+    id: entrance_door_before_open_cmds
+    device_id: scs_bus_general
+    name: "Entrance Door Pre-Open-Telegrams"
+    icon: "mdi:link-lock"
+    optimistic: true
+    min_length: 0
+    max_length: 255
+    mode: text
+    restore_value: true
+    initial_value : ""
+    disabled_by_default: true
+    entity_category: CONFIG
+    web_server:
+      sorting_group_id: sorting_group_settings_advanced
+      sorting_weight: -70
+
+  - platform: template
+    id: second_entrance_door_before_open_cmds
+    device_id: scs_bus_general
+    name: "Second Entrance Door Pre-Open-Telegrams"
+    icon: "mdi:link-lock"
+    optimistic: true
+    min_length: 0
+    max_length: 255
+    mode: text
+    restore_value: true
+    initial_value : ""
+    disabled_by_default: true
+    entity_category: CONFIG
+    web_server:
+      sorting_group_id: sorting_group_settings_advanced
+      sorting_weight: -69
+
+# Doorbell events, the patterns are added by pattern_events/pattern-events.yaml
+event:
+  - platform: template
+    id: entrance_doorbell_pattern
+    device_id: scs_bus_is
+    name: "Entrance Doorbell"
+    icon: "mdi:doorbell"
+    device_class: DOORBELL
+    event_types:
+      - "ring"
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 211
+
+  - platform: template
+    id: second_entrance_doorbell_pattern
+    device_id: scs_bus_is
+    name: "Second Entrance Doorbell"
+    icon: "mdi:doorbell"
+    device_class: DOORBELL
+    event_types:
+      - "ring"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 221
+
+  - platform: template
+    id: phone_pick_up_pattern
+    device_id: scs_bus_is
+    name: "Phone pick up"
+    icon: "mdi:phone-incoming-outgoing"
+    event_types:
+      - "default"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 244

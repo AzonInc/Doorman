@@ -108,7 +108,7 @@ A warning is logged if the address is not set (`0xFFFF`).
 The component does not learn addresses on its own. The Doorman firmware ships the `bus_devices/interactive-setup.scs-bus.yaml` package, which adds a **Setup Mode** switch like the TC:BUS firmware:
 
 1. Turning on the setup mode clears both addresses. It also turns on automatically at boot while an address is not set.
-2. Ring at the entrance. The `door_call` telegram sets the **Entrance Door Station Address**.
+2. Ring at the entrance. The `door_call` telegram sets the **Entrance Station Address**.
 3. The indoor station that is called answers with `session_start`. This sets the **Indoor Station Address** and completes the setup.
 
 If no indoor station answers within 10 seconds, the setup mode ends and the indoor station address has to be entered manually.
@@ -129,7 +129,7 @@ scs_bus_device:
 number:
   - platform: scs_bus
     entrance_address:
-      name: "Entrance Door Station Address"
+      name: "Entrance Station Address"
 
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station

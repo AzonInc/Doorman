@@ -127,7 +127,7 @@ scs_bus:
 number:
   - platform: scs_bus
     entrance_address:
-      name: "Entrance Door Station Address"
+      name: "Entrance Station Address"
 
 text_sensor:
   - platform: scs_bus

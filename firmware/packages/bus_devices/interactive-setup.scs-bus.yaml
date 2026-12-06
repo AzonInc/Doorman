@@ -2,10 +2,10 @@
 # Requires base/scs-bus.yaml.
 #
 # The second entrance is not part of the setup mode, set the
-# Second Entrance Door Station Address manually.
+# Second Entrance Station Address manually.
 #
 # Setup mode learns the addresses from a ring at the entrance:
-#   Step 1: door_call      -> Entrance Door Station Address
+#   Step 1: door_call      -> Entrance Station Address
 #   Step 2: session_start  -> Indoor Station Address (answer of the indoor station)
 
 substitutions:
@@ -28,7 +28,7 @@ globals:
 switch:
   - platform: template
     id: doorman_setup_mode
-    device_id: scs_bus_general
+    device_id: scs_bus_is
     name: Setup Mode
     icon: mdi:account-cog
     restore_mode: ALWAYS_OFF
@@ -72,7 +72,7 @@ switch:
 text_sensor:
   - platform: template
     id: setup_status_outdoor_station_address
-    name: "Setup: Outdoor Station"
+    name: "Setup: Outdoor Stations"
     icon: "mdi:doorbell"
     lambda: |-
       if (id(entrance_door_station_address).state != 65535)
