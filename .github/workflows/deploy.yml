@@ -90,7 +90,7 @@ jobs:
     strategy:
       matrix:
         chip: [esp32, esp32-s3, esp32-s3-quad, doorman-s3, doorman-s3-rev2, doorman-s3-rev2-audio]
-        bus: [tc-bus, scs-bus, siedle-in-home-bus]
+        bus: [tc-bus, scs-bus, siedle-in-home-bus, siedle-1n]
         variant: [standard, nuki-bridge]
         integration: [ha, mqtt, homekit, custom]
         exclude:
@@ -128,9 +128,22 @@ jobs:
             chip: doorman-s3-rev2-audio
           - bus: siedle-in-home-bus
             variant: nuki-bridge
+          # siedle-1n: only for the Doorman S3 2.x.x core board, no Nuki Bridge
+          - bus: siedle-1n
+            chip: esp32
+          - bus: siedle-1n
+            chip: esp32-s3
+          - bus: siedle-1n
+            chip: esp32-s3-quad
+          - bus: siedle-1n
+            chip: doorman-s3
+          - bus: siedle-1n
+            chip: doorman-s3-rev2-audio
+          - bus: siedle-1n
+            variant: nuki-bridge
     with:
       files: firmware/configurations/${{ matrix.chip }}${{ matrix.bus != 'tc-bus' && format('.{0}', matrix.bus) || '' }}.${{ matrix.integration }}.${{ matrix.variant }}.${{ github.ref_name == 'master' && 'master' || 'dev' }}.factory.yaml
-      name: Doorman ${{ matrix.bus == 'scs-bus' && 'SCS:BUS ' || matrix.bus == 'siedle-in-home-bus' && 'SIEDLE:IN-HOME-BUS ' || '' }}${{ matrix.variant == 'nuki-bridge' && 'Nuki-Bridge' || 'Standard' }} for ${{ matrix.integration == 'ha' && 'Home Assistant' || matrix.integration == 'mqtt' && 'MQTT' || matrix.integration == 'homekit' && 'HomeKit' || matrix.integration == 'custom' && 'Standalone Integration' || matrix.integration }}
+      name: Doorman ${{ matrix.bus == 'scs-bus' && 'SCS:BUS ' || matrix.bus == 'siedle-in-home-bus' && 'SIEDLE:IN-HOME-BUS ' || matrix.bus == 'siedle-1n' && 'SIEDLE:1+n ' || '' }}${{ matrix.variant == 'nuki-bridge' && 'Nuki-Bridge' || 'Standard' }} for ${{ matrix.integration == 'ha' && 'Home Assistant' || matrix.integration == 'mqtt' && 'MQTT' || matrix.integration == 'homekit' && 'HomeKit' || matrix.integration == 'custom' && 'Standalone Integration' || matrix.integration }}
       esphome_version: ${{ github.ref_name == 'master' && 'latest' || 'dev' }}
       directory_name: ${{ matrix.chip }}${{ matrix.bus != 'tc-bus' && format('.{0}', matrix.bus) || '' }}.${{ matrix.integration }}.${{ matrix.variant }}
       summary: ${{ needs.prepare-release.outputs.release_summary }}

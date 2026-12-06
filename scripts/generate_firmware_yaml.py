@@ -60,6 +60,15 @@ BUSES = {
         'firmwares': ['standard'],
         'factory': True,
     },
+    'siedle-1n': {
+        'name': 'SIEDLE:1+n',
+        'prefix': True,
+        # Core Board 2.1.0+
+        'hosts': ['doorman-s3-rev2'],
+        'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
+        'firmwares': ['standard'],
+        'factory': True,
+    },
 }
 
 DEFAULT_BUS = 'tc-bus'
