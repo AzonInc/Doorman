@@ -1,0 +1,261 @@
+# Interactive Setup Addon (SCS:BUS)
+# Requires base/scs-bus.yaml.
+#
+# Setup mode learns the addresses from a ring at the entrance:
+#   Step 1: door_call      -> Entrance Door Station Address
+#   Step 2: session_start  -> Indoor Station Address (answer of the indoor station)
+
+substitutions:
+  # Time the indoor station has to answer the door call
+  setup_mode_indoor_station_timeout: "10s"
+
+web_server:
+  sorting_groups:
+    - id: sorting_group_setup_status_sensors
+      name: "Setup: Status"
+      sorting_weight: 1
+
+globals:
+  # 0 = idle, 1 = wait for door call, 2 = wait for indoor station, 3 = complete, 4 = failed
+  - id: setup_mode_step
+    type: int
+    restore_value: no
+    initial_value: '0'
+
+switch:
+  - platform: template
+    id: doorman_setup_mode
+    device_id: scs_bus_general
+    name: Setup Mode
+    icon: mdi:account-cog
+    restore_mode: ALWAYS_OFF
+    entity_category: CONFIG
+    optimistic: true
+    on_turn_on:
+      - logger.log:
+          format: "Reset saved setup data"
+          level: INFO
+      - number.set:
+          id: entrance_door_station_address
+          value: 65535
+      - number.set:
+          id: indoor_station_address
+          value: 65535
+      # Step 1: Wait for a door call
+      - logger.log:
+          format: "Setup Step 1: Please press your doorbell button at the entrance"
+          level: INFO
+      - globals.set:
+          id: setup_mode_step
+          value: '1'
+      - script.execute: update_setup_sensors
+      - status.push: setup_mode_detect_door_call
+
+    on_turn_off:
+      - script.stop: setup_mode_indoor_station_timeout
+      - globals.set:
+          id: setup_mode_step
+          value: '0'
+      - script.execute: update_setup_sensors
+      - status.pop:
+          group: setup_mode
+    web_server:
+      sorting_group_id: sorting_group_setup_status
+      sorting_weight: -1
+
+text_sensor:
+  - platform: template
+    id: setup_status_outdoor_station_address
+    name: "Setup: Outdoor Station"
+    icon: "mdi:doorbell"
+    lambda: |-
+      if (id(entrance_door_station_address).state != 65535)
+      {
+        return {"Complete"};
+      }
+      if (id(doorman_setup_mode).state && id(setup_mode_step) == 1)
+      {
+        return {"Press your Doorbell"};
+      }
+      if (id(doorman_setup_mode).state)
+      {
+        return {"Pending"};
+      }
+      return {"Not configured"};
+    entity_category: DIAGNOSTIC
+    web_server:
+      sorting_group_id: sorting_group_setup_status_sensors
+      sorting_weight: 1
+
+  - platform: template
+    id: setup_status_indoor_station_address
+    name: "Setup: Indoor Station"
+    icon: "mdi:numeric"
+    lambda: |-
+      if (id(indoor_station_address).state != 65535)
+      {
+        return {"Complete"};
+      }
+      if (id(doorman_setup_mode).state && id(setup_mode_step) == 2)
+      {
+        return {"Waiting for Indoor Station"};
+      }
+      if (id(doorman_setup_mode).state && id(setup_mode_step) > 2)
+      {
+        return {"Failed"};
+      }
+      if (id(doorman_setup_mode).state)
+      {
+        return {"Pending"};
+      }
+      return {"Not configured"};
+    entity_category: DIAGNOSTIC
+    web_server:
+      sorting_group_id: sorting_group_setup_status_sensors
+      sorting_weight: 2
+
+# Update setup state on changes
+number:
+  - id: !extend scs_bus_numbers
+    entrance_address:
+      on_value:
+        - script.execute: update_setup_sensors
+
+  - id: !extend scs_bus_is_numbers
+    address:
+      on_value:
+        - script.execute: update_setup_sensors
+
+scs_bus:
+  on_telegram:
+    # Step 1: The door call carries the address of the outdoor station
+    - if:
+        condition:
+          - switch.is_on: doorman_setup_mode
+          - lambda: "return id(setup_mode_step) == 1;"
+          - lambda: "return x.type == TELEGRAM_TYPE_DOOR_CALL;"
+        then:
+          - number.set:
+              id: entrance_door_station_address
+              value: !lambda "return x.address;"
+          - logger.log:
+              format: "Setup Step 2: Outdoor station 0x%04X detected, waiting for the indoor station to answer"
+              args: ['x.address']
+              level: INFO
+          - globals.set:
+              id: setup_mode_step
+              value: '2'
+          - script.execute: update_setup_sensors
+          - status.push: setup_mode_detect_indoor_station
+          - script.execute: setup_mode_indoor_station_timeout
+
+    # Step 2: The indoor station that is called answers with session_start
+    - if:
+        condition:
+          - switch.is_on: doorman_setup_mode
+          - lambda: "return id(setup_mode_step) == 2;"
+          - lambda: "return x.type == TELEGRAM_TYPE_SESSION_START;"
+        then:
+          - script.stop: setup_mode_indoor_station_timeout
+          - number.set:
+              id: indoor_station_address
+              value: !lambda "return x.address;"
+          - globals.set:
+              id: setup_mode_step
+              value: '3'
+          - script.execute: update_setup_sensors
+          - status.push: setup_mode_complete
+          - logger.log:
+              format: "Setup completed. Indoor station 0x%04X detected."
+              args: ['x.address']
+              level: INFO
+          - delay: 3s
+          - switch.turn_off: doorman_setup_mode
+
+script:
+  - id: !extend boot_after_api
+    then:
+      # Turn on setup mode if an address is not set on boot
+      - if:
+          condition:
+            - lambda: return id(entrance_door_station_address).state == 65535 || id(indoor_station_address).state == 65535;
+            - switch.is_off: doorman_setup_mode
+          then:
+            - switch.turn_on: doorman_setup_mode
+            - logger.log:
+                format: "Entering setup mode automatically because no Indoor Station or Outdoor Station address is set."
+                level: INFO
+
+  - id: setup_mode_indoor_station_timeout
+    mode: restart
+    then:
+      - delay: ${setup_mode_indoor_station_timeout}
+      - if:
+          condition:
+            - switch.is_on: doorman_setup_mode
+            - lambda: "return id(setup_mode_step) == 2;"
+          then:
+            - globals.set:
+                id: setup_mode_step
+                value: '4'
+            - script.execute: update_setup_sensors
+            - status.push: setup_mode_detect_indoor_station_error
+            - logger.log:
+                format: "Setup cancelled: No indoor station answered the door call. Please set the Indoor Station Address manually."
+                level: WARN
+            - delay: 3s
+            - switch.turn_off: doorman_setup_mode
+
+  - id: update_setup_sensors
+    then:
+      - lambda: |-
+          id(setup_status_outdoor_station_address).update();
+          id(setup_status_indoor_station_address).update();
+
+status_indicator:
+  on_custom_status:
+    # Step 1
+    - trigger_id: setup_mode_detect_door_call
+      priority: 300
+      group: setup_mode
+      then:
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            red: 0%
+            green: 100%
+            blue: 10%
+            effect: pulse
+
+    # Step 2
+    - trigger_id: setup_mode_detect_indoor_station
+      priority: 301
+      group: setup_mode
+      then:
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            red: 0%
+            green: 100%
+            blue: 10%
+            effect: slow_pulse
+    - trigger_id: setup_mode_detect_indoor_station_error
+      priority: 302
+      group: setup_mode
+      then:
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            red: 100%
+            green: 0%
+            blue: 0%
+            effect: none
+
+    - trigger_id: setup_mode_complete
+      priority: 307
+      group: setup_mode
+      then:
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            red: 0%
+            green: 100%
+            blue: 10%
+            effect: none
+            brightness: !lambda return id(doorman_rgb_status_led_brightness).state / 100;

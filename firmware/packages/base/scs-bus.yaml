@@ -1,0 +1,179 @@
+# SCS:BUS base configuration (BTicino / Legrand / Tegui)
+# Requires base/system.yaml and Core Board 2.3.0+.
+
+esphome:
+  devices:
+    - id: scs_bus_general
+      name: "SCS:BUS"
+      relation: child
+
+# Setup SCS:BUS Component
+scs_bus:
+  id: scs_bus_id
+  rx_pin:
+    number: ${scs_rx_pin}
+    inverted: true
+  tx_pin: ${scs_tx_pin}
+  on_telegram:
+    - if:
+        condition:
+          - switch.is_on: doorman_red_status_led_bus_activity
+        then:
+          - script.execute: blink_red_status_led
+
+# Setup Indoor Station
+scs_bus_device:
+  - id: scs_bus_indoor_station
+    type: indoor_station
+
+# Runtime configuration. Addresses are the decimal value of the two address bytes shown
+# by the "Last Telegram" sensor and the log, e.g. B0A06F88 -> 0xA06F = 41071.
+# 65535 = not set, binary sensors then match any address.
+number:
+  # The addresses are learned in the setup mode (bus_devices/interactive-setup.<bus>.yaml)
+  - platform: scs_bus
+    id: scs_bus_numbers
+    entrance_address:
+      id: entrance_door_station_address
+      device_id: scs_bus_general
+      name: "Entrance Door Station Address"
+      icon: "mdi:counter"
+      web_server:
+        sorting_group_id: sorting_group_settings
+        sorting_weight: -99
+
+  - platform: scs_bus_device
+    id: scs_bus_is_numbers
+    scs_bus_device_id: scs_bus_indoor_station
+    address:
+      id: indoor_station_address
+      device_id: scs_bus_general
+      name: "Indoor Station Address"
+      icon: "mdi:counter"
+      web_server:
+        sorting_group_id: sorting_group_setup_indoor_station
+        sorting_weight: -100
+
+text_sensor:
+  - platform: scs_bus
+    bus_telegram:
+      id: last_bus_telegram
+      device_id: scs_bus_general
+      name: "Last Telegram"
+      web_server:
+        sorting_group_id: sorting_group_diagnostics_bus_status
+        sorting_weight: -10
+
+lock:
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    id: entrance_door
+    device_id: scs_bus_general
+    name: "Entrance Door"
+    icon: mdi:door
+    auto_lock: 5s
+    web_server:
+      sorting_group_id: sorting_group_controls
+      sorting_weight: 1
+
+button:
+  - platform: template
+    id: video_button
+    device_id: scs_bus_general
+    name: "Video"
+    icon: "mdi:cctv"
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(scs_bus_id).get_entrance_address() != ADDRESS_ANY;'
+          then:
+            - scs_bus.send:
+                type: video
+                address: !lambda "return id(scs_bus_id).get_entrance_address();"
+          else:
+            - logger.log:
+                format: "Cannot send, the Entrance Door Station Address is not set"
+                level: WARN
+    web_server:
+      sorting_group_id: sorting_group_controls
+      sorting_weight: 3
+
+binary_sensor:
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    id: entrance_doorbell
+    device_id: scs_bus_general
+    name: "Entrance Doorbell"
+    icon: "mdi:doorbell"
+    type: door_call
+    address: !lambda "return id(scs_bus_id).get_entrance_address();"
+    auto_off: 3s
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 210
+
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    id: pick_up_phone
+    device_id: scs_bus_general
+    name: "Pick up phone"
+    icon: "mdi:phone-check"
+    type: start_talking
+    auto_off: 0.2s
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 242
+
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    id: hang_up_phone
+    device_id: scs_bus_general
+    name: "Hang up phone"
+    icon: "mdi:phone-remove"
+    type: stop_talking
+    auto_off: 0.2s
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 243
+
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    id: session_timeout
+    device_id: scs_bus_general
+    name: "Session Timeout"
+    icon: "mdi:timer-off-outline"
+    type: stop_talking
+    address: !lambda "return id(scs_bus_id).get_entrance_address();"
+    auto_off: 0.2s
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 244
+
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    id: video_session
+    device_id: scs_bus_general
+    name: "Video Session Started"
+    icon: "mdi:cctv"
+    type: session_start
+    auto_off: 0.2s
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 245
+
+  - platform: scs_bus_device
+    scs_bus_device_id: scs_bus_indoor_station
+    id: favourite_button
+    device_id: scs_bus_general
+    name: "Favourite Button"
+    icon: "mdi:star-outline"
+    type: favourite
+    auto_off: 0.2s
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 251

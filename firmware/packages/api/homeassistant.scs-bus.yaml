@@ -1,0 +1,58 @@
+# API: Home Assistant (SCS:BUS)
+# Requires api/homeassistant.yaml and base/scs-bus.yaml.
+
+api:
+  actions:
+    - action: send_scs_telegram_raw
+      variables:
+        telegram: string
+      then:
+        - if:
+            condition:
+              lambda: 'return telegram.length() == 8;'
+            then:
+              - scs_bus.send:
+                  telegram: !lambda |-
+                    size_t pos;
+                    uint32_t value = std::stoul(telegram, &pos, 16);
+                    if (pos != telegram.length()) {
+                        return 0;
+                    }
+                    return value;
+              - api.respond:
+                  success: true
+            else:
+              - api.respond:
+                  success: false
+                  error_message: "Telegram length must be 8!"
+
+    - action: send_scs_telegram
+      variables:
+        type: string
+        address: int
+      then:
+        - scs_bus.send:
+            type: !lambda 'return string_to_telegram_type(type.c_str());'
+            address: !lambda 'return address;'
+        - api.respond:
+            success: true
+
+scs_bus:
+  on_telegram:
+    - homeassistant.event:
+        event: esphome.doorman
+        data_template:
+          telegram: "{{ telegram }}"
+          type: "{{ type }}"
+          command: "{{ command }}"
+          address: "{{ address }}"
+          payload: "{{ payload }}"
+        variables:
+          telegram: !lambda |-
+            static char buf[TELEGRAM_HEX_BUFFER_SIZE];
+            format_telegram_hex(x, buf);
+            return buf;
+          type: !lambda return telegram_type_to_string(x.type);
+          command: !lambda return x.command;
+          address: !lambda return x.address;
+          payload: !lambda return x.payload;
