@@ -8,8 +8,8 @@ esp32:
 
 # TODO: Proper GPIO selection
 substitutions:
-  rx_pin: "GPIO22"
-  tx_pin: "GPIO23"
+  tc_rx_pin: "GPIO22"
+  tc_tx_pin: "GPIO23"
   led_pin: "GPIO2"
   rgb_led_pin: "GPIO4"
   rgb_led_type: "ws2812"

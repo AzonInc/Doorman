@@ -25,8 +25,8 @@ psram:
   speed: 80MHz
 
 substitutions:
-  rx_pin: "GPIO9"
-  tx_pin: "GPIO8"
+  tc_rx_pin: "GPIO9"
+  tc_tx_pin: "GPIO8"
   led_pin: "GPIO1"
   rgb_led_pin: "GPIO2"
   rgb_led_type: "ws2812"
