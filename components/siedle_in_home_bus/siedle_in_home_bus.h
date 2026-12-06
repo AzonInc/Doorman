@@ -7,6 +7,11 @@
 #include "esphome/core/component.h"
 #include "esphome/core/hal.h"
 #include "esphome/core/helpers.h"
+#include "esphome/core/defines.h"
+#include "esphome/core/preferences.h"
+#ifdef USE_NUMBER
+#include "esphome/components/number/number.h"
+#endif
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -48,14 +53,28 @@ namespace esphome::siedle_in_home_bus
         esp_timer_handle_t bus_timer{nullptr};
     };
 
+    struct SiedleInHomeBusSettings
+    {
+        uint8_t entrance_address{ADDRESS_ANY};
+    };
+
     class SiedleInHomeBusComponent : public Component
     {
+#ifdef USE_NUMBER
+        SUB_NUMBER(entrance_address);
+#endif
+
         public:
             void set_carrier_pin(InternalGPIOPin *pin) { this->carrier_pin_ = pin; }
             void set_rx_pin(InternalGPIOPin *pin) { this->rx_pin_ = pin; }
             void set_load_pin(InternalGPIOPin *pin) { this->load_pin_ = pin; }
             void set_tx_pin(InternalGPIOPin *pin) { this->tx_pin_ = pin; }
             void set_dump(bool dump) { this->dump_ = dump; }
+
+            // Runtime settings, ADDRESS_ANY (255) = not set
+            void set_entrance_address(uint8_t address) { this->entrance_address_ = address; }
+            uint8_t get_entrance_address() const { return this->entrance_address_; }
+            void save_preferences();
 
             float get_setup_priority() const override { return setup_priority::BUS; }
             void setup() override;
@@ -76,6 +95,9 @@ namespace esphome::siedle_in_home_bus
             InternalGPIOPin *load_pin_{nullptr};
             InternalGPIOPin *tx_pin_{nullptr};
             bool dump_{false};
+
+            ESPPreferenceObject pref_;
+            uint8_t entrance_address_{ADDRESS_ANY};
 
             SiedleInHomeBusStore store_{};
             std::vector<SiedleInHomeBusListener *> listeners_;

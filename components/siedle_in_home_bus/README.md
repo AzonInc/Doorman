@@ -186,3 +186,33 @@ Either `raw` or `command` + `destination` + `source` must be specified. `raw` an
 | `destination_bus` | no | `0x08` | Destination bus, 0x0–0xF (templatable) |
 | `source` | — | — | Source address, 0x00–0x1F (templatable) |
 | `source_bus` | no | `0x08` | Source bus, 0x0–0xF (templatable) |
+
+## Named Message Types
+
+`siedle_in_home_bus.send`, the binary sensor and the button accept `type` instead of `command`, and `msg.get_type()` returns the decoded type in `on_message`.
+
+```yaml
+- siedle_in_home_bus.send:
+    type: open_door
+    destination: 0x1C
+    source: 0x04
+```
+
+Available types: `door_call`, `open_door`, `light`, `start_talking`, `stop_talking`, `callback`, `on_bus`, `online`, `segment`, `address_request`, `address_confirm`, `delete_addresses`, `programming_mode_start`, `programming_mode_stop`, `programming_mode_device`.
+
+## Number
+
+```yaml
+number:
+  - platform: siedle_in_home_bus
+    entrance_address:
+      name: "Entrance Door Station Address"
+```
+
+Stores the address of the entrance door station in flash (`255` = not set). It is not learned automatically, the Doorman firmware sets it in the setup mode.
+
+## Device Component
+
+The `siedle_in_home_bus_device` component holds the address of your indoor station and adds a lock, device binary sensors and the `siedle_in_home_bus_device.send` / `siedle_in_home_bus_device.open_door` actions.
+
+Full documentation: `docs/en/reference/esphome-component-siedle-in-home-bus.md` and `docs/en/reference/esphome-component-siedle-in-home-bus-device.md`.

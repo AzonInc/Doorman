@@ -2,7 +2,7 @@ from esphome import automation, pins
 from esphome.components.esp32 import add_idf_sdkconfig_option
 import esphome.codegen as cg
 import esphome.config_validation as cv
-from esphome.const import CONF_ID, CONF_RX_PIN, CONF_TX_PIN, CONF_DUMP, CONF_COMMAND, CONF_SOURCE
+from esphome.const import CONF_ID, CONF_RX_PIN, CONF_TX_PIN, CONF_DUMP, CONF_COMMAND, CONF_SOURCE, CONF_TYPE
 
 CODEOWNERS = []
 MULTI_CONF = True
@@ -14,6 +14,29 @@ SiedleInHomeBusMessage = siedle_in_home_bus_ns.class_("SiedleInHomeBusMessage")
 SiedleInHomeBusSendAction = siedle_in_home_bus_ns.class_(
     "SiedleInHomeBusSendAction", automation.Action
 )
+
+MESSAGE_TYPE = siedle_in_home_bus_ns.enum("MessageType")
+MESSAGE_TYPES = {
+    "unknown": MESSAGE_TYPE.MESSAGE_TYPE_UNKNOWN,
+    "door_call": MESSAGE_TYPE.MESSAGE_TYPE_DOOR_CALL,
+    "open_door": MESSAGE_TYPE.MESSAGE_TYPE_OPEN_DOOR,
+    "light": MESSAGE_TYPE.MESSAGE_TYPE_LIGHT,
+    "start_talking": MESSAGE_TYPE.MESSAGE_TYPE_START_TALKING,
+    "stop_talking": MESSAGE_TYPE.MESSAGE_TYPE_STOP_TALKING,
+    "callback": MESSAGE_TYPE.MESSAGE_TYPE_CALLBACK,
+    "on_bus": MESSAGE_TYPE.MESSAGE_TYPE_ON_BUS,
+    "online": MESSAGE_TYPE.MESSAGE_TYPE_ONLINE,
+    "segment": MESSAGE_TYPE.MESSAGE_TYPE_SEGMENT,
+    "address_request": MESSAGE_TYPE.MESSAGE_TYPE_ADDRESS_REQUEST,
+    "address_confirm": MESSAGE_TYPE.MESSAGE_TYPE_ADDRESS_CONFIRM,
+    "delete_addresses": MESSAGE_TYPE.MESSAGE_TYPE_DELETE_ADDRESSES,
+    "programming_mode_start": MESSAGE_TYPE.MESSAGE_TYPE_PROGRAMMING_MODE_START,
+    "programming_mode_stop": MESSAGE_TYPE.MESSAGE_TYPE_PROGRAMMING_MODE_STOP,
+    "programming_mode_device": MESSAGE_TYPE.MESSAGE_TYPE_PROGRAMMING_MODE_DEVICE,
+}
+
+# C++ helper that turns a MessageType into its command code
+message_type_to_command = siedle_in_home_bus_ns.message_type_to_command
 
 CONF_CARRIER_PIN = "carrier_pin"
 CONF_LOAD_PIN = "load_pin"
@@ -75,15 +98,17 @@ async def to_code(config):
 
 def _validate_send(config):
     has_raw = CONF_RAW in config
-    has_command = CONF_COMMAND in config
+    has_command = CONF_COMMAND in config or CONF_TYPE in config
+    if CONF_COMMAND in config and CONF_TYPE in config:
+        raise cv.Invalid("'type' cannot be combined with 'command'.")
     if not has_raw and not has_command:
-        raise cv.Invalid("Either 'raw' or 'command' (with 'destination' and 'source') must be set.")
+        raise cv.Invalid("Either 'raw' or 'type' / 'command' (with 'destination' and 'source') must be set.")
     if has_raw and has_command:
-        raise cv.Invalid("'raw' cannot be combined with 'command'.")
+        raise cv.Invalid("'raw' cannot be combined with 'type' or 'command'.")
     if has_command and CONF_DESTINATION not in config:
-        raise cv.Invalid("'destination' is required when 'command' is set.")
+        raise cv.Invalid("'destination' is required when 'type' or 'command' is set.")
     if has_command and CONF_SOURCE not in config:
-        raise cv.Invalid("'source' is required when 'command' is set.")
+        raise cv.Invalid("'source' is required when 'type' or 'command' is set.")
     return config
 
 
@@ -92,6 +117,7 @@ SIEDLE_SEND_SCHEMA = cv.All(
         {
             cv.GenerateID(): cv.use_id(SiedleInHomeBusComponent),
             cv.Optional(CONF_RAW): cv.templatable(cv.hex_uint32_t),
+            cv.Optional(CONF_TYPE): cv.templatable(cv.enum(MESSAGE_TYPES, upper=False)),
             cv.Optional(CONF_COMMAND): cv.templatable(cv.hex_uint8_t),
             cv.Optional(CONF_DESTINATION): cv.templatable(cv.hex_uint8_t),
             cv.Optional(CONF_DESTINATION_BUS, default=0x08): cv.templatable(cv.hex_uint8_t),
@@ -116,7 +142,10 @@ async def siedle_in_home_bus_send_to_code(config, action_id, template_args, args
     if (raw := config.get(CONF_RAW)) is not None:
         cg.add(var.set_raw(await cg.templatable(raw, args, cg.uint32)))
     else:
-        cg.add(var.set_command(await cg.templatable(config[CONF_COMMAND], args, cg.uint8)))
+        if CONF_TYPE in config:
+            cg.add(var.set_type(await cg.templatable(config[CONF_TYPE], args, MESSAGE_TYPE)))
+        else:
+            cg.add(var.set_command(await cg.templatable(config[CONF_COMMAND], args, cg.uint8)))
         cg.add(var.set_destination(await cg.templatable(config[CONF_DESTINATION], args, cg.uint8)))
         cg.add(var.set_destination_bus(await cg.templatable(config[CONF_DESTINATION_BUS], args, cg.uint8)))
         cg.add(var.set_source(await cg.templatable(config[CONF_SOURCE], args, cg.uint8)))

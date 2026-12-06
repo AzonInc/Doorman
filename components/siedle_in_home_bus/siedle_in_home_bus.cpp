@@ -12,6 +12,27 @@ namespace esphome::siedle_in_home_bus
 
     void SiedleInHomeBusComponent::setup()
     {
+        uint32_t hash = fnv1_hash("siedle_in_home_bus");
+        this->pref_ = global_preferences->make_preference<SiedleInHomeBusSettings>(hash, true);
+
+        // Restore settings
+        SiedleInHomeBusSettings recovered{};
+        if (!this->pref_.load(&recovered))
+        {
+            ESP_LOGW(TAG, "Unable to recover preferences");
+        }
+        else
+        {
+            this->entrance_address_ = recovered.entrance_address;
+        }
+
+        #ifdef USE_NUMBER
+        if (this->entrance_address_number_ != nullptr)
+        {
+            this->entrance_address_number_->publish_state(this->entrance_address_);
+        }
+        #endif
+
         this->carrier_pin_->setup();
         this->rx_pin_->setup();
 
@@ -37,6 +58,17 @@ namespace esphome::siedle_in_home_bus
 
         this->carrier_pin_->attach_interrupt(&SiedleInHomeBusStore::gpio_intr, &this->store_,
                                              gpio::INTERRUPT_RISING_EDGE);
+    }
+
+    void SiedleInHomeBusComponent::save_preferences()
+    {
+        SiedleInHomeBusSettings settings{};
+        settings.entrance_address = this->entrance_address_;
+
+        if (!this->pref_.save(&settings))
+        {
+            ESP_LOGW(TAG, "Failed to save settings to flash memory.");
+        }
     }
 
     void SiedleInHomeBusComponent::loop()
@@ -86,6 +118,7 @@ namespace esphome::siedle_in_home_bus
         LOG_PIN("  RX Pin:      ", this->rx_pin_);
         LOG_PIN("  Load Pin:    ", this->load_pin_);
         LOG_PIN("  TX Pin:      ", this->tx_pin_);
+        ESP_LOGCONFIG(TAG, "  Entrance Address: 0x%02X", this->entrance_address_);
     }
 
     void SiedleInHomeBusComponent::register_listener(SiedleInHomeBusListener *listener)
