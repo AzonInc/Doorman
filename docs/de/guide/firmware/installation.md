@@ -402,7 +402,7 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
     <div class="fw_wizard_tabs">
         <a v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)"><icon-ph-cpu-bold v-if="s === 'platform'" class="fw_inline_icon" /><icon-mdi-puzzle-outline v-else-if="s === 'extension'" class="fw_inline_icon" /><icon-mdi-transit-connection-variant v-else-if="s === 'bus'" class="fw_inline_icon" /><icon-ic-round-other-houses v-else-if="s === 'integration'" class="fw_inline_icon" /><icon-mdi-package-variant-plus v-else-if="s === 'variant'" class="fw_inline_icon" /><icon-line-md-uploading-loop v-else class="fw_inline_icon" /> {{ step_labels[s] }}</a>
     </div>
-    <div class="info custom-block fw_wizard_intro">
+    <div class="tip custom-block fw_wizard_intro">
         <p class="custom-block-title">{{ step_titles[current_step] }}</p>
         <p v-html="step_descriptions[current_step]"></p>
     </div>
