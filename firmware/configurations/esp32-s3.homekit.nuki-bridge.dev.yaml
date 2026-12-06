@@ -34,6 +34,7 @@ packages:
   wifi_psram: github://azoninc/doorman/firmware/packages/common/wifi.psram.yaml@${branch}
   ota_esphome: github://azoninc/doorman/firmware/packages/ota/esphome.yaml@${branch}
   api: github://azoninc/doorman/firmware/packages/api/homekit.yaml@${branch}
+  api_tc_bus: github://azoninc/doorman/firmware/packages/api/homekit.tc-bus.yaml@${branch}
   debug_utilities: github://azoninc/doorman/firmware/packages/debug/debug-utilities.yaml@${branch}
   debug_component: github://azoninc/doorman/firmware/packages/debug/debug-component.yaml@${branch}
   pattern_events: github://azoninc/doorman/firmware/packages/pattern_events/pattern-events.yaml@${branch}

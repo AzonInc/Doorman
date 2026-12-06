@@ -1,0 +1,50 @@
+# API: MQTT (SCS:BUS)
+# Requires api/mqtt.yaml and base/scs-bus.yaml.
+
+mqtt:
+  on_message:
+    - topic: ${name}/send_scs_telegram/raw
+      then:
+        - if:
+            condition:
+              lambda: 'return x.length() == 8;'
+            then:
+              - scs_bus.send:
+                  telegram: !lambda |-
+                    size_t pos;
+                    uint32_t value = std::stoul(x, &pos, 16);
+                    if (pos != x.length()) {
+                        return 0;
+                    }
+                    return value;
+
+  on_json_message:
+    - topic: ${name}/send_scs_telegram
+      then:
+        - lambda: |-
+            TelegramType telegram_type = TELEGRAM_TYPE_UNKNOWN;
+            if (x.containsKey("type"))
+              telegram_type = string_to_telegram_type(x["type"]);
+
+            uint16_t address = 0;
+            if (x.containsKey("address"))
+              address = x["address"];
+
+            // Not set = default payload of the type
+            int16_t payload = -1;
+            if (x.containsKey("payload"))
+              payload = x["payload"];
+
+            id(scs_bus_id).send_telegram(telegram_type, address, payload);
+
+scs_bus:
+  on_telegram:
+    - mqtt.publish_json:
+        topic: ${name}/last_telegram
+        payload: |-
+          char hex_buf[TELEGRAM_HEX_BUFFER_SIZE]; format_telegram_hex(x, hex_buf);
+          root["telegram"] = hex_buf;
+          root["type"] = telegram_type_to_string(x.type);
+          root["command"] = x.command;
+          root["address"] = x.address;
+          root["payload"] = x.payload;

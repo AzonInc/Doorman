@@ -1,0 +1,10 @@
+# API: HomeKit (SCS:BUS)
+# Requires api/homekit.yaml, base/scs-bus.yaml and pattern_events/pattern-events.yaml.
+
+homekit:
+  doorbell:
+    - id: entrance_doorbell_pattern
+      lock_id: entrance_door
+
+    - id: second_entrance_doorbell_pattern
+      lock_id: second_entrance_door

@@ -47,7 +47,7 @@ BUSES = {
         'prefix': True,
         # Core Board 2.3.0+
         'hosts': ['doorman-s3-rev2'],
-        'api_variants': ['ha'],
+        'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard'],
         'factory': False,
     },
@@ -56,7 +56,7 @@ BUSES = {
         'prefix': True,
         # Core Board 2.1.0+
         'hosts': ['doorman-s3-rev2'],
-        'api_variants': ['ha'],
+        'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard'],
         'factory': False,
     },
