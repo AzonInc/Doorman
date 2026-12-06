@@ -12,6 +12,7 @@ declare module 'vue' {
     ContactModal: typeof import('./.vitepress/theme/components/ContactModal.vue')['default']
     IconIcRoundOtherHouses: typeof import('~icons/ic/round-other-houses')['default']
     IconLineMdUploadingLoop: typeof import('~icons/line-md/uploading-loop')['default']
+    IconMdiCheck: typeof import('~icons/mdi/check')['default']
     IconMdiCheckBold: typeof import('~icons/mdi/check-bold')['default']
     IconMdiChevronLeft: typeof import('~icons/mdi/chevron-left')['default']
     IconMdiChevronRight: typeof import('~icons/mdi/chevron-right')['default']

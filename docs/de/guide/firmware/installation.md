@@ -402,12 +402,9 @@ Verbinde deinen **Doorman S3** per USB-C und nutze den Konfigurationsassistenten
 Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assistant API und ermöglicht es dir, zukünftige Community-Updates ganz einfach zu übernehmen.
 
 <div v-if="web_serial_available" class="fw_wizard">
-    <ol class="fw_wizard_steps">
-        <li v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)">
-            <span class="number"><icon-mdi-check-bold v-if="index < step_index" /><template v-else>{{ index + 1 }}</template></span>
-            <span class="label">{{ step_labels[s] }}</span>
-        </li>
-    </ol>
+    <div class="fw_wizard_tabs">
+        <a v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)"><icon-mdi-check v-if="index < step_index" class="fw_inline_icon" /> {{ step_labels[s] }}</a>
+    </div>
     <h5 class="firmware_title_row">
         <icon-ph-cpu-bold v-if="current_step === 'platform'" />
         <icon-mdi-package-variant-plus v-else-if="current_step === 'extension' || current_step === 'variant'" />
@@ -415,28 +412,29 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
         <icon-ic-round-other-houses v-else-if="current_step === 'integration'" />
         <icon-line-md-uploading-loop v-else />
         {{ step_titles[current_step] }}
-        <span class="fw_wizard_count">Schritt {{ step_index + 1 }} von {{ steps.length }}</span>
     </h5>
     <div v-if="current_step !== 'summary'" class="firmware_option_row">
         <label class="firmware_option" v-for="option in step_options(current_step)" :key="current_step + option.key">
             <input type="radio" class="reset_default" :name="'fw_' + current_step" :disabled="is_option_disabled(current_step, option)" :checked="selection(current_step) === option.key" @change="select(current_step, option.key)">
             <span class="checkmark">
                 <div class="icon" :style="{ 'background-color': option.iconColor }" v-if="option.icon" v-html="option.icon"></div>
-                <div class="title"><span v-html="option.name"></span><span v-if="option.experimental" class="fw_experimental"><icon-mdi-traffic-cone /> Experimentell</span></div>
+                <div class="title"><span v-html="option.name"></span><Badge v-if="option.experimental" type="warning"><icon-mdi-traffic-cone class="fw_inline_icon" /> Experimentell</Badge></div>
                 <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
             </span>
         </label>
     </div>
     <div v-else>
-        <ul class="fw_wizard_summary">
-            <li v-for="(s, index) in steps.slice(0, -1)" :key="s">
-                <span class="label">{{ step_labels[s] }}</span>
-                <span class="value"><span v-html="selected_option(s)?.name"></span><span v-if="selected_option(s)?.experimental" class="fw_experimental"><icon-mdi-traffic-cone /> Experimentell</span></span>
-                <a class="change" @click="go_to(index)"><icon-mdi-pencil-outline /> Ändern</a>
-            </li>
-        </ul>
+        <table class="fw_wizard_summary">
+            <tbody>
+                <tr v-for="(s, index) in steps.slice(0, -1)" :key="s">
+                    <td>{{ step_labels[s] }}</td>
+                    <td><strong v-html="selected_option(s)?.name"></strong><Badge v-if="selected_option(s)?.experimental" type="warning"><icon-mdi-traffic-cone class="fw_inline_icon" /> Experimentell</Badge></td>
+                    <td><a @click="go_to(index)">Ändern</a></td>
+                </tr>
+            </tbody>
+        </table>
         <div v-if="has_experimental" class="warning custom-block">
-            <p class="custom-block-title"><icon-mdi-traffic-cone class="fw_inline_icon" /> EXPERIMENTELL</p>
+            <p class="custom-block-title">EXPERIMENTELL</p>
             <p>Du hast eine experimentelle Option gewählt. Sie wurde bisher kaum auf echter Hardware getestet, rechne also mit Fehlern und fehlenden Funktionen.</p>
         </div>
         <div v-if="notes" class="note custom-block">
@@ -444,9 +442,16 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
             <p v-html="notes"></p>
         </div>
     </div>
-    <div class="fw_wizard_nav custom-layout">
-        <a class="btn alt" :class="{ hidden: step_index === 0 }" @click="go_to(step_index - 1)"><icon-mdi-chevron-left /> Zurück</a>
-        <a v-if="current_step !== 'summary'" class="btn" :class="{ disabled: !can_continue }" @click="next_step()">Weiter <icon-mdi-chevron-right /></a>
+    <div class="fw_wizard_nav">
+        <a v-if="step_index > 0" class="pager prev" @click="go_to(step_index - 1)">
+            <span class="desc">Zurück</span>
+            <span class="title">{{ step_labels[steps[step_index - 1]] }}</span>
+        </a>
+        <span v-else></span>
+        <a v-if="current_step !== 'summary'" class="pager next" :class="{ disabled: !can_continue }" @click="next_step()">
+            <span class="desc">Weiter</span>
+            <span class="title">{{ step_labels[steps[step_index + 1]] }}</span>
+        </a>
         <esp-web-install-button v-else-if="valid_manifest" ref="webInstallBtn" :manifest="manifest_file">
             <button slot="activate">
                 <div class="custom-layout">
