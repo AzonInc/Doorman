@@ -28,7 +28,8 @@ packages:
   host: !include ../packages/host/${host_platform}.yaml
   rgb_status_led: !include ../packages/common/rgb-status-led.yaml
   external_components: !include ../packages/common/external-components.local.yaml
-  base: !include ../packages/common/base.yaml
+  system: !include ../packages/base/system.yaml
+  base: !include ../packages/base/tc-bus.yaml
   wifi: !include ../packages/common/wifi.yaml
   ota_esphome: !include ../packages/ota/esphome.yaml
   api: !include ../packages/api/custom.yaml
@@ -39,5 +40,5 @@ packages:
   ring_to_open_nuki: !include ../packages/ring_to_open/ring-to-open-nuki.yaml
   indoor_station_settings: !include ../packages/bus_devices/indoor-station-settings.yaml
   addon_nuki_bridge: !include ../packages/nuki/nuki-bridge.yaml
-  interactive_setup: !include ../packages/bus_devices/interactive-setup.yaml
+  interactive_setup: !include ../packages/bus_devices/interactive-setup.tc-bus.yaml
   virtual_outdoor_station: !include ../packages/bus_devices/virtual-outdoor-station.yaml

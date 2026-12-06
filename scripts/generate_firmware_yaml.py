@@ -23,7 +23,62 @@ def get_host_architectures():
     
     return sorted(hosts)  # Sort for consistent order
 
-def get_packages(host, api_variant, firmware, branch, factory=False):
+# Supported bus systems.
+# To add a bus, create firmware/packages/base/<bus>.yaml (and optionally
+# api/<api>.<bus>.yaml, see API_PACKAGES) and add an entry here.
+#   name:         Display name used in the file header
+#   prefix:       True adds the bus to the file name: <host>.<bus>.<api>.<firmware>.<branch>.yaml
+#                 TC:BUS has no prefix to keep the existing file names.
+#   hosts:        Supported host platforms (None = all)
+#   api_variants: Supported API variants
+#   firmwares:    Supported firmware types
+#   factory:      Generate factory configurations (used by the CI builds)
+BUSES = {
+    'tc-bus': {
+        'name': 'TC:BUS',
+        'prefix': False,
+        'hosts': None,
+        'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
+        'firmwares': ['standard', 'nuki-bridge'],
+        'factory': True,
+    },
+    'scs-bus': {
+        'name': 'SCS:BUS',
+        'prefix': True,
+        # Core Board 2.3.0+
+        'hosts': ['doorman-s3-rev2'],
+        'api_variants': ['ha'],
+        'firmwares': ['standard'],
+        'factory': False,
+    },
+    'siedle-in-home-bus': {
+        'name': 'SIEDLE:IN-HOME-BUS',
+        'prefix': True,
+        # Core Board 2.1.0+
+        'hosts': ['doorman-s3-rev2'],
+        'api_variants': ['ha'],
+        'firmwares': ['standard'],
+        'factory': False,
+    },
+}
+
+DEFAULT_BUS = 'tc-bus'
+
+# Base package of every API variant
+API_PACKAGES = {
+    'ha': 'api/homeassistant.yaml',
+    'mqtt': 'api/mqtt.yaml',
+    'homekit': 'api/homekit.yaml',
+    'custom': 'api/custom.yaml',
+}
+
+def get_bus_api_package(api_variant, bus):
+    """Bus specific part of an API package, e.g. api/homeassistant.scs-bus.yaml (None if there is none)"""
+    base, ext = os.path.splitext(API_PACKAGES[api_variant])
+    path = f'{base}.{bus}{ext}'
+    return path if os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', path)) else None
+
+def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT_BUS):
     # Define packages in exact order with their conditions
     has_psram = host in [
         'esp32-s2',
@@ -38,6 +93,14 @@ def get_packages(host, api_variant, firmware, branch, factory=False):
     is_doorman_s3 = "doorman-s3" in host
     is_doorman_s3_rev_2 = "doorman-s3-rev2" in host
 
+    # Packages that only work with the TC:BUS components
+    is_tc_bus = bus == 'tc-bus'
+    bus_key = bus.replace('-', '_')
+    bus_api_package = get_bus_api_package(api_variant, bus)
+    # Setup mode (bus_devices/interactive-setup.<bus>.yaml, if it exists)
+    bus_setup_package = f'bus_devices/interactive-setup.{bus}.yaml'
+    has_bus_setup_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_setup_package))
+
     packages_config = [
         # Setup Hardware
         
@@ -46,6 +109,7 @@ def get_packages(host, api_variant, firmware, branch, factory=False):
 
         ## Solid State Relay
         ('solid_state_relay', 'common/relay.yaml', is_doorman_s3),
+        ('solid_state_relay_tc_bus', 'common/relay.tc-bus.yaml', is_doorman_s3 and is_tc_bus),
 
         ## Extension Board Connector (Doorman S3 rev 2.x.x)
         ### Basic configuration
@@ -62,7 +126,10 @@ def get_packages(host, api_variant, firmware, branch, factory=False):
         ('external_components', 'common/external-components.local.yaml', branch == 'local'),
         
         ## Doorman Base
-        ('base', 'common/base.yaml', True),
+        ### Bus independent system
+        ('system', 'base/system.yaml', True),
+        ### Bus specific base
+        ('base', f'base/{bus}.yaml', True),
 
         ## WiFi
         ('wifi', 'common/wifi.yaml', True),
@@ -75,10 +142,10 @@ def get_packages(host, api_variant, firmware, branch, factory=False):
         ('ota_http', 'ota/http.yaml', factory),
 
         ## API integration
-        ('api', 'api/homeassistant.yaml', api_variant == 'ha'),
-        ('api', 'api/mqtt.yaml', api_variant == 'mqtt'),
-        ('api', 'api/homekit.yaml', api_variant == 'homekit'),
-        ('api', 'api/custom.yaml', api_variant == 'custom'),
+        ### Bus independent part
+        ('api', API_PACKAGES[api_variant], True),
+        ### Bus specific part (api/<api>.<bus>.yaml, if it exists)
+        (f'api_{bus_key}', bus_api_package, bus_api_package is not None),
 
         ## Improv BLE
         ## Removed due to memory contraints in combination with audio
@@ -90,33 +157,42 @@ def get_packages(host, api_variant, firmware, branch, factory=False):
         #('bluedroid_ble_disable', 'common/bluedroid-ble.disable.yaml', firmware != 'nuki-bridge'),
 
         ## Debug utilities
-        ('debug_utilities', 'debug/debug-utilities.yaml', branch == 'dev' or branch == 'local'),
+        ('debug_utilities', 'debug/debug-utilities.yaml', is_tc_bus and (branch == 'dev' or branch == 'local')),
         ('debug_component', 'debug/debug-component.yaml', branch == 'dev' or branch == 'local'),
         #('debug_component_psram', 'debug/debug-component.psram.yaml', (branch == 'dev' or branch == 'local') and has_psram),
 
         ## Other features
-        ('pattern_events', 'pattern_events/pattern-events.yaml', True),
-        ('ring_to_open', 'ring_to_open/ring-to-open.yaml', True),
-        ('ring_to_open_homekit', 'ring_to_open/ring-to-open.homekit.yaml', api_variant == 'homekit'),
-        ('ring_to_open_nuki', 'ring_to_open/ring-to-open-nuki.yaml', firmware == 'nuki-bridge'),
-        ('indoor_station_settings', 'bus_devices/indoor-station-settings.yaml', True),
+        ## TC:BUS only for now
+        ('pattern_events', 'pattern_events/pattern-events.yaml', is_tc_bus),
+        ('ring_to_open', 'ring_to_open/ring-to-open.yaml', is_tc_bus),
+        ('ring_to_open_homekit', 'ring_to_open/ring-to-open.homekit.yaml', is_tc_bus and api_variant == 'homekit'),
+        ('ring_to_open_nuki', 'ring_to_open/ring-to-open-nuki.yaml', is_tc_bus and firmware == 'nuki-bridge'),
+        ('indoor_station_settings', 'bus_devices/indoor-station-settings.yaml', is_tc_bus),
         ('addon_nuki_bridge', 'nuki/nuki-bridge.yaml', firmware == 'nuki-bridge'),
-        ('interactive_setup', 'bus_devices/interactive-setup.yaml', True),
+        ('interactive_setup', bus_setup_package, has_bus_setup_package),
         
         ## Add outdoor station for local tests
-        ('outdoor_station', 'bus_devices/outdoor-station.yaml', branch == 'dev'),
+        ('outdoor_station', 'bus_devices/outdoor-station.yaml', is_tc_bus and branch == 'dev'),
         
         ## Experimental Features
         ### Virtual devices
         #('virtual_indoor_station', 'bus_devices/virtual-indoor-station.yaml', branch == 'local'),
-        ('virtual_outdoor_station', 'bus_devices/virtual-outdoor-station.yaml', branch == 'local'),
+        ('virtual_outdoor_station', 'bus_devices/virtual-outdoor-station.yaml', is_tc_bus and branch == 'local'),
         ### Configo component for serial interface
         # ('configo', 'serial_interface/configo.yaml', branch == 'local'),
     ]
     
     return [(name, path) for name, path, condition in packages_config if condition]
 
-def generate_yaml_content(host, api_variant, firmware, branch, factory=False):
+def get_config_name(host, api_variant, firmware, branch, factory=False, bus=DEFAULT_BUS):
+    """File name without extension. Buses with a prefix add their name after the host."""
+    bus_part = f'.{bus}' if BUSES[bus]['prefix'] else ''
+    factory_suffix = '.factory' if factory else ''
+    return f'{host}{bus_part}.{api_variant}.{firmware}.{branch}{factory_suffix}'
+
+def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bus=DEFAULT_BUS):
+    bus_config = BUSES[bus]
+
     api_variant_desc = {
         "ha": "Home Assistant",
         "mqtt": "MQTT",
@@ -133,7 +209,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False):
         device_friendly_name = "Doorman S3" if is_doorman_s3 else "Doorman"
 
     content = [
-        f'# Doorman {"Nuki Bridge" if firmware == "nuki-bridge" else "Standard"} Firmware ({api_variant_desc})',
+        f'# Doorman {bus_config["name"] + " " if bus_config["prefix"] else ""}{"Nuki Bridge" if firmware == "nuki-bridge" else "Standard"} Firmware ({api_variant_desc})',
         f'# Base Board {host.upper()}',
         *([ 
             '',
@@ -158,6 +234,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False):
         f'  firmware_type: "{firmware}"',
         f'  api_variant: "{api_variant}"',
         f'  host_platform: "{host}"',
+        *([f'  bus: "{bus}"'] if bus_config['prefix'] else []),
         '',
         'esphome:',
         '  name: "${name}"',
@@ -171,7 +248,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False):
             content += [
                 '',
                 'dashboard_import:',
-                f'  package_import_url: github://azoninc/doorman/firmware/configurations/${{host_platform}}.${{api_variant}}.${{firmware_type}}.${{branch}}.yaml@${{branch}}',
+                f'  package_import_url: github://azoninc/doorman/firmware/configurations/${{host_platform}}{".${bus}" if bus_config["prefix"] else ""}.${{api_variant}}.${{firmware_type}}.${{branch}}.yaml@${{branch}}',
                 '  import_full_config: true',
             ]
     else:
@@ -182,7 +259,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False):
             '  password: !secret wifi_password',
         ]
 
-    packages = get_packages(host, api_variant, firmware, branch, factory)
+    packages = get_packages(host, api_variant, firmware, branch, factory, bus)
     
     content += [
         '',
@@ -213,18 +290,22 @@ def main():
     
     # Filter out invalid combinations before generating files
     combinations = [
-        (host, api_variant, firmware, branch, factory)
+        (bus, host, api_variant, firmware, branch, factory)
+        for bus, bus_config in BUSES.items()
         for host, api_variant, firmware, branch, factory in product(HOST_ARCHITECTURES, API_VARIANTS, FIRMWARES, BRANCHES, FACTORY_BUILDS)
-        if not (firmware == 'nuki-bridge' and 'mqtt' in api_variant)
+        if (bus_config['hosts'] is None or host in bus_config['hosts'])
+        and api_variant in bus_config['api_variants']
+        and firmware in bus_config['firmwares']
+        and not (factory and not bus_config['factory'])
+        and not (firmware == 'nuki-bridge' and 'mqtt' in api_variant)
         and not (firmware == 'nuki-bridge' and host == 'doorman-s3-rev2-audio')  # Not enough flash for audio + Nuki
         and not (factory and branch == 'local')  # CI builds make no sense for local
     ]
 
-    for host, api_variant, firmware, branch, factory in combinations:
-        factory_suffix = '.factory' if factory else ''
-        filename = f'{host}.{api_variant}.{firmware}.{branch}{factory_suffix}.yaml'
+    for bus, host, api_variant, firmware, branch, factory in combinations:
+        filename = get_config_name(host, api_variant, firmware, branch, factory, bus) + '.yaml'
 
-        config_content = generate_yaml_content(host, api_variant, firmware, branch, factory)
+        config_content = generate_yaml_content(host, api_variant, firmware, branch, factory, bus)
 
         # Write config YAML
         config_filepath = os.path.join(FIRMWARE_DIR, 'configurations', filename)
