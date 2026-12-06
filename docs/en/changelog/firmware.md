@@ -14,6 +14,12 @@ This release **will impact your current setup** and **requires** you to go throu
 - **Virtual Bus Devices**  
    The `tc_bus_device` component can now create virtual bus devices that can be used in the same way as physical bus devices. For example, you can create an indoor or outdoor station which can react to calls but also call other devices.
 
+- **SCS:BUS Support (experimental)**  
+   The new [`scs_bus`](../reference/esphome-component-scs-bus) and [`scs_bus_device`](../reference/esphome-component-scs-bus-device) components receive and send telegrams on the SCS bus used by BTicino, Legrand and Tegui door entry systems. They need core board revision 2.3.0 or later. The entrance and indoor station addresses are set at runtime, either by hand or with the setup mode: turn it on and ring at the entrance. A ready-to-use configuration is available as `firmware/configurations/doorman-s3-rev2.scs-bus.ha.standard.master.yaml`. It has not been tested on real hardware yet.
+
+- **SIEDLE:IN-HOME-BUS Indoor Station (experimental)**  
+   The [`siedle_in_home_bus`](../reference/esphome-component-siedle-in-home-bus) component now knows named message types, and the new [`siedle_in_home_bus_device`](../reference/esphome-component-siedle-in-home-bus-device) component holds the address of your indoor station. The entrance and indoor station addresses are set at runtime, either by hand or with the setup mode: turn it on and ring at the entrance. A ready-to-use configuration is available as `firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.ha.standard.master.yaml`.
+
 ### ✨ Improvements
 - **Refactored Status LED Logic**  
    The RGB Status LED now properly works as expected when transitioning between multiple states ans respects several toggles.
@@ -46,6 +52,22 @@ This release **will impact your current setup** and **requires** you to go throu
    The [tc_bus_serial](https://doorman.azon.ai/reference/esphome-component-serial) component can be compiled again, ignores malformed telegrams and no longer blocks while no computer is connected. A dedicated UART can be used with `uart_id`.
 
 ### 🚨 Breaking Changes
+- **Restructured firmware packages**  
+   The firmware packages are now split into a bus independent part and a bus specific part, so `TC:BUS`, `SCS:BUS` and `SIEDLE:IN-HOME-BUS` are built the same way. If your YAML configuration still lists the old packages, it will no longer work as before:
+
+   | Old package | New packages |
+   | :----- | :----- |
+   | `common/base.yaml` | `base/system.yaml` and `base/tc-bus.yaml` |
+   | `common/relay.yaml` | `common/relay.yaml` and `common/relay.tc-bus.yaml` |
+   | `api/homeassistant.yaml` | `api/homeassistant.yaml` and `api/homeassistant.tc-bus.yaml` |
+   | `bus_devices/interactive-setup.yaml` | `bus_devices/interactive-setup.tc-bus.yaml` |
+
+   `common/base.yaml` and `bus_devices/interactive-setup.yaml` no longer exist, so the build fails. `common/relay.yaml` and `api/homeassistant.yaml` still exist but only contain the bus independent part. Without the new `tc-bus` packages, the relay modes, the `send_tc_telegram` actions and the `esphome.doorman` event are missing without any error.  
+   Please replace the `packages` section of your configuration with the one from the current [board configuration files](https://doorman.azon.ai/guide/firmware/installation#board-configuration-files).
+
+- **Renamed pin substitutions**  
+   The substitutions `rx_pin` and `tx_pin` have been renamed to `tc_rx_pin` and `tc_tx_pin`. If you override them in your configuration, rename them there as well. The old names are ignored and the default pins are used.
+
 - **TC:BUS Serial and Improv**  
    The `tc_bus_serial` component can no longer be combined with `improv_serial` on the logger port, because both would read from it. Remove `improv_serial` or set a `uart_id`.
 
