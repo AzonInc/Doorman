@@ -15,7 +15,7 @@ export default {
             max_step: 0,
             step_titles: { platform: 'Welche Hardware nutzt du?', extension: 'Hast du ein Erweiterungs Board?', bus: 'Welches System nutzt deine Gegensprechanlage?', integration: 'Nutzt du irgendein Smart Home System?', variant: 'Darf\'s vielleicht etwas mehr sein?', summary: 'Jetzt wird geflasht – und zwar mit Stil!' },
             step_labels: { platform: 'Hardware', extension: 'Erweiterung', bus: 'System', integration: 'Smart Home', variant: 'Extras', summary: 'Installieren' },
-            step_descriptions: { platform: 'Wähle das Board, das du flashen möchtest. Beim Doorman S3 zeigt dir die Hardware-Revision, welche Option passt.', extension: 'Erweiterungs Boards werden auf den Doorman S3 gesteckt. Wähle <b>No Extension</b>, wenn du nur das Core Board hast.', bus: 'Doorman muss wissen, wie deine Gegensprechanlage kommuniziert. Systeme mit dem Absperrungs-Icon sind experimentell.', integration: 'Das legt fest, wie Doorman mit deinem Smart Home verbunden wird. Du kannst später wechseln, indem du eine andere Firmware installierst.', variant: 'Optionale Extras zusätzlich zu den Grundfunktionen.', summary: 'Prüfe deine Auswahl, verbinde deinen Doorman per USB-C und starte die Installation.' },
+            step_descriptions: { platform: 'Wähle das Board, das du flashen möchtest. Beim Doorman S3 zeigt dir die Hardware-Revision, welche Option passt.', extension: 'Erweiterungs Boards werden auf den Doorman S3 gesteckt. Wähle <b>No Extension</b>, wenn du nur das Core Board hast.', bus: 'Doorman muss wissen, wie deine Gegensprechanlage kommuniziert. Systeme mit dem Kolben-Icon sind experimentell.', integration: 'Das legt fest, wie Doorman mit deinem Smart Home verbunden wird. Du kannst später wechseln, indem du eine andere Firmware installierst.', variant: 'Optionale Extras zusätzlich zu den Grundfunktionen.', summary: 'Prüfe deine Auswahl, verbinde deinen Doorman per USB-C und starte die Installation.' },
             integration: '',
             bus_options: [
                 {
@@ -418,7 +418,7 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
         <label class="firmware_option" v-for="option in step_options(current_step)" :key="current_step + option.key">
             <input type="radio" class="reset_default" :name="'fw_' + current_step" :disabled="is_option_disabled(current_step, option)" :checked="selection(current_step) === option.key" @change="select(current_step, option.key)">
             <span class="checkmark">
-                <span v-if="option.experimental" class="fw_experimental_corner" title="Experimentell"><icon-ph-barricade-bold /></span>
+                <span v-if="option.experimental" class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span>
                 <div class="icon" :style="{ 'background-color': option.iconColor }" v-if="option.icon" v-html="option.icon"></div>
                 <div v-if="option.brand" class="fw_overline">{{ option.brand }}</div>
                 <div class="title" v-html="option.title || option.name"></div>
@@ -431,7 +431,7 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
             <tbody>
                 <tr v-for="(s, index) in steps.slice(0, -1)" :key="s">
                     <td>{{ step_labels[s] }}</td>
-                    <td><strong v-html="selected_option(s)?.name"></strong><span v-if="selected_option(s)?.experimental" class="fw_experimental_inline"><icon-ph-barricade-bold class="fw_inline_icon" /> Experimentell</span></td>
+                    <td><strong v-html="selected_option(s)?.name"></strong><span v-if="selected_option(s)?.experimental" class="fw_experimental_inline"><icon-ph-flask-bold class="fw_inline_icon" /> Experimentell</span></td>
                     <td><a @click="go_to(index)">Ändern</a></td>
                 </tr>
             </tbody>

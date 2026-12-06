@@ -19,7 +19,7 @@ export default {
             max_step: 0,
             step_titles: { platform: 'Which hardware do you use?', extension: 'Do you have an extension board?', bus: 'Which system does your intercom use?', integration: 'Do you use any smart home system?', variant: 'What about some extras?', summary: 'Let\'s summon the firmware spirits!' },
             step_labels: { platform: 'Hardware', extension: 'Extension', bus: 'System', integration: 'Smart Home', variant: 'Extras', summary: 'Install' },
-            step_descriptions: { platform: 'Choose the board you are going to flash. For a Doorman S3, the hardware revision tells you which option fits.', extension: 'Extension boards are plugged onto the Doorman S3. Choose <b>No Extension</b> if you only have the core board.', bus: 'Doorman has to know how your intercom communicates. Systems marked with the barrier icon are experimental.', integration: 'This decides how Doorman connects to your smart home. You can switch later by installing another firmware.', variant: 'Optional extras on top of the basic features.', summary: 'Check your selection, connect your Doorman via USB-C and start the installation.' },
+            step_descriptions: { platform: 'Choose the board you are going to flash. For a Doorman S3, the hardware revision tells you which option fits.', extension: 'Extension boards are plugged onto the Doorman S3. Choose <b>No Extension</b> if you only have the core board.', bus: 'Doorman has to know how your intercom communicates. Systems marked with the flask icon are experimental.', integration: 'This decides how Doorman connects to your smart home. You can switch later by installing another firmware.', variant: 'Optional extras on top of the basic features.', summary: 'Check your selection, connect your Doorman via USB-C and start the installation.' },
             integration: '',
             bus_options: [
                 {
@@ -422,7 +422,7 @@ This guided process ensures seamless integration with the Home Assistant API and
         <label class="firmware_option" v-for="option in step_options(current_step)" :key="current_step + option.key">
             <input type="radio" class="reset_default" :name="'fw_' + current_step" :disabled="is_option_disabled(current_step, option)" :checked="selection(current_step) === option.key" @change="select(current_step, option.key)">
             <span class="checkmark">
-                <span v-if="option.experimental" class="fw_experimental_corner" title="Experimental"><icon-ph-barricade-bold /></span>
+                <span v-if="option.experimental" class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span>
                 <div class="icon" :style="{ 'background-color': option.iconColor }" v-if="option.icon" v-html="option.icon"></div>
                 <div v-if="option.brand" class="fw_overline">{{ option.brand }}</div>
                 <div class="title" v-html="option.title || option.name"></div>
@@ -435,7 +435,7 @@ This guided process ensures seamless integration with the Home Assistant API and
             <tbody>
                 <tr v-for="(s, index) in steps.slice(0, -1)" :key="s">
                     <td>{{ step_labels[s] }}</td>
-                    <td><strong v-html="selected_option(s)?.name"></strong><span v-if="selected_option(s)?.experimental" class="fw_experimental_inline"><icon-ph-barricade-bold class="fw_inline_icon" /> Experimental</span></td>
+                    <td><strong v-html="selected_option(s)?.name"></strong><span v-if="selected_option(s)?.experimental" class="fw_experimental_inline"><icon-ph-flask-bold class="fw_inline_icon" /> Experimental</span></td>
                     <td><a @click="go_to(index)">Change</a></td>
                 </tr>
             </tbody>
