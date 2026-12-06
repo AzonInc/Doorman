@@ -41,6 +41,8 @@ BUSES = {
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard', 'nuki-bridge'],
         'factory': True,
+        # Has an apartment_doorbell binary sensor (needed for Ring To Open with Nuki)
+        'apartment_doorbell': True,
     },
     'scs-bus': {
         'name': 'SCS:BUS',
@@ -48,8 +50,10 @@ BUSES = {
         # Core Board 2.3.0+
         'hosts': ['doorman-s3-rev2'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
-        'firmwares': ['standard'],
+        'firmwares': ['standard', 'nuki-bridge'],
         'factory': True,
+        # Has an apartment_doorbell binary sensor (needed for Ring To Open with Nuki)
+        'apartment_doorbell': False,
     },
     'siedle-in-home-bus': {
         'name': 'SIEDLE:IN-HOME-BUS',
@@ -57,8 +61,10 @@ BUSES = {
         # Core Board 2.1.0+
         'hosts': ['doorman-s3-rev2'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
-        'firmwares': ['standard'],
+        'firmwares': ['standard', 'nuki-bridge'],
         'factory': True,
+        # Has an apartment_doorbell binary sensor (needed for Ring To Open with Nuki)
+        'apartment_doorbell': False,
     },
     'siedle-1n': {
         'name': 'SIEDLE:1+n',
@@ -66,8 +72,10 @@ BUSES = {
         # Core Board 2.1.0+
         'hosts': ['doorman-s3-rev2'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
-        'firmwares': ['standard'],
+        'firmwares': ['standard', 'nuki-bridge'],
         'factory': True,
+        # Has an apartment_doorbell binary sensor (needed for Ring To Open with Nuki)
+        'apartment_doorbell': True,
     },
 }
 
@@ -190,7 +198,7 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
         ('ring_to_open', 'ring_to_open/ring-to-open.yaml', True),
         (f'ring_to_open_{bus_key}', bus_rto_package, has_bus_rto_package),
         ('ring_to_open_homekit', 'ring_to_open/ring-to-open.homekit.yaml', api_variant == 'homekit'),
-        ('ring_to_open_nuki', 'ring_to_open/ring-to-open-nuki.yaml', is_tc_bus and firmware == 'nuki-bridge'),
+        ('ring_to_open_nuki', 'ring_to_open/ring-to-open-nuki.yaml', BUSES[bus]['apartment_doorbell'] and firmware == 'nuki-bridge'),
         ('indoor_station_settings', 'bus_devices/indoor-station-settings.yaml', is_tc_bus),
         ('addon_nuki_bridge', 'nuki/nuki-bridge.yaml', firmware == 'nuki-bridge'),
         ('interactive_setup', bus_setup_package, has_bus_setup_package),

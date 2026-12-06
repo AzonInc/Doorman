@@ -120,7 +120,7 @@ switch:
   # Setting for each Door - Apartment Door
   - platform: template
     id: rto_apartment_door
-    device_id: tc_bus_is
+    device_id: ${indoor_station_device_id}
     name: "RTO: Apartment Door"
     icon: "mdi:checkbox-marked-circle-auto-outline"
     disabled_by_default: true
@@ -153,7 +153,7 @@ select:
 
   - platform: template
     id: rto_apartment_door_delay
-    device_id: tc_bus_is
+    device_id: ${indoor_station_device_id}
     name: "RTO: Apartment Door - Delay"
     icon: "mdi:clock-end"
     disabled_by_default: true
@@ -180,7 +180,7 @@ select:
   # Setting for each Door - Apartment Door
   - platform: template
     id: rto_apartment_door_timeout_mode
-    device_id: tc_bus_is
+    device_id: ${indoor_station_device_id}
     name: "RTO: Apartment Door - Timeout"
     icon: "mdi:clock-fast"
     disabled_by_default: true
@@ -210,7 +210,7 @@ select:
   # Setting for each Door - Apartment Door
   - platform: template
     id: rto_apartment_door_pattern_condition
-    device_id: tc_bus_is
+    device_id: ${indoor_station_device_id}
     name: "RTO: Apartment Door - Pattern"
     icon: "mdi:gesture-tap-button"
     disabled_by_default: true

@@ -102,7 +102,7 @@ jobs:
           # Not enough flash for the Audio Extension Board together with Nuki Bridge
           - chip: doorman-s3-rev2-audio
             variant: nuki-bridge
-          # scs-bus: only for the Doorman S3 2.x.x core board, no Nuki Bridge
+          # scs-bus: only for the Doorman S3 2.x.x core board
           - bus: scs-bus
             chip: esp32
           - bus: scs-bus
@@ -113,9 +113,7 @@ jobs:
             chip: doorman-s3
           - bus: scs-bus
             chip: doorman-s3-rev2-audio
-          - bus: scs-bus
-            variant: nuki-bridge
-          # siedle-in-home-bus: only for the Doorman S3 2.x.x core board, no Nuki Bridge
+          # siedle-in-home-bus: only for the Doorman S3 2.x.x core board
           - bus: siedle-in-home-bus
             chip: esp32
           - bus: siedle-in-home-bus
@@ -126,9 +124,7 @@ jobs:
             chip: doorman-s3
           - bus: siedle-in-home-bus
             chip: doorman-s3-rev2-audio
-          - bus: siedle-in-home-bus
-            variant: nuki-bridge
-          # siedle-1n: only for the Doorman S3 2.x.x core board, no Nuki Bridge
+          # siedle-1n: only for the Doorman S3 2.x.x core board
           - bus: siedle-1n
             chip: esp32
           - bus: siedle-1n
@@ -139,8 +135,6 @@ jobs:
             chip: doorman-s3
           - bus: siedle-1n
             chip: doorman-s3-rev2-audio
-          - bus: siedle-1n
-            variant: nuki-bridge
     with:
       files: firmware/configurations/${{ matrix.chip }}${{ matrix.bus != 'tc-bus' && format('.{0}', matrix.bus) || '' }}.${{ matrix.integration }}.${{ matrix.variant }}.${{ github.ref_name == 'master' && 'master' || 'dev' }}.factory.yaml
       name: Doorman ${{ matrix.bus == 'scs-bus' && 'SCS:BUS ' || matrix.bus == 'siedle-in-home-bus' && 'SIEDLE:IN-HOME-BUS ' || matrix.bus == 'siedle-1n' && 'SIEDLE:1+n ' || '' }}${{ matrix.variant == 'nuki-bridge' && 'Nuki-Bridge' || 'Standard' }} for ${{ matrix.integration == 'ha' && 'Home Assistant' || matrix.integration == 'mqtt' && 'MQTT' || matrix.integration == 'homekit' && 'HomeKit' || matrix.integration == 'custom' && 'Standalone Integration' || matrix.integration }}
