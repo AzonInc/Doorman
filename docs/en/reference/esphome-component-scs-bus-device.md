@@ -55,8 +55,13 @@ The `scs_bus_device` Lock platform represents the entrance door. Unlocking sends
 | `scs_bus_device_id` | ID of the related `scs_bus_device` instance.  | | |
 | `auto_lock`         | Time until the lock is shown as locked again. | | `5s` |
 | `icon`              | Icon to represent the lock in the UI.         | | `mdi:door` |
+| `before_unlock_action` | Defines actions to be triggered before the door opener is sent. | | |
+| `after_unlock_action` | Defines actions to be triggered after the door opener is sent. | | |
+| `lock_action` | Defines actions to be triggered when the lock state is changed back to locked. | | |
 
 See [Open Door](#open-door) for the telegrams that are sent.
+
+The lock also shows as unlocked when a door opener telegram is received from the bus, for example when you press the button of your indoor station: `open_door` to the entrance address, or `open_door_during_call` with the address of the device.
 
 ## Actions
 ### Sending Telegrams <Badge type="tip" text="scs_bus_device.send" />

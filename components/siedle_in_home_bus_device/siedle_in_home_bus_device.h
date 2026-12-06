@@ -77,6 +77,12 @@ namespace esphome::siedle_in_home_bus
             // Opens the entrance door (entrance address of the bus component)
             bool open_door();
 
+            // Called when a door opener message for the entrance door is received from the bus
+            template<typename F> void add_door_opened_callback(F &&callback)
+            {
+                this->door_opened_callback_.add(std::forward<F>(callback));
+            }
+
             #ifdef USE_BINARY_SENSOR
             void register_listener(SiedleInHomeBusDeviceListener *listener) { this->listeners_.push_back(listener); }
             #endif
@@ -87,6 +93,8 @@ namespace esphome::siedle_in_home_bus
             SiedleInHomeBusComponent *siedle_in_home_bus_{nullptr};
             std::string internal_id_;
             uint8_t bus_{DEFAULT_BUS};
+
+            LazyCallbackManager<void()> door_opened_callback_{};
 
             ESPPreferenceObject pref_;
             uint8_t address_{ADDRESS_ANY};

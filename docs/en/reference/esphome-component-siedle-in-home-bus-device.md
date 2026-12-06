@@ -53,6 +53,11 @@ The `siedle_in_home_bus_device` Lock platform represents the entrance door. Unlo
 | `siedle_in_home_bus_device_id` | ID of the related `siedle_in_home_bus_device` instance. | | |
 | `auto_lock`                    | Time until the lock is shown as locked again.           | | `5s` |
 | `icon`                         | Icon to represent the lock in the UI.                   | | `mdi:door` |
+| `before_unlock_action` | Defines actions to be triggered before the door opener is sent. | | |
+| `after_unlock_action` | Defines actions to be triggered after the door opener is sent. | | |
+| `lock_action` | Defines actions to be triggered when the lock state is changed back to locked. | | |
+
+The lock also shows as unlocked when an `open_door` message from the device to the entrance address is received from the bus, for example when you press the button of your indoor station.
 
 ## Actions
 ### Sending Messages <Badge type="tip" text="siedle_in_home_bus_device.send" />

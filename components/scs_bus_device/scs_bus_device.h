@@ -82,6 +82,12 @@ namespace esphome::scs_bus
             // During a session the indoor stations use open_door_during_call with their own address.
             bool open_door();
 
+            // Called when a door opener telegram for the entrance door is received from the bus
+            template<typename F> void add_door_opened_callback(F &&callback)
+            {
+                this->door_opened_callback_.add(std::forward<F>(callback));
+            }
+
             #ifdef USE_BINARY_SENSOR
             void register_listener(SCSBusDeviceListener *listener) { this->listeners_.push_back(listener); }
             #endif
@@ -94,6 +100,8 @@ namespace esphome::scs_bus
 
             ESPPreferenceObject pref_;
             uint16_t address_{ADDRESS_ANY};
+
+            LazyCallbackManager<void()> door_opened_callback_{};
 
             bool in_session_{false};
             uint32_t session_started_{0};

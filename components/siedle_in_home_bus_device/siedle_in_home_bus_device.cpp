@@ -103,6 +103,14 @@ namespace esphome::siedle_in_home_bus
                      destination, destination);
         }
 
+        // Door opener sent by the indoor station to the entrance
+        const uint8_t entrance_address = this->siedle_in_home_bus_->get_entrance_address();
+        if (type == MESSAGE_TYPE_OPEN_DOOR && entrance_address != ADDRESS_ANY && destination == entrance_address &&
+            (!this->has_address() || source == this->address_))
+        {
+            this->door_opened_callback_.call();
+        }
+
         #ifdef USE_BINARY_SENSOR
         for (auto *listener : this->listeners_)
         {
