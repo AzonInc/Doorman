@@ -1,20 +1,287 @@
-# Ring To Open Addon - Nuki Bridge
+# Ring To Open Addon: Nuki Bridge
+# Apartment door: opens the Nuki lock when the apartment doorbell rings.
+# Requires ring_to_open/ring-to-open.yaml, the Nuki lock (apartment_door) and
+# the apartment_doorbell binary sensor and its pattern event of the base package.
+
+globals:
+  - id: rto_apartment_door_timer_remaining
+    type: int
+    restore_value: true
+    initial_value: '0'
+
+interval:
+  - interval: 10s
+    then:
+      - lambda: |-
+          if(!id(rto_apartment_door).state || id(rto_apartment_door_timer_remaining) <= 0)
+          {
+            return;
+          }
+          id(rto_apartment_door_timer_remaining) -= 10;
+          if(id(rto_apartment_door_timer_remaining) % 60 == 0)
+          {
+            ESP_LOGD("RTO", "Apartment Door timer: %d minutes remaining", id(rto_apartment_door_timer_remaining) / 60);
+          }
+          if(id(rto_apartment_door_timer_remaining) <= 0)
+          {
+            ESP_LOGD("RTO", "Apartment Door timer elapsed");
+            id(rto_apartment_door).turn_off();
+          }
+
+web_server:
+  sorting_groups:
+    - id: sorting_group_rto_apartment
+      name: "Ring To Open: Apartment Door"
+      sorting_weight: 4
+
+binary_sensor:
+  - id: !extend apartment_doorbell
+    on_press:
+      - if:
+          condition:
+            - switch.is_on: rto_apartment_door
+            - lambda: !lambda 'return id(rto_apartment_door_pattern_condition)->current_option() == "single";'
+          then:
+            # Deactivate Ring To Open when Ring once is selected
+            - if:
+                condition:
+                  - lambda: !lambda 'return id(rto_apartment_door_timeout_mode)->current_option() == "Ring once";'
+                then:
+                  - switch.turn_off: rto_apartment_door
+
+            - if:
+                condition:
+                  - lambda: !lambda 'return id(rto_apartment_door_delay)->current_option() == "Random";'
+                then:
+                  - delay: !lambda "return 5000 + (rand() % 10000);"
+                else:
+                  - delay: !lambda |-
+                      int milliseconds = std::stoi(id(rto_apartment_door_delay)->current_option()) * 1000;
+                      return std::max(milliseconds, 0);
+
+            - script.execute: rto_apartment_door_action
+
+event:
+  - id: !extend apartment_doorbell_pattern
+    on_event:
+      # Ring To Open Action
+      - if:
+          condition:
+            - switch.is_on: rto_apartment_door
+            - lambda: !lambda 'return event_type != "ring";'
+            - lambda: !lambda 'return event_type == id(rto_apartment_door_pattern_condition)->current_option();'
+          then:
+            # Deactivate Ring To Open when Ring once is selected
+            - if:
+                condition:
+                  - lambda: !lambda 'return id(rto_apartment_door_timeout_mode)->current_option() == "Ring once";'
+                then:
+                  - switch.turn_off: rto_apartment_door
+
+            - if:
+                condition:
+                  - lambda: !lambda 'return id(rto_apartment_door_delay)->current_option() == "Random";'
+                then:
+                  - delay: !lambda "return 5000 + (rand() % 10000);"
+                else:
+                  - delay: !lambda |-
+                      int seconds = std::stoi(id(rto_apartment_door_delay)->current_option());
+                      return (std::max(seconds, 2) - 2) * 1000;
+
+            - script.execute: rto_apartment_door_action
 
 switch:
-  # Show in UI
-  - id: !extend rto_apartment_door
-    internal: false
+  # Central toggle: add the apartment door
+  - id: !extend rto_central
+    lambda: |-
+      if(id(rto_central_doors)->current_option() == "Entrance") {
+        return id(rto_entrance_door).state;
+      } else if(id(rto_central_doors)->current_option() == "Second Entrance") {
+        return id(rto_second_entrance_door).state;
+      } else if(id(rto_central_doors)->current_option() == "Any Entrance") {
+        return id(rto_entrance_door).state || id(rto_second_entrance_door).state;
+      } else if(id(rto_central_doors)->current_option() == "Apartment") {
+        return id(rto_apartment_door).state;
+      } else if(id(rto_central_doors)->current_option() == "Any Entrance & Apartment") {
+        return id(rto_entrance_door).state || id(rto_second_entrance_door).state || id(rto_apartment_door).state;
+      }
+      return false;
+    turn_on_action:
+      - lambda: |-
+          if(id(rto_central_doors)->current_option() == "Apartment" || id(rto_central_doors)->current_option() == "Any Entrance & Apartment") {
+            id(rto_apartment_door).turn_on();
+          }
+    turn_off_action:
+      - lambda: |-
+          if(id(rto_central_doors)->current_option() == "Apartment" || id(rto_central_doors)->current_option() == "Any Entrance & Apartment") {
+            id(rto_apartment_door).turn_off();
+          }
+
+  # Setting for each Door - Apartment Door
+  - platform: template
+    id: rto_apartment_door
+    device_id: tc_bus_is
+    name: "RTO: Apartment Door"
+    icon: "mdi:checkbox-marked-circle-auto-outline"
+    disabled_by_default: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    optimistic: true
+    turn_on_action:
+      - lambda: |-
+          std::string opt = id(rto_apartment_door_timeout_mode)->current_option();
+          if (opt == "Never" || opt == "Ring once") return;
+          int minutes = std::stoi(opt);
+          id(rto_apartment_door_timer_remaining) = minutes * 60;
+          ESP_LOGD("RTO", "Apartment timer set: %d minutes", minutes);
+    turn_off_action:
+      - globals.set:
+          id: rto_apartment_door_timer_remaining
+          value: '0'
+    on_turn_on:
+      - script.execute: update_rto_status
+    on_turn_off:
+      - script.execute: update_rto_status
+    web_server:
+      sorting_group_id: sorting_group_rto_apartment
+      sorting_weight: -50
 
 select:
-  # Show in UI
-  - id: !extend rto_apartment_door_timeout_mode
-    internal: false
-  - id: !extend rto_apartment_door_pattern_condition
-    internal: false
-  - id: !extend rto_apartment_door_delay
-    internal: false
+  - id: !extend rto_central_doors
+    options:
+      - "Apartment"
+      - "Any Entrance & Apartment"
+
+  - platform: template
+    id: rto_apartment_door_delay
+    device_id: tc_bus_is
+    name: "RTO: Apartment Door - Delay"
+    icon: "mdi:clock-end"
+    disabled_by_default: true
+    optimistic: true
+    options:
+      - "0 seconds"
+      - "1 second"
+      - "2 seconds"
+      - "3 seconds"
+      - "4 seconds"
+      - "5 seconds"
+      - "10 seconds"
+      - "15 seconds"
+      - "20 seconds"
+      - "25 seconds"
+      - "Random"
+    initial_option: "2 seconds"
+    restore_value: true
+    entity_category: CONFIG
+    web_server:
+      sorting_group_id: sorting_group_rto_apartment
+      sorting_weight: -48
+
+  # Setting for each Door - Apartment Door
+  - platform: template
+    id: rto_apartment_door_timeout_mode
+    device_id: tc_bus_is
+    name: "RTO: Apartment Door - Timeout"
+    icon: "mdi:clock-fast"
+    disabled_by_default: true
+    optimistic: true
+    options:
+      - "Never"
+      - "Ring once"
+      - "5 minutes"
+      - "10 minutes"
+      - "15 minutes"
+      - "20 minutes"
+      - "25 minutes"
+      - "30 minutes"
+      - "35 minutes"
+      - "40 minutes"
+      - "45 minutes"
+      - "50 minutes"
+      - "55 minutes"
+      - "60 minutes"
+    initial_option: "Never"
+    restore_value: true
+    entity_category: CONFIG
+    web_server:
+      sorting_group_id: sorting_group_rto_apartment
+      sorting_weight: -47
+
+  # Setting for each Door - Apartment Door
+  - platform: template
+    id: rto_apartment_door_pattern_condition
+    device_id: tc_bus_is
+    name: "RTO: Apartment Door - Pattern"
+    icon: "mdi:gesture-tap-button"
+    disabled_by_default: true
+    optimistic: true
+    options:
+      - "single"
+      - "double"
+      - "triple"
+      - "quadruple"
+    initial_option: "single"
+    restore_value: true
+    entity_category: CONFIG
+    web_server:
+      sorting_group_id: sorting_group_rto_apartment
+      sorting_weight: -49
 
 script:
-  - id: !extend rto_apartment_door_action
+  - id: rto_apartment_door_action
     then:
+      - logger.log: "RTO: Execute Apartment Door Action"
       - lock.open: apartment_door
+
+  - id: !extend update_rto_status
+    then:
+      - if:
+          condition:
+            - switch.is_on: rto_led_status
+          then:
+            - if:
+                condition:
+                  - lambda: |-
+                      return id(rto_apartment_door).state && (id(rto_entrance_door).state || id(rto_second_entrance_door).state);
+                then:
+                  - status.push: rto_active_apartment_and_entrance
+                  - status.pop: rto_active_apartment_door
+                else:
+                  - status.pop: rto_active_apartment_and_entrance
+                  - if:
+                      condition:
+                        - lambda: |-
+                            return id(rto_apartment_door).state;
+                      then:
+                        - status.push: rto_active_apartment_door
+                      else:
+                        - status.pop: rto_active_apartment_door
+          else:
+            - status.pop: rto_active_apartment_door
+            - status.pop: rto_active_apartment_and_entrance
+
+status_indicator:
+  on_custom_status:
+    - trigger_id: rto_active_apartment_door
+      priority: 72
+      group: rto
+      then:
+        #- logger.log: "SI: Active Apartment Door"
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            red: 100%
+            green: 0%
+            blue: 20%
+            effect: ring_to_open
+
+    - trigger_id: rto_active_apartment_and_entrance
+      priority: 73
+      group: rto
+      then:
+        #- logger.log: "SI: Active Apartment and Entrance Doors"
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            red: 100%
+            green: 70%
+            blue: 20%
+            effect: ring_to_open

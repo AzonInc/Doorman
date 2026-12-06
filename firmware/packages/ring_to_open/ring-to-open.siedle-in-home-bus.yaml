@@ -1,0 +1,19 @@
+# Ring To Open Addon: SIEDLE:IN-HOME-BUS
+# Requires ring_to_open/ring-to-open.yaml and base/siedle-in-home-bus.yaml.
+
+select:
+  # Global Setting
+  - id: !extend rto_toggle_trigger
+    options:
+      - "External Button"
+
+script:
+  - id: !extend set_unused_entities_internal
+    then:
+      # Set second entrance door entities to internal if not used
+      - lambda: |-
+          bool internal = id(second_entrance_door_station_address).state == 255 || id(second_entrance_door_station_address).state == id(entrance_door_station_address).state;
+          id(rto_second_entrance_door)->set_internal(internal);
+          id(rto_second_entrance_door_delay)->set_internal(internal);
+          id(rto_second_entrance_door_timeout_mode)->set_internal(internal);
+          id(rto_second_entrance_door_pattern_condition)->set_internal(internal);

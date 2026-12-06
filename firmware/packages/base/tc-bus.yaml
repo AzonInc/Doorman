@@ -1,6 +1,10 @@
 # TC:BUS base configuration
 # Requires base/system.yaml.
 
+substitutions:
+  # Device of the indoor station entities, used by the bus independent packages
+  indoor_station_device_id: tc_bus_is
+
 esphome:
   on_boot:
     - priority: 350.0

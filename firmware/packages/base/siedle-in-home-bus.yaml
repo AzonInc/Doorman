@@ -1,6 +1,10 @@
 # SIEDLE:IN-HOME-BUS base configuration
 # Requires base/system.yaml and Core Board 2.1.0+.
 
+substitutions:
+  # Device of the indoor station entities, used by the bus independent packages
+  indoor_station_device_id: siedle_in_home_bus_is
+
 esphome:
   on_boot:
     - priority: 350.0
