@@ -1,0 +1,128 @@
+# SIEDLE:IN-HOME-BUS base configuration
+# Requires base/system.yaml and Core Board 2.1.0+.
+
+esphome:
+  devices:
+    - id: siedle_in_home_bus_general
+      name: "SIEDLE:IN-HOME-BUS"
+      relation: child
+
+# Setup SIEDLE:IN-HOME-BUS Component
+siedle_in_home_bus:
+  id: siedle_in_home_bus_id
+  carrier_pin: ${ihb_carrier_pin}
+  load_pin: ${ihb_load_pin}
+  rx_pin:
+    number: ${ihb_rx_pin}
+    inverted: true
+  tx_pin: ${ihb_tx_pin}
+  dump: true
+  on_message:
+    - then:
+        - if:
+            condition:
+              - switch.is_on: doorman_red_status_led_bus_activity
+            then:
+              - script.execute: blink_red_status_led
+
+# Setup Indoor Station
+siedle_in_home_bus_device:
+  - id: siedle_in_home_bus_indoor_station
+    siedle_in_home_bus_id: siedle_in_home_bus_id
+    type: indoor_station
+
+# Runtime configuration. Addresses are 0-31 and depend on the installation, check the
+# log for the messages on your bus. 255 = not set, binary sensors then match any address.
+number:
+  # The addresses are learned in the setup mode (bus_devices/interactive-setup.<bus>.yaml)
+  - platform: siedle_in_home_bus
+    id: siedle_in_home_bus_numbers
+    siedle_in_home_bus_id: siedle_in_home_bus_id
+    entrance_address:
+      id: entrance_door_station_address
+      device_id: siedle_in_home_bus_general
+      name: "Entrance Door Station Address"
+      icon: "mdi:counter"
+      web_server:
+        sorting_group_id: sorting_group_settings
+        sorting_weight: -99
+
+  - platform: siedle_in_home_bus_device
+    id: siedle_in_home_bus_is_numbers
+    siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station
+    address:
+      id: indoor_station_address
+      device_id: siedle_in_home_bus_general
+      name: "Indoor Station Address"
+      icon: "mdi:counter"
+      web_server:
+        sorting_group_id: sorting_group_setup_indoor_station
+        sorting_weight: -100
+
+lock:
+  - platform: siedle_in_home_bus_device
+    siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station
+    id: entrance_door
+    device_id: siedle_in_home_bus_general
+    name: "Entrance Door"
+    icon: mdi:door
+    auto_lock: 5s
+    web_server:
+      sorting_group_id: sorting_group_controls
+      sorting_weight: 1
+
+button:
+  - platform: template
+    id: light_button
+    device_id: siedle_in_home_bus_general
+    name: "Light"
+    icon: "mdi:lightbulb-on"
+    disabled_by_default: true
+    on_press:
+      - siedle_in_home_bus_device.send:
+          id: siedle_in_home_bus_indoor_station
+          type: light
+          destination: 0x00
+    web_server:
+      sorting_group_id: sorting_group_controls
+      sorting_weight: 4
+
+binary_sensor:
+  - platform: siedle_in_home_bus_device
+    siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station
+    id: entrance_doorbell
+    device_id: siedle_in_home_bus_general
+    name: "Entrance Doorbell"
+    icon: "mdi:doorbell"
+    type: door_call
+    address: !lambda "return id(siedle_in_home_bus_id).get_entrance_address();"
+    auto_off: 3s
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 210
+
+  - platform: siedle_in_home_bus_device
+    siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station
+    id: pick_up_phone
+    device_id: siedle_in_home_bus_general
+    name: "Pick up phone"
+    icon: "mdi:phone-check"
+    type: start_talking
+    auto_off: 0.2s
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 242
+
+  - platform: siedle_in_home_bus_device
+    siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station
+    id: hang_up_phone
+    device_id: siedle_in_home_bus_general
+    name: "Hang up phone"
+    icon: "mdi:phone-remove"
+    type: stop_talking
+    auto_off: 0.2s
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 243

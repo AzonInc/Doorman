@@ -1,0 +1,183 @@
+# Interactive Setup Addon (SIEDLE:IN-HOME-BUS)
+# Requires base/siedle-in-home-bus.yaml.
+#
+# Setup mode learns both addresses from a ring at the entrance. The door call is
+# sent by the door station (source) to the indoor station (destination).
+
+web_server:
+  sorting_groups:
+    - id: sorting_group_setup_status_sensors
+      name: "Setup: Status"
+      sorting_weight: 1
+
+globals:
+  # 0 = idle, 1 = wait for door call, 2 = complete
+  - id: setup_mode_step
+    type: int
+    restore_value: no
+    initial_value: '0'
+
+switch:
+  - platform: template
+    id: doorman_setup_mode
+    device_id: siedle_in_home_bus_general
+    name: Setup Mode
+    icon: mdi:account-cog
+    restore_mode: ALWAYS_OFF
+    entity_category: CONFIG
+    optimistic: true
+    on_turn_on:
+      - logger.log:
+          format: "Reset saved setup data"
+          level: INFO
+      - number.set:
+          id: entrance_door_station_address
+          value: 255
+      - number.set:
+          id: indoor_station_address
+          value: 255
+      # Step 1: Wait for a door call
+      - logger.log:
+          format: "Setup Step 1: Please press your doorbell button at the entrance"
+          level: INFO
+      - globals.set:
+          id: setup_mode_step
+          value: '1'
+      - script.execute: update_setup_sensors
+      - status.push: setup_mode_detect_door_call
+
+    on_turn_off:
+      - globals.set:
+          id: setup_mode_step
+          value: '0'
+      - script.execute: update_setup_sensors
+      - status.pop:
+          group: setup_mode
+    web_server:
+      sorting_group_id: sorting_group_setup_status
+      sorting_weight: -1
+
+text_sensor:
+  - platform: template
+    id: setup_status_outdoor_station_address
+    name: "Setup: Outdoor Station"
+    icon: "mdi:doorbell"
+    lambda: |-
+      if (id(entrance_door_station_address).state != 255)
+      {
+        return {"Complete"};
+      }
+      if (id(doorman_setup_mode).state && id(setup_mode_step) == 1)
+      {
+        return {"Press your Doorbell"};
+      }
+      return {"Not configured"};
+    entity_category: DIAGNOSTIC
+    web_server:
+      sorting_group_id: sorting_group_setup_status_sensors
+      sorting_weight: 1
+
+  - platform: template
+    id: setup_status_indoor_station_address
+    name: "Setup: Indoor Station"
+    icon: "mdi:numeric"
+    lambda: |-
+      if (id(indoor_station_address).state != 255)
+      {
+        return {"Complete"};
+      }
+      if (id(doorman_setup_mode).state && id(setup_mode_step) == 1)
+      {
+        return {"Press your Doorbell"};
+      }
+      return {"Not configured"};
+    entity_category: DIAGNOSTIC
+    web_server:
+      sorting_group_id: sorting_group_setup_status_sensors
+      sorting_weight: 2
+
+# Update setup state on changes
+number:
+  - id: !extend siedle_in_home_bus_numbers
+    entrance_address:
+      on_value:
+        - script.execute: update_setup_sensors
+
+  - id: !extend siedle_in_home_bus_is_numbers
+    address:
+      on_value:
+        - script.execute: update_setup_sensors
+
+siedle_in_home_bus:
+  on_message:
+    # Step 1: The door call carries both addresses
+    - then:
+        - if:
+            condition:
+              - switch.is_on: doorman_setup_mode
+              - lambda: "return id(setup_mode_step) == 1;"
+              - lambda: "return msg.get_type() == MESSAGE_TYPE_DOOR_CALL;"
+            then:
+              - number.set:
+                  id: entrance_door_station_address
+                  value: !lambda "return msg.get_source();"
+              - number.set:
+                  id: indoor_station_address
+                  value: !lambda "return msg.get_destination();"
+              - globals.set:
+                  id: setup_mode_step
+                  value: '2'
+              - script.execute: update_setup_sensors
+              - status.push: setup_mode_complete
+              - logger.log:
+                  format: "Setup completed. Door station 0x%02X and indoor station 0x%02X detected."
+                  args: ['msg.get_source()', 'msg.get_destination()']
+                  level: INFO
+              - delay: 3s
+              - switch.turn_off: doorman_setup_mode
+
+script:
+  - id: !extend boot_after_api
+    then:
+      # Turn on setup mode if an address is not set on boot
+      - if:
+          condition:
+            - lambda: return id(entrance_door_station_address).state == 255 || id(indoor_station_address).state == 255;
+            - switch.is_off: doorman_setup_mode
+          then:
+            - switch.turn_on: doorman_setup_mode
+            - logger.log:
+                format: "Entering setup mode automatically because no Indoor Station or Door Station address is set."
+                level: INFO
+
+  - id: update_setup_sensors
+    then:
+      - lambda: |-
+          id(setup_status_outdoor_station_address).update();
+          id(setup_status_indoor_station_address).update();
+
+status_indicator:
+  on_custom_status:
+    # Step 1
+    - trigger_id: setup_mode_detect_door_call
+      priority: 300
+      group: setup_mode
+      then:
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            red: 0%
+            green: 100%
+            blue: 10%
+            effect: pulse
+
+    - trigger_id: setup_mode_complete
+      priority: 307
+      group: setup_mode
+      then:
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            red: 0%
+            green: 100%
+            blue: 10%
+            effect: none
+            brightness: !lambda return id(doorman_rgb_status_led_brightness).state / 100;

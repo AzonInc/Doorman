@@ -1,0 +1,65 @@
+# API: Home Assistant (SIEDLE:IN-HOME-BUS)
+# Requires api/homeassistant.yaml and base/siedle-in-home-bus.yaml.
+
+api:
+  actions:
+    - action: send_siedle_message_raw
+      variables:
+        message: string
+      then:
+        - if:
+            condition:
+              lambda: 'return message.length() == 8;'
+            then:
+              - siedle_in_home_bus.send:
+                  raw: !lambda |-
+                    size_t pos;
+                    uint32_t value = std::stoul(message, &pos, 16);
+                    if (pos != message.length()) {
+                        return 0;
+                    }
+                    return value;
+              - api.respond:
+                  success: true
+            else:
+              - api.respond:
+                  success: false
+                  error_message: "Message length must be 8!"
+
+    - action: send_siedle_message
+      variables:
+        type: string
+        destination: int
+        source: int
+      then:
+        - siedle_in_home_bus.send:
+            type: !lambda 'return string_to_message_type(type.c_str());'
+            destination: !lambda 'return destination;'
+            source: !lambda 'return source;'
+        - api.respond:
+            success: true
+
+siedle_in_home_bus:
+  on_message:
+    - then:
+        - homeassistant.event:
+            event: esphome.doorman
+            data_template:
+              message: "{{ message }}"
+              type: "{{ type }}"
+              command: "{{ command }}"
+              destination: "{{ destination }}"
+              destination_bus: "{{ destination_bus }}"
+              source: "{{ source }}"
+              source_bus: "{{ source_bus }}"
+            variables:
+              message: !lambda |-
+                static char buf[9];
+                snprintf(buf, sizeof(buf), "%08" PRIX32, msg.get_raw());
+                return buf;
+              type: !lambda return message_type_to_string(msg.get_type());
+              command: !lambda return msg.get_command();
+              destination: !lambda return msg.get_destination();
+              destination_bus: !lambda return msg.get_destination_bus();
+              source: !lambda return msg.get_source();
+              source_bus: !lambda return msg.get_source_bus();
