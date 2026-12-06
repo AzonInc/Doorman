@@ -39,6 +39,7 @@ The `scs_bus` Number Input platform offers the following configuration options:
 |--------------------|--------------------------------------------------------------------------------------------------------------------------------------|----------|---------|
 | `scs_bus_id`       | ID of the related `scs_bus` instance.                                                                                                | | |
 | `entrance_address` | Address Number Input to set the address of the entrance outdoor station. The Doorman firmware learns it in the [setup mode](./esphome-component-scs-bus-device#setup-mode). | | `65535` (not set) |
+| `second_entrance_address` | Address Number Input to set the address of the second entrance outdoor station. | | `65535` (not set) |
 
 Addresses are the decimal value of the two address bytes of a telegram, for example `B0A06F88` → `0xA06F` = `41071`. The value is stored in flash.
 

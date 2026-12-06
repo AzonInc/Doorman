@@ -127,12 +127,17 @@ namespace esphome::scs_bus
         else
         {
             this->entrance_address_ = recovered.entrance_address;
+            this->second_entrance_address_ = recovered.second_entrance_address;
         }
 
         #ifdef USE_NUMBER
         if (this->entrance_address_number_ != nullptr)
         {
             this->entrance_address_number_->publish_state(this->entrance_address_);
+        }
+        if (this->second_entrance_address_number_ != nullptr)
+        {
+            this->second_entrance_address_number_->publish_state(this->second_entrance_address_);
         }
         #endif
 
@@ -150,6 +155,7 @@ namespace esphome::scs_bus
     {
         ESP_LOGCONFIG(TAG, "SCS Bus:");
         ESP_LOGCONFIG(TAG, "  Entrance Address: 0x%04X (%u)", this->entrance_address_, this->entrance_address_);
+        ESP_LOGCONFIG(TAG, "  Second Entrance Address: 0x%04X (%u)", this->second_entrance_address_, this->second_entrance_address_);
         LOG_PIN("  RX Pin: ", this->rx_pin_);
         LOG_PIN("  TX Pin: ", this->tx_pin_);
         ESP_LOGCONFIG(TAG,
@@ -168,6 +174,7 @@ namespace esphome::scs_bus
     {
         SCSBusSettings settings{};
         settings.entrance_address = this->entrance_address_;
+        settings.second_entrance_address = this->second_entrance_address_;
 
         if (!this->pref_.save(&settings))
         {

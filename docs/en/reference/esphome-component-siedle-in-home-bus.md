@@ -31,6 +31,7 @@ The `siedle_in_home_bus` Number Input platform offers the following configuratio
 |-------------------------|-----------------------------------------------------------------------------------------------------------------------------------|----------|---------|
 | `siedle_in_home_bus_id` | ID of the related `siedle_in_home_bus` instance.                                                                                  | | |
 | `entrance_address`      | Address Number Input to set the address of the entrance door station. The Doorman firmware learns it in the [setup mode](./esphome-component-siedle-in-home-bus-device#setup-mode). | | `255` (not set) |
+| `second_entrance_address`      | Address Number Input to set the address of the second entrance outdoor station. | | `255` (not set) |
 
 Addresses are `0`–`31`. The value is stored in flash.
 

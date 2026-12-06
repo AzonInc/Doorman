@@ -13,4 +13,12 @@ namespace esphome::scs_bus
         void control(float value) override;
     };
 
+    class SecondEntranceAddressNumber final : public number::Number, public Parented<SCSBusComponent> {
+      public:
+        SecondEntranceAddressNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
 }

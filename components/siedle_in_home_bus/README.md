@@ -207,6 +207,8 @@ number:
   - platform: siedle_in_home_bus
     entrance_address:
       name: "Entrance Door Station Address"
+    second_entrance_address:
+      name: "Second Entrance Door Station Address"
 ```
 
 Stores the address of the entrance door station in flash (`255` = not set). It is not learned automatically, the Doorman firmware sets it in the setup mode.

@@ -13,4 +13,12 @@ namespace esphome::siedle_in_home_bus
         void control(float value) override;
     };
 
+    class SecondEntranceAddressNumber final : public number::Number, public Parented<SiedleInHomeBusComponent> {
+      public:
+        SecondEntranceAddressNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
 }

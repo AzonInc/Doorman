@@ -106,12 +106,14 @@ namespace esphome::scs_bus
     struct SCSBusSettings
     {
         uint16_t entrance_address{ADDRESS_ANY};
+        uint16_t second_entrance_address{ADDRESS_ANY};
     };
 
     class SCSBusComponent : public Component
     {
 #ifdef USE_NUMBER
         SUB_NUMBER(entrance_address);
+        SUB_NUMBER(second_entrance_address);
 #endif
 #ifdef USE_TEXT_SENSOR
         SUB_TEXT_SENSOR(bus_telegram);
@@ -128,7 +130,9 @@ namespace esphome::scs_bus
 
             // Runtime settings, ADDRESS_ANY (65535) = not set
             void set_entrance_address(uint16_t address) { this->entrance_address_ = address; }
+            void set_second_entrance_address(uint16_t address) { this->second_entrance_address_ = address; }
             uint16_t get_entrance_address() const { return this->entrance_address_; }
+            uint16_t get_second_entrance_address() const { return this->second_entrance_address_; }
             void save_preferences();
 
             float get_setup_priority() const override { return setup_priority::BUS; }
@@ -194,6 +198,7 @@ namespace esphome::scs_bus
 
             ESPPreferenceObject pref_;
             uint16_t entrance_address_{ADDRESS_ANY};
+            uint16_t second_entrance_address_{ADDRESS_ANY};
 
             std::vector<SCSBusRemoteListener *> remote_listeners_{};
 

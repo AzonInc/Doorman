@@ -56,12 +56,14 @@ namespace esphome::siedle_in_home_bus
     struct SiedleInHomeBusSettings
     {
         uint8_t entrance_address{ADDRESS_ANY};
+        uint8_t second_entrance_address{ADDRESS_ANY};
     };
 
     class SiedleInHomeBusComponent : public Component
     {
 #ifdef USE_NUMBER
         SUB_NUMBER(entrance_address);
+        SUB_NUMBER(second_entrance_address);
 #endif
 
         public:
@@ -73,7 +75,9 @@ namespace esphome::siedle_in_home_bus
 
             // Runtime settings, ADDRESS_ANY (255) = not set
             void set_entrance_address(uint8_t address) { this->entrance_address_ = address; }
+            void set_second_entrance_address(uint8_t address) { this->second_entrance_address_ = address; }
             uint8_t get_entrance_address() const { return this->entrance_address_; }
+            uint8_t get_second_entrance_address() const { return this->second_entrance_address_; }
             void save_preferences();
 
             float get_setup_priority() const override { return setup_priority::BUS; }
@@ -98,6 +102,7 @@ namespace esphome::siedle_in_home_bus
 
             ESPPreferenceObject pref_;
             uint8_t entrance_address_{ADDRESS_ANY};
+            uint8_t second_entrance_address_{ADDRESS_ANY};
 
             SiedleInHomeBusStore store_{};
             std::vector<SiedleInHomeBusListener *> listeners_;
