@@ -325,21 +325,44 @@ video
     vertical-align: -2px;
 }
 
-.fw_wizard .firmware_option .fw_badge_row
+.fw_wizard .firmware_option .checkmark
 {
-    padding-top: 8px;
-    line-height: 22px;
+    position: relative;
 }
 
-.fw_wizard .firmware_option .fw_badge_row .VPBadge
+/* Marks experimental options in the top right corner */
+.fw_wizard .fw_experimental_corner
 {
-    margin-left: 0;
-    transform: none;
-    white-space: nowrap;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-color: var(--vp-c-warning-soft);
+    color: var(--vp-c-warning-1);
 }
 
-.fw_wizard table.fw_wizard_summary .VPBadge
+.fw_wizard .fw_experimental_corner svg
 {
+    width: 18px;
+    height: 18px;
+}
+
+.fw_wizard .firmware_option:has(.fw_experimental_corner) .title
+{
+    padding-right: 28px;
+}
+
+.fw_wizard .fw_experimental_inline
+{
+    margin-left: 8px;
+    color: var(--vp-c-warning-1);
+    font-size: 13px;
+    font-weight: 500;
     white-space: nowrap;
 }
 

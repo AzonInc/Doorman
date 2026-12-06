@@ -417,9 +417,9 @@ This guided process ensures seamless integration with the Home Assistant API and
         <label class="firmware_option" v-for="option in step_options(current_step)" :key="current_step + option.key">
             <input type="radio" class="reset_default" :name="'fw_' + current_step" :disabled="is_option_disabled(current_step, option)" :checked="selection(current_step) === option.key" @change="select(current_step, option.key)">
             <span class="checkmark">
+                <span v-if="option.experimental" class="fw_experimental_corner" title="Experimental"><icon-ph-barricade-bold /></span>
                 <div class="icon" :style="{ 'background-color': option.iconColor }" v-if="option.icon" v-html="option.icon"></div>
                 <div class="title" v-html="option.name"></div>
-                <div v-if="option.experimental" class="fw_badge_row"><Badge type="warning"><icon-mdi-traffic-cone class="fw_inline_icon" /> Experimental</Badge></div>
                 <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
             </span>
         </label>
@@ -429,7 +429,7 @@ This guided process ensures seamless integration with the Home Assistant API and
             <tbody>
                 <tr v-for="(s, index) in steps.slice(0, -1)" :key="s">
                     <td>{{ step_labels[s] }}</td>
-                    <td><strong v-html="selected_option(s)?.name"></strong><Badge v-if="selected_option(s)?.experimental" type="warning"><icon-mdi-traffic-cone class="fw_inline_icon" /> Experimental</Badge></td>
+                    <td><strong v-html="selected_option(s)?.name"></strong><span v-if="selected_option(s)?.experimental" class="fw_experimental_inline"><icon-ph-barricade-bold class="fw_inline_icon" /> Experimental</span></td>
                     <td><a @click="go_to(index)">Change</a></td>
                 </tr>
             </tbody>

@@ -20,6 +20,7 @@ declare module 'vue' {
     IconMdiPencilOutline: typeof import('~icons/mdi/pencil-outline')['default']
     IconMdiTrafficCone: typeof import('~icons/mdi/traffic-cone')['default']
     IconMdiTransitConnectionVariant: typeof import('~icons/mdi/transit-connection-variant')['default']
+    IconPhBarricadeBold: typeof import('~icons/ph/barricade-bold')['default']
     IconPhCpuBold: typeof import('~icons/ph/cpu-bold')['default']
     LEDBadge: typeof import('./.vitepress/theme/components/LEDBadge.vue')['default']
     ModelViewer: typeof import('./.vitepress/theme/components/ModelViewer.vue')['default']
