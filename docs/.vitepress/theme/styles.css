@@ -278,7 +278,7 @@ video
 .fw_wizard .fw_wizard_tabs
 {
     display: flex;
-    overflow-x: auto;
+    flex-wrap: wrap;
     border-bottom: 1px solid var(--vp-c-divider);
 }
 
@@ -325,10 +325,22 @@ video
     vertical-align: -2px;
 }
 
-.fw_wizard .firmware_option .title .VPBadge.warning
+.fw_wizard .firmware_option .fw_badge_row
 {
+    padding-top: 8px;
+    line-height: 22px;
+}
+
+.fw_wizard .firmware_option .fw_badge_row .VPBadge
+{
+    margin-left: 0;
     transform: none;
-    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.fw_wizard table.fw_wizard_summary .VPBadge
+{
+    white-space: nowrap;
 }
 
 .fw_wizard table.fw_wizard_summary
@@ -359,68 +371,46 @@ video
 
 .fw_wizard .fw_wizard_nav
 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 16px;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
     margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid var(--vp-c-divider);
 }
 
-.fw_wizard .fw_wizard_nav .pager
+.fw_wizard .fw_wizard_nav .btn
 {
-    display: block;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 8px;
-    padding: 11px 16px 13px;
-    width: 100%;
-    height: 100%;
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     cursor: pointer;
-    transition: border-color 0.25s;
+    text-decoration: none;
 }
 
-.fw_wizard .fw_wizard_nav .pager:hover
+.fw_wizard .fw_wizard_nav .btn svg
 {
-    border-color: var(--vp-c-brand-1);
+    display: inline;
+    height: 18px;
 }
 
-.fw_wizard .fw_wizard_nav .pager.next
+.fw_wizard .fw_wizard_nav .btn.alt
 {
-    text-align: right;
+    border-color: var(--vp-button-alt-border);
+    color: var(--vp-button-alt-text);
+    background-color: var(--vp-button-alt-bg);
 }
 
-.fw_wizard .fw_wizard_nav .pager.disabled
+.fw_wizard .fw_wizard_nav .btn.alt:hover
+{
+    background-color: var(--vp-button-alt-hover-bg);
+}
+
+.fw_wizard .fw_wizard_nav .btn.hidden
+{
+    visibility: hidden;
+}
+
+.fw_wizard .fw_wizard_nav .btn.disabled
 {
     opacity: 0.5;
     cursor: not-allowed;
-}
-
-.fw_wizard .fw_wizard_nav .pager.disabled:hover
-{
-    border-color: var(--vp-c-divider);
-}
-
-.fw_wizard .fw_wizard_nav .pager .desc
-{
-    display: block;
-    line-height: 20px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--vp-c-text-2);
-}
-
-.fw_wizard .fw_wizard_nav .pager .title
-{
-    display: block;
-    line-height: 20px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--vp-c-brand-1);
-}
-
-.fw_wizard .fw_wizard_nav esp-web-install-button
-{
-    justify-self: end;
 }

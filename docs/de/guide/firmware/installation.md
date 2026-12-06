@@ -231,10 +231,6 @@ export default {
             return `${this.platform}-${this.extension}`;
         },
         available_buses() {
-            // The other bus systems are only built for the plain core board
-            if (this.extension && this.extension !== 'none') {
-                return ['tc-bus'];
-            }
             return this.selected_platform?.buses || ['tc-bus'];
         },
         platform_buses() {
@@ -418,7 +414,8 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
             <input type="radio" class="reset_default" :name="'fw_' + current_step" :disabled="is_option_disabled(current_step, option)" :checked="selection(current_step) === option.key" @change="select(current_step, option.key)">
             <span class="checkmark">
                 <div class="icon" :style="{ 'background-color': option.iconColor }" v-if="option.icon" v-html="option.icon"></div>
-                <div class="title"><span v-html="option.name"></span><Badge v-if="option.experimental" type="warning"><icon-mdi-traffic-cone class="fw_inline_icon" /> Experimentell</Badge></div>
+                <div class="title" v-html="option.name"></div>
+                <div v-if="option.experimental" class="fw_badge_row"><Badge type="warning"><icon-mdi-traffic-cone class="fw_inline_icon" /> Experimentell</Badge></div>
                 <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
             </span>
         </label>
@@ -442,16 +439,9 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
             <p v-html="notes"></p>
         </div>
     </div>
-    <div class="fw_wizard_nav">
-        <a v-if="step_index > 0" class="pager prev" @click="go_to(step_index - 1)">
-            <span class="desc">Zurück</span>
-            <span class="title">{{ step_labels[steps[step_index - 1]] }}</span>
-        </a>
-        <span v-else></span>
-        <a v-if="current_step !== 'summary'" class="pager next" :class="{ disabled: !can_continue }" @click="next_step()">
-            <span class="desc">Weiter</span>
-            <span class="title">{{ step_labels[steps[step_index + 1]] }}</span>
-        </a>
+    <div class="fw_wizard_nav custom-layout">
+        <a class="btn alt" :class="{ hidden: step_index === 0 }" @click="go_to(step_index - 1)"><icon-mdi-chevron-left /> Zurück</a>
+        <a v-if="current_step !== 'summary'" class="btn" :class="{ disabled: !can_continue }" @click="next_step()">Weiter <icon-mdi-chevron-right /></a>
         <esp-web-install-button v-else-if="valid_manifest" ref="webInstallBtn" :manifest="manifest_file">
             <button slot="activate">
                 <div class="custom-layout">
