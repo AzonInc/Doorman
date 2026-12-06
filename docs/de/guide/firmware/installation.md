@@ -361,7 +361,7 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
         </div>
     </div>
     <div v-if="platform && platform_buses.length > 1">
-        <h5 class="firmware_title_row"><icon-mdi-transit-connection-variant /> Welches Bussystem nutzt deine Gegensprechanlage?</h5>
+        <h5 class="firmware_title_row"><icon-mdi-transit-connection-variant /> Welches System nutzt deine Gegensprechanlage?</h5>
         <div class="firmware_option_row">
             <label class="firmware_option" v-for="fw_bus in platform_buses" :key="fw_bus.key">
                 <input type="radio" class="reset_default" v-model="bus" :value="fw_bus.key">

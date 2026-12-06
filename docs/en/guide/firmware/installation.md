@@ -365,7 +365,7 @@ This guided process ensures seamless integration with the Home Assistant API and
         </div>
     </div>
     <div v-if="platform && platform_buses.length > 1">
-        <h5 class="firmware_title_row"><icon-mdi-transit-connection-variant /> Which bus system does your intercom use?</h5>
+        <h5 class="firmware_title_row"><icon-mdi-transit-connection-variant /> Which system does your intercom use?</h5>
         <div class="firmware_option_row">
             <label class="firmware_option" v-for="fw_bus in platform_buses" :key="fw_bus.key">
                 <input type="radio" class="reset_default" v-model="bus" :value="fw_bus.key">
