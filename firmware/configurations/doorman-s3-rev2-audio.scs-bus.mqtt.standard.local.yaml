@@ -1,0 +1,50 @@
+# Doorman SCS:BUS Standard Firmware (MQTT)
+# Base Board DOORMAN-S3-REV2-AUDIO
+
+# ESPHome Dashboard import is not supported in this
+# firmware, as it requires the API.
+# Available only via the Home Assistant API integration.
+
+# You can change a few options here.
+substitutions:
+  name: "doorman-s3-local-dev"
+  friendly_name: "Doorman S3 (Development)"
+  ap_password: "Op3n-Sesame!"
+  # DO NOT CHANGE - INTERNALLY USED
+  branch: "local"
+  firmware_type: "standard"
+  api_variant: "mqtt"
+  host_platform: "doorman-s3-rev2-audio"
+  bus: "scs-bus"
+  firmware_bus: ".scs-bus"
+
+esphome:
+  name: "${name}"
+  friendly_name: "${friendly_name}"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+packages:
+  host: !include ../packages/host/${host_platform}.yaml
+  rgb_status_led: !include ../packages/common/rgb-status-led.yaml
+  solid_state_relay: !include ../packages/common/relay.yaml
+  solid_state_relay_scs_bus: !include ../packages/common/relay.scs-bus.yaml
+  extension_board: !include ../packages/extension_boards/common.yaml
+  extension_board_audio: !include ../packages/extension_boards/audio.yaml
+  external_components: !include ../packages/common/external-components.local.yaml
+  system: !include ../packages/base/system.yaml
+  base: !include ../packages/base/scs-bus.yaml
+  wifi: !include ../packages/common/wifi.yaml
+  wifi_psram: !include ../packages/common/wifi.psram.yaml
+  ota_esphome: !include ../packages/ota/esphome.yaml
+  api: !include ../packages/api/mqtt.yaml
+  api_scs_bus: !include ../packages/api/mqtt.scs-bus.yaml
+  debug_utilities: !include ../packages/debug/debug-utilities.yaml
+  debug_utilities_scs_bus: !include ../packages/debug/debug-utilities.scs-bus.yaml
+  debug_component: !include ../packages/debug/debug-component.yaml
+  pattern_events: !include ../packages/pattern_events/pattern-events.yaml
+  ring_to_open: !include ../packages/ring_to_open/ring-to-open.yaml
+  ring_to_open_scs_bus: !include ../packages/ring_to_open/ring-to-open.scs-bus.yaml
+  interactive_setup: !include ../packages/bus_devices/interactive-setup.scs-bus.yaml

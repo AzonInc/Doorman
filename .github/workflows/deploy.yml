@@ -111,8 +111,6 @@ jobs:
             chip: esp32-s3-quad
           - bus: scs-bus
             chip: doorman-s3
-          - bus: scs-bus
-            chip: doorman-s3-rev2-audio
           # siedle-in-home-bus: only for the Doorman S3 2.x.x core board
           - bus: siedle-in-home-bus
             chip: esp32
@@ -122,8 +120,6 @@ jobs:
             chip: esp32-s3-quad
           - bus: siedle-in-home-bus
             chip: doorman-s3
-          - bus: siedle-in-home-bus
-            chip: doorman-s3-rev2-audio
           # siedle-1n: only for the Doorman S3 2.x.x core board
           - bus: siedle-1n
             chip: esp32
@@ -133,8 +129,6 @@ jobs:
             chip: esp32-s3-quad
           - bus: siedle-1n
             chip: doorman-s3
-          - bus: siedle-1n
-            chip: doorman-s3-rev2-audio
     with:
       files: firmware/configurations/${{ matrix.chip }}${{ matrix.bus != 'tc-bus' && format('.{0}', matrix.bus) || '' }}.${{ matrix.integration }}.${{ matrix.variant }}.${{ github.ref_name == 'master' && 'master' || 'dev' }}.factory.yaml
       name: Doorman ${{ matrix.bus == 'scs-bus' && 'SCS:BUS ' || matrix.bus == 'siedle-in-home-bus' && 'SIEDLE:IN-HOME-BUS ' || matrix.bus == 'siedle-1n' && 'SIEDLE:1+n ' || '' }}${{ matrix.variant == 'nuki-bridge' && 'Nuki-Bridge' || 'Standard' }} for ${{ matrix.integration == 'ha' && 'Home Assistant' || matrix.integration == 'mqtt' && 'MQTT' || matrix.integration == 'homekit' && 'HomeKit' || matrix.integration == 'custom' && 'Standalone Integration' || matrix.integration }}

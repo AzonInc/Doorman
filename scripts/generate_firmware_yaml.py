@@ -48,7 +48,7 @@ BUSES = {
         'name': 'SCS:BUS',
         'prefix': True,
         # Core Board 2.3.0+
-        'hosts': ['doorman-s3-rev2'],
+        'hosts': ['doorman-s3-rev2', 'doorman-s3-rev2-audio'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard', 'nuki-bridge'],
         'factory': True,
@@ -59,7 +59,7 @@ BUSES = {
         'name': 'SIEDLE:IN-HOME-BUS',
         'prefix': True,
         # Core Board 2.1.0+
-        'hosts': ['doorman-s3-rev2'],
+        'hosts': ['doorman-s3-rev2', 'doorman-s3-rev2-audio'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard', 'nuki-bridge'],
         'factory': True,
@@ -70,7 +70,7 @@ BUSES = {
         'name': 'SIEDLE:1+n',
         'prefix': True,
         # Core Board 2.1.0+
-        'hosts': ['doorman-s3-rev2'],
+        'hosts': ['doorman-s3-rev2', 'doorman-s3-rev2-audio'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard', 'nuki-bridge'],
         'factory': True,
