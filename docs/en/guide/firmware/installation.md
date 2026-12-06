@@ -39,7 +39,8 @@ export default {
                     name: 'SCS:BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by BTicino, Legrand and Tegui that use the SCS bus. Needs core board revision <code>2.3.0</code> or later.',
+                    details: 'Intercoms by BTicino, Legrand and Tegui that use the SCS bus.',
+                    requirement: 'Core board <code>2.3.0</code> or later',
                 },
                 {
                     key: 'siedle-in-home-bus',
@@ -49,7 +50,8 @@ export default {
                     name: 'SIEDLE:IN-HOME-BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by Siedle that use the In-Home bus. Needs core board revision <code>2.2.x</code> or later.',
+                    details: 'Intercoms by Siedle that use the In-Home bus.',
+                    requirement: 'Core board <code>2.2.x</code> or later',
                 },
                 {
                     key: 'siedle-1n',
@@ -59,7 +61,8 @@ export default {
                     name: 'SIEDLE:1+n',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. Needs core board revision <code>2.2.x</code> or later. The door is opened with the relay.',
+                    details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. The door is opened with the relay.',
+                    requirement: 'Core board <code>2.2.x</code> or later',
                 },
             ],
             variant: '',
@@ -427,6 +430,7 @@ This guided process ensures seamless integration with the Home Assistant API and
                 <div v-if="option.brand" class="fw_overline">{{ option.brand }}</div>
                 <div class="title" v-html="option.title || option.name"></div>
                 <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
+                <div v-if="option.requirement" class="fw_requirement"><icon-ph-cpu-bold class="fw_inline_icon" /> <span v-html="option.requirement"></span></div>
             </span>
         </label>
     </div>

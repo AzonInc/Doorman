@@ -35,7 +35,8 @@ export default {
                     name: 'SCS:BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Gegensprechanlagen von BTicino, Legrand und Tegui, die den SCS Bus nutzen. Benötigt das Core Board ab Revision <code>2.3.0</code>.',
+                    details: 'Gegensprechanlagen von BTicino, Legrand und Tegui, die den SCS Bus nutzen.',
+                    requirement: 'Core Board ab Revision <code>2.3.0</code>',
                 },
                 {
                     key: 'siedle-in-home-bus',
@@ -45,7 +46,8 @@ export default {
                     name: 'SIEDLE:IN-HOME-BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Gegensprechanlagen von Siedle, die den In-Home-Bus nutzen. Benötigt das Core Board ab Revision <code>2.2.x</code>.',
+                    details: 'Gegensprechanlagen von Siedle, die den In-Home-Bus nutzen.',
+                    requirement: 'Core Board ab Revision <code>2.2.x</code>',
                 },
                 {
                     key: 'siedle-1n',
@@ -55,7 +57,8 @@ export default {
                     name: 'SIEDLE:1+n',
                     icon: '',
                     iconColor: '',
-                    details: 'Gegensprechanlagen von Siedle mit 1+n-Technik, z.B. HTS 711 oder HTS 811. Benötigt das Core Board ab Revision <code>2.2.x</code>. Die Tür wird über das Relais geöffnet.',
+                    details: 'Gegensprechanlagen von Siedle mit 1+n-Technik, z.B. HTS 711 oder HTS 811. Die Tür wird über das Relais geöffnet.',
+                    requirement: 'Core Board ab Revision <code>2.2.x</code>',
                 },
             ],
             variant: '',
@@ -423,6 +426,7 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
                 <div v-if="option.brand" class="fw_overline">{{ option.brand }}</div>
                 <div class="title" v-html="option.title || option.name"></div>
                 <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
+                <div v-if="option.requirement" class="fw_requirement"><icon-ph-cpu-bold class="fw_inline_icon" /> <span v-html="option.requirement"></span></div>
             </span>
         </label>
     </div>
