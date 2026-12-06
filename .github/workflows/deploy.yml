@@ -84,12 +84,13 @@ jobs:
     uses: ./.github/workflows/build-webserver.yml
 
   build-firmware:
-    name: Build ${{ matrix.chip }} ${{ matrix.variant }} (${{ matrix.integration }})
+    name: Build ${{ matrix.chip }} ${{ matrix.bus }} ${{ matrix.variant }} (${{ matrix.integration }})
     uses: ./.github/workflows/build-esphome.yml
     needs: [prepare-release, build-webserver]
     strategy:
       matrix:
         chip: [esp32, esp32-s3, esp32-s3-quad, doorman-s3, doorman-s3-rev2, doorman-s3-rev2-audio]
+        bus: [tc-bus, scs-bus, siedle-in-home-bus]
         variant: [standard, nuki-bridge]
         integration: [ha, mqtt, homekit, custom]
         exclude:
@@ -101,11 +102,37 @@ jobs:
           # Not enough flash for the Audio Extension Board together with Nuki Bridge
           - chip: doorman-s3-rev2-audio
             variant: nuki-bridge
+          # scs-bus: only for the Doorman S3 2.x.x core board, no Nuki Bridge
+          - bus: scs-bus
+            chip: esp32
+          - bus: scs-bus
+            chip: esp32-s3
+          - bus: scs-bus
+            chip: esp32-s3-quad
+          - bus: scs-bus
+            chip: doorman-s3
+          - bus: scs-bus
+            chip: doorman-s3-rev2-audio
+          - bus: scs-bus
+            variant: nuki-bridge
+          # siedle-in-home-bus: only for the Doorman S3 2.x.x core board, no Nuki Bridge
+          - bus: siedle-in-home-bus
+            chip: esp32
+          - bus: siedle-in-home-bus
+            chip: esp32-s3
+          - bus: siedle-in-home-bus
+            chip: esp32-s3-quad
+          - bus: siedle-in-home-bus
+            chip: doorman-s3
+          - bus: siedle-in-home-bus
+            chip: doorman-s3-rev2-audio
+          - bus: siedle-in-home-bus
+            variant: nuki-bridge
     with:
-      files: firmware/configurations/${{ matrix.chip }}.${{ matrix.integration }}.${{ matrix.variant }}.${{ github.ref_name == 'master' && 'master' || 'dev' }}.factory.yaml
-      name: Doorman ${{ matrix.variant == 'nuki-bridge' && 'Nuki-Bridge' || 'Standard' }} for ${{ matrix.integration == 'ha' && 'Home Assistant' || matrix.integration == 'mqtt' && 'MQTT' || matrix.integration == 'homekit' && 'HomeKit' || matrix.integration == 'custom' && 'Standalone Integration' || matrix.integration }}
+      files: firmware/configurations/${{ matrix.chip }}${{ matrix.bus != 'tc-bus' && format('.{0}', matrix.bus) || '' }}.${{ matrix.integration }}.${{ matrix.variant }}.${{ github.ref_name == 'master' && 'master' || 'dev' }}.factory.yaml
+      name: Doorman ${{ matrix.bus == 'scs-bus' && 'SCS:BUS ' || matrix.bus == 'siedle-in-home-bus' && 'SIEDLE:IN-HOME-BUS ' || '' }}${{ matrix.variant == 'nuki-bridge' && 'Nuki-Bridge' || 'Standard' }} for ${{ matrix.integration == 'ha' && 'Home Assistant' || matrix.integration == 'mqtt' && 'MQTT' || matrix.integration == 'homekit' && 'HomeKit' || matrix.integration == 'custom' && 'Standalone Integration' || matrix.integration }}
       esphome_version: ${{ github.ref_name == 'master' && 'latest' || 'dev' }}
-      directory_name: ${{ matrix.chip }}.${{ matrix.integration }}.${{ matrix.variant }}
+      directory_name: ${{ matrix.chip }}${{ matrix.bus != 'tc-bus' && format('.{0}', matrix.bus) || '' }}.${{ matrix.integration }}.${{ matrix.variant }}
       summary: ${{ needs.prepare-release.outputs.release_summary }}
       url: ${{ needs.prepare-release.outputs.release_url }}
 

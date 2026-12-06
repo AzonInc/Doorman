@@ -1,8 +1,10 @@
 # OTA Updates Addon - HTTP
 
 substitutions:
-  update_url_stable: "https://doorman.azon.ai/firmware/release/${host_platform}.${api_variant}.${firmware_type}/manifest.json"
-  update_url_dev: "https://dev.doorman.azon.ai/firmware/release/${host_platform}.${api_variant}.${firmware_type}/manifest.json"
+  # Bus part of the firmware directory, empty for TC:BUS (e.g. ".scs-bus")
+  firmware_bus: ""
+  update_url_stable: "https://doorman.azon.ai/firmware/release/${host_platform}${firmware_bus}.${api_variant}.${firmware_type}/manifest.json"
+  update_url_dev: "https://dev.doorman.azon.ai/firmware/release/${host_platform}${firmware_bus}.${api_variant}.${firmware_type}/manifest.json"
 
 http_request:
   verify_ssl: false
