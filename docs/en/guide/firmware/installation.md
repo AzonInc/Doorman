@@ -404,6 +404,8 @@ esphome run <yamlfile.yaml>
 | TC:BUS RX      | GPIO 9        | GPIO 9        | GPIO 9   | GPIO 22  |
 | ADC Input      | GPIO 10       | GPIO 10       | GPIO 10  | GPIO 36  |
 | SIEDLE:IHB RX Data | GPIO 11        | /             | /        | /        |
+| SCS:BUS RX (2.3.0+) | GPIO 12     | /             | /        | /        |
+| SCS:BUS TX (2.3.0+) | GPIO 38     | /             | /        | /        |
 | Relay          | GPIO 42       | GPIO 42       | GPIO 42  | GPIO 21  |
 | External Button| GPIO 40       | GPIO 41       | GPIO 41  | GPIO 20  |
 

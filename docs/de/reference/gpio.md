@@ -53,7 +53,7 @@ Der Doorman S3 nutzt bestimmte GPIO-Pins für spezielle Funktionen und bietet zu
 | GPIO07 | Freier I/O via Extension Board Verbinder |
 | GPIO08 | TC:BUS TX |
 | GPIO09 | TC:BUS RX / SIEDLE:IN-HOME-BUS RX Carrier |
-| GPIO10 | SIEDLE:IN-HOME-BUS RX Data |
+| GPIO11 | SIEDLE:IN-HOME-BUS RX Data |
 | GPIO12 | Freier I/O via Extension Board Verbinder |
 | GPIO13 | I²C CLK via Extension Board Verbinder |
 | GPIO14 | I²C DAT via Extension Board Verbinder |
@@ -77,7 +77,7 @@ Der Doorman S3 nutzt bestimmte GPIO-Pins für spezielle Funktionen und bietet zu
 | GPIO08 | TC:BUS TX |
 | GPIO09 | TC:BUS RX / SIEDLE:IN-HOME-BUS RX Carrier / SIEDLE:1+n Rufader |
 | GPIO10 | Bus Spannung (Faktor 11) |
-| GPIO10 | SIEDLE:IN-HOME-BUS RX Data |
+| GPIO11 | SIEDLE:IN-HOME-BUS RX Data |
 | GPIO12 | Freier I/O via Extension Board Verbinder |
 | GPIO13 | I²C CLK via Extension Board Verbinder |
 | GPIO14 | I²C DAT via Extension Board Verbinder |
@@ -85,5 +85,51 @@ Der Doorman S3 nutzt bestimmte GPIO-Pins für spezielle Funktionen und bietet zu
 | GPIO16 | Freier I/O via Extension Board Verbinder |
 | GPIO17 | Freier I/O via Extension Board Verbinder |
 | GPIO18 | Freier I/O via Extension Board Verbinder |
+| GPIO40 | Freier I/O via Schrauben Terminal |
+| GPIO42 | Relais für analogen Türöffner oder Licht |
+
+## Revision 2.2.x
+| GPIO | Verwendungszweck |
+| :----- | :-----|
+| GPIO01 | Rote Status-LED |
+| GPIO02 | SK6812B RGB Status-LED |
+| GPIO04 | SIEDLE:1+n Wohnungsklingeltaste |
+| GPIO05 | SIEDLE:IN-HOME-BUS TX Carrier |
+| GPIO06 | SIEDLE:IN-HOME-BUS TX Data |
+| GPIO07 | Freier I/O via Extension Board Verbinder |
+| GPIO08 | TC:BUS TX |
+| GPIO09 | TC:BUS RX / SIEDLE:IN-HOME-BUS RX Carrier / SIEDLE:1+n Rufader |
+| GPIO10 | Bus Spannung (Faktor 11) |
+| GPIO11 | SIEDLE:IN-HOME-BUS RX Data |
+| GPIO13 | I²C CLK via Extension Board Verbinder |
+| GPIO14 | I²C DAT via Extension Board Verbinder |
+| GPIO15 | Freier I/O via Extension Board Verbinder |
+| GPIO16 | Freier I/O via Extension Board Verbinder |
+| GPIO17 | Freier I/O via Extension Board Verbinder |
+| GPIO18 | Freier I/O via Extension Board Verbinder |
+| GPIO40 | Freier I/O via Schrauben Terminal |
+| GPIO42 | Relais für analogen Türöffner oder Licht |
+
+## Revision 2.3.x
+| GPIO | Verwendungszweck |
+| :----- | :-----|
+| GPIO01 | Rote Status-LED |
+| GPIO02 | SK6812B RGB Status-LED |
+| GPIO04 | SIEDLE:1+n Wohnungsklingeltaste |
+| GPIO05 | SIEDLE:IN-HOME-BUS TX Carrier |
+| GPIO06 | SIEDLE:IN-HOME-BUS TX Data |
+| GPIO07 | Freier I/O via Extension Board Verbinder |
+| GPIO08 | TC:BUS TX |
+| GPIO09 | TC:BUS RX / SIEDLE:IN-HOME-BUS RX Carrier / SIEDLE:1+n Rufader |
+| GPIO10 | Bus Spannung (Faktor 11) |
+| GPIO11 | SIEDLE:IN-HOME-BUS RX Data |
+| GPIO12 | SCS:BUS RX (Komparator, low während eines Buspulses, `inverted: true` verwenden) |
+| GPIO13 | I²C CLK via Extension Board Verbinder |
+| GPIO14 | I²C DAT via Extension Board Verbinder |
+| GPIO15 | Freier I/O via Extension Board Verbinder |
+| GPIO16 | Freier I/O via Extension Board Verbinder |
+| GPIO17 | Freier I/O via Extension Board Verbinder |
+| GPIO18 | Freier I/O via Extension Board Verbinder |
+| GPIO38 | SCS:BUS TX (High = Bus wird mit 100 Ω belastet) |
 | GPIO40 | Freier I/O via Schrauben Terminal |
 | GPIO42 | Relais für analogen Türöffner oder Licht |
