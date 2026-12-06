@@ -122,10 +122,9 @@ text_sensor:
 
 # Update setup state on changes
 number:
-  - id: !extend scs_bus_numbers
-    entrance_address:
-      on_value:
-        - script.execute: update_setup_sensors
+  - id: !extend entrance_door_station_address
+    on_value:
+      - script.execute: update_setup_sensors
 
   - id: !extend scs_bus_is_numbers
     address:

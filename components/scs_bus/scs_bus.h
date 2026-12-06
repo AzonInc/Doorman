@@ -11,16 +11,12 @@
 #include "esphome/core/gpio.h"
 #include "esphome/core/hal.h"
 #include "esphome/core/helpers.h"
-#include "esphome/core/preferences.h"
 
 #ifdef USE_BINARY_SENSOR
 #include "esphome/components/binary_sensor/binary_sensor.h"
 #endif
 #ifdef USE_TEXT_SENSOR
 #include "esphome/components/text_sensor/text_sensor.h"
-#endif
-#ifdef USE_NUMBER
-#include "esphome/components/number/number.h"
 #endif
 
 namespace esphome::scs_bus
@@ -103,18 +99,8 @@ namespace esphome::scs_bus
         volatile bool sending{false};
     };
 
-    struct SCSBusSettings
-    {
-        uint16_t entrance_address{ADDRESS_ANY};
-        uint16_t second_entrance_address{ADDRESS_ANY};
-    };
-
     class SCSBusComponent : public Component
     {
-#ifdef USE_NUMBER
-        SUB_NUMBER(entrance_address);
-        SUB_NUMBER(second_entrance_address);
-#endif
 #ifdef USE_TEXT_SENSOR
         SUB_TEXT_SENSOR(bus_telegram);
 #endif
@@ -127,13 +113,6 @@ namespace esphome::scs_bus
             void set_bus_idle_time(uint32_t us) { this->bus_idle_us_ = us; }
             void set_pulse_width(uint32_t us) { this->pulse_width_us_ = us; }
             void set_repeat_filter(uint32_t ms) { this->repeat_filter_ms_ = ms; }
-
-            // Runtime settings, ADDRESS_ANY (65535) = not set
-            void set_entrance_address(uint16_t address) { this->entrance_address_ = address; }
-            void set_second_entrance_address(uint16_t address) { this->second_entrance_address_ = address; }
-            uint16_t get_entrance_address() const { return this->entrance_address_; }
-            uint16_t get_second_entrance_address() const { return this->second_entrance_address_; }
-            void save_preferences();
 
             float get_setup_priority() const override { return setup_priority::BUS; }
             void setup() override;
@@ -195,10 +174,6 @@ namespace esphome::scs_bus
             std::vector<uint32_t> burst_;
             std::vector<uint8_t> last_frame_;
             uint32_t last_frame_ms_{0};
-
-            ESPPreferenceObject pref_;
-            uint16_t entrance_address_{ADDRESS_ANY};
-            uint16_t second_entrance_address_{ADDRESS_ANY};
 
             std::vector<SCSBusRemoteListener *> remote_listeners_{};
 

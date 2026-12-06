@@ -32,17 +32,6 @@ The `scs_bus` hub serves as the central component enabling bus communication. It
 | `repeat_filter`   | A repeated telegram is reported only once within this time. `0ms` turns the filter off.                           | | `100ms` |
 | `on_telegram`     | Defines actions to be triggered when a telegram is received. Returns a `TelegramData` struct as the `x` variable. | | |
 
-## Number Inputs
-The `scs_bus` Number Input platform offers the following configuration options:
-
-| Option             | Description                                                                                                                          | Required | Default |
-|--------------------|--------------------------------------------------------------------------------------------------------------------------------------|----------|---------|
-| `scs_bus_id`       | ID of the related `scs_bus` instance.                                                                                                | | |
-| `entrance_address` | Address Number Input to set the address of the entrance outdoor station. The Doorman firmware learns it in the [setup mode](./esphome-component-scs-bus-device#setup-mode). | | `65535` (not set) |
-| `second_entrance_address` | Address Number Input to set the address of the second entrance outdoor station. | | `65535` (not set) |
-
-Addresses are the decimal value of the two address bytes of a telegram, for example `B0A06F88` → `0xA06F` = `41071`. The value is stored in flash.
-
 ## Text Sensors
 The `scs_bus` Text Sensor component offers the following configuration options:
 
@@ -125,9 +114,16 @@ scs_bus:
         args: ['telegram_type_to_string(x.type)']
 
 number:
-  - platform: scs_bus
-    entrance_address:
-      name: "Entrance Station Address"
+  - platform: template
+    id: entrance_door_station_address
+    name: "Entrance Station Address"
+    mode: BOX
+    min_value: 0
+    max_value: 65535
+    step: 1
+    initial_value: 65535
+    optimistic: true
+    restore_value: true
 
 text_sensor:
   - platform: scs_bus
@@ -145,7 +141,7 @@ button:
     on_press:
       - scs_bus.send:
           type: open_door
-          address: !lambda "return id(scs_bus_id).get_entrance_address();"
+          address: !lambda "return id(entrance_door_station_address).state;"
 ```
 
 ## Telegram Format

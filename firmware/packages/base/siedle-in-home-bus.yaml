@@ -47,32 +47,46 @@ siedle_in_home_bus_device:
 # Runtime configuration. Addresses are 0-31 and depend on the installation, check the
 # log for the messages on your bus. 255 = not set, binary sensors then match any address.
 number:
-  # The addresses are learned in the setup mode (bus_devices/interactive-setup.<bus>.yaml)
-  - platform: siedle_in_home_bus
-    id: siedle_in_home_bus_numbers
-    siedle_in_home_bus_id: siedle_in_home_bus_id
-    entrance_address:
-      id: entrance_door_station_address
-      device_id: siedle_in_home_bus_general
-      name: "Entrance Station Address"
-      icon: "mdi:counter"
-      on_value:
-        - script.execute: set_unused_entities_internal
-      web_server:
-        sorting_group_id: sorting_group_settings
-        sorting_weight: -99
+  # Template numbers, so more doors can be added the same way.
+  # The entrance address is learned in the setup mode (bus_devices/interactive-setup.<bus>.yaml)
+  - platform: template
+    id: entrance_door_station_address
+    device_id: siedle_in_home_bus_general
+    name: "Entrance Station Address"
+    icon: "mdi:counter"
+    entity_category: CONFIG
+    mode: BOX
+    min_value: 0
+    max_value: 255
+    step: 1
+    initial_value: 255
+    optimistic: true
+    restore_value: true
+    on_value:
+      - script.execute: set_unused_entities_internal
+    web_server:
+      sorting_group_id: sorting_group_settings
+      sorting_weight: -99
 
-    second_entrance_address:
-      id: second_entrance_door_station_address
-      device_id: siedle_in_home_bus_general
-      name: "Second Entrance Station Address"
-      icon: "mdi:counter"
-      disabled_by_default: true
-      on_value:
-        - script.execute: set_unused_entities_internal
-      web_server:
-        sorting_group_id: sorting_group_settings
-        sorting_weight: -98
+  - platform: template
+    id: second_entrance_door_station_address
+    device_id: siedle_in_home_bus_general
+    name: "Second Entrance Station Address"
+    icon: "mdi:counter"
+    entity_category: CONFIG
+    mode: BOX
+    min_value: 0
+    max_value: 255
+    step: 1
+    initial_value: 255
+    optimistic: true
+    restore_value: true
+    disabled_by_default: true
+    on_value:
+      - script.execute: set_unused_entities_internal
+    web_server:
+      sorting_group_id: sorting_group_settings
+      sorting_weight: -98
 
   - platform: siedle_in_home_bus_device
     id: siedle_in_home_bus_is_numbers
@@ -105,7 +119,7 @@ lock:
     name: "Entrance Door"
     icon: mdi:door
     auto_lock: 5s
-    address: !lambda "return id(siedle_in_home_bus_id).get_entrance_address();"
+    address: !lambda "return id(entrance_door_station_address).state;"
     before_unlock_action:
       - script.execute:
           id: send_telegram_chain
@@ -121,7 +135,7 @@ lock:
     name: "Second Entrance Door"
     icon: mdi:door
     auto_lock: 5s
-    address: !lambda "return id(siedle_in_home_bus_id).get_second_entrance_address();"
+    address: !lambda "return id(second_entrance_door_station_address).state;"
     before_unlock_action:
       - script.execute:
           id: send_telegram_chain
@@ -139,7 +153,7 @@ binary_sensor:
     name: "Entrance Doorbell"
     icon: "mdi:doorbell"
     type: door_call
-    address: !lambda "return id(siedle_in_home_bus_id).get_entrance_address();"
+    address: !lambda "return id(entrance_door_station_address).state;"
     auto_off: 0.2s
     web_server:
       sorting_group_id: sorting_group_diagnostics_listeners
@@ -154,7 +168,7 @@ binary_sensor:
     type: door_call
     # Not set would match any address, so use an address that never matches instead
     address: !lambda |-
-      uint8_t address = id(siedle_in_home_bus_id).get_second_entrance_address();
+      uint8_t address = id(second_entrance_door_station_address).state;
       return address == ADDRESS_ANY ? 0xFE : address;
     auto_off: 0.2s
     disabled_by_default: true

@@ -200,18 +200,31 @@ Either `raw` or `command` + `destination` + `source` must be specified. `raw` an
 
 Available types: `door_call`, `open_door`, `light`, `start_talking`, `stop_talking`, `callback`, `on_bus`, `online`, `segment`, `address_request`, `address_confirm`, `delete_addresses`, `programming_mode_start`, `programming_mode_stop`, `programming_mode_device`.
 
-## Number
+## Door station addresses
+
+The address of the door station is not part of the component. Keep it in a template number and pass it to the binary sensors, locks and actions with a lambda. This way you can add a number for every door.
 
 ```yaml
 number:
+  - platform: template
+    id: entrance_door_station_address
+    name: "Entrance Station Address"
+    mode: BOX
+    min_value: 0
+    max_value: 255
+    step: 1
+    initial_value: 255
+    optimistic: true
+    restore_value: true
+
+binary_sensor:
   - platform: siedle_in_home_bus
-    entrance_address:
-      name: "Entrance Station Address"
-    second_entrance_address:
-      name: "Second Entrance Station Address"
+    name: "Entrance Doorbell"
+    type: door_call
+    address: !lambda "return id(entrance_door_station_address).state;"
 ```
 
-Stores the address of the entrance door station in flash (`255` = not set). It is not learned automatically, the Doorman firmware sets it in the setup mode.
+`255` = not set, binary sensors then match any address. The Doorman firmware learns the entrance address in the setup mode.
 
 ## Device Component
 
