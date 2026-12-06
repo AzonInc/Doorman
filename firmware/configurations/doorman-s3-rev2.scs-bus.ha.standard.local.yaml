@@ -36,4 +36,5 @@ packages:
   api: !include ../packages/api/homeassistant.yaml
   api_scs_bus: !include ../packages/api/homeassistant.scs-bus.yaml
   debug_component: !include ../packages/debug/debug-component.yaml
+  pattern_events: !include ../packages/pattern_events/pattern-events.yaml
   interactive_setup: !include ../packages/bus_devices/interactive-setup.scs-bus.yaml

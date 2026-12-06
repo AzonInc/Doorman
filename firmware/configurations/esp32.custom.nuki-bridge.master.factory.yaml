@@ -31,6 +31,7 @@ packages:
   ota_http: !include ../packages/ota/http.yaml
   api: !include ../packages/api/custom.yaml
   pattern_events: !include ../packages/pattern_events/pattern-events.yaml
+  pattern_events_tc_bus: !include ../packages/pattern_events/pattern-events.tc-bus.yaml
   ring_to_open: !include ../packages/ring_to_open/ring-to-open.yaml
   ring_to_open_nuki: !include ../packages/ring_to_open/ring-to-open-nuki.yaml
   indoor_station_settings: !include ../packages/bus_devices/indoor-station-settings.yaml

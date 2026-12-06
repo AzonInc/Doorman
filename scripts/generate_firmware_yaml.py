@@ -100,6 +100,9 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
     # Relay modes (common/relay.<bus>.yaml, if it exists)
     bus_relay_package = f'common/relay.{bus}.yaml'
     has_bus_relay_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_relay_package))
+    # Pattern events of bus specific entities (pattern_events/pattern-events.<bus>.yaml, if it exists)
+    bus_pattern_package = f'pattern_events/pattern-events.{bus}.yaml'
+    has_bus_pattern_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_pattern_package))
     # Setup mode (bus_devices/interactive-setup.<bus>.yaml, if it exists)
     bus_setup_package = f'bus_devices/interactive-setup.{bus}.yaml'
     has_bus_setup_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_setup_package))
@@ -165,8 +168,9 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
         #('debug_component_psram', 'debug/debug-component.psram.yaml', (branch == 'dev' or branch == 'local') and has_psram),
 
         ## Other features
+        ('pattern_events', 'pattern_events/pattern-events.yaml', True),
+        (f'pattern_events_{bus_key}', bus_pattern_package, has_bus_pattern_package),
         ## TC:BUS only for now
-        ('pattern_events', 'pattern_events/pattern-events.yaml', is_tc_bus),
         ('ring_to_open', 'ring_to_open/ring-to-open.yaml', is_tc_bus),
         ('ring_to_open_homekit', 'ring_to_open/ring-to-open.homekit.yaml', is_tc_bus and api_variant == 'homekit'),
         ('ring_to_open_nuki', 'ring_to_open/ring-to-open-nuki.yaml', is_tc_bus and firmware == 'nuki-bridge'),

@@ -36,4 +36,5 @@ packages:
   api: !include ../packages/api/homeassistant.yaml
   api_siedle_in_home_bus: !include ../packages/api/homeassistant.siedle-in-home-bus.yaml
   debug_component: !include ../packages/debug/debug-component.yaml
+  pattern_events: !include ../packages/pattern_events/pattern-events.yaml
   interactive_setup: !include ../packages/bus_devices/interactive-setup.siedle-in-home-bus.yaml

@@ -35,4 +35,5 @@ packages:
   ota_esphome: github://azoninc/doorman/firmware/packages/ota/esphome.yaml@${branch}
   api: github://azoninc/doorman/firmware/packages/api/homeassistant.yaml@${branch}
   api_scs_bus: github://azoninc/doorman/firmware/packages/api/homeassistant.scs-bus.yaml@${branch}
+  pattern_events: github://azoninc/doorman/firmware/packages/pattern_events/pattern-events.yaml@${branch}
   interactive_setup: github://azoninc/doorman/firmware/packages/bus_devices/interactive-setup.scs-bus.yaml@${branch}

@@ -36,4 +36,5 @@ packages:
   api: github://azoninc/doorman/firmware/packages/api/homeassistant.yaml@${branch}
   api_siedle_in_home_bus: github://azoninc/doorman/firmware/packages/api/homeassistant.siedle-in-home-bus.yaml@${branch}
   debug_component: github://azoninc/doorman/firmware/packages/debug/debug-component.yaml@${branch}
+  pattern_events: github://azoninc/doorman/firmware/packages/pattern_events/pattern-events.yaml@${branch}
   interactive_setup: github://azoninc/doorman/firmware/packages/bus_devices/interactive-setup.siedle-in-home-bus.yaml@${branch}

@@ -36,6 +36,7 @@ packages:
   debug_utilities: github://azoninc/doorman/firmware/packages/debug/debug-utilities.yaml@${branch}
   debug_component: github://azoninc/doorman/firmware/packages/debug/debug-component.yaml@${branch}
   pattern_events: github://azoninc/doorman/firmware/packages/pattern_events/pattern-events.yaml@${branch}
+  pattern_events_tc_bus: github://azoninc/doorman/firmware/packages/pattern_events/pattern-events.tc-bus.yaml@${branch}
   ring_to_open: github://azoninc/doorman/firmware/packages/ring_to_open/ring-to-open.yaml@${branch}
   ring_to_open_homekit: github://azoninc/doorman/firmware/packages/ring_to_open/ring-to-open.homekit.yaml@${branch}
   indoor_station_settings: github://azoninc/doorman/firmware/packages/bus_devices/indoor-station-settings.yaml@${branch}
