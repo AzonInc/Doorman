@@ -25,6 +25,7 @@ packages:
   host: github://azoninc/doorman/firmware/packages/host/${host_platform}.yaml@${branch}
   rgb_status_led: github://azoninc/doorman/firmware/packages/common/rgb-status-led.yaml@${branch}
   solid_state_relay: github://azoninc/doorman/firmware/packages/common/relay.yaml@${branch}
+  solid_state_relay_siedle_in_home_bus: github://azoninc/doorman/firmware/packages/common/relay.siedle-in-home-bus.yaml@${branch}
   extension_board: github://azoninc/doorman/firmware/packages/extension_boards/common.yaml@${branch}
   external_components: github://azoninc/doorman/firmware/packages/common/external-components.yaml@${branch}
   system: github://azoninc/doorman/firmware/packages/base/system.yaml@${branch}

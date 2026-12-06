@@ -97,6 +97,9 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
     is_tc_bus = bus == 'tc-bus'
     bus_key = bus.replace('-', '_')
     bus_api_package = get_bus_api_package(api_variant, bus)
+    # Relay modes (common/relay.<bus>.yaml, if it exists)
+    bus_relay_package = f'common/relay.{bus}.yaml'
+    has_bus_relay_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_relay_package))
     # Setup mode (bus_devices/interactive-setup.<bus>.yaml, if it exists)
     bus_setup_package = f'bus_devices/interactive-setup.{bus}.yaml'
     has_bus_setup_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_setup_package))
@@ -109,7 +112,7 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
 
         ## Solid State Relay
         ('solid_state_relay', 'common/relay.yaml', is_doorman_s3),
-        ('solid_state_relay_tc_bus', 'common/relay.tc-bus.yaml', is_doorman_s3 and is_tc_bus),
+        (f'solid_state_relay_{bus_key}', bus_relay_package, is_doorman_s3 and has_bus_relay_package),
 
         ## Extension Board Connector (Doorman S3 rev 2.x.x)
         ### Basic configuration

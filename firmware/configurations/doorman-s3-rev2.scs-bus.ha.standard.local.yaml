@@ -25,6 +25,7 @@ packages:
   host: !include ../packages/host/${host_platform}.yaml
   rgb_status_led: !include ../packages/common/rgb-status-led.yaml
   solid_state_relay: !include ../packages/common/relay.yaml
+  solid_state_relay_scs_bus: !include ../packages/common/relay.scs-bus.yaml
   extension_board: !include ../packages/extension_boards/common.yaml
   external_components: !include ../packages/common/external-components.local.yaml
   system: !include ../packages/base/system.yaml
