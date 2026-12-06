@@ -12,6 +12,7 @@ substitutions:
   api_variant: "ha"
   host_platform: "doorman-s3-rev2"
   bus: "scs-bus"
+  firmware_bus: ".scs-bus"
 
 esphome:
   name: "${name}"
@@ -35,6 +36,10 @@ packages:
   ota_esphome: !include ../packages/ota/esphome.yaml
   api: !include ../packages/api/homeassistant.yaml
   api_scs_bus: !include ../packages/api/homeassistant.scs-bus.yaml
+  debug_utilities: !include ../packages/debug/debug-utilities.yaml
+  debug_utilities_scs_bus: !include ../packages/debug/debug-utilities.scs-bus.yaml
   debug_component: !include ../packages/debug/debug-component.yaml
   pattern_events: !include ../packages/pattern_events/pattern-events.yaml
+  ring_to_open: !include ../packages/ring_to_open/ring-to-open.yaml
+  ring_to_open_scs_bus: !include ../packages/ring_to_open/ring-to-open.scs-bus.yaml
   interactive_setup: !include ../packages/bus_devices/interactive-setup.scs-bus.yaml

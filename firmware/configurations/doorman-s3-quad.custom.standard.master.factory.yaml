@@ -36,5 +36,6 @@ packages:
   pattern_events: !include ../packages/pattern_events/pattern-events.yaml
   pattern_events_tc_bus: !include ../packages/pattern_events/pattern-events.tc-bus.yaml
   ring_to_open: !include ../packages/ring_to_open/ring-to-open.yaml
+  ring_to_open_tc_bus: !include ../packages/ring_to_open/ring-to-open.tc-bus.yaml
   indoor_station_settings: !include ../packages/bus_devices/indoor-station-settings.yaml
   interactive_setup: !include ../packages/bus_devices/interactive-setup.tc-bus.yaml

@@ -36,6 +36,7 @@ packages:
   pattern_events: github://azoninc/doorman/firmware/packages/pattern_events/pattern-events.yaml@${branch}
   pattern_events_tc_bus: github://azoninc/doorman/firmware/packages/pattern_events/pattern-events.tc-bus.yaml@${branch}
   ring_to_open: github://azoninc/doorman/firmware/packages/ring_to_open/ring-to-open.yaml@${branch}
+  ring_to_open_tc_bus: github://azoninc/doorman/firmware/packages/ring_to_open/ring-to-open.tc-bus.yaml@${branch}
   ring_to_open_nuki: github://azoninc/doorman/firmware/packages/ring_to_open/ring-to-open-nuki.yaml@${branch}
   indoor_station_settings: github://azoninc/doorman/firmware/packages/bus_devices/indoor-station-settings.yaml@${branch}
   addon_nuki_bridge: github://azoninc/doorman/firmware/packages/nuki/nuki-bridge.yaml@${branch}

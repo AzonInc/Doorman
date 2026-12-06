@@ -16,6 +16,7 @@ substitutions:
   api_variant: "custom"
   host_platform: "doorman-s3-rev2"
   bus: "scs-bus"
+  firmware_bus: ".scs-bus"
 
 esphome:
   name: "${name}"
@@ -39,4 +40,6 @@ packages:
   ota_esphome: github://azoninc/doorman/firmware/packages/ota/esphome.yaml@${branch}
   api: github://azoninc/doorman/firmware/packages/api/custom.yaml@${branch}
   pattern_events: github://azoninc/doorman/firmware/packages/pattern_events/pattern-events.yaml@${branch}
+  ring_to_open: github://azoninc/doorman/firmware/packages/ring_to_open/ring-to-open.yaml@${branch}
+  ring_to_open_scs_bus: github://azoninc/doorman/firmware/packages/ring_to_open/ring-to-open.scs-bus.yaml@${branch}
   interactive_setup: github://azoninc/doorman/firmware/packages/bus_devices/interactive-setup.scs-bus.yaml@${branch}

@@ -49,7 +49,7 @@ BUSES = {
         'hosts': ['doorman-s3-rev2'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard'],
-        'factory': False,
+        'factory': True,
     },
     'siedle-in-home-bus': {
         'name': 'SIEDLE:IN-HOME-BUS',
@@ -58,7 +58,7 @@ BUSES = {
         'hosts': ['doorman-s3-rev2'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard'],
-        'factory': False,
+        'factory': True,
     },
 }
 
@@ -103,6 +103,12 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
     # Pattern events of bus specific entities (pattern_events/pattern-events.<bus>.yaml, if it exists)
     bus_pattern_package = f'pattern_events/pattern-events.{bus}.yaml'
     has_bus_pattern_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_pattern_package))
+    # Ring to open of bus specific doors (ring_to_open/ring-to-open.<bus>.yaml, if it exists)
+    bus_rto_package = f'ring_to_open/ring-to-open.{bus}.yaml'
+    has_bus_rto_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_rto_package))
+    # Debug tools of the bus (debug/debug-utilities.<bus>.yaml, if it exists)
+    bus_debug_package = f'debug/debug-utilities.{bus}.yaml'
+    has_bus_debug_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_debug_package))
     # Setup mode (bus_devices/interactive-setup.<bus>.yaml, if it exists)
     bus_setup_package = f'bus_devices/interactive-setup.{bus}.yaml'
     has_bus_setup_package = os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_setup_package))
@@ -163,7 +169,8 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
         #('bluedroid_ble_disable', 'common/bluedroid-ble.disable.yaml', firmware != 'nuki-bridge'),
 
         ## Debug utilities
-        ('debug_utilities', 'debug/debug-utilities.yaml', is_tc_bus and (branch == 'dev' or branch == 'local')),
+        ('debug_utilities', 'debug/debug-utilities.yaml', branch == 'dev' or branch == 'local'),
+        (f'debug_utilities_{bus_key}', bus_debug_package, has_bus_debug_package and (branch == 'dev' or branch == 'local')),
         ('debug_component', 'debug/debug-component.yaml', branch == 'dev' or branch == 'local'),
         #('debug_component_psram', 'debug/debug-component.psram.yaml', (branch == 'dev' or branch == 'local') and has_psram),
 
@@ -171,8 +178,9 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
         ('pattern_events', 'pattern_events/pattern-events.yaml', True),
         (f'pattern_events_{bus_key}', bus_pattern_package, has_bus_pattern_package),
         ## TC:BUS only for now
-        ('ring_to_open', 'ring_to_open/ring-to-open.yaml', is_tc_bus),
-        ('ring_to_open_homekit', 'ring_to_open/ring-to-open.homekit.yaml', is_tc_bus and api_variant == 'homekit'),
+        ('ring_to_open', 'ring_to_open/ring-to-open.yaml', True),
+        (f'ring_to_open_{bus_key}', bus_rto_package, has_bus_rto_package),
+        ('ring_to_open_homekit', 'ring_to_open/ring-to-open.homekit.yaml', api_variant == 'homekit'),
         ('ring_to_open_nuki', 'ring_to_open/ring-to-open-nuki.yaml', is_tc_bus and firmware == 'nuki-bridge'),
         ('indoor_station_settings', 'bus_devices/indoor-station-settings.yaml', is_tc_bus),
         ('addon_nuki_bridge', 'nuki/nuki-bridge.yaml', firmware == 'nuki-bridge'),
@@ -241,7 +249,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bu
         f'  firmware_type: "{firmware}"',
         f'  api_variant: "{api_variant}"',
         f'  host_platform: "{host}"',
-        *([f'  bus: "{bus}"'] if bus_config['prefix'] else []),
+        *([f'  bus: "{bus}"', f'  firmware_bus: ".{bus}"'] if bus_config['prefix'] else []),
         '',
         'esphome:',
         '  name: "${name}"',

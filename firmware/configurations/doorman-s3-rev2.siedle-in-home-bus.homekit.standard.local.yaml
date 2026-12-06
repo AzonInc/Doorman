@@ -16,6 +16,7 @@ substitutions:
   api_variant: "homekit"
   host_platform: "doorman-s3-rev2"
   bus: "siedle-in-home-bus"
+  firmware_bus: ".siedle-in-home-bus"
 
 esphome:
   name: "${name}"
@@ -39,6 +40,11 @@ packages:
   ota_esphome: !include ../packages/ota/esphome.yaml
   api: !include ../packages/api/homekit.yaml
   api_siedle_in_home_bus: !include ../packages/api/homekit.siedle-in-home-bus.yaml
+  debug_utilities: !include ../packages/debug/debug-utilities.yaml
+  debug_utilities_siedle_in_home_bus: !include ../packages/debug/debug-utilities.siedle-in-home-bus.yaml
   debug_component: !include ../packages/debug/debug-component.yaml
   pattern_events: !include ../packages/pattern_events/pattern-events.yaml
+  ring_to_open: !include ../packages/ring_to_open/ring-to-open.yaml
+  ring_to_open_siedle_in_home_bus: !include ../packages/ring_to_open/ring-to-open.siedle-in-home-bus.yaml
+  ring_to_open_homekit: !include ../packages/ring_to_open/ring-to-open.homekit.yaml
   interactive_setup: !include ../packages/bus_devices/interactive-setup.siedle-in-home-bus.yaml

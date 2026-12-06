@@ -16,6 +16,7 @@ substitutions:
   api_variant: "mqtt"
   host_platform: "doorman-s3-rev2"
   bus: "siedle-in-home-bus"
+  firmware_bus: ".siedle-in-home-bus"
 
 esphome:
   name: "${name}"
@@ -39,6 +40,10 @@ packages:
   ota_esphome: github://azoninc/doorman/firmware/packages/ota/esphome.yaml@${branch}
   api: github://azoninc/doorman/firmware/packages/api/mqtt.yaml@${branch}
   api_siedle_in_home_bus: github://azoninc/doorman/firmware/packages/api/mqtt.siedle-in-home-bus.yaml@${branch}
+  debug_utilities: github://azoninc/doorman/firmware/packages/debug/debug-utilities.yaml@${branch}
+  debug_utilities_siedle_in_home_bus: github://azoninc/doorman/firmware/packages/debug/debug-utilities.siedle-in-home-bus.yaml@${branch}
   debug_component: github://azoninc/doorman/firmware/packages/debug/debug-component.yaml@${branch}
   pattern_events: github://azoninc/doorman/firmware/packages/pattern_events/pattern-events.yaml@${branch}
+  ring_to_open: github://azoninc/doorman/firmware/packages/ring_to_open/ring-to-open.yaml@${branch}
+  ring_to_open_siedle_in_home_bus: github://azoninc/doorman/firmware/packages/ring_to_open/ring-to-open.siedle-in-home-bus.yaml@${branch}
   interactive_setup: github://azoninc/doorman/firmware/packages/bus_devices/interactive-setup.siedle-in-home-bus.yaml@${branch}
