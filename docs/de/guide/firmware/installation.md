@@ -34,6 +34,13 @@ export default {
                     iconColor: '',
                     details: 'Gegensprechanlagen von Siedle, die den In-Home-Bus nutzen. <b>Experimentell</b>.',
                 },
+                {
+                    key: 'siedle-1n',
+                    name: 'SIEDLE:1+n',
+                    icon: '',
+                    iconColor: '',
+                    details: 'Gegensprechanlagen von Siedle mit 1+n-Technik, z.B. HTS 711 oder HTS 811. <b>Experimentell</b>, die Tür wird über das Relais geöffnet.',
+                },
             ],
             variant: '',
             platform_options: [
@@ -43,7 +50,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Empfohlen für den <b>Doorman S3</b> revision <code>2.x.x</code> mit Erweiterungs Board Connector.',
-                    buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus'],
+                    buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n'],
                     extensions: [
                         {
                             key: 'none',
@@ -254,6 +261,7 @@ export default {
             const incompat_bus = {
                 'scs-bus': ['nuki-bridge'],
                 'siedle-in-home-bus': ['nuki-bridge'],
+                'siedle-1n': ['nuki-bridge'],
             };
             const incompat_extension = {
                 audio: ['nuki-bridge'],

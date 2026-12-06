@@ -38,6 +38,13 @@ export default {
                     iconColor: '',
                     details: 'Intercoms by Siedle that use the In-Home bus. <b>Experimental</b>.',
                 },
+                {
+                    key: 'siedle-1n',
+                    name: 'SIEDLE:1+n',
+                    icon: '',
+                    iconColor: '',
+                    details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. <b>Experimental</b>, the door is opened with the relay.',
+                },
             ],
             variant: '',
             platform_options: [
@@ -47,7 +54,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Recommended for the <b>Doorman S3</b> revision <code>2.0.0</code> or later with the extension board connector.',
-                    buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus'],
+                    buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n'],
                     extensions: [
                         {
                             key: 'none',
@@ -258,6 +265,7 @@ export default {
             const incompat_bus = {
                 'scs-bus': ['nuki-bridge'],
                 'siedle-in-home-bus': ['nuki-bridge'],
+                'siedle-1n': ['nuki-bridge'],
             };
             const incompat_extension = {
                 audio: ['nuki-bridge'],
