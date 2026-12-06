@@ -1,4 +1,5 @@
 # Solid State Relay (bus independent)
+# Requires base/system.yaml.
 
 switch:
   - platform: gpio
@@ -11,3 +12,31 @@ switch:
     web_server:
       sorting_group_id: sorting_group_controls
       sorting_weight: 6
+
+# Relay Mode: bus independent option, the bus specific packages
+# (common/relay.<bus>.yaml) add their door opener modes.
+select:
+  - platform: template
+    id: relay_mode
+    name: "Relay Mode"
+    icon: "mdi:progress-star-four-points"
+    optimistic: true
+    options:
+      - "Standalone"
+    initial_option: "Standalone"
+    restore_value: true
+    entity_category: CONFIG
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_settings_advanced
+      sorting_weight: -75
+
+script:
+  - id: !extend boot_component_init
+    then:
+      # Always turn off relay on boot if not used standalone
+      - if:
+          condition:
+            - lambda: return id(relay_mode)->current_option() != "Standalone";
+          then:
+            - switch.turn_off: doorman_relay

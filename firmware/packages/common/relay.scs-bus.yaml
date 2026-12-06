@@ -1,0 +1,25 @@
+# Solid State Relay: SCS:BUS door opener modes
+# Requires common/relay.yaml and base/scs-bus.yaml.
+
+# Add the door opener modes to the Relay Mode
+select:
+  - id: !extend relay_mode
+    options:
+      - "Entrance Door Opener"
+
+lock:
+  - id: !extend entrance_door
+    after_unlock_action:
+      # Turn on internal relay
+      - if:
+          condition:
+            - lambda: return id(relay_mode)->current_option() == "Entrance Door Opener";
+          then:
+            - switch.turn_on: doorman_relay
+    lock_action:
+      # Turn off internal relay
+      - if:
+          condition:
+            - lambda: return id(relay_mode)->current_option() == "Entrance Door Opener";
+          then:
+            - switch.turn_off: doorman_relay

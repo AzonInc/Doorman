@@ -1,24 +1,13 @@
 # Solid State Relay: TC:BUS door opener modes
 # Requires common/relay.yaml and base/tc-bus.yaml.
 
+# Add the door opener modes to the Relay Mode
 select:
-  - platform: template
-    id: relay_mode
-    name: "Relay Mode"
-    icon: "mdi:progress-star-four-points"
-    optimistic: true
+  - id: !extend relay_mode
     options:
-      - "Standalone"
       - "Entrance Door Opener"
       - "Second Entrance Door Opener"
       - "Any Door Opener"
-    initial_option: "Standalone"
-    restore_value: true
-    entity_category: CONFIG
-    disabled_by_default: true
-    web_server:
-      sorting_group_id: sorting_group_settings_advanced
-      sorting_weight: -75
 
 lock:
   - id: !extend entrance_door
@@ -50,15 +39,5 @@ lock:
       - if:
           condition:
             - lambda: return id(relay_mode)->current_option() == "Any Door Opener" || id(relay_mode)->current_option() == "Second Entrance Door Opener";
-          then:
-            - switch.turn_off: doorman_relay
-
-script:
-  - id: !extend boot_component_init
-    then:
-      # Always turn off relay on boot if not used standalone
-      - if:
-          condition:
-            - lambda: return id(relay_mode)->current_option() != "Standalone";
           then:
             - switch.turn_off: doorman_relay
