@@ -18,8 +18,8 @@ The detection circuit of the Doorman S3 core board turns the line voltage into a
 The component is not yet verified on real hardware. The voltages differ between installations, depending on the power supply, the cable length and the number of telephones. The Siedle system manual gives an idle voltage of 18 V, which is above the trigger voltage of the circuit. If the `Line State` stays at `door_call`, check the `Bus Voltage` sensor while idle.
 :::
 
-::: warning DOOR RELEASE
-The component only reads the line. It does not send a door release, as it is not known how the in-house telephone signals it on the line. The Doorman firmware opens the door with the relay instead: wire the relay in parallel to the door release button of your in-house telephone.
+::: tip DOOR RELEASE
+The door is opened with the relay of Doorman. Wire the relay in parallel to the door release button of your in-house telephone, the `Entrance Door` lock of the Doorman firmware then presses the button for you. The component itself only reads the call line.
 :::
 
 ## Configuration

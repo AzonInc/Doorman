@@ -6,7 +6,7 @@
 # the bell button is pressed. The detection circuit of the core board triggers at
 # around 15.5 V and is read with the TC:BUS RX pin.
 #
-# The door opener is NOT sent over the line. Wire the relay of Doorman in parallel
+# The door is opened with the relay. Wire the relay of Doorman in parallel
 # to the door release button of your in-house telephone, the lock presses it.
 #
 # The storey call (ERT terminal) is detected with the ET input: 0 V idle, around 24 V while pressed.
