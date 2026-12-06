@@ -1,0 +1,238 @@
+# SIEDLE:1+n base configuration
+# Requires base/system.yaml, common/relay.yaml and Core Board 2.1.0+.
+#
+# The 1+n system has no telegrams. The door call is detected with the line voltage
+# (terminal 7 against terminal 1): 18 V idle, 24 V while the bell button is pressed,
+# then around 15 V until the system is idle again.
+#
+# The door opener is NOT sent over the line. Wire the relay of Doorman in parallel
+# to the door release button of your in-house telephone, the lock presses it.
+#
+# Connect the ERT terminal to ET to detect the apartment doorbell.
+
+substitutions:
+  # Device of the indoor station entities, used by the bus independent packages
+  indoor_station_device_id: siedle_1n_general
+  # Line voltage = ADC voltage * multiplier + offset, same as the Bus Voltage sensor
+  siedle_1n_voltage_multiplier: "11.0"
+  siedle_1n_voltage_offset: "2.63"
+  # How long the door release button is pressed
+  siedle_1n_door_press_duration: "500ms"
+
+esphome:
+  on_boot:
+    - priority: 350.0
+      then:
+        - script.execute: set_unused_entities_internal
+        - lock.template.publish:
+            id: entrance_door
+            state: LOCKED
+        - lock.template.publish:
+            id: second_entrance_door
+            state: LOCKED
+
+  devices:
+    - id: siedle_1n_general
+      name: "SIEDLE:1+n"
+      relation: child
+
+# The TC:BUS transmitter shares the line, keep it off
+output:
+  - platform: gpio
+    id: siedle_1n_tx_idle
+    pin: ${tc_tx_pin}
+
+# Setup SIEDLE:1+n Component
+siedle_1n:
+  id: siedle_1n_id
+  sensor: doorman_bus_voltage
+  voltage_multiplier: ${siedle_1n_voltage_multiplier}
+  voltage_offset: ${siedle_1n_voltage_offset}
+  on_door_call:
+    - if:
+        condition:
+          - switch.is_on: doorman_red_status_led_bus_activity
+        then:
+          - script.execute: blink_red_status_led
+
+# The voltages differ between installations. Watch the Bus Voltage sensor
+# while idle and while someone rings, and adjust the thresholds if needed.
+number:
+  - platform: template
+    id: siedle_1n_call_voltage
+    device_id: siedle_1n_general
+    name: "Door Call Voltage"
+    icon: "mdi:sine-wave"
+    unit_of_measurement: "V"
+    optimistic: true
+    min_value: 6
+    max_value: 30
+    step: 0.1
+    initial_value: 21.5
+    restore_value: true
+    mode: box
+    entity_category: CONFIG
+    on_value:
+      - lambda: id(siedle_1n_id).set_call_voltage(x);
+    web_server:
+      sorting_group_id: sorting_group_settings
+      sorting_weight: -99
+
+  - platform: template
+    id: siedle_1n_busy_voltage
+    device_id: siedle_1n_general
+    name: "Call Active Voltage"
+    icon: "mdi:sine-wave"
+    unit_of_measurement: "V"
+    optimistic: true
+    min_value: 5
+    max_value: 29
+    step: 0.1
+    initial_value: 16.5
+    restore_value: true
+    mode: box
+    entity_category: CONFIG
+    on_value:
+      - lambda: id(siedle_1n_id).set_busy_voltage(x);
+    web_server:
+      sorting_group_id: sorting_group_settings
+      sorting_weight: -98
+
+lock:
+  - platform: template
+    id: entrance_door
+    device_id: siedle_1n_general
+    name: "Entrance Door"
+    icon: mdi:door
+    optimistic: true
+    assumed_state: true
+    unlock_action:
+      - script.execute: siedle_1n_open_door
+    lock_action:
+      - script.stop: siedle_1n_open_door
+      - switch.turn_off: doorman_relay
+    web_server:
+      sorting_group_id: sorting_group_controls
+      sorting_weight: 1
+
+  # Placeholder, the 1+n system only knows one door.
+  # It keeps the bus independent packages working.
+  - platform: template
+    id: second_entrance_door
+    internal: true
+    optimistic: true
+
+binary_sensor:
+  - platform: siedle_1n
+    id: entrance_doorbell
+    device_id: siedle_1n_general
+    name: "Entrance Doorbell"
+    icon: "mdi:doorbell"
+    type: door_call
+    auto_off: 0.2s
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 210
+
+  # Storey call (ERT terminal)
+  - platform: copy
+    source_id: et_detect
+    id: apartment_doorbell
+    device_id: siedle_1n_general
+    name: "Apartment Doorbell"
+    icon: "mdi:doorbell"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 230
+
+  - platform: siedle_1n
+    id: siedle_1n_call_active
+    device_id: siedle_1n_general
+    name: "Call Active"
+    icon: "mdi:phone-in-talk"
+    type: call_active
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 240
+
+  # Placeholders, not available with the 1+n system.
+  # They keep the bus independent packages working.
+  - platform: template
+    id: second_entrance_doorbell
+    internal: true
+
+  - platform: template
+    id: pick_up_phone
+    internal: true
+
+text_sensor:
+  - platform: siedle_1n
+    id: siedle_1n_line_state
+    device_id: siedle_1n_general
+    name: "Line State"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_bus_status
+      sorting_weight: 98
+
+# Doorbell events, the patterns are added by pattern_events/pattern-events.yaml
+event:
+  - platform: template
+    id: entrance_doorbell_pattern
+    device_id: siedle_1n_general
+    name: "Entrance Doorbell"
+    icon: "mdi:doorbell"
+    device_class: DOORBELL
+    event_types:
+      - "ring"
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 211
+
+  - platform: template
+    id: apartment_doorbell_pattern
+    device_id: siedle_1n_general
+    name: "Apartment Doorbell"
+    icon: "mdi:doorbell"
+    device_class: DOORBELL
+    event_types:
+      - "ring"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 231
+
+  # Placeholders, see above
+  - platform: template
+    id: second_entrance_doorbell_pattern
+    internal: true
+    event_types:
+      - "ring"
+
+  - platform: template
+    id: phone_pick_up_pattern
+    internal: true
+    event_types:
+      - "default"
+
+script:
+  # Presses the door release button of the in-house telephone with the relay
+  - id: siedle_1n_open_door
+    mode: restart
+    then:
+      - switch.turn_on: doorman_relay
+      - delay: ${siedle_1n_door_press_duration}
+      - switch.turn_off: doorman_relay
+      # The door station releases the door for 3 seconds
+      - delay: 3s
+      - lock.template.publish:
+          id: entrance_door
+          state: LOCKED
+
+  # Extended by other packages to hide the entities of the placeholders
+  - id: set_unused_entities_internal
+    then:
+      - lambda: |-
+          id(second_entrance_door)->set_internal(true);

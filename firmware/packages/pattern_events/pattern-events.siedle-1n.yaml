@@ -1,0 +1,19 @@
+# Pattern Events Addon: SIEDLE:1+n apartment doorbell
+# Requires pattern_events/pattern-events.yaml and base/siedle-1n.yaml.
+
+packages:
+  apartment_doorbell_pattern: !include
+    file: doorbell-pattern.yaml
+    vars:
+      sensor_id: apartment_doorbell
+      event_id: apartment_doorbell_pattern
+      trigger_prefix: adb
+      single_event_type: ring
+      event_prefix: ""
+
+event:
+  - id: !extend apartment_doorbell_pattern
+    event_types:
+      - "double"
+      - "triple"
+      - "quadruple"

@@ -1,0 +1,18 @@
+# Ring To Open Addon: SIEDLE:1+n
+# Requires ring_to_open/ring-to-open.yaml and base/siedle-1n.yaml.
+
+select:
+  # Global Setting
+  - id: !extend rto_toggle_trigger
+    options:
+      - "External Button"
+
+script:
+  - id: !extend set_unused_entities_internal
+    then:
+      # The 1+n system only knows one door
+      - lambda: |-
+          id(rto_second_entrance_door)->set_internal(true);
+          id(rto_second_entrance_door_delay)->set_internal(true);
+          id(rto_second_entrance_door_timeout_mode)->set_internal(true);
+          id(rto_second_entrance_door_pattern_condition)->set_internal(true);

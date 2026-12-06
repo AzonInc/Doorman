@@ -1,0 +1,7 @@
+# API: HomeKit (SIEDLE:1+n)
+# Requires api/homekit.yaml, base/siedle-1n.yaml and pattern_events/pattern-events.yaml.
+
+homekit:
+  doorbell:
+    - id: entrance_doorbell_pattern
+      lock_id: entrance_door
