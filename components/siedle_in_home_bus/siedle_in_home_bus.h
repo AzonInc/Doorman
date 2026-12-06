@@ -12,6 +12,9 @@
 #ifdef USE_NUMBER
 #include "esphome/components/number/number.h"
 #endif
+#ifdef USE_TEXT_SENSOR
+#include "esphome/components/text_sensor/text_sensor.h"
+#endif
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -64,6 +67,9 @@ namespace esphome::siedle_in_home_bus
 #ifdef USE_NUMBER
         SUB_NUMBER(entrance_address);
         SUB_NUMBER(second_entrance_address);
+#endif
+#ifdef USE_TEXT_SENSOR
+        SUB_TEXT_SENSOR(bus_message);
 #endif
 
         public:

@@ -35,6 +35,14 @@ The `siedle_in_home_bus` Number Input platform offers the following configuratio
 
 Addresses are `0`–`31`. The value is stored in flash.
 
+## Text Sensors
+The `siedle_in_home_bus` Text Sensor component offers the following configuration options:
+
+| Option                  | Description                                                                      | Required | Default |
+|-------------------------|----------------------------------------------------------------------------------|----------|---------|
+| `siedle_in_home_bus_id` | ID of the related `siedle_in_home_bus` instance.                                 | | |
+| `bus_message`           | Displays the most recently received message as hex, for example `58B21288`.      | | |
+
 ## Binary Sensors
 The `siedle_in_home_bus` Binary Sensor turns on when a matching message is received and turns off again after `auto_off`. All filter options are optional, an option that is not set matches any value.
 
@@ -130,7 +138,7 @@ siedle_in_home_bus:
 number:
   - platform: siedle_in_home_bus
     entrance_address:
-      name: "Entrance Door Station Address"
+      name: "Entrance Station Address"
 
 binary_sensor:
   - platform: siedle_in_home_bus

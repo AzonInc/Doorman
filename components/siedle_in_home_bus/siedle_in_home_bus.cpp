@@ -1,5 +1,7 @@
 #include "siedle_in_home_bus.h"
 #include "esphome/core/log.h"
+#include <cinttypes>
+#include <cstdio>
 
 namespace esphome::siedle_in_home_bus
 {
@@ -107,6 +109,15 @@ namespace esphome::siedle_in_home_bus
             {
                 listener->on_message(msg);
             }
+
+            #ifdef USE_TEXT_SENSOR
+            if (this->bus_message_text_sensor_ != nullptr)
+            {
+                char hex_buf[9];
+                snprintf(hex_buf, sizeof(hex_buf), "%08" PRIX32, raw);
+                this->bus_message_text_sensor_->publish_state(hex_buf);
+            }
+            #endif
         }
 
         if (!this->send_queue_.empty() && this->store_.status == SiedleInHomeBusStore::IDLE)

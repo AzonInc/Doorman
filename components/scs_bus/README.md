@@ -190,9 +190,9 @@ Publishes every received telegram as hex, for example `B0A06F88`.
 number:
   - platform: scs_bus
     entrance_address:
-      name: "Entrance Door Station Address"
+      name: "Entrance Station Address"
     second_entrance_address:
-      name: "Second Entrance Door Station Address"
+      name: "Second Entrance Station Address"
 ```
 
 Stores the address of the entrance outdoor station in flash (decimal, `65535` = not set). It is not learned automatically, the Doorman firmware sets it in the setup mode. Read it in lambdas with `id(scs_bus_id).get_entrance_address()`.

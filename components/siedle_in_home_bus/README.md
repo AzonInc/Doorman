@@ -206,9 +206,9 @@ Available types: `door_call`, `open_door`, `light`, `start_talking`, `stop_talki
 number:
   - platform: siedle_in_home_bus
     entrance_address:
-      name: "Entrance Door Station Address"
+      name: "Entrance Station Address"
     second_entrance_address:
-      name: "Second Entrance Door Station Address"
+      name: "Second Entrance Station Address"
 ```
 
 Stores the address of the entrance door station in flash (`255` = not set). It is not learned automatically, the Doorman firmware sets it in the setup mode.
@@ -218,3 +218,14 @@ Stores the address of the entrance door station in flash (`255` = not set). It i
 The `siedle_in_home_bus_device` component holds the address of your indoor station and adds a lock, device binary sensors and the `siedle_in_home_bus_device.send` / `siedle_in_home_bus_device.open_door` actions.
 
 Full documentation: `docs/en/reference/esphome-component-siedle-in-home-bus.md` and `docs/en/reference/esphome-component-siedle-in-home-bus-device.md`.
+
+## Text Sensor
+
+```yaml
+text_sensor:
+  - platform: siedle_in_home_bus
+    bus_message:
+      name: "Last Telegram"
+```
+
+Publishes every received message as 8 hex digits.
