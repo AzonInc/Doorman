@@ -21,7 +21,6 @@ The `siedle_in_home_bus_device` Number Input platform offers the following confi
 | Option                         | Description                                             | Required | Default |
 |--------------------------------|---------------------------------------------------------|----------|---------|
 | `siedle_in_home_bus_device_id` | ID of the related `siedle_in_home_bus_device` instance. | | |
-| `address` | Address of the outdoor station this lock opens. Templatable. | ✅ | |
 | `address`                      | Address Number Input to set the address of the device.  | | `255` (not set) |
 
 Addresses are `0`–`31`. The value is stored in flash.
@@ -52,6 +51,7 @@ The `siedle_in_home_bus_device` Lock platform represents the door of one door st
 |--------------------------------|---------------------------------------------------------|----------|------------|
 | `id`                           | Unique ID for the lock component.                       | | |
 | `siedle_in_home_bus_device_id` | ID of the related `siedle_in_home_bus_device` instance. | | |
+| `address`                      | Address of the door station this lock opens. Templatable. | ✅ | |
 | `auto_lock`                    | Time until the lock is shown as locked again.           | | `5s` |
 | `icon`                         | Icon to represent the lock in the UI.                   | | `mdi:door` |
 | `before_unlock_action` | Defines actions to be triggered before the door opener is sent. | | |
@@ -62,22 +62,43 @@ The lock also shows as unlocked when an `open_door` telegram from the device to 
 
 ## Actions
 ### Sending Telegrams <Badge type="tip" text="siedle_in_home_bus_device.send" />
-Sends a telegram with the device as the source.
+You can send telegrams on the bus using this action. The device is the source of the telegram, so you only need the type and the destination.
 
-| Option            | Description                                                                   | Required | Default |
-|-------------------|-------------------------------------------------------------------------------|----------|---------|
-| `id`              | ID of the `siedle_in_home_bus_device` instance.                               | ✅ | |
+::: tip NOTE
+To send a raw telegram use the [`siedle_in_home_bus.send`](./esphome-component-siedle-in-home-bus#sending-telegrams) action of the base component.
+:::
+
+| Option            | Description                                                                     | Required | Default |
+|-------------------|---------------------------------------------------------------------------------|----------|---------|
+| `id`              | ID of the `siedle_in_home_bus_device` instance.                                 | ✅ | |
 | `type`            | [Telegram type](./esphome-component-siedle-in-home-bus#telegram-types) to send. | ✅ | |
-| `destination`     | Destination address.                                                          | ✅ | |
-| `destination_bus` | Destination bus.                                                              | | bus of the device |
+| `destination`     | Destination address.                                                            | ✅ | |
+| `destination_bus` | Destination bus.                                                                | | bus of the device |
 
-```yaml
+::: code-group
+```yaml [Telegram Builder]
 on_...:
   - siedle_in_home_bus_device.send:
       id: siedle_in_home_bus_indoor_station
       type: light
       destination: 0x00
 ```
+
+```yaml [Telegram Builder (other bus)]
+on_...:
+  - siedle_in_home_bus_device.send:
+      id: siedle_in_home_bus_indoor_station
+      type: callback
+      destination: !lambda "return id(entrance_door_station_address).state;"
+      destination_bus: 0x09
+```
+
+```yaml [Raw Telegram]
+on_...:
+  - siedle_in_home_bus.send:
+      telegram: 0x56021120
+```
+:::
 
 Nothing is sent and a warning is logged if the address of the device is not set.
 
@@ -110,6 +131,8 @@ The component does not learn addresses on its own. The Doorman firmware ships th
 2. Ring at the entrance. The `door_call` telegram is sent by the door station to your indoor station, so its source sets the **Entrance Station Address** and its destination sets the **Indoor Station Address**.
 
 ## Example YAML Configuration
+This is an example configuration for the component in ESPHome:
+
 ```yaml
 external_components:
   - source: github://azoninc/doorman@master

@@ -40,79 +40,124 @@ The `scs_bus` Text Sensor component offers the following configuration options:
 | `bus_telegram` | Displays the most recently received bus telegram as hex, for example `B0A06F88`. | | |
 
 ## Binary Sensors
-The `scs_bus` Binary Sensor turns on when a matching telegram is received and turns off again after `auto_off`.
+The `scs_bus` Binary Sensor detects binary states such as doorbell presses. It turns on when a matching telegram is received and turns off again after `auto_off`.
 
+### Base Options
+| Option       | Description                                | Required | Default        |
+|--------------|--------------------------------------------|----------|----------------|
+| `id`         | Unique ID for the binary sensor component. | ✅ | |
+| `scs_bus_id` | ID of the related `scs_bus` instance.      | | |
+| `icon`       | Icon to represent the sensor in the UI.    | | `mdi:doorbell` |
+| `name`       | Name of the binary sensor.                 | | `Doorbell` |
+
+### Telegram Options
 ::: tip NOTE
 You can use **either** `telegram` **or** a combination of `type`, `address` and `payload`, but **not both** simultaneously.
+This ensures the binary sensor triggers either through a specific telegram or a combination of parameters, preventing conflicts.
 :::
 
-| Option       | Description                                                                    | Required | Default        |
-|--------------|--------------------------------------------------------------------------------|----------|----------------|
-| `id`         | Unique ID for the binary sensor component.                                     | ✅ | |
-| `scs_bus_id` | ID of the related `scs_bus` instance.                                          | | |
-| `telegram`   | A specific 4-byte telegram that triggers the binary sensor.                    | | |
-| `type`       | [Telegram type](#telegram-types) that triggers the binary sensor.              | | |
-| `address`    | 16-bit address to match. Not set or `0xFFFF` matches any address. Templatable. | | any |
-| `payload`    | Payload to match. Not set or `0xFF` matches any payload. Templatable.          | | any |
-| `auto_off`   | Time period after which the sensor automatically turns off.                    | | `3s` |
-| `icon`       | Icon to represent the sensor in the UI.                                        | | `mdi:doorbell` |
-| `name`       | Name of the binary sensor.                                                     | | `Doorbell` |
+| Option     | Description                                                                                                    | Required | Default |
+|------------|----------------------------------------------------------------------------------------------------------------|----------|---------|
+| `auto_off` | Time period after which the sensor automatically turns off, useful for momentary signals like doorbell presses. | | `3s` |
+| `telegram` | A specific 4-byte hexadecimal telegram that triggers the binary sensor when received from the bus.             | | |
+| `type`     | [Telegram type](#telegram-types) that triggers the binary sensor, used alongside `address` and `payload`. Cannot be used with `telegram`. | | |
+| `address`  | 16-bit address that serves as a condition to trigger the binary sensor. Not set or `0xFFFF` matches any address. Templatable. | | any |
+| `payload`  | Payload that serves as a condition to trigger the binary sensor. Not set or `0xFF` matches any payload. Templatable. | | any |
+
+::: code-group
+```yaml [Telegram Builder]
+binary_sensor:
+  - platform: scs_bus
+    name: "Entrance Doorbell"
+    type: door_call
+    address: 0xA06F
+```
+
+```yaml [Raw Telegram]
+binary_sensor:
+  - platform: scs_bus
+    name: "Entrance Doorbell"
+    telegram: 0xB0A06F88
+```
+:::
 
 ## Callbacks
 ### Received Telegram <Badge type="tip" text="on_telegram" />
-This callback is triggered once per received telegram. It returns a [`TelegramData`](#telegram-data) struct as the `x` variable.
+This callback allows you to utilize the [TelegramData](#telegram-data) struct, accessible as the `x` variable. It is triggered once per received telegram.
 
 ```yaml
-scs_bus:
-  on_telegram:
-    - logger.log:
-        format: "type=%s address=0x%04X payload=0x%02X"
-        args: ['telegram_type_to_string(x.type)', 'x.address', 'x.payload']
+on_telegram:
+  - lambda: |-
+      ESP_LOGD("TAG", "Received Telegram Type: %s", telegram_type_to_string(x.type));
+
+      if (x.type == TELEGRAM_TYPE_OPEN_DOOR) {
+        ESP_LOGD("TAG", "Opened Door of outdoor station 0x%04X", x.address);
+      }
 ```
 
 ## Actions
 ### Sending Telegrams <Badge type="tip" text="scs_bus.send" />
-You can send telegrams on the bus using the `scs_bus.send` action.
+You can send telegrams on the bus using this action.
 
 ::: tip NOTE
-You can either use the `telegram` field to send a raw telegram, or use `type` with `address` and optionally `payload`. You cannot use both at the same time.
+You can either use the `telegram` field to send a specific telegram or use the `type`, `address` and `payload` fields to build one. **Both cannot be used at the same time**.
 :::
 
-| Option     | Description                                                              | Required |
-|------------|--------------------------------------------------------------------------|----------|
-| `telegram` | Raw 4-byte telegram, for example `0x96A06FA4`.                           | |
-| `type`     | [Telegram type](#telegram-types) to send.                                | |
-| `address`  | 16-bit address. Required with `type`.                                    | |
-| `payload`  | Overrides the default payload of the type.                               | |
-| `repeat`   | Number of transmissions. Default is the `repeat` value of the component. | |
+| Option     | Description                                                              | Required | Default |
+|------------|--------------------------------------------------------------------------|----------|---------|
+| `telegram` | Raw 4-byte telegram, for example `0x96A06FA4`.                           | | |
+| `type`     | [Telegram type](#telegram-types) to send.                                | | |
+| `address`  | 16-bit address. Required with `type`.                                    | | |
+| `payload`  | Overrides the default payload of the type.                               | | payload of the type |
+| `repeat`   | Number of transmissions.                                                 | | `repeat` of the component |
 
 All options are templatable.
 
-```yaml
+::: code-group
+```yaml [Telegram Builder]
 on_...:
   - scs_bus.send:
       type: open_door
       address: 0xA06F
-
-  - scs_bus.send:
-      telegram: 0x98A06FA4
 ```
+
+```yaml [Telegram Builder (payload)]
+on_...:
+  - scs_bus.send:
+      type: handshake
+      address: 0xA06F
+      payload: 0x06
+```
+
+```yaml [Raw Telegram]
+on_...:
+  - scs_bus.send:
+      telegram: 0x96A06FA4
+```
+:::
 
 Sending `open_door` without a `payload` also sends `open_door_release` afterwards, as the original indoor stations do.
 
 ## Example YAML Configuration
+This is an example configuration for the component in ESPHome:
+
 ```yaml
 external_components:
   - source: github://azoninc/doorman@master
     components: [ scs_bus ]
 
+# SCS:BUS configuration
 scs_bus:
-  id: scs_bus_id
+  id: my_scs_bus
   on_telegram:
-    - logger.log:
-        format: "Received %s"
-        args: ['telegram_type_to_string(x.type)']
+    - logger.log: "Received telegram from bus!"
 
+text_sensor:
+  - platform: scs_bus
+    bus_telegram:
+      name: "Last Bus Telegram"
+
+# Address of the outdoor station, 65535 = not set
 number:
   - platform: template
     id: entrance_door_station_address
@@ -125,19 +170,39 @@ number:
     optimistic: true
     restore_value: true
 
-text_sensor:
-  - platform: scs_bus
-    bus_telegram:
-      name: "Last Telegram"
-
+# Binary sensor for doorbell press
 binary_sensor:
   - platform: scs_bus
-    name: "Doorbell"
-    type: door_call
+    id: doorbell_sensor_raw
+    name: "Outdoor Station Doorbell (raw)"
+    icon: "mdi:doorbell"
+    telegram: 0xB0A06F88
+    auto_off: 2s
 
+  - platform: scs_bus
+    id: doorbell_sensor_parser
+    name: "Outdoor Station Doorbell (parser)"
+    icon: "mdi:doorbell"
+    type: door_call
+    address: !lambda "return id(entrance_door_station_address).state;"
+    auto_off: 2s
+
+  - platform: scs_bus
+    id: door_opener_sensor
+    name: "Someone opened a door"
+    icon: "mdi:door"
+    type: open_door
+
+# Sending telegrams
 button:
   - platform: template
-    name: "Open Door"
+    name: "Open Door (raw)"
+    on_press:
+      - scs_bus.send:
+          telegram: 0x96A06FA4
+
+  - platform: template
+    name: "Open Door (builder)"
     on_press:
       - scs_bus.send:
           type: open_door
@@ -177,20 +242,20 @@ struct TelegramData {
 ```
 
 ## Telegram Types
-The type is decoded from the command and payload first, then from the command alone. In the examples `A0 6F` is the outdoor panel and `06 60` is the monitor.
+You can use telegram types in binary sensors and also when [sending telegrams](#sending-telegrams). The type is decoded from the command and payload first, then from the command alone. In the examples `A0 6F` is the outdoor panel and `06 60` is the monitor.
 
-| Type                    | Command | Default payload | Example       | Description |
-|-------------------------|---------|-----------------|---------------|-------------|
-| `door_call`             | `B0`    | `88`            | `B0 A0 6F 88` | Ring from the street |
-| `video_call`            | `B0`    | `98`            | `B0 A0 6F 98` | Handshake after the video button |
-| `open_door`             | `96`    | `A4`            | `96 A0 6F A4` | Door opener button, idle |
-| `open_door_release`     | `96`    | `A0`            | `96 A0 6F A0` | Follows `open_door` after 25–90 ms |
-| `open_door_during_call` | `B6`    | `98`            | `B6 06 60 98` | Door opener button during a call |
-| `video`                 | `98`    | `A4`            | `98 A0 6F A4` | Video button (camera on), idle |
-| `video_release`         | `98`    | `A0`            | `98 A0 6F A0` | Follow-up of the video button |
-| `handshake`             | `A0`    | `06`            | `A0 A0 6F 06` | Video button handshake, payload is the monitor number |
-| `session_start`         | `91`    | `88`            | `91 06 60 88` | Start of a session, sent by the monitor |
-| `session_established`   | `B2`    | `88`            | `B2 A0 6F 88` | Start of a session, sent by the panel |
-| `start_talking`         | `B3`    | `88`            | `B3 06 60 88` | Handset lifted |
-| `stop_talking`          | `B5`    | `88`            | `B5 06 60 88` | Handset hung up (monitor address) or session timeout after about 30 s (panel address) |
-| `favourite`             | `BD`    | `A0`            | `BD 06 60 A0` | Favourite button |
+| Type | Command | Default payload | Example       | Description |
+|---|---------|-----------------|---------------|-------------|
+| `door_call` <Badge type="tip" text="TELEGRAM_TYPE_DOOR_CALL" /> | `B0`    | `88`            | `B0 A0 6F 88` | Ring from the street |
+| `video_call` <Badge type="tip" text="TELEGRAM_TYPE_VIDEO_CALL" /> | `B0`    | `98`            | `B0 A0 6F 98` | Handshake after the video button |
+| `open_door` <Badge type="tip" text="TELEGRAM_TYPE_OPEN_DOOR" /> | `96`    | `A4`            | `96 A0 6F A4` | Door opener button, idle |
+| `open_door_release` <Badge type="tip" text="TELEGRAM_TYPE_OPEN_DOOR_RELEASE" /> | `96`    | `A0`            | `96 A0 6F A0` | Follows `open_door` after 25–90 ms |
+| `open_door_during_call` <Badge type="tip" text="TELEGRAM_TYPE_OPEN_DOOR_DURING_CALL" /> | `B6`    | `98`            | `B6 06 60 98` | Door opener button during a call |
+| `video` <Badge type="tip" text="TELEGRAM_TYPE_VIDEO" /> | `98`    | `A4`            | `98 A0 6F A4` | Video button (camera on), idle |
+| `video_release` <Badge type="tip" text="TELEGRAM_TYPE_VIDEO_RELEASE" /> | `98`    | `A0`            | `98 A0 6F A0` | Follow-up of the video button |
+| `handshake` <Badge type="tip" text="TELEGRAM_TYPE_HANDSHAKE" /> | `A0`    | `06`            | `A0 A0 6F 06` | Video button handshake, payload is the monitor number |
+| `session_start` <Badge type="tip" text="TELEGRAM_TYPE_SESSION_START" /> | `91`    | `88`            | `91 06 60 88` | Start of a session, sent by the monitor |
+| `session_established` <Badge type="tip" text="TELEGRAM_TYPE_SESSION_ESTABLISHED" /> | `B2`    | `88`            | `B2 A0 6F 88` | Start of a session, sent by the panel |
+| `start_talking` <Badge type="tip" text="TELEGRAM_TYPE_START_TALKING" /> | `B3`    | `88`            | `B3 06 60 88` | Handset lifted |
+| `stop_talking` <Badge type="tip" text="TELEGRAM_TYPE_STOP_TALKING" /> | `B5`    | `88`            | `B5 06 60 88` | Handset hung up (monitor address) or session timeout after about 30 s (panel address) |
+| `favourite` <Badge type="tip" text="TELEGRAM_TYPE_FAVOURITE" /> | `BD`    | `A0`            | `BD 06 60 A0` | Favourite button |

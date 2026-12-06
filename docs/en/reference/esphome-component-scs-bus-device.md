@@ -66,21 +66,41 @@ The lock also shows as unlocked when a door opener telegram is received from the
 
 ## Actions
 ### Sending Telegrams <Badge type="tip" text="scs_bus_device.send" />
-Sends a telegram with the address of the device.
+You can send telegrams on the bus using this action. The telegram carries the address of the device, so you only need the type.
 
-| Option    | Description                                                          | Required |
-|-----------|----------------------------------------------------------------------|----------|
-| `id`      | ID of the `scs_bus_device` instance.                                 | ✅ |
-| `type`    | [Telegram type](./esphome-component-scs-bus#telegram-types) to send. | ✅ |
-| `address` | Overrides the address of the device.                                 | |
-| `payload` | Overrides the default payload of the type.                           | |
+::: tip NOTE
+To send a raw telegram use the [`scs_bus.send`](./esphome-component-scs-bus#sending-telegrams) action of the base component.
+:::
 
-```yaml
+| Option    | Description                                                          | Required | Default |
+|-----------|----------------------------------------------------------------------|----------|---------|
+| `id`      | ID of the `scs_bus_device` instance.                                 | ✅ | |
+| `type`    | [Telegram type](./esphome-component-scs-bus#telegram-types) to send. | ✅ | |
+| `address` | Overrides the address of the device.                                 | | address of the device |
+| `payload` | Overrides the default payload of the type.                           | | payload of the type |
+
+::: code-group
+```yaml [Telegram Builder]
 on_...:
   - scs_bus_device.send:
       id: scs_bus_indoor_station
       type: start_talking
 ```
+
+```yaml [Telegram Builder (address)]
+on_...:
+  - scs_bus_device.send:
+      id: scs_bus_indoor_station
+      type: video
+      address: !lambda "return id(entrance_door_station_address).state;"
+```
+
+```yaml [Raw Telegram]
+on_...:
+  - scs_bus.send:
+      telegram: 0xB3066088
+```
+:::
 
 Nothing is sent and a warning is logged if neither `address` nor the address of the device is set.
 
@@ -105,7 +125,7 @@ on_...:
 A warning is logged if the address is not set (`0xFFFF`).
 
 ## Door Station Addresses
-The address of a outdoor station is not stored by the components. Keep it in a [template number](https://esphome.io/components/number/template/) and pass it to the binary sensors, locks and actions with a lambda, as shown in the example below. This way you can add a number, a doorbell and a lock for every door.
+The address of an outdoor station is not stored by the components. Keep it in a [template number](https://esphome.io/components/number/template/) and pass it to the binary sensors, locks and actions with a lambda, as shown in the example below. This way you can add a number, a doorbell and a lock for every door.
 
 Addresses are the decimal value of the two address bytes of a telegram, for example `B0A06F88` → `0xA06F` = `41071`. Use `65535` for not set.
 
@@ -119,6 +139,8 @@ The component does not learn addresses on its own. The Doorman firmware ships th
 If no indoor station answers within 10 seconds, the setup mode ends and the indoor station address has to be entered manually.
 
 ## Example YAML Configuration
+This is an example configuration for the component in ESPHome:
+
 ```yaml
 external_components:
   - source: github://azoninc/doorman@master
