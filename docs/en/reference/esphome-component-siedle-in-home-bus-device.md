@@ -119,11 +119,6 @@ on_...:
 
 A warning is logged if the address (`0xFF`) or the address of the device is not set.
 
-## Door Station Addresses
-The address of a door station is not stored by the components. Keep it in a [template number](https://esphome.io/components/number/template/) and pass it to the binary sensors, locks and actions with a lambda, as shown in the example below. This way you can add a number, a doorbell and a lock for every door.
-
-Addresses are `0`–`31`. Use `255` for not set.
-
 ## Setup Mode
 The component does not learn addresses on its own. The Doorman firmware ships the `bus_devices/interactive-setup.siedle-in-home-bus.yaml` package, which adds a **Setup Mode** switch like the TC:BUS firmware:
 
@@ -152,16 +147,10 @@ siedle_in_home_bus_device:
     type: indoor_station
 
 number:
-  - platform: template
-    id: entrance_door_station_address
-    name: "Entrance Station Address"
-    mode: BOX
-    min_value: 0
-    max_value: 255
-    step: 1
-    initial_value: 255
-    optimistic: true
-    restore_value: true
+  - platform: siedle_in_home_bus
+    entrance_address:
+      id: entrance_door_station_address
+      name: "Entrance Station Address"
 
   - platform: siedle_in_home_bus_device
     siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station

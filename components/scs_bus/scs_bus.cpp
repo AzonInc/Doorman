@@ -115,6 +115,32 @@ namespace esphome::scs_bus
     {
         ESP_LOGCONFIG(TAG, "Running setup");
 
+        uint32_t hash = fnv1_hash("scs_bus");
+        this->pref_ = global_preferences->make_preference<SCSBusSettings>(hash, true);
+
+        // Restore settings
+        SCSBusSettings recovered{};
+        if (!this->pref_.load(&recovered))
+        {
+            ESP_LOGW(TAG, "Unable to recover preferences");
+        }
+        else
+        {
+            this->entrance_address_ = recovered.entrance_address;
+            this->second_entrance_address_ = recovered.second_entrance_address;
+        }
+
+        #ifdef USE_NUMBER
+        if (this->entrance_address_number_ != nullptr)
+        {
+            this->entrance_address_number_->publish_state(this->entrance_address_);
+        }
+        if (this->second_entrance_address_number_ != nullptr)
+        {
+            this->second_entrance_address_number_->publish_state(this->second_entrance_address_);
+        }
+        #endif
+
         this->rx_pin_->setup();
         this->store_.rx_pin = this->rx_pin_->to_isr();
         this->rx_pin_->attach_interrupt(SCSBusComponentStore::gpio_intr, &this->store_, gpio::INTERRUPT_ANY_EDGE);
@@ -128,6 +154,8 @@ namespace esphome::scs_bus
     void SCSBusComponent::dump_config()
     {
         ESP_LOGCONFIG(TAG, "SCS Bus:");
+        ESP_LOGCONFIG(TAG, "  Entrance Address: 0x%04X (%u)", this->entrance_address_, this->entrance_address_);
+        ESP_LOGCONFIG(TAG, "  Second Entrance Address: 0x%04X (%u)", this->second_entrance_address_, this->second_entrance_address_);
         LOG_PIN("  RX Pin: ", this->rx_pin_);
         LOG_PIN("  TX Pin: ", this->tx_pin_);
         ESP_LOGCONFIG(TAG,
@@ -140,6 +168,18 @@ namespace esphome::scs_bus
         #ifdef USE_TEXT_SENSOR
         LOG_TEXT_SENSOR("  ", "Last Telegram", this->bus_telegram_text_sensor_);
         #endif
+    }
+
+    void SCSBusComponent::save_preferences()
+    {
+        SCSBusSettings settings{};
+        settings.entrance_address = this->entrance_address_;
+        settings.second_entrance_address = this->second_entrance_address_;
+
+        if (!this->pref_.save(&settings))
+        {
+            ESP_LOGW(TAG, "Failed to save settings to flash memory.");
+        }
     }
 
     void SCSBusComponent::loop()

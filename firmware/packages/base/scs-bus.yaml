@@ -58,46 +58,31 @@ scs_bus_device:
 # by the "Last Telegram" sensor and the log, e.g. B0A06F88 -> 0xA06F = 41071.
 # 65535 = not set, binary sensors then match any address.
 number:
-  # Template numbers, so more doors can be added the same way.
-  # The entrance address is learned in the setup mode (bus_devices/interactive-setup.<bus>.yaml)
-  - platform: template
-    id: entrance_door_station_address
-    device_id: scs_bus_general
-    name: "Entrance Station Address"
-    icon: "mdi:counter"
-    entity_category: CONFIG
-    mode: BOX
-    min_value: 0
-    max_value: 65535
-    step: 1
-    initial_value: 65535
-    optimistic: true
-    restore_value: true
-    on_value:
-      - script.execute: set_unused_entities_internal
-    web_server:
-      sorting_group_id: sorting_group_settings
-      sorting_weight: -99
+  # The addresses are learned in the setup mode (bus_devices/interactive-setup.<bus>.yaml)
+  - platform: scs_bus
+    id: scs_bus_numbers
+    entrance_address:
+      id: entrance_door_station_address
+      device_id: scs_bus_general
+      name: "Entrance Station Address"
+      icon: "mdi:counter"
+      on_value:
+        - script.execute: set_unused_entities_internal
+      web_server:
+        sorting_group_id: sorting_group_settings
+        sorting_weight: -99
 
-  - platform: template
-    id: second_entrance_door_station_address
-    device_id: scs_bus_general
-    name: "Second Entrance Station Address"
-    icon: "mdi:counter"
-    entity_category: CONFIG
-    mode: BOX
-    min_value: 0
-    max_value: 65535
-    step: 1
-    initial_value: 65535
-    optimistic: true
-    restore_value: true
-    disabled_by_default: true
-    on_value:
-      - script.execute: set_unused_entities_internal
-    web_server:
-      sorting_group_id: sorting_group_settings
-      sorting_weight: -98
+    second_entrance_address:
+      id: second_entrance_door_station_address
+      device_id: scs_bus_general
+      name: "Second Entrance Station Address"
+      icon: "mdi:counter"
+      disabled_by_default: true
+      on_value:
+        - script.execute: set_unused_entities_internal
+      web_server:
+        sorting_group_id: sorting_group_settings
+        sorting_weight: -98
 
   - platform: scs_bus_device
     id: scs_bus_is_numbers

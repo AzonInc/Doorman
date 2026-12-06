@@ -184,31 +184,18 @@ text_sensor:
 
 Publishes every received telegram as hex, for example `B0A06F88`.
 
-## Door station addresses
-
-The address of the outdoor station is not part of the component. Keep it in a template number and pass it to the binary sensors, locks and actions with a lambda. This way you can add a number for every door.
+## Number
 
 ```yaml
 number:
-  - platform: template
-    id: entrance_door_station_address
-    name: "Entrance Station Address"
-    mode: BOX
-    min_value: 0
-    max_value: 65535
-    step: 1
-    initial_value: 65535
-    optimistic: true
-    restore_value: true
-
-binary_sensor:
   - platform: scs_bus
-    name: "Entrance Doorbell"
-    type: door_call
-    address: !lambda "return id(entrance_door_station_address).state;"
+    entrance_address:
+      name: "Entrance Station Address"
+    second_entrance_address:
+      name: "Second Entrance Station Address"
 ```
 
-`65535` = not set, binary sensors then match any address. The Doorman firmware learns the entrance address in the setup mode.
+Stores the address of the entrance outdoor station in flash (decimal, `65535` = not set). It is not learned automatically, the Doorman firmware sets it in the setup mode. Read it in lambdas with the state of the number entity, for example `id(entrance_door_station_address).state` when the number has that `id`.
 
 ## Device Component
 

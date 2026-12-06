@@ -124,11 +124,6 @@ on_...:
 
 A warning is logged if the address is not set (`0xFFFF`).
 
-## Door Station Addresses
-The address of an outdoor station is not stored by the components. Keep it in a [template number](https://esphome.io/components/number/template/) and pass it to the binary sensors, locks and actions with a lambda, as shown in the example below. This way you can add a number, a doorbell and a lock for every door.
-
-Addresses are the decimal value of the two address bytes of a telegram, for example `B0A06F88` → `0xA06F` = `41071`. Use `65535` for not set.
-
 ## Setup Mode
 The component does not learn addresses on its own. The Doorman firmware ships the `bus_devices/interactive-setup.scs-bus.yaml` package, which adds a **Setup Mode** switch like the TC:BUS firmware:
 
@@ -154,16 +149,10 @@ scs_bus_device:
     type: indoor_station
 
 number:
-  - platform: template
-    id: entrance_door_station_address
-    name: "Entrance Station Address"
-    mode: BOX
-    min_value: 0
-    max_value: 65535
-    step: 1
-    initial_value: 65535
-    optimistic: true
-    restore_value: true
+  - platform: scs_bus
+    entrance_address:
+      id: entrance_door_station_address
+      name: "Entrance Station Address"
 
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station

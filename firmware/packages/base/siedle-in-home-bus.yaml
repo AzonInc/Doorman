@@ -47,46 +47,32 @@ siedle_in_home_bus_device:
 # Runtime configuration. Addresses are 0-31 and depend on the installation, check the
 # log for the telegrams on your bus. 255 = not set, binary sensors then match any address.
 number:
-  # Template numbers, so more doors can be added the same way.
-  # The entrance address is learned in the setup mode (bus_devices/interactive-setup.<bus>.yaml)
-  - platform: template
-    id: entrance_door_station_address
-    device_id: siedle_in_home_bus_general
-    name: "Entrance Station Address"
-    icon: "mdi:counter"
-    entity_category: CONFIG
-    mode: BOX
-    min_value: 0
-    max_value: 255
-    step: 1
-    initial_value: 255
-    optimistic: true
-    restore_value: true
-    on_value:
-      - script.execute: set_unused_entities_internal
-    web_server:
-      sorting_group_id: sorting_group_settings
-      sorting_weight: -99
+  # The addresses are learned in the setup mode (bus_devices/interactive-setup.<bus>.yaml)
+  - platform: siedle_in_home_bus
+    id: siedle_in_home_bus_numbers
+    siedle_in_home_bus_id: siedle_in_home_bus_id
+    entrance_address:
+      id: entrance_door_station_address
+      device_id: siedle_in_home_bus_general
+      name: "Entrance Station Address"
+      icon: "mdi:counter"
+      on_value:
+        - script.execute: set_unused_entities_internal
+      web_server:
+        sorting_group_id: sorting_group_settings
+        sorting_weight: -99
 
-  - platform: template
-    id: second_entrance_door_station_address
-    device_id: siedle_in_home_bus_general
-    name: "Second Entrance Station Address"
-    icon: "mdi:counter"
-    entity_category: CONFIG
-    mode: BOX
-    min_value: 0
-    max_value: 255
-    step: 1
-    initial_value: 255
-    optimistic: true
-    restore_value: true
-    disabled_by_default: true
-    on_value:
-      - script.execute: set_unused_entities_internal
-    web_server:
-      sorting_group_id: sorting_group_settings
-      sorting_weight: -98
+    second_entrance_address:
+      id: second_entrance_door_station_address
+      device_id: siedle_in_home_bus_general
+      name: "Second Entrance Station Address"
+      icon: "mdi:counter"
+      disabled_by_default: true
+      on_value:
+        - script.execute: set_unused_entities_internal
+      web_server:
+        sorting_group_id: sorting_group_settings
+        sorting_weight: -98
 
   - platform: siedle_in_home_bus_device
     id: siedle_in_home_bus_is_numbers
