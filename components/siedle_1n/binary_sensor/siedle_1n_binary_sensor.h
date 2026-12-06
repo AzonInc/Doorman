@@ -8,7 +8,6 @@ namespace esphome::siedle_1n
     enum SensorType : uint8_t
     {
         SENSOR_TYPE_DOOR_CALL = 0,
-        SENSOR_TYPE_CALL_ACTIVE,
         SENSOR_TYPE_CONNECTED,
     };
 
@@ -34,9 +33,6 @@ namespace esphome::siedle_1n
                 {
                     case SENSOR_TYPE_DOOR_CALL:
                         on = state == LINE_STATE_DOOR_CALL;
-                        break;
-                    case SENSOR_TYPE_CALL_ACTIVE:
-                        on = state == LINE_STATE_DOOR_CALL || state == LINE_STATE_CALL_ACTIVE;
                         break;
                     case SENSOR_TYPE_CONNECTED:
                         on = state != LINE_STATE_NOT_CONNECTED && state != LINE_STATE_UNKNOWN;

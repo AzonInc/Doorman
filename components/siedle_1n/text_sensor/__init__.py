@@ -10,7 +10,7 @@ LineStateTextSensor = siedle_1n_ns.class_(
     "LineStateTextSensor", text_sensor.TextSensor, cg.Component
 )
 
-# Publishes the line state: not_connected, idle, door_call or call_active
+# Publishes the line state: not_connected, idle or door_call
 CONFIG_SCHEMA = (
     text_sensor.text_sensor_schema(
         LineStateTextSensor,

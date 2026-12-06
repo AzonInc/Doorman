@@ -1,14 +1,14 @@
 # SIEDLE:1+n base configuration
 # Requires base/system.yaml, common/relay.yaml and Core Board 2.1.0+.
 #
-# The 1+n system has no telegrams. The door call is detected with the line voltage
-# (terminal 7 against terminal 1): 18 V idle, 24 V while the bell button is pressed,
-# then around 15 V until the system is idle again.
+# 1+n is not a bus and carries no data. The door call is detected with the voltage of
+# the call line (terminal 7 against terminal 1): 15 to 18 V idle, around 24 V while
+# the bell button is pressed.
 #
 # The door opener is NOT sent over the line. Wire the relay of Doorman in parallel
 # to the door release button of your in-house telephone, the lock presses it.
 #
-# Connect the ERT terminal to ET to detect the apartment doorbell.
+# The storey call (ERT terminal) is detected with the ET input: 0 V idle, around 24 V while pressed.
 
 substitutions:
   # Device of the indoor station entities, used by the bus independent packages
@@ -36,11 +36,24 @@ esphome:
       name: "SIEDLE:1+n"
       relation: child
 
-# The TC:BUS transmitter shares the line, keep it off
+# 1+n only reads the line. Keep the transmitter transistors of all
+# bus circuits actively low, so that none of them loads the line.
 output:
   - platform: gpio
-    id: siedle_1n_tx_idle
+    id: siedle_1n_tc_tx_idle
     pin: ${tc_tx_pin}
+
+  - platform: gpio
+    id: siedle_1n_ihb_tx_idle
+    pin: ${ihb_tx_pin}
+
+  - platform: gpio
+    id: siedle_1n_ihb_load_idle
+    pin: ${ihb_load_pin}
+
+  - platform: gpio
+    id: siedle_1n_scs_tx_idle
+    pin: ${scs_tx_pin}
 
 # Setup SIEDLE:1+n Component
 siedle_1n:
@@ -56,7 +69,7 @@ siedle_1n:
           - script.execute: blink_red_status_led
 
 # The voltages differ between installations. Watch the Bus Voltage sensor
-# while idle and while someone rings, and adjust the thresholds if needed.
+# while idle and while someone rings, and adjust the threshold if needed.
 number:
   - platform: template
     id: siedle_1n_call_voltage
@@ -77,26 +90,6 @@ number:
     web_server:
       sorting_group_id: sorting_group_settings
       sorting_weight: -99
-
-  - platform: template
-    id: siedle_1n_busy_voltage
-    device_id: siedle_1n_general
-    name: "Call Active Voltage"
-    icon: "mdi:sine-wave"
-    unit_of_measurement: "V"
-    optimistic: true
-    min_value: 5
-    max_value: 29
-    step: 0.1
-    initial_value: 16.5
-    restore_value: true
-    mode: box
-    entity_category: CONFIG
-    on_value:
-      - lambda: id(siedle_1n_id).set_busy_voltage(x);
-    web_server:
-      sorting_group_id: sorting_group_settings
-      sorting_weight: -98
 
 lock:
   - platform: template
@@ -145,17 +138,6 @@ binary_sensor:
     web_server:
       sorting_group_id: sorting_group_diagnostics_listeners
       sorting_weight: 230
-
-  - platform: siedle_1n
-    id: siedle_1n_call_active
-    device_id: siedle_1n_general
-    name: "Call Active"
-    icon: "mdi:phone-in-talk"
-    type: call_active
-    disabled_by_default: true
-    web_server:
-      sorting_group_id: sorting_group_diagnostics_listeners
-      sorting_weight: 240
 
   # Placeholders, not available with the 1+n system.
   # They keep the bus independent packages working.

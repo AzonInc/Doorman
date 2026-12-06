@@ -15,7 +15,6 @@ namespace esphome::siedle_1n
             case LINE_STATE_NOT_CONNECTED: return "not_connected";
             case LINE_STATE_IDLE: return "idle";
             case LINE_STATE_DOOR_CALL: return "door_call";
-            case LINE_STATE_CALL_ACTIVE: return "call_active";
             default: return "unknown";
         }
     }
@@ -33,7 +32,6 @@ namespace esphome::siedle_1n
     {
         ESP_LOGCONFIG(TAG, "Siedle 1+n:");
         ESP_LOGCONFIG(TAG, "  Call voltage: %.1f V", this->call_voltage_);
-        ESP_LOGCONFIG(TAG, "  Busy voltage: %.1f V", this->busy_voltage_);
         ESP_LOGCONFIG(TAG, "  Min voltage: %.1f V", this->min_voltage_);
         ESP_LOGCONFIG(TAG, "  Debounce samples: %u", this->debounce_samples_);
         LOG_UPDATE_INTERVAL(this);
@@ -43,7 +41,6 @@ namespace esphome::siedle_1n
     {
         if (voltage < this->min_voltage_) return LINE_STATE_NOT_CONNECTED;
         if (voltage >= this->call_voltage_) return LINE_STATE_DOOR_CALL;
-        if (voltage <= this->busy_voltage_) return LINE_STATE_CALL_ACTIVE;
         return LINE_STATE_IDLE;
     }
 
@@ -90,10 +87,6 @@ namespace esphome::siedle_1n
         if (state == LINE_STATE_DOOR_CALL)
         {
             this->door_call_callback_.call();
-        }
-        else if (state == LINE_STATE_IDLE && (previous == LINE_STATE_DOOR_CALL || previous == LINE_STATE_CALL_ACTIVE))
-        {
-            this->call_end_callback_.call();
         }
     }
 }

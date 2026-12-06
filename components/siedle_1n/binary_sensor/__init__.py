@@ -16,8 +16,6 @@ SensorType = siedle_1n_ns.enum("SensorType")
 SENSOR_TYPES = {
     # On while the bell button of the door station is pressed
     "door_call": SensorType.SENSOR_TYPE_DOOR_CALL,
-    # On from the door call until the system is idle again
-    "call_active": SensorType.SENSOR_TYPE_CALL_ACTIVE,
     # On while the line is connected
     "connected": SensorType.SENSOR_TYPE_CONNECTED,
 }
