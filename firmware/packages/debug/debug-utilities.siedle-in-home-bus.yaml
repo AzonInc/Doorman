@@ -51,7 +51,7 @@ text:
               return;
             }
             unsigned long number = std::strtoul(x.c_str(), nullptr, 16);
-            id(siedle_in_home_bus_id)->send_message(SiedleInHomeBusMessage((uint32_t) number));
+            id(siedle_in_home_bus_id)->send_telegram(SiedleInHomeBusTelegram((uint32_t) number));
     web_server:
       sorting_group_id: sorting_group_debug_tools
       sorting_weight: 10

@@ -12,7 +12,7 @@ namespace esphome::siedle_in_home_bus
     {
         public:
             TEMPLATABLE_VALUE(uint32_t, raw)
-            TEMPLATABLE_VALUE(MessageType, type)
+            TEMPLATABLE_VALUE(TelegramType, type)
             TEMPLATABLE_VALUE(uint8_t, command)
             TEMPLATABLE_VALUE(uint8_t, destination)
             TEMPLATABLE_VALUE(uint8_t, destination_bus)
@@ -23,26 +23,26 @@ namespace esphome::siedle_in_home_bus
             {
                 if (this->raw_.has_value())
                 {
-                    this->parent_->send_message(SiedleInHomeBusMessage(this->raw_.value(x...)));
+                    this->parent_->send_telegram(SiedleInHomeBusTelegram(this->raw_.value(x...)));
                 }
                 else
                 {
                     uint8_t command;
                     if (this->type_.has_value())
                     {
-                        MessageType type = this->type_.value(x...);
-                        if (type == MESSAGE_TYPE_UNKNOWN)
+                        TelegramType type = this->type_.value(x...);
+                        if (type == TELEGRAM_TYPE_UNKNOWN)
                         {
-                            ESP_LOGW("siedle_in_home_bus", "Cannot send message of type UNKNOWN");
+                            ESP_LOGW("siedle_in_home_bus", "Cannot send telegram of type UNKNOWN");
                             return;
                         }
-                        command = message_type_to_command(type);
+                        command = telegram_type_to_command(type);
                     }
                     else
                     {
                         command = this->command_.value(x...);
                     }
-                    this->parent_->send_message(SiedleInHomeBusMessage(
+                    this->parent_->send_telegram(SiedleInHomeBusTelegram(
                         command,
                         this->destination_.value(x...),
                         this->destination_bus_.value(x...),

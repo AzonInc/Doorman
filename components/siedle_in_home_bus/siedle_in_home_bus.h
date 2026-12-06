@@ -23,7 +23,7 @@ namespace esphome::siedle_in_home_bus
         public:
             virtual ~SiedleInHomeBusListener() = default;
             void set_auto_off_ms(uint32_t ms) { this->auto_off_ms_ = ms; }
-            virtual void on_message(const SiedleInHomeBusMessage &msg) = 0;
+            virtual void on_telegram(const SiedleInHomeBusTelegram &msg) = 0;
             virtual void on_loop() {}
 
         protected:
@@ -55,7 +55,7 @@ namespace esphome::siedle_in_home_bus
     class SiedleInHomeBusComponent : public Component
     {
 #ifdef USE_TEXT_SENSOR
-        SUB_TEXT_SENSOR(bus_message);
+        SUB_TEXT_SENSOR(bus_telegram);
 #endif
 
         public:
@@ -71,11 +71,11 @@ namespace esphome::siedle_in_home_bus
             void dump_config() override;
 
             void register_listener(SiedleInHomeBusListener *listener);
-            void send_message(const SiedleInHomeBusMessage &msg);
+            void send_telegram(const SiedleInHomeBusTelegram &msg);
 
-            template<typename F> void add_on_message_callback(F &&callback)
+            template<typename F> void add_on_telegram_callback(F &&callback)
             {
-                this->message_callback_.add(std::forward<F>(callback));
+                this->telegram_callback_.add(std::forward<F>(callback));
             }
 
         protected:
@@ -89,9 +89,9 @@ namespace esphome::siedle_in_home_bus
             std::vector<SiedleInHomeBusListener *> listeners_;
             FixedQueue<uint32_t, 4> send_queue_;
 
-            void internal_send_message(uint32_t raw);
+            void internal_send_telegram(uint32_t raw);
 
-            LazyCallbackManager<void(SiedleInHomeBusMessage)> message_callback_{};
+            LazyCallbackManager<void(SiedleInHomeBusTelegram)> telegram_callback_{};
     };
 
     static SiedleInHomeBusComponent *global_siedle_in_home_bus = nullptr;  // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)

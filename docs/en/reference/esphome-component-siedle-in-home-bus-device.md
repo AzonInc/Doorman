@@ -3,7 +3,7 @@ description: Complete documentation for the Siedle In-Home Bus Device ESPHome co
 ---
 
 # SIEDLE:IN-HOME-BUS Device Component <Badge type="tip" text="siedle_in_home_bus_device" /> <Badge type="warning" text="Experimental" />
-This component extends the [SIEDLE:IN-HOME-BUS](./esphome-component-siedle-in-home-bus) base component and represents a single device on the bus, usually the indoor station of your apartment. It stores the address of the device and uses it to match received messages and to send messages in its name.
+This component extends the [SIEDLE:IN-HOME-BUS](./esphome-component-siedle-in-home-bus) base component and represents a single device on the bus, usually the indoor station of your apartment. It stores the address of the device and uses it to match received telegrams and to send telegrams in its name.
 
 ## Configuration
 The `siedle_in_home_bus_device` component offers the following configuration options:
@@ -31,19 +31,19 @@ The Doorman firmware learns the address with the setup mode, like with TC:BUS: t
 :::
 
 ## Binary Sensors
-The `siedle_in_home_bus_device` Binary Sensor turns on when a message of the given type is sent to or by the device and turns off again after `auto_off`.
+The `siedle_in_home_bus_device` Binary Sensor turns on when a telegram of the given type is sent to or by the device and turns off again after `auto_off`.
 
 | Option                         | Description                                                                                                    | Required | Default        |
 |--------------------------------|----------------------------------------------------------------------------------------------------------------|----------|----------------|
 | `id`                           | Unique ID for the binary sensor component.                                                                     | ✅ | |
 | `siedle_in_home_bus_device_id` | ID of the related `siedle_in_home_bus_device` instance.                                                        | | |
-| `type`                         | [Message type](./esphome-component-siedle-in-home-bus#message-types) that triggers the binary sensor.          | ✅ | |
-| `address`                      | Address of the other device of the message, e.g. the door station. Not set or `0xFF` matches any. Templatable. | | any |
+| `type`                         | [Telegram type](./esphome-component-siedle-in-home-bus#telegram-types) that triggers the binary sensor.          | ✅ | |
+| `address`                      | Address of the other device of the telegram, e.g. the door station. Not set or `0xFF` matches any. Templatable. | | any |
 | `auto_off`                     | Time period after which the sensor automatically turns off.                                                    | | `3s` |
 | `icon`                         | Icon to represent the sensor in the UI.                                                                        | | `mdi:doorbell` |
 | `name`                         | Name of the binary sensor.                                                                                     | | `Doorbell` |
 
-While the device address is not set, messages of all devices match.
+While the device address is not set, telegrams of all devices match.
 
 ## Locks
 The `siedle_in_home_bus_device` Lock platform represents the door of one door station, so you can add a lock for every entrance. Unlocking sends `open_door` from the device to the `address` of the lock, and the lock shows as locked again after `auto_lock`.
@@ -58,16 +58,16 @@ The `siedle_in_home_bus_device` Lock platform represents the door of one door st
 | `after_unlock_action` | Defines actions to be triggered after the door opener is sent. | | |
 | `lock_action` | Defines actions to be triggered when the lock state is changed back to locked. | | |
 
-The lock also shows as unlocked when an `open_door` message from the device to the address of the lock is received from the bus, for example when you press the button of your indoor station.
+The lock also shows as unlocked when an `open_door` telegram from the device to the address of the lock is received from the bus, for example when you press the button of your indoor station.
 
 ## Actions
-### Sending Messages <Badge type="tip" text="siedle_in_home_bus_device.send" />
-Sends a message with the device as the source.
+### Sending Telegrams <Badge type="tip" text="siedle_in_home_bus_device.send" />
+Sends a telegram with the device as the source.
 
 | Option            | Description                                                                   | Required | Default |
 |-------------------|-------------------------------------------------------------------------------|----------|---------|
 | `id`              | ID of the `siedle_in_home_bus_device` instance.                               | ✅ | |
-| `type`            | [Message type](./esphome-component-siedle-in-home-bus#message-types) to send. | ✅ | |
+| `type`            | [Telegram type](./esphome-component-siedle-in-home-bus#telegram-types) to send. | ✅ | |
 | `destination`     | Destination address.                                                          | ✅ | |
 | `destination_bus` | Destination bus.                                                              | | bus of the device |
 
@@ -107,7 +107,7 @@ Addresses are `0`–`31`. Use `255` for not set.
 The component does not learn addresses on its own. The Doorman firmware ships the `bus_devices/interactive-setup.siedle-in-home-bus.yaml` package, which adds a **Setup Mode** switch like the TC:BUS firmware:
 
 1. Turning on the setup mode clears both addresses. It also turns on automatically at boot while an address is not set.
-2. Ring at the entrance. The `door_call` message is sent by the door station to your indoor station, so its source sets the **Entrance Station Address** and its destination sets the **Indoor Station Address**.
+2. Ring at the entrance. The `door_call` telegram is sent by the door station to your indoor station, so its source sets the **Entrance Station Address** and its destination sets the **Indoor Station Address**.
 
 ## Example YAML Configuration
 ```yaml

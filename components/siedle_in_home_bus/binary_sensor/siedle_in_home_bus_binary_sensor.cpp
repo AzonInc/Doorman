@@ -6,7 +6,7 @@ namespace esphome::siedle_in_home_bus
 
     static const char *const TAG = "siedle_in_home_bus.binary_sensor";
 
-    void SiedleInHomeBusBinarySensor::on_message(const SiedleInHomeBusMessage &msg)
+    void SiedleInHomeBusBinarySensor::on_telegram(const SiedleInHomeBusTelegram &msg)
     {
         if (this->command_.has_value()         && this->command_.value()         != msg.get_command())         { return; }
         if (this->destination_.has_value() && this->destination_.value() != ADDRESS_ANY && this->destination_.value() != msg.get_destination()) { return; }

@@ -11,8 +11,8 @@ from .. import (
     CONF_DESTINATION_BUS,
     CONF_SOURCE,
     CONF_SOURCE_BUS,
-    MESSAGE_TYPES,
-    message_type_to_command,
+    TELEGRAM_TYPES,
+    telegram_type_to_command,
 )
 
 DEPENDENCIES = ["siedle_in_home_bus"]
@@ -32,7 +32,7 @@ def _validate(config):
 CONFIG_SCHEMA = cv.All(binary_sensor.binary_sensor_schema(SiedleInHomeBusBinarySensor).extend(
     {
         cv.GenerateID(CONF_SIEDLE_IN_HOME_BUS_ID): cv.use_id(SiedleInHomeBusComponent),
-        cv.Optional(CONF_TYPE): cv.enum(MESSAGE_TYPES, upper=False),
+        cv.Optional(CONF_TYPE): cv.enum(TELEGRAM_TYPES, upper=False),
         cv.Optional(CONF_COMMAND): cv.templatable(cv.hex_uint8_t),
         cv.Optional(CONF_DESTINATION): cv.templatable(cv.hex_uint8_t),
         cv.Optional(CONF_DESTINATION_BUS): cv.templatable(cv.hex_uint8_t),
@@ -47,7 +47,7 @@ async def to_code(config):
     parent = await cg.get_variable(config[CONF_SIEDLE_IN_HOME_BUS_ID])
     var = await binary_sensor.new_binary_sensor(config)
     if (v := config.get(CONF_TYPE)) is not None:
-        cg.add(var.set_command(message_type_to_command(v)))
+        cg.add(var.set_command(telegram_type_to_command(v)))
     if (v := config.get(CONF_COMMAND)) is not None:
         cg.add(var.set_command(await cg.templatable(v, [], cg.uint8)))
     if (v := config.get(CONF_DESTINATION)) is not None:

@@ -1,6 +1,6 @@
 # Siedle In-Home Bus Component
 
-ESPHome component for receiving and sending messages on the Siedle In-Home Bus (2-wire bus system).
+ESPHome component for receiving and sending telegrams on the Siedle In-Home Bus (2-wire bus system).
 
 ## Hardware
 
@@ -13,9 +13,9 @@ The Siedle In-Home Bus uses a 2-wire bus. A transmission is signalled when the b
 | `load_pin` | Output | Pulls bus to carrier level (~7V) when sending |
 | `tx_pin` | Output | Encodes data bits (LOW = 1, HIGH = 0) |
 
-## Message Format
+## Telegram Format
 
-Each message is a 32-bit value with the following bit layout:
+Each telegram is a 32-bit value with the following bit layout:
 
 ```
 Bit 31..29  Prolog        (3 bits, always 0b010)
@@ -36,14 +36,14 @@ siedle_in_home_bus:
   rx_pin: GPIO19
   load_pin: GPIO21
   tx_pin: GPIO22
-  dump: true          # Log all received messages (default: true)
-  on_message:
+  dump: true          # Log all received telegrams (default: true)
+  on_telegram:
     - then:
         - lambda: |-
             ESP_LOGI("bus", "cmd=0x%02X dst=0x%X:0x%02X src=0x%X:0x%02X",
-              msg.get_command(),
-              msg.get_destination_bus(), msg.get_destination(),
-              msg.get_source_bus(), msg.get_source());
+              x.get_command(),
+              x.get_destination_bus(), x.get_destination(),
+              x.get_source_bus(), x.get_source());
 ```
 
 ### Options
@@ -54,25 +54,25 @@ siedle_in_home_bus:
 | `rx_pin` | yes | — | GPIO reading data bits |
 | `load_pin` | yes | — | GPIO pulling bus to carrier level |
 | `tx_pin` | yes | — | GPIO encoding data bits |
-| `dump` | no | `true` | Log all received messages to console |
-| `on_message` | no | — | Automation triggered on every received message |
+| `dump` | no | `true` | Log all received telegrams to console |
+| `on_telegram` | no | — | Automation triggered on every received telegram |
 
-### `on_message` Trigger
+### `on_telegram` Trigger
 
-Fires for every received message. The variable `msg` of type `SiedleInHomeBusMessage` is available with the following methods:
+Fires for every received telegram. The variable `x` of type `SiedleInHomeBusTelegram` is available with the following methods:
 
 | Method | Returns | Description |
 |--------|---------|-------------|
-| `msg.get_raw()` | `uint32_t` | Complete 32-bit message value |
-| `msg.get_command()` | `uint8_t` | Command field (6 bits) |
-| `msg.get_destination()` | `uint8_t` | Destination address (5 bits) |
-| `msg.get_destination_bus()` | `uint8_t` | Destination bus (4 bits) |
-| `msg.get_source()` | `uint8_t` | Source address (5 bits) |
-| `msg.get_source_bus()` | `uint8_t` | Source bus (4 bits) |
+| `x.get_raw()` | `uint32_t` | Complete 32-bit telegram value |
+| `x.get_command()` | `uint8_t` | Command field (6 bits) |
+| `x.get_destination()` | `uint8_t` | Destination address (5 bits) |
+| `x.get_destination_bus()` | `uint8_t` | Destination bus (4 bits) |
+| `x.get_source()` | `uint8_t` | Source address (5 bits) |
+| `x.get_source_bus()` | `uint8_t` | Source bus (4 bits) |
 
 ## Binary Sensor
 
-Publishes `true` when a matching message is received, auto-resets after a configurable delay. All filter fields are optional — omitting a field matches any value (wildcard).
+Publishes `true` when a matching telegram is received, auto-resets after a configurable delay. All filter fields are optional — omitting a field matches any value (wildcard).
 
 ```yaml
 binary_sensor:
@@ -86,7 +86,7 @@ binary_sensor:
     auto_off: 3s             # optional, default 3s
 ```
 
-Matching any message with a specific command regardless of source or destination:
+Matching any telegram with a specific command regardless of source or destination:
 
 ```yaml
 binary_sensor:
@@ -109,7 +109,7 @@ binary_sensor:
 
 ## Button
 
-Sends a message on the bus when pressed. All fields support `!lambda` for runtime values.
+Sends a telegram on the bus when pressed. All fields support `!lambda` for runtime values.
 
 ```yaml
 button:
@@ -145,13 +145,13 @@ button:
 
 ## `siedle_in_home_bus.send` Action
 
-Sends a message on the bus from an automation. Supports both raw values and decoded fields. All decoded fields support `!lambda` for runtime values.
+Sends a telegram on the bus from an automation. Supports both raw values and decoded fields. All decoded fields support `!lambda` for runtime values.
 
-**With raw value:**
+**Raw telegram:**
 ```yaml
 on_press:
   - siedle_in_home_bus.send:
-      raw: 0x4B980A53
+      telegram: 0x4B980A53
 ```
 
 **With decoded fields:**
@@ -176,20 +176,20 @@ on_press:
 
 ### Send Action Options
 
-Either `raw` or `command` + `destination` + `source` must be specified. `raw` and decoded fields cannot be combined.
+Either `telegram` or `command` + `destination` + `source` must be specified. `telegram` and decoded fields cannot be combined.
 
 | Option | Required | Default | Description |
 |--------|----------|---------|-------------|
-| `raw` | — | — | Complete 32-bit message value (templatable) |
+| `telegram` | — | — | Complete 32-bit telegram value (templatable) |
 | `command` | — | — | Command field, 0x00–0x3F (templatable) |
 | `destination` | — | — | Destination address, 0x00–0x1F (templatable) |
 | `destination_bus` | no | `0x08` | Destination bus, 0x0–0xF (templatable) |
 | `source` | — | — | Source address, 0x00–0x1F (templatable) |
 | `source_bus` | no | `0x08` | Source bus, 0x0–0xF (templatable) |
 
-## Named Message Types
+## Named Telegram Types
 
-`siedle_in_home_bus.send`, the binary sensor and the button accept `type` instead of `command`, and `msg.get_type()` returns the decoded type in `on_message`.
+`siedle_in_home_bus.send`, the binary sensor and the button accept `type` instead of `command`, and `x.get_type()` returns the decoded type in `on_telegram`.
 
 ```yaml
 - siedle_in_home_bus.send:
@@ -237,8 +237,8 @@ Full documentation: `docs/en/reference/esphome-component-siedle-in-home-bus.md` 
 ```yaml
 text_sensor:
   - platform: siedle_in_home_bus
-    bus_message:
+    bus_telegram:
       name: "Last Telegram"
 ```
 
-Publishes every received message as 8 hex digits.
+Publishes every received telegram as 8 hex digits.

@@ -6,8 +6,8 @@ from ..siedle_in_home_bus import (
     siedle_in_home_bus_ns,
     SiedleInHomeBusComponent,
     CONF_SIEDLE_IN_HOME_BUS_ID,
-    MESSAGE_TYPE,
-    MESSAGE_TYPES,
+    TELEGRAM_TYPE,
+    TELEGRAM_TYPES,
 )
 
 CODEOWNERS = ["@azoninc"]
@@ -58,7 +58,7 @@ async def to_code(config):
 SIEDLE_DEVICE_SEND_SCHEMA = cv.Schema(
     {
         cv.GenerateID(): cv.use_id(SiedleInHomeBusDeviceComponent),
-        cv.Required(CONF_TYPE): cv.templatable(cv.enum(MESSAGE_TYPES, upper=False)),
+        cv.Required(CONF_TYPE): cv.templatable(cv.enum(TELEGRAM_TYPES, upper=False)),
         # The source is the address of the device
         cv.Required(CONF_DESTINATION): cv.templatable(cv.hex_uint8_t),
         # Not set = bus of the device
@@ -77,7 +77,7 @@ async def siedle_in_home_bus_device_send_to_code(config, action_id, template_arg
     var = cg.new_Pvariable(action_id, template_args)
     await cg.register_parented(var, config[CONF_ID])
 
-    cg.add(var.set_type(await cg.templatable(config[CONF_TYPE], args, MESSAGE_TYPE)))
+    cg.add(var.set_type(await cg.templatable(config[CONF_TYPE], args, TELEGRAM_TYPE)))
     cg.add(var.set_destination(await cg.templatable(config[CONF_DESTINATION], args, cg.uint8)))
 
     if CONF_DESTINATION_BUS in config:

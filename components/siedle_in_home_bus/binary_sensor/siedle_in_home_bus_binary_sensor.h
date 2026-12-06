@@ -16,7 +16,7 @@ namespace esphome::siedle_in_home_bus
             template<typename T> void set_source(T v) { this->source_ = v; }
             template<typename T> void set_source_bus(T v) { this->source_bus_ = v; }
 
-            void on_message(const SiedleInHomeBusMessage &msg) override;
+            void on_telegram(const SiedleInHomeBusTelegram &msg) override;
             void on_loop() override;
             void dump_config() override;
 

@@ -30,7 +30,7 @@ siedle_in_home_bus:
     inverted: true
   tx_pin: ${ihb_tx_pin}
   dump: true
-  on_message:
+  on_telegram:
     - then:
         - if:
             condition:
@@ -45,7 +45,7 @@ siedle_in_home_bus_device:
     type: indoor_station
 
 # Runtime configuration. Addresses are 0-31 and depend on the installation, check the
-# log for the messages on your bus. 255 = not set, binary sensors then match any address.
+# log for the telegrams on your bus. 255 = not set, binary sensors then match any address.
 number:
   # Template numbers, so more doors can be added the same way.
   # The entrance address is learned in the setup mode (bus_devices/interactive-setup.<bus>.yaml)
@@ -103,7 +103,7 @@ number:
 text_sensor:
   - platform: siedle_in_home_bus
     siedle_in_home_bus_id: siedle_in_home_bus_id
-    bus_message:
+    bus_telegram:
       id: last_bus_telegram
       device_id: siedle_in_home_bus_general
       name: "Last Telegram"
@@ -215,7 +215,7 @@ script:
           id(second_entrance_doorbell)->set_internal(internal);
           id(second_entrance_doorbell_pattern)->set_internal(internal);
 
-  # Sends a list of raw messages separated by ";" (8 hex digits each)
+  # Sends a list of raw telegrams separated by ";" (8 hex digits each)
   - id: send_telegram_chain
     parameters:
       telegram_list: string
@@ -236,13 +236,13 @@ script:
 
               if (token.length() == 8) {
                   unsigned long number = std::strtoul(token.c_str(), nullptr, 16);
-                  id(siedle_in_home_bus_id)->send_message(SiedleInHomeBusMessage((uint32_t) number));
+                  id(siedle_in_home_bus_id)->send_telegram(SiedleInHomeBusTelegram((uint32_t) number));
               }
 
               start = end + 1;
           }
 
-# Raw messages that are sent before the door opener, separated by ";"
+# Raw telegrams that are sent before the door opener, separated by ";"
 text:
   - platform: template
     id: entrance_door_before_open_cmds
@@ -317,7 +317,7 @@ event:
       sorting_group_id: sorting_group_diagnostics_listeners
       sorting_weight: 244
 
-# Hallway light, switched with the light message of the indoor station
+# Hallway light, switched with the light telegram of the indoor station
 output:
   # Keep the transmitter transistors of the other bus circuits actively low,
   # so that none of them loads the line.

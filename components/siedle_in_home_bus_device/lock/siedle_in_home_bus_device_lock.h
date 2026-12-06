@@ -6,9 +6,9 @@
 
 namespace esphome::siedle_in_home_bus
 {
-    // Entrance door as a lock. Unlocking sends the door opener message,
+    // Entrance door as a lock. Unlocking sends the door opener telegram,
     // the lock shows as locked again after auto_lock.
-    // It also shows as unlocked when a door opener message is received from the bus.
+    // It also shows as unlocked when a door opener telegram is received from the bus.
     class DoorLock final : public lock::Lock, public Component, public Parented<SiedleInHomeBusDeviceComponent>
     {
         public:

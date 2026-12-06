@@ -36,8 +36,8 @@ namespace esphome::siedle_in_home_bus
             uint32_t timer_{0};
             uint32_t auto_reset_{0};
 
-            TemplatableValue<MessageType> type_{};
-            // Address of the other device of the message, e.g. the door station
+            TemplatableValue<TelegramType> type_{};
+            // Address of the other device of the telegram, e.g. the door station
             TemplatableValue<uint8_t> address_{};
     };
     #endif
@@ -48,7 +48,7 @@ namespace esphome::siedle_in_home_bus
     };
 
     // A device on the In-Home bus, e.g. the indoor station of the apartment.
-    // Holds the address of the device and uses it to match and send messages.
+    // Holds the address of the device and uses it to match and send telegrams.
     class SiedleInHomeBusDeviceComponent : public Component, public SiedleInHomeBusListener
     {
 #ifdef USE_NUMBER
@@ -70,14 +70,14 @@ namespace esphome::siedle_in_home_bus
             void dump_config() override;
             void loop() override;
 
-            void on_message(const SiedleInHomeBusMessage &msg) override;
+            void on_telegram(const SiedleInHomeBusTelegram &msg) override;
 
             // The source is the address of the device. destination_bus < 0 = bus of the device
-            bool send_message(MessageType type, uint8_t destination, int16_t destination_bus = -1);
+            bool send_telegram(TelegramType type, uint8_t destination, int16_t destination_bus = -1);
             // Opens the door of the door station with the given address
             bool open_door(uint8_t address);
 
-            // Called with the address of the door station when a door opener message is received from the bus
+            // Called with the address of the door station when a door opener telegram is received from the bus
             template<typename F> void add_door_opened_callback(F &&callback)
             {
                 this->door_opened_callback_.add(std::forward<F>(callback));

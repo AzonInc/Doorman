@@ -3,7 +3,7 @@ description: Complete documentation for the Siedle In-Home Bus ESPHome component
 ---
 
 # SIEDLE:IN-HOME-BUS Component <Badge type="tip" text="siedle_in_home_bus" /> <Badge type="warning" text="Experimental" />
-The Siedle In-Home Bus Component for ESPHome allows you to receive and send messages on the [Siedle](https://www.siedle.de/) In-Home bus (2-wire bus system).
+The Siedle In-Home Bus Component for ESPHome allows you to receive and send telegrams on the [Siedle](https://www.siedle.de/) In-Home bus (2-wire bus system).
 
 ::: tip NOTE
 This is the only component required for communication on the bus. It can be extended with the [SIEDLE:IN-HOME-BUS Device](./esphome-component-siedle-in-home-bus-device) component, which holds the address of your indoor station.
@@ -21,8 +21,8 @@ The `siedle_in_home_bus` hub serves as the central component enabling bus commun
 | `rx_pin`      | GPIO pin that reads the data bits.                                                                                           | ✅ | |
 | `load_pin`    | GPIO pin that pulls the bus to carrier level when sending.                                                                   | ✅ | |
 | `tx_pin`      | GPIO pin that encodes the data bits.                                                                                         | ✅ | |
-| `dump`        | Log all received messages.                                                                                                   | | `true` |
-| `on_message`  | Defines actions to be triggered when a message is received. Returns a `SiedleInHomeBusMessage` object as the `msg` variable. | | |
+| `dump`        | Log all received telegrams.                                                                                                   | | `true` |
+| `on_telegram`  | Defines actions to be triggered when a telegram is received. Returns a `SiedleInHomeBusTelegram` object as the `x` variable. | | |
 
 ## Text Sensors
 The `siedle_in_home_bus` Text Sensor component offers the following configuration options:
@@ -30,15 +30,15 @@ The `siedle_in_home_bus` Text Sensor component offers the following configuratio
 | Option                  | Description                                                                      | Required | Default |
 |-------------------------|----------------------------------------------------------------------------------|----------|---------|
 | `siedle_in_home_bus_id` | ID of the related `siedle_in_home_bus` instance.                                 | | |
-| `bus_message`           | Displays the most recently received message as hex, for example `58B21288`.      | | |
+| `bus_telegram`           | Displays the most recently received telegram as hex, for example `58B21288`.      | | |
 
 ## Binary Sensors
-The `siedle_in_home_bus` Binary Sensor turns on when a matching message is received and turns off again after `auto_off`. All filter options are optional, an option that is not set matches any value.
+The `siedle_in_home_bus` Binary Sensor turns on when a matching telegram is received and turns off again after `auto_off`. All filter options are optional, an option that is not set matches any value.
 
 | Option                  | Description                                                                 | Required | Default |
 |-------------------------|-----------------------------------------------------------------------------|----------|---------|
 | `siedle_in_home_bus_id` | ID of the related `siedle_in_home_bus` instance.                            | | |
-| `type`                  | [Message type](#message-types) to match. Cannot be combined with `command`. | | any |
+| `type`                  | [Telegram type](#telegram-types) to match. Cannot be combined with `command`. | | any |
 | `command`               | Command code to match (`0x00`–`0x3F`). Templatable.                         | | any |
 | `destination`           | Destination address to match. `0xFF` matches any. Templatable.              | | any |
 | `destination_bus`       | Destination bus to match. `0xFF` matches any. Templatable.                  | | any |
@@ -47,12 +47,12 @@ The `siedle_in_home_bus` Binary Sensor turns on when a matching message is recei
 | `auto_off`              | Time period after which the sensor automatically turns off.                 | | `3s` |
 
 ## Buttons
-The `siedle_in_home_bus` Button sends a message when pressed.
+The `siedle_in_home_bus` Button sends a telegram when pressed.
 
 | Option                  | Description                                                                     | Required | Default |
 |-------------------------|---------------------------------------------------------------------------------|----------|---------|
 | `siedle_in_home_bus_id` | ID of the related `siedle_in_home_bus` instance.                                | | |
-| `type`                  | [Message type](#message-types) to send. Either `type` or `command` is required. | | |
+| `type`                  | [Telegram type](#telegram-types) to send. Either `type` or `command` is required. | | |
 | `command`               | Command code to send. Templatable.                                              | | |
 | `destination`           | Destination address. Templatable.                                               | ✅ | |
 | `destination_bus`       | Destination bus. Templatable.                                                   | | `0x08` |
@@ -60,30 +60,30 @@ The `siedle_in_home_bus` Button sends a message when pressed.
 | `source_bus`            | Source bus. Templatable.                                                        | | `0x08` |
 
 ## Callbacks
-### Received Message <Badge type="tip" text="on_message" />
-This callback is triggered for every received message. It returns a `SiedleInHomeBusMessage` object as the `msg` variable.
+### Received Telegram <Badge type="tip" text="on_telegram" />
+This callback is triggered for every received telegram. It returns a `SiedleInHomeBusTelegram` object as the `x` variable.
 
 | Method                      | Returns       | Description |
 |-----------------------------|---------------|-------------|
-| `msg.get_raw()`             | `uint32_t`    | Complete 32-bit message |
-| `msg.get_type()`            | `MessageType` | Decoded [message type](#message-types), `MESSAGE_TYPE_UNKNOWN` if unknown |
-| `msg.get_command()`         | `uint8_t`     | Command (6 bits) |
-| `msg.get_destination()`     | `uint8_t`     | Destination address (5 bits) |
-| `msg.get_destination_bus()` | `uint8_t`     | Destination bus (4 bits) |
-| `msg.get_source()`          | `uint8_t`     | Source address (5 bits) |
-| `msg.get_source_bus()`      | `uint8_t`     | Source bus (4 bits) |
+| `x.get_raw()`             | `uint32_t`    | Complete 32-bit telegram |
+| `x.get_type()`            | `TelegramType` | Decoded [telegram type](#telegram-types), `TELEGRAM_TYPE_UNKNOWN` if unknown |
+| `x.get_command()`         | `uint8_t`     | Command (6 bits) |
+| `x.get_destination()`     | `uint8_t`     | Destination address (5 bits) |
+| `x.get_destination_bus()` | `uint8_t`     | Destination bus (4 bits) |
+| `x.get_source()`          | `uint8_t`     | Source address (5 bits) |
+| `x.get_source_bus()`      | `uint8_t`     | Source bus (4 bits) |
 
 ```yaml
 siedle_in_home_bus:
-  on_message:
+  on_telegram:
     - logger.log:
         format: "type=%s dst=0x%02X src=0x%02X"
-        args: ['message_type_to_string(msg.get_type())', 'msg.get_destination()', 'msg.get_source()']
+        args: ['telegram_type_to_string(x.get_type())', 'x.get_destination()', 'x.get_source()']
 ```
 
 ## Actions
-### Sending Messages <Badge type="tip" text="siedle_in_home_bus.send" />
-You can send messages on the bus using the `siedle_in_home_bus.send` action.
+### Sending Telegrams <Badge type="tip" text="siedle_in_home_bus.send" />
+You can send telegrams on the bus using the `siedle_in_home_bus.send` action.
 
 ::: tip NOTE
 Use **either** `raw`, **or** `type` / `command` together with `destination` and `source`.
@@ -91,8 +91,8 @@ Use **either** `raw`, **or** `type` / `command` together with `destination` and 
 
 | Option            | Description                                             | Required | Default |
 |-------------------|---------------------------------------------------------|----------|---------|
-| `raw`             | Complete 32-bit message.                                | | |
-| `type`            | [Message type](#message-types) to send.                 | | |
+| `raw`             | Complete 32-bit telegram.                                | | |
+| `type`            | [Telegram type](#telegram-types) to send.                 | | |
 | `command`         | Command code to send. Cannot be combined with `type`.   | | |
 | `destination`     | Destination address. Required with `type` or `command`. | | |
 | `destination_bus` | Destination bus.                                        | | `0x08` |
@@ -142,8 +142,8 @@ binary_sensor:
     type: door_call
 ```
 
-## Message Format
-Each message is a 32-bit value:
+## Telegram Format
+Each telegram is a 32-bit value:
 
 ```
 Bit 31..29  Prolog          (3 bits, always 0b010)
@@ -156,7 +156,7 @@ Bit  5..2   Source Bus      (4 bits, 0x0-0xF, default 0x8)
 Bit  1..0   Epilog          (2 bits, always 0b00)
 ```
 
-## Message Types
+## Telegram Types
 The types were collected by the community from several installations. Types marked with *(assumed)* were only seen during programming and their meaning is an assumption.
 
 | Type                      | Command | Description |
@@ -169,7 +169,7 @@ The types were collected by the community from several installations. Types mark
 | `callback`                | `0x39`  | Indoor station calls the door station back |
 | `on_bus`                  | `0x28`  | Device announces itself *(assumed)* |
 | `online`                  | `0x0E`  | Device is online *(assumed)* |
-| `segment`                 | `0x10`  | Bus controller segment message *(assumed)* |
+| `segment`                 | `0x10`  | Bus controller segment telegram *(assumed)* |
 | `address_request`         | `0x33`  | Address check *(assumed)* |
 | `address_confirm`         | `0x24`  | Address confirmed by the bus controller *(assumed)* |
 | `delete_addresses`        | `0x1C`  | Bus controller deletes addresses *(assumed)* |

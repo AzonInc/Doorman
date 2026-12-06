@@ -114,21 +114,21 @@ number:
         - script.execute: update_setup_sensors
 
 siedle_in_home_bus:
-  on_message:
+  on_telegram:
     # Step 1: The door call carries both addresses
     - then:
         - if:
             condition:
               - switch.is_on: doorman_setup_mode
               - lambda: "return id(setup_mode_step) == 1;"
-              - lambda: "return msg.get_type() == MESSAGE_TYPE_DOOR_CALL;"
+              - lambda: "return x.get_type() == TELEGRAM_TYPE_DOOR_CALL;"
             then:
               - number.set:
                   id: entrance_door_station_address
-                  value: !lambda "return msg.get_source();"
+                  value: !lambda "return x.get_source();"
               - number.set:
                   id: indoor_station_address
-                  value: !lambda "return msg.get_destination();"
+                  value: !lambda "return x.get_destination();"
               - globals.set:
                   id: setup_mode_step
                   value: '2'
@@ -136,7 +136,7 @@ siedle_in_home_bus:
               - status.push: setup_mode_complete
               - logger.log:
                   format: "Setup completed. Door station 0x%02X and indoor station 0x%02X detected."
-                  args: ['msg.get_source()', 'msg.get_destination()']
+                  args: ['x.get_source()', 'x.get_destination()']
                   level: INFO
               - delay: 3s
               - switch.turn_off: doorman_setup_mode

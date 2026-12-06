@@ -3,9 +3,9 @@ import esphome.config_validation as cv
 from esphome.components import binary_sensor
 from esphome.const import CONF_ID, CONF_ICON, CONF_TYPE
 from .. import siedle_in_home_bus_ns, SiedleInHomeBusDeviceComponent, CONF_SIEDLE_IN_HOME_BUS_DEVICE_ID
-from ...siedle_in_home_bus import MESSAGE_TYPES
+from ...siedle_in_home_bus import TELEGRAM_TYPES
 
-DeviceMessageListenerBinarySensor = siedle_in_home_bus_ns.class_("DeviceMessageListenerBinarySensor", binary_sensor.BinarySensor, cg.Component)
+DeviceTelegramListenerBinarySensor = siedle_in_home_bus_ns.class_("DeviceTelegramListenerBinarySensor", binary_sensor.BinarySensor, cg.Component)
 
 CONF_ADDRESS = "address"
 CONF_NAME = "name"
@@ -13,12 +13,12 @@ CONF_AUTO_OFF = "auto_off"
 
 DEPENDENCIES = ["siedle_in_home_bus_device"]
 
-CONFIG_SCHEMA = binary_sensor.binary_sensor_schema(DeviceMessageListenerBinarySensor).extend(
+CONFIG_SCHEMA = binary_sensor.binary_sensor_schema(DeviceTelegramListenerBinarySensor).extend(
     {
-        cv.GenerateID(): cv.declare_id(DeviceMessageListenerBinarySensor),
+        cv.GenerateID(): cv.declare_id(DeviceTelegramListenerBinarySensor),
         cv.GenerateID(CONF_SIEDLE_IN_HOME_BUS_DEVICE_ID): cv.use_id(SiedleInHomeBusDeviceComponent),
-        cv.Required(CONF_TYPE): cv.enum(MESSAGE_TYPES, upper=False),
-        # Address of the other device of the message (e.g. the door station), not set or 0xFF = any
+        cv.Required(CONF_TYPE): cv.enum(TELEGRAM_TYPES, upper=False),
+        # Address of the other device of the telegram (e.g. the door station), not set or 0xFF = any
         cv.Optional(CONF_ADDRESS): cv.templatable(cv.hex_uint8_t),
         cv.Optional(CONF_ICON, default="mdi:doorbell"): cv.icon,
         cv.Optional(CONF_NAME, default="Doorbell"): cv.string,

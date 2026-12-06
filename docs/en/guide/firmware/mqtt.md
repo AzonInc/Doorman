@@ -75,7 +75,7 @@ The firmware for the other bus systems uses its own topics. The raw topic takes 
 | Bus | Raw topic | Builder topic | Builder JSON keys |
 | :----- | :----- | :----- | :----- |
 | SCS:BUS | `doorman-s3/send_scs_telegram/raw` | `doorman-s3/send_scs_telegram` | `type`, `address`, `payload` |
-| SIEDLE:IN-HOME-BUS | `doorman-s3/send_siedle_message/raw` | `doorman-s3/send_siedle_message` | `type`, `destination`, `source` |
+| SIEDLE:IN-HOME-BUS | `doorman-s3/send_siedle_telegram/raw` | `doorman-s3/send_siedle_telegram` | `type`, `destination`, `source` |
 
 ## Send a Indoor Station Telegram (Telegram Builder)
 Here's an example of how to use the telegram builder to send a telegram to the bus:

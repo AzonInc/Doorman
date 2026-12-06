@@ -8,7 +8,7 @@ namespace esphome::siedle_in_home_bus
 
     void SiedleInHomeBusButton::press_action()
     {
-        this->parent_->send_message(SiedleInHomeBusMessage(
+        this->parent_->send_telegram(SiedleInHomeBusTelegram(
             this->command_.value(),
             this->destination_.value(),
             this->destination_bus_.value(),

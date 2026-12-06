@@ -5,7 +5,7 @@
 
 namespace esphome::siedle_in_home_bus
 {
-    class DeviceMessageListenerBinarySensor final : public binary_sensor::BinarySensor, public SiedleInHomeBusDeviceListener
+    class DeviceTelegramListenerBinarySensor final : public binary_sensor::BinarySensor, public SiedleInHomeBusDeviceListener
     {
         public:
             void turn_on(uint32_t *timer, uint32_t auto_reset) override

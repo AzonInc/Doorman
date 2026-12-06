@@ -89,16 +89,16 @@ namespace esphome::siedle_in_home_bus
         #endif
     }
 
-    void SiedleInHomeBusDeviceComponent::on_message(const SiedleInHomeBusMessage &msg)
+    void SiedleInHomeBusDeviceComponent::on_telegram(const SiedleInHomeBusTelegram &msg)
     {
-        const MessageType type = msg.get_type();
-        if (type == MESSAGE_TYPE_UNKNOWN) return;
+        const TelegramType type = msg.get_type();
+        if (type == TELEGRAM_TYPE_UNKNOWN) return;
 
         const uint8_t destination = msg.get_destination();
         const uint8_t source = msg.get_source();
 
         // Door opener sent by the indoor station to a door station
-        if (type == MESSAGE_TYPE_OPEN_DOOR && (!this->has_address() || source == this->address_))
+        if (type == TELEGRAM_TYPE_OPEN_DOOR && (!this->has_address() || source == this->address_))
         {
             this->door_opened_callback_.call(destination);
         }
@@ -114,7 +114,7 @@ namespace esphome::siedle_in_home_bus
 
             if (!this->has_address())
             {
-                // No device address yet: messages of all devices match
+                // No device address yet: telegrams of all devices match
                 match = other == ADDRESS_ANY || destination == other || source == other;
             }
             else if (destination == this->address_)
@@ -138,22 +138,22 @@ namespace esphome::siedle_in_home_bus
         #endif
     }
 
-    bool SiedleInHomeBusDeviceComponent::send_message(MessageType type, uint8_t destination, int16_t destination_bus)
+    bool SiedleInHomeBusDeviceComponent::send_telegram(TelegramType type, uint8_t destination, int16_t destination_bus)
     {
-        if (type == MESSAGE_TYPE_UNKNOWN)
+        if (type == TELEGRAM_TYPE_UNKNOWN)
         {
-            ESP_LOGW(TAG, "Cannot send message of type UNKNOWN");
+            ESP_LOGW(TAG, "Cannot send telegram of type UNKNOWN");
             return false;
         }
 
         if (!this->has_address())
         {
-            ESP_LOGW(TAG, "Cannot send %s, the address of the device is not set", message_type_to_string(type));
+            ESP_LOGW(TAG, "Cannot send %s, the address of the device is not set", telegram_type_to_string(type));
             return false;
         }
 
         const uint8_t dst_bus = destination_bus < 0 ? this->bus_ : static_cast<uint8_t>(destination_bus);
-        this->siedle_in_home_bus_->send_message(buildMessage(type, destination, this->address_, dst_bus, this->bus_));
+        this->siedle_in_home_bus_->send_telegram(buildTelegram(type, destination, this->address_, dst_bus, this->bus_));
         return true;
     }
 
@@ -165,6 +165,6 @@ namespace esphome::siedle_in_home_bus
             return false;
         }
 
-        return this->send_message(MESSAGE_TYPE_OPEN_DOOR, address);
+        return this->send_telegram(TELEGRAM_TYPE_OPEN_DOOR, address);
     }
 }

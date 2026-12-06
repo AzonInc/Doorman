@@ -3,14 +3,14 @@
 
 mqtt:
   on_message:
-    - topic: ${name}/send_siedle_message/raw
+    - topic: ${name}/send_siedle_telegram/raw
       then:
         - if:
             condition:
               lambda: 'return x.length() == 8;'
             then:
               - siedle_in_home_bus.send:
-                  raw: !lambda |-
+                  telegram: !lambda |-
                     size_t pos;
                     uint32_t value = std::stoul(x, &pos, 16);
                     if (pos != x.length()) {
@@ -19,14 +19,14 @@ mqtt:
                     return value;
 
   on_json_message:
-    - topic: ${name}/send_siedle_message
+    - topic: ${name}/send_siedle_telegram
       then:
         - siedle_in_home_bus.send:
             type: !lambda |-
-              MessageType message_type = MESSAGE_TYPE_UNKNOWN;
+              TelegramType telegram_type = TELEGRAM_TYPE_UNKNOWN;
               if (x.containsKey("type"))
-                message_type = string_to_message_type(x["type"]);
-              return message_type;
+                telegram_type = string_to_telegram_type(x["type"]);
+              return telegram_type;
             destination: !lambda |-
               int destination = 0;
               if (x.containsKey("destination"))
@@ -39,16 +39,16 @@ mqtt:
               return source;
 
 siedle_in_home_bus:
-  on_message:
+  on_telegram:
     - then:
         - mqtt.publish_json:
             topic: ${name}/last_telegram
             payload: |-
-              char hex_buf[9]; snprintf(hex_buf, sizeof(hex_buf), "%08" PRIX32, msg.get_raw());
+              char hex_buf[9]; snprintf(hex_buf, sizeof(hex_buf), "%08" PRIX32, x.get_raw());
               root["telegram"] = hex_buf;
-              root["type"] = message_type_to_string(msg.get_type());
-              root["command"] = msg.get_command();
-              root["destination"] = msg.get_destination();
-              root["destination_bus"] = msg.get_destination_bus();
-              root["source"] = msg.get_source();
-              root["source_bus"] = msg.get_source_bus();
+              root["type"] = telegram_type_to_string(x.get_type());
+              root["command"] = x.get_command();
+              root["destination"] = x.get_destination();
+              root["destination_bus"] = x.get_destination_bus();
+              root["source"] = x.get_source();
+              root["source_bus"] = x.get_source_bus();

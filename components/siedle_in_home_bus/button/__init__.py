@@ -11,8 +11,8 @@ from .. import (
     CONF_DESTINATION_BUS,
     CONF_SOURCE,
     CONF_SOURCE_BUS,
-    MESSAGE_TYPES,
-    message_type_to_command,
+    TELEGRAM_TYPES,
+    telegram_type_to_command,
 )
 
 DEPENDENCIES = ["siedle_in_home_bus"]
@@ -32,7 +32,7 @@ def _validate(config):
 CONFIG_SCHEMA = cv.All(button.button_schema(SiedleInHomeBusButton).extend(
     {
         cv.GenerateID(CONF_SIEDLE_IN_HOME_BUS_ID): cv.use_id(SiedleInHomeBusComponent),
-        cv.Optional(CONF_TYPE): cv.enum(MESSAGE_TYPES, upper=False),
+        cv.Optional(CONF_TYPE): cv.enum(TELEGRAM_TYPES, upper=False),
         cv.Optional(CONF_COMMAND): cv.templatable(cv.hex_uint8_t),
         cv.Required(CONF_DESTINATION): cv.templatable(cv.hex_uint8_t),
         cv.Optional(CONF_DESTINATION_BUS, default=0x08): cv.templatable(cv.hex_uint8_t),
@@ -46,7 +46,7 @@ async def to_code(config):
     var = await button.new_button(config)
     await cg.register_parented(var, config[CONF_SIEDLE_IN_HOME_BUS_ID])
     if CONF_TYPE in config:
-        cg.add(var.set_command(message_type_to_command(config[CONF_TYPE])))
+        cg.add(var.set_command(telegram_type_to_command(config[CONF_TYPE])))
     else:
         cg.add(var.set_command(await cg.templatable(config[CONF_COMMAND], [], cg.uint8)))
     cg.add(var.set_destination(await cg.templatable(config[CONF_DESTINATION], [], cg.uint8)))

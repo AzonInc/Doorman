@@ -57,7 +57,7 @@ namespace esphome::siedle_in_home_bus
         uint32_t raw;
         while (xQueueReceive(this->store_.receive_queue, &raw, 0) == pdTRUE)
         {
-            SiedleInHomeBusMessage msg(raw);
+            SiedleInHomeBusTelegram msg(raw);
 
             if (this->dump_)
             {
@@ -65,19 +65,19 @@ namespace esphome::siedle_in_home_bus
                 msg.has_unexpected_bits();
             }
 
-            this->message_callback_.call(msg);
+            this->telegram_callback_.call(msg);
 
             for (auto *listener : this->listeners_)
             {
-                listener->on_message(msg);
+                listener->on_telegram(msg);
             }
 
             #ifdef USE_TEXT_SENSOR
-            if (this->bus_message_text_sensor_ != nullptr)
+            if (this->bus_telegram_text_sensor_ != nullptr)
             {
                 char hex_buf[9];
                 snprintf(hex_buf, sizeof(hex_buf), "%08" PRIX32, raw);
-                this->bus_message_text_sensor_->publish_state(hex_buf);
+                this->bus_telegram_text_sensor_->publish_state(hex_buf);
             }
             #endif
         }
@@ -86,7 +86,7 @@ namespace esphome::siedle_in_home_bus
         {
             uint32_t raw_to_send = this->send_queue_.front();
             this->send_queue_.pop();
-            this->internal_send_message(raw_to_send);
+            this->internal_send_telegram(raw_to_send);
         }
     }
 
@@ -104,15 +104,15 @@ namespace esphome::siedle_in_home_bus
         this->listeners_.push_back(listener);
     }
 
-    void SiedleInHomeBusComponent::send_message(const SiedleInHomeBusMessage &msg)
+    void SiedleInHomeBusComponent::send_telegram(const SiedleInHomeBusTelegram &msg)
     {
         if (!this->send_queue_.push(msg.get_raw()))
         {
-            ESP_LOGW(TAG, "Send queue full, dropping message");
+            ESP_LOGW(TAG, "Send queue full, dropping telegram");
         }
     }
 
-    void SiedleInHomeBusComponent::internal_send_message(uint32_t raw)
+    void SiedleInHomeBusComponent::internal_send_telegram(uint32_t raw)
     {
         ESP_LOGD(TAG, "Sending 0x%08" PRIX32, raw);
 
