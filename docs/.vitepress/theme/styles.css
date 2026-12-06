@@ -454,10 +454,10 @@ video
     color: var(--vp-c-text-3);
 }
 
+/* Same as the stock hint of the order page */
 .fw_wizard .firmware_option .fw_requirement
 {
-    line-height: 24px;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 12px;
     color: var(--vp-c-text-3);
+    padding-top: 6px;
 }

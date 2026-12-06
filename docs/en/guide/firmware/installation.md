@@ -40,7 +40,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Intercoms by BTicino, Legrand and Tegui that use the SCS bus.',
-                    requirement: '*Requires Core Board revision 2.3.0 or newer.',
+                    requirement: 'Requires Core Board revision 2.3.0 or newer.',
                 },
                 {
                     key: 'siedle-in-home-bus',
@@ -51,7 +51,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Intercoms by Siedle that use the In-Home bus.',
-                    requirement: '*Requires Core Board revision 2.2.x or newer.',
+                    requirement: 'Requires Core Board revision 2.2.x or newer.',
                 },
                 {
                     key: 'siedle-1n',
@@ -62,7 +62,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. The door is opened with the relay.',
-                    requirement: '*Requires Core Board revision 2.2.x or newer.',
+                    requirement: 'Requires Core Board revision 2.2.x or newer.',
                 },
             ],
             variant: '',
@@ -430,7 +430,7 @@ This guided process ensures seamless integration with the Home Assistant API and
                 <div v-if="option.brand" class="fw_overline">{{ option.brand }}</div>
                 <div class="title" v-html="option.title || option.name"></div>
                 <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
-                <div v-if="option.requirement" class="fw_requirement"><i>{{ option.requirement }}</i></div>
+                <div v-if="option.requirement" class="fw_requirement">{{ option.requirement }}</div>
             </span>
         </label>
     </div>
