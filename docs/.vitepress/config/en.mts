@@ -165,6 +165,9 @@ function sidebarReference(): DefaultTheme.SidebarItem[] {
         { text: 'SCS:BUS Device', link: 'esphome-component-scs-bus-device' },
         { text: 'SIEDLE:IN-HOME-BUS', link: 'esphome-component-siedle-in-home-bus' },
         { text: 'SIEDLE:IN-HOME-BUS Device', link: 'esphome-component-siedle-in-home-bus-device' },
+        { text: 'Status Indicator', link: 'esphome-component-status-indicator' },
+        { text: 'HomeKit Bridge', link: 'esphome-component-homekit-bridge' },
+        { text: 'HomeKit', link: 'esphome-component-homekit' },
         { text: 'Hardware', link: 'esphome-component-hardware' }
       ]
     },
