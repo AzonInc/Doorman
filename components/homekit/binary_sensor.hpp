@@ -118,7 +118,7 @@ namespace esphome
           service = hap_serv_leak_sensor_create(entityPtr->state);
         }
         else if (strcmp(device_class, "carbon_monoxide") == 0) {
-          service = hap_serv_carbon_dioxide_sensor_create(entityPtr->state);
+          service = hap_serv_carbon_monoxide_sensor_create(entityPtr->state);
         }
         else if (strcmp(device_class, "smoke") == 0) {
           service = hap_serv_smoke_sensor_create(entityPtr->state);
