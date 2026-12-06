@@ -14,8 +14,6 @@
 substitutions:
   # Device of the indoor station entities, used by the bus independent packages
   indoor_station_device_id: siedle_1n_general
-  # How long the door release contact is closed
-  siedle_1n_door_press_duration: "500ms"
 
 esphome:
   on_boot:
@@ -63,6 +61,26 @@ siedle_1n:
           - switch.is_on: doorman_red_status_led_bus_activity
         then:
           - script.execute: blink_red_status_led
+
+# How long the relay closes the door release contact
+number:
+  - platform: template
+    id: siedle_1n_door_release_duration
+    device_id: siedle_1n_general
+    name: "Door Release Duration"
+    icon: "mdi:timer-outline"
+    unit_of_measurement: "s"
+    optimistic: true
+    min_value: 0.5
+    max_value: 10
+    step: 0.5
+    initial_value: 3
+    restore_value: true
+    mode: box
+    entity_category: CONFIG
+    web_server:
+      sorting_group_id: sorting_group_settings
+      sorting_weight: -99
 
 lock:
   - platform: template
@@ -178,10 +196,8 @@ script:
     mode: restart
     then:
       - switch.turn_on: doorman_relay
-      - delay: ${siedle_1n_door_press_duration}
+      - delay: !lambda "return id(siedle_1n_door_release_duration).state * 1000;"
       - switch.turn_off: doorman_relay
-      # The door station releases the door for 3 seconds
-      - delay: 3s
       - lock.template.publish:
           id: entrance_door
           state: LOCKED

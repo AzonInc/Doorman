@@ -71,5 +71,6 @@ The `SIEDLE:1+n` firmware for the Doorman S3 2.x.x uses the component like this:
 - **Entrance Doorbell**: detected with the call line on GPIO9. Connect terminal 7 and terminal 1 to the line terminals of Doorman.
 - **Apartment Doorbell**: the storey call, connect the ERT terminal to `ET` (0 V idle, around 24 V while pressed).
 - **Entrance Door**: a lock that closes the door release contact `c` / `Tö` with the relay.
+- **Door Release Duration**: how long the relay stays closed, 3 seconds by default.
 
 Doorbell pattern events and Ring To Open work like with the bus systems. There is only one entrance door.
