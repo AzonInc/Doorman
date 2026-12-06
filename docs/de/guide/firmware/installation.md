@@ -32,14 +32,14 @@ export default {
                     name: 'SIEDLE:IN-HOME-BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Gegensprechanlagen von Siedle, die den In-Home-Bus nutzen. <b>Experimentell</b>.',
+                    details: 'Gegensprechanlagen von Siedle, die den In-Home-Bus nutzen. <b>Experimentell</b>, benötigt das Core Board ab Revision <code>2.2.x</code>.',
                 },
                 {
                     key: 'siedle-1n',
                     name: 'SIEDLE:1+n',
                     icon: '',
                     iconColor: '',
-                    details: 'Gegensprechanlagen von Siedle mit 1+n-Technik, z.B. HTS 711 oder HTS 811. <b>Experimentell</b>, die Tür wird über das Relais geöffnet.',
+                    details: 'Gegensprechanlagen von Siedle mit 1+n-Technik, z.B. HTS 711 oder HTS 811. <b>Experimentell</b>, benötigt das Core Board ab Revision <code>2.2.x</code>. Die Tür wird über das Relais geöffnet.',
                 },
             ],
             variant: '',
@@ -258,11 +258,7 @@ export default {
                 mqtt: ['nuki-bridge'],
                 homekit: ['nuki-bridge'],
             };
-            const incompat_bus = {
-                'scs-bus': ['nuki-bridge'],
-                'siedle-in-home-bus': ['nuki-bridge'],
-                'siedle-1n': ['nuki-bridge'],
-            };
+            const incompat_bus = {};
             const incompat_extension = {
                 audio: ['nuki-bridge'],
             };

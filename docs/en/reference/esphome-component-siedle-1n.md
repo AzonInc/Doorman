@@ -9,14 +9,13 @@ The SIEDLE:1+n Component for ESPHome detects door calls of Siedle intercom syste
 
 | Line state | Voltage | Meaning |
 | :----- | :----- | :----- |
-| `idle` | 15 to 18 V DC | Nothing happens. |
+| `idle` | around 15 V DC | Nothing happens. |
 | `door_call` | around 24 V DC | The bell button of the door station is pressed. |
-| `not_connected` | below `min_voltage` | The line is not connected. |
 
-The component samples the line voltage with an ADC sensor and compares it with a threshold.
+The detection circuit of the Doorman S3 core board turns the line voltage into a digital signal, it triggers at around 15.5 V. The component reads that signal and debounces it.
 
 ::: warning
-The component is not yet verified on real hardware. The voltages differ between installations, depending on the power supply, the cable length and the number of telephones. Watch the voltage while idle and while someone rings, and adjust `call_voltage` if needed.
+The component is not yet verified on real hardware. The voltages differ between installations, depending on the power supply, the cable length and the number of telephones. The Siedle system manual gives an idle voltage of 18 V, which is above the trigger voltage of the circuit. If the `Line State` stays at `door_call`, check the `Bus Voltage` sensor while idle.
 :::
 
 ::: warning DOOR RELEASE
@@ -24,80 +23,41 @@ The component only reads the line. It does not send a door release, as it is not
 :::
 
 ## Configuration
-| Option               | Description                                                                               | Required | Default |
-|----------------------|-------------------------------------------------------------------------------------------|----------|---------|
-| `id`                 | Unique ID for the component.                                                              | ✅ | |
-| `sensor`             | ID of the [ADC sensor](https://esphome.io/components/sensor/adc/) that measures the line.  | ✅ | |
-| `voltage_multiplier` | The ADC voltage is multiplied by this value. Use the factor of the voltage divider.       | | `1.0` |
-| `voltage_offset`     | Added after the multiplication.                                                           | | `0.0` |
-| `call_voltage`       | At or above this voltage the line state is `door_call`.                                   | | `21.5V` |
-| `min_voltage`        | Below this voltage the line state is `not_connected`.                                     | | `5V` |
-| `debounce_samples`   | Samples in a row that are needed for a state change.                                      | | `2` |
-| `update_interval`    | Time between two samples.                                                                 | | `50ms` |
-| `on_door_call`       | Automation that runs when the line state changes to `door_call`.                          | | |
+| Option             | Description                                                                              | Required | Default |
+|--------------------|------------------------------------------------------------------------------------------|----------|---------|
+| `id`               | Unique ID for the component.                                                             | ✅ | |
+| `pin`              | GPIO pin of the call line detection. Active while the bell button is pressed.            | ✅ | |
+| `debounce_samples` | Samples in a row that are needed for a state change.                                     | | `3` |
+| `update_interval`  | Time between two samples.                                                                | | `10ms` |
+| `on_door_call`     | Automation that runs when the line state changes from `idle` to `door_call`.             | | |
 
-`min_voltage` must be lower than `call_voltage`.
-
-The ADC sensor is sampled directly, its filters and its update interval are not used. That is why the component has its own `voltage_multiplier` and `voltage_offset`.
+Use `inverted: true` in the pin configuration if your circuit is low during a door call.
 
 ```yaml
-sensor:
-  - platform: adc
-    id: doorman_bus_voltage
-    pin: GPIO10
-    attenuation: 12dB
-
 siedle_1n:
   id: siedle_1n_id
-  sensor: doorman_bus_voltage
-  voltage_multiplier: 11.0
-  voltage_offset: 2.63
+  pin: GPIO9
   on_door_call:
     - logger.log: "Someone rings at the entrance"
 ```
 
-The threshold can be changed at runtime in lambdas, for example from a number entity:
-
-```yaml
-number:
-  - platform: template
-    name: "Door Call Voltage"
-    optimistic: true
-    min_value: 6
-    max_value: 30
-    step: 0.1
-    initial_value: 21.5
-    restore_value: true
-    on_value:
-      - lambda: id(siedle_1n_id).set_call_voltage(x);
-```
-
-`get_voltage()` returns the last measured line voltage.
-
 ## Binary Sensors
-The `siedle_1n` Binary Sensor platform turns on depending on the line state.
+The `siedle_1n` Binary Sensor platform turns on while a door call is signalled.
 
 | Option         | Description                                                                                      | Required | Default |
 |----------------|--------------------------------------------------------------------------------------------------|----------|---------|
 | `siedle_1n_id` | ID of the `siedle_1n` component.                                                                 | | |
-| `type`         | `door_call` or `connected`.                                                                      | ✅ | |
 | `auto_off`     | Turns the sensor off after this time, even if the state is still present. `0s` follows the state. | | `0s` |
-
-| Type          | On while                                                     |
-|---------------|--------------------------------------------------------------|
-| `door_call`   | the bell button of the door station is pressed.              |
-| `connected`   | the line is connected.                                       |
 
 ```yaml
 binary_sensor:
   - platform: siedle_1n
     name: "Entrance Doorbell"
-    type: door_call
     auto_off: 0.2s
 ```
 
 ## Text Sensors
-The `siedle_1n` Text Sensor platform publishes the line state: `not_connected`, `idle` or `door_call`.
+The `siedle_1n` Text Sensor platform publishes the line state: `idle` or `door_call`.
 
 ```yaml
 text_sensor:
@@ -108,9 +68,8 @@ text_sensor:
 ## Doorman Firmware
 The `SIEDLE:1+n` firmware for the Doorman S3 2.x.x uses the component like this:
 
-- **Entrance Doorbell**: detected with the voltage of the call line. Connect terminal 7 and terminal 1 to the line terminals of Doorman.
+- **Entrance Doorbell**: detected with the call line on GPIO9. Connect terminal 7 and terminal 1 to the line terminals of Doorman.
 - **Apartment Doorbell**: the storey call, connect the ERT terminal to `ET` (0 V idle, around 24 V while pressed).
 - **Entrance Door**: a lock that presses the door release button of your in-house telephone with the relay.
-- **Door Call Voltage**: the threshold, next to the `Bus Voltage` sensor.
 
 Doorbell pattern events and Ring To Open work like with the bus systems. There is only one entrance door.

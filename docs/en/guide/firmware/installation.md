@@ -36,14 +36,14 @@ export default {
                     name: 'SIEDLE:IN-HOME-BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by Siedle that use the In-Home bus. <b>Experimental</b>.',
+                    details: 'Intercoms by Siedle that use the In-Home bus. <b>Experimental</b>, needs core board revision <code>2.2.x</code> or later.',
                 },
                 {
                     key: 'siedle-1n',
                     name: 'SIEDLE:1+n',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. <b>Experimental</b>, the door is opened with the relay.',
+                    details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. <b>Experimental</b>, needs core board revision <code>2.2.x</code> or later. The door is opened with the relay.',
                 },
             ],
             variant: '',
@@ -262,11 +262,7 @@ export default {
                 mqtt: ['nuki-bridge'],
                 homekit: ['nuki-bridge'],
             };
-            const incompat_bus = {
-                'scs-bus': ['nuki-bridge'],
-                'siedle-in-home-bus': ['nuki-bridge'],
-                'siedle-1n': ['nuki-bridge'],
-            };
+            const incompat_bus = {};
             const incompat_extension = {
                 audio: ['nuki-bridge'],
             };
