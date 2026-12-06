@@ -25,7 +25,7 @@ export default {
                     name: 'TC:BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Gegensprechanlagen von TCS und Koch sowie baugleiche Modelle von Niko, Scantron und ältere von Jung, die den TC:BUS nutzen. Wähle das, wenn du unsicher bist.',
+                    details: 'Gegensprechanlagen von TCS und Koch sowie baugleiche Modelle von Niko, Scantron und ältere von Jung, die den TC:BUS nutzen.',
                 },
                 {
                     key: 'scs-bus',

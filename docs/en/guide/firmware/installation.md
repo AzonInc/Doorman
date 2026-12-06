@@ -29,7 +29,7 @@ export default {
                     name: 'TC:BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by TCS and Koch, as well as rebranded Niko, Scantron and older Jung models that use the TC:BUS. Choose this if you are unsure.',
+                    details: 'Intercoms by TCS and Koch, as well as rebranded Niko, Scantron and older Jung models that use the TC:BUS.',
                 },
                 {
                     key: 'scs-bus',
