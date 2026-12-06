@@ -61,6 +61,7 @@ This release **will impact your current setup** and **requires** you to go throu
    | `common/relay.yaml` | `common/relay.yaml` and `common/relay.tc-bus.yaml` |
    | `api/homeassistant.yaml` | `api/homeassistant.yaml` and `api/homeassistant.tc-bus.yaml` |
    | `bus_devices/interactive-setup.yaml` | `bus_devices/interactive-setup.tc-bus.yaml` |
+   | `pattern_events/pattern-events.yaml` | `pattern_events/pattern-events.yaml` and `pattern_events/pattern-events.tc-bus.yaml` |
 
    `common/base.yaml` and `bus_devices/interactive-setup.yaml` no longer exist, so the build fails. `common/relay.yaml` and `api/homeassistant.yaml` still exist but only contain the bus independent part. Without the new `tc-bus` packages, the door opener relay modes (only `Standalone` is left), the `send_tc_telegram` actions and the `esphome.doorman` event are missing without any error.  
    Please replace the `packages` section of your configuration with the one from the current [board configuration files](https://doorman.azon.ai/guide/firmware/installation#board-configuration-files).
