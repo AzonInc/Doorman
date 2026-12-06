@@ -1,0 +1,57 @@
+# Debug Utilities Addon: SIEDLE:IN-HOME-BUS
+# Requires debug/debug-utilities.yaml and base/siedle-in-home-bus.yaml.
+
+esphome:
+  devices:
+    - id: siedle_in_home_bus_debug
+      name: "SIEDLE:IN-HOME-BUS Debug Tools"
+      relation: child
+
+select:
+  - platform: template
+    id: esphome_logger_level_siedle_in_home_bus
+    device_id: siedle_in_home_bus_debug
+    name: "Component Log Level"
+    icon: "mdi:math-log"
+    optimistic: true
+    options:
+      - "Disabled"
+      - "Error"
+      - "Warning"
+      - "Info"
+      - "Configuration"
+      - "Debug"
+    initial_option: "Debug"
+    restore_value: true
+    entity_category: CONFIG
+    on_value:
+      - lambda: |-
+          id(esphome_logger).set_log_level("siedle_in_home_bus", i);
+          id(esphome_logger).set_log_level("siedle_in_home_bus.protocol", i);
+          id(esphome_logger).set_log_level("siedle_in_home_bus_device", i);
+    web_server:
+      sorting_group_id: sorting_group_debug_log_level
+      sorting_weight: 9
+
+# Sends a raw telegram (8 hex digits)
+text:
+  - platform: template
+    id: debug_send_telegram
+    device_id: siedle_in_home_bus_debug
+    name: "Send Telegram"
+    icon: "mdi:send"
+    mode: text
+    optimistic: true
+    set_action:
+      then:
+        - lambda: |-
+            x.erase(std::remove_if(x.begin(), x.end(), [](char c) { return !std::isxdigit(static_cast<unsigned char>(c)); }), x.end());
+            if (x.length() != 8) {
+              ESP_LOGW("debug", "A telegram needs 8 hex digits");
+              return;
+            }
+            unsigned long number = std::strtoul(x.c_str(), nullptr, 16);
+            id(siedle_in_home_bus_id)->send_message(SiedleInHomeBusMessage((uint32_t) number));
+    web_server:
+      sorting_group_id: sorting_group_debug_tools
+      sorting_weight: 10
