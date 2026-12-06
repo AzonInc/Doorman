@@ -28,6 +28,7 @@ SiedleInHomeBusDeviceOpenDoorAction = siedle_in_home_bus_ns.class_(
 CONF_SIEDLE_IN_HOME_BUS_DEVICE_ID = "siedle_in_home_bus_device_id"
 
 CONF_BUS = "bus"
+CONF_ADDRESS = "address"
 CONF_DESTINATION = "destination"
 CONF_DESTINATION_BUS = "destination_bus"
 
@@ -88,10 +89,17 @@ async def siedle_in_home_bus_device_send_to_code(config, action_id, template_arg
 @automation.register_action(
     "siedle_in_home_bus_device.open_door",
     SiedleInHomeBusDeviceOpenDoorAction,
-    automation.maybe_simple_id({cv.GenerateID(): cv.use_id(SiedleInHomeBusDeviceComponent)}),
+    cv.Schema(
+        {
+            cv.GenerateID(): cv.use_id(SiedleInHomeBusDeviceComponent),
+            # Address of the outdoor station
+            cv.Required(CONF_ADDRESS): cv.templatable(cv.hex_uint8_t),
+        }
+    ),
     synchronous=True,
 )
 async def siedle_in_home_bus_device_open_door_to_code(config, action_id, template_args, args):
     var = cg.new_Pvariable(action_id, template_args)
     await cg.register_parented(var, config[CONF_ID])
+    cg.add(var.set_address(await cg.templatable(config[CONF_ADDRESS], args, cg.uint8)))
     return var

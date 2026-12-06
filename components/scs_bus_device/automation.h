@@ -21,7 +21,9 @@ namespace esphome::scs_bus
 
     template<typename... Ts>
     class SCSBusDeviceOpenDoorAction : public Action<Ts...>, public Parented<SCSBusDeviceComponent> {
+        TEMPLATABLE_VALUE(uint16_t, address)
+
         public:
-            void play(const Ts &...x) override { this->parent_->open_door(); }
+            void play(const Ts &...x) override { this->parent_->open_door(this->address_.value(x...)); }
     };
 }

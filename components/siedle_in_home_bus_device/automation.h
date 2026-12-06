@@ -20,7 +20,9 @@ namespace esphome::siedle_in_home_bus
 
     template<typename... Ts>
     class SiedleInHomeBusDeviceOpenDoorAction : public Action<Ts...>, public Parented<SiedleInHomeBusDeviceComponent> {
+        TEMPLATABLE_VALUE(uint8_t, address)
+
         public:
-            void play(const Ts &...x) override { this->parent_->open_door(); }
+            void play(const Ts &...x) override { this->parent_->open_door(this->address_.value(x...)); }
     };
 }

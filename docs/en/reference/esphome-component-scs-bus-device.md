@@ -47,12 +47,13 @@ An SCS telegram carries only one address. Telegrams sent by the outdoor station,
 :::
 
 ## Locks
-The `scs_bus_device` Lock platform represents the entrance door. Unlocking sends the door opener telegram and the lock shows as locked again after `auto_lock`.
+The `scs_bus_device` Lock platform represents the door of one outdoor station, so you can add a lock for every entrance. Unlocking sends the door opener telegram and the lock shows as locked again after `auto_lock`.
 
 | Option              | Description                                   | Required | Default    |
 |---------------------|-----------------------------------------------|----------|------------|
 | `id`                | Unique ID for the lock component.             | | |
 | `scs_bus_device_id` | ID of the related `scs_bus_device` instance.  | | |
+| `address` | Address of the outdoor station this lock opens. Templatable. | ✅ | |
 | `auto_lock`         | Time until the lock is shown as locked again. | | `5s` |
 | `icon`              | Icon to represent the lock in the UI.         | | `mdi:door` |
 | `before_unlock_action` | Defines actions to be triggered before the door opener is sent. | | |
@@ -61,7 +62,7 @@ The `scs_bus_device` Lock platform represents the entrance door. Unlocking sends
 
 See [Open Door](#open-door) for the telegrams that are sent.
 
-The lock also shows as unlocked when a door opener telegram is received from the bus, for example when you press the button of your indoor station: `open_door` to the entrance address, or `open_door_during_call` with the address of the device.
+The lock also shows as unlocked when a door opener telegram is received from the bus, for example when you press the button of your indoor station: `open_door` to the address of the lock, or `open_door_during_call` with the address of the device during a session with that outdoor station.
 
 ## Actions
 ### Sending Telegrams <Badge type="tip" text="scs_bus_device.send" />
@@ -84,17 +85,24 @@ on_...:
 Nothing is sent and a warning is logged if neither `address` nor the address of the device is set.
 
 ### Open Door <Badge type="tip" text="scs_bus_device.open_door" />
-Opens the entrance door.
+Opens the door of the outdoor station with the given `address`.
 
-- Idle: sends `open_door` followed by `open_door_release` to the entrance address of the `scs_bus` component.
-- During a session of the device: sends `open_door_during_call` with the address of the device, as the original indoor stations do.
+- Idle: sends `open_door` followed by `open_door_release` to the address.
+- During a session of the device with that outdoor station: sends `open_door_during_call` with the address of the device, as the original indoor stations do.
+
+| Option    | Description                                    | Required |
+|-----------|------------------------------------------------|----------|
+| `id`      | ID of the `scs_bus_device` instance.           | ✅ |
+| `address` | Address of the outdoor station. Templatable.   | ✅ |
 
 ```yaml
 on_...:
-  - scs_bus_device.open_door: scs_bus_indoor_station
+  - scs_bus_device.open_door:
+      id: scs_bus_indoor_station
+      address: !lambda "return id(scs_bus_id).get_entrance_address();"
 ```
 
-A warning is logged if the entrance address is not set.
+A warning is logged if the address is not set (`0xFFFF`).
 
 ## Setup Mode
 The component does not learn addresses on its own. The Doorman firmware ships the `bus_devices/interactive-setup.scs-bus.yaml` package, which adds a **Setup Mode** switch like the TC:BUS firmware:
@@ -132,6 +140,7 @@ lock:
   - platform: scs_bus_device
     scs_bus_device_id: scs_bus_indoor_station
     name: "Entrance Door"
+    address: !lambda "return id(scs_bus_id).get_entrance_address();"
 
 binary_sensor:
   - platform: scs_bus_device

@@ -11,6 +11,7 @@ BeforeUnlockTrigger = siedle_in_home_bus_ns.class_("BeforeUnlockTrigger", automa
 AfterUnlockTrigger = siedle_in_home_bus_ns.class_("AfterUnlockTrigger", automation.Trigger.template())
 LockTrigger = siedle_in_home_bus_ns.class_("LockTrigger", automation.Trigger.template())
 
+CONF_ADDRESS = "address"
 CONF_AUTO_LOCK = "auto_lock"
 
 CONF_ON_BEFORE_UNLOCK = "before_unlock_action"
@@ -22,6 +23,8 @@ DEPENDENCIES = ["siedle_in_home_bus_device"]
 CONFIG_SCHEMA = lock.lock_schema(DoorLock, icon="mdi:door").extend(
     {
         cv.GenerateID(CONF_SIEDLE_IN_HOME_BUS_DEVICE_ID): cv.use_id(SiedleInHomeBusDeviceComponent),
+        # Address of the outdoor station this lock opens
+        cv.Required(CONF_ADDRESS): cv.templatable(cv.hex_uint8_t),
         # Time until the lock is shown as locked again
         cv.Optional(CONF_AUTO_LOCK, default="5s"): cv.positive_time_period_milliseconds,
         cv.Optional(CONF_ON_BEFORE_UNLOCK): automation.validate_automation(
@@ -45,6 +48,7 @@ async def to_code(config):
     await cg.register_component(var, config)
     await cg.register_parented(var, config[CONF_SIEDLE_IN_HOME_BUS_DEVICE_ID])
     cg.add(var.set_auto_lock(config[CONF_AUTO_LOCK]))
+    cg.add(var.set_address(await cg.templatable(config[CONF_ADDRESS], [], cg.uint8)))
 
     for conf_key in (CONF_ON_BEFORE_UNLOCK, CONF_ON_AFTER_UNLOCK, CONF_ON_LOCK):
         for conf in config.get(conf_key, []):

@@ -103,12 +103,10 @@ namespace esphome::siedle_in_home_bus
                      destination, destination);
         }
 
-        // Door opener sent by the indoor station to the entrance
-        const uint8_t entrance_address = this->siedle_in_home_bus_->get_entrance_address();
-        if (type == MESSAGE_TYPE_OPEN_DOOR && entrance_address != ADDRESS_ANY && destination == entrance_address &&
-            (!this->has_address() || source == this->address_))
+        // Door opener sent by the indoor station to a door station
+        if (type == MESSAGE_TYPE_OPEN_DOOR && (!this->has_address() || source == this->address_))
         {
-            this->door_opened_callback_.call();
+            this->door_opened_callback_.call(destination);
         }
 
         #ifdef USE_BINARY_SENSOR
@@ -165,15 +163,14 @@ namespace esphome::siedle_in_home_bus
         return true;
     }
 
-    bool SiedleInHomeBusDeviceComponent::open_door()
+    bool SiedleInHomeBusDeviceComponent::open_door(uint8_t address)
     {
-        const uint8_t entrance_address = this->siedle_in_home_bus_->get_entrance_address();
-        if (entrance_address == ADDRESS_ANY)
+        if (address == ADDRESS_ANY)
         {
-            ESP_LOGW(TAG, "Cannot open the door, the entrance address is not set");
+            ESP_LOGW(TAG, "Cannot open the door, the address of the door station is not set");
             return false;
         }
 
-        return this->send_message(MESSAGE_TYPE_OPEN_DOOR, entrance_address);
+        return this->send_message(MESSAGE_TYPE_OPEN_DOOR, address);
     }
 }

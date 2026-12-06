@@ -78,11 +78,12 @@ namespace esphome::scs_bus
 
             // address < 0 = address of the device, payload < 0 = default parameter of the type
             bool send_telegram(TelegramType type, int32_t address = -1, int16_t payload = -1);
-            // Opens the entrance door (entrance address of the bus component).
-            // During a session the indoor stations use open_door_during_call with their own address.
-            bool open_door();
+            // Opens the door of the outdoor station with the given address.
+            // During a session with that outdoor station the indoor stations use
+            // open_door_during_call with their own address.
+            bool open_door(uint16_t address);
 
-            // Called when a door opener telegram for the entrance door is received from the bus
+            // Called with the address of the outdoor station when a door opener telegram is received from the bus
             template<typename F> void add_door_opened_callback(F &&callback)
             {
                 this->door_opened_callback_.add(std::forward<F>(callback));
@@ -101,9 +102,11 @@ namespace esphome::scs_bus
             ESPPreferenceObject pref_;
             uint16_t address_{ADDRESS_ANY};
 
-            LazyCallbackManager<void()> door_opened_callback_{};
+            LazyCallbackManager<void(uint16_t)> door_opened_callback_{};
 
             bool in_session_{false};
+            // Outdoor station that called last, the session belongs to it
+            uint16_t session_entrance_{ADDRESS_ANY};
             uint32_t session_started_{0};
 
             #ifdef USE_BINARY_SENSOR

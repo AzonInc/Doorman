@@ -100,9 +100,14 @@ namespace esphome::scs_bus
 
         const bool own = this->has_address() && telegram_data.address == this->address_;
 
-        // Session tracking: session_start is sent with the address of the indoor station,
-        // stop_talking either by the indoor station (handset down) or the entrance (timeout).
-        if (telegram_data.type == TELEGRAM_TYPE_SESSION_START)
+        // Session tracking: the door call carries the address of the outdoor station,
+        // session_start the address of the indoor station that answers.
+        // stop_talking is sent by the indoor station (handset down) or the outdoor station (timeout).
+        if (telegram_data.type == TELEGRAM_TYPE_DOOR_CALL)
+        {
+            this->session_entrance_ = telegram_data.address;
+        }
+        else if (telegram_data.type == TELEGRAM_TYPE_SESSION_START)
         {
             if (own)
             {
@@ -116,17 +121,20 @@ namespace esphome::scs_bus
             }
         }
         else if (telegram_data.type == TELEGRAM_TYPE_STOP_TALKING &&
-                 (own || telegram_data.address == this->scs_bus_->get_entrance_address()))
+                 (own || telegram_data.address == this->session_entrance_))
         {
             this->in_session_ = false;
         }
 
-        // Door opener sent by an indoor station: to the entrance when idle, with the own address during a call
-        const uint16_t entrance_address = this->scs_bus_->get_entrance_address();
-        if ((telegram_data.type == TELEGRAM_TYPE_OPEN_DOOR && entrance_address != ADDRESS_ANY && telegram_data.address == entrance_address) ||
-            (telegram_data.type == TELEGRAM_TYPE_OPEN_DOOR_DURING_CALL && own))
+        // Door opener sent by an indoor station: to the outdoor station when idle,
+        // with the own address during a call
+        if (telegram_data.type == TELEGRAM_TYPE_OPEN_DOOR)
         {
-            this->door_opened_callback_.call();
+            this->door_opened_callback_.call(telegram_data.address);
+        }
+        else if (telegram_data.type == TELEGRAM_TYPE_OPEN_DOOR_DURING_CALL && own && this->session_entrance_ != ADDRESS_ANY)
+        {
+            this->door_opened_callback_.call(this->session_entrance_);
         }
 
         #ifdef USE_BINARY_SENSOR
@@ -163,20 +171,19 @@ namespace esphome::scs_bus
         return true;
     }
 
-    bool SCSBusDeviceComponent::open_door()
+    bool SCSBusDeviceComponent::open_door(uint16_t address)
     {
-        if (this->in_session_ && this->has_address())
+        if (address == ADDRESS_ANY)
+        {
+            ESP_LOGW(TAG, "Cannot open the door, the address of the outdoor station is not set");
+            return false;
+        }
+
+        if (this->in_session_ && this->has_address() && address == this->session_entrance_)
         {
             return this->send_telegram(TELEGRAM_TYPE_OPEN_DOOR_DURING_CALL);
         }
 
-        const uint16_t entrance_address = this->scs_bus_->get_entrance_address();
-        if (entrance_address == ADDRESS_ANY)
-        {
-            ESP_LOGW(TAG, "Cannot open the door, the entrance address is not set");
-            return false;
-        }
-
-        return this->send_telegram(TELEGRAM_TYPE_OPEN_DOOR, entrance_address);
+        return this->send_telegram(TELEGRAM_TYPE_OPEN_DOOR, address);
     }
 }

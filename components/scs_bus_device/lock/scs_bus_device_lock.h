@@ -13,12 +13,16 @@ namespace esphome::scs_bus
     {
         public:
             void set_auto_lock(uint32_t auto_lock) { this->auto_lock_ = auto_lock; }
+            // Address of the outdoor station this lock belongs to
+            template<typename T> void set_address(T address) { this->address_ = address; }
 
             void setup() override
             {
                 this->traits.set_assumed_state(true);
                 this->publish_state(lock::LOCK_STATE_LOCKED);
-                this->parent_->add_door_opened_callback([this]() { this->show_unlocked_(); });
+                this->parent_->add_door_opened_callback([this](uint16_t address) {
+                    if (address == this->address_.value_or(ADDRESS_ANY)) this->show_unlocked_();
+                });
             }
 
             // Automation Callbacks
@@ -47,7 +51,7 @@ namespace esphome::scs_bus
                 {
                     this->before_unlock_callback_.call();
 
-                    if (!this->parent_->open_door()) return;
+                    if (!this->parent_->open_door(this->address_.value_or(ADDRESS_ANY))) return;
 
                     this->show_unlocked_();
                     this->after_unlock_callback_.call();
@@ -72,6 +76,7 @@ namespace esphome::scs_bus
             }
 
             uint32_t auto_lock_{5000};
+            TemplatableValue<uint16_t> address_{};
 
             LazyCallbackManager<void()> before_unlock_callback_{};
             LazyCallbackManager<void()> after_unlock_callback_{};

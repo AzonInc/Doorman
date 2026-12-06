@@ -21,6 +21,7 @@ The `siedle_in_home_bus_device` Number Input platform offers the following confi
 | Option                         | Description                                             | Required | Default |
 |--------------------------------|---------------------------------------------------------|----------|---------|
 | `siedle_in_home_bus_device_id` | ID of the related `siedle_in_home_bus_device` instance. | | |
+| `address` | Address of the outdoor station this lock opens. Templatable. | ✅ | |
 | `address`                      | Address Number Input to set the address of the device.  | | `255` (not set) |
 
 Addresses are `0`–`31`. The value is stored in flash.
@@ -45,7 +46,7 @@ The `siedle_in_home_bus_device` Binary Sensor turns on when a message of the giv
 While the device address is not set, messages of all devices match.
 
 ## Locks
-The `siedle_in_home_bus_device` Lock platform represents the entrance door. Unlocking sends `open_door` from the device to the entrance address of the `siedle_in_home_bus` component, and the lock shows as locked again after `auto_lock`.
+The `siedle_in_home_bus_device` Lock platform represents the door of one door station, so you can add a lock for every entrance. Unlocking sends `open_door` from the device to the `address` of the lock, and the lock shows as locked again after `auto_lock`.
 
 | Option                         | Description                                             | Required | Default    |
 |--------------------------------|---------------------------------------------------------|----------|------------|
@@ -57,7 +58,7 @@ The `siedle_in_home_bus_device` Lock platform represents the entrance door. Unlo
 | `after_unlock_action` | Defines actions to be triggered after the door opener is sent. | | |
 | `lock_action` | Defines actions to be triggered when the lock state is changed back to locked. | | |
 
-The lock also shows as unlocked when an `open_door` message from the device to the entrance address is received from the bus, for example when you press the button of your indoor station.
+The lock also shows as unlocked when an `open_door` message from the device to the address of the lock is received from the bus, for example when you press the button of your indoor station.
 
 ## Actions
 ### Sending Messages <Badge type="tip" text="siedle_in_home_bus_device.send" />
@@ -81,14 +82,21 @@ on_...:
 Nothing is sent and a warning is logged if the address of the device is not set.
 
 ### Open Door <Badge type="tip" text="siedle_in_home_bus_device.open_door" />
-Sends `open_door` from the device to the entrance address.
+Sends `open_door` from the device to the door station with the given `address`.
+
+| Option    | Description                                         | Required |
+|-----------|-----------------------------------------------------|----------|
+| `id`      | ID of the `siedle_in_home_bus_device` instance.     | ✅ |
+| `address` | Address of the door station. Templatable.           | ✅ |
 
 ```yaml
 on_...:
-  - siedle_in_home_bus_device.open_door: siedle_in_home_bus_indoor_station
+  - siedle_in_home_bus_device.open_door:
+      id: siedle_in_home_bus_indoor_station
+      address: !lambda "return id(siedle_in_home_bus_id).get_entrance_address();"
 ```
 
-A warning is logged if the entrance address or the address of the device is not set.
+A warning is logged if the address (`0xFF`) or the address of the device is not set.
 
 ## Setup Mode
 The component does not learn addresses on its own. The Doorman firmware ships the `bus_devices/interactive-setup.siedle-in-home-bus.yaml` package, which adds a **Setup Mode** switch like the TC:BUS firmware:
@@ -129,6 +137,7 @@ lock:
   - platform: siedle_in_home_bus_device
     siedle_in_home_bus_device_id: siedle_in_home_bus_indoor_station
     name: "Entrance Door"
+    address: !lambda "return id(siedle_in_home_bus_id).get_entrance_address();"
 
 binary_sensor:
   - platform: siedle_in_home_bus_device

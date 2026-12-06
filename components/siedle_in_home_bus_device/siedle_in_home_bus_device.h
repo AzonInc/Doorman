@@ -74,10 +74,10 @@ namespace esphome::siedle_in_home_bus
 
             // The source is the address of the device. destination_bus < 0 = bus of the device
             bool send_message(MessageType type, uint8_t destination, int16_t destination_bus = -1);
-            // Opens the entrance door (entrance address of the bus component)
-            bool open_door();
+            // Opens the door of the door station with the given address
+            bool open_door(uint8_t address);
 
-            // Called when a door opener message for the entrance door is received from the bus
+            // Called with the address of the door station when a door opener message is received from the bus
             template<typename F> void add_door_opened_callback(F &&callback)
             {
                 this->door_opened_callback_.add(std::forward<F>(callback));
@@ -94,7 +94,7 @@ namespace esphome::siedle_in_home_bus
             std::string internal_id_;
             uint8_t bus_{DEFAULT_BUS};
 
-            LazyCallbackManager<void()> door_opened_callback_{};
+            LazyCallbackManager<void(uint8_t)> door_opened_callback_{};
 
             ESPPreferenceObject pref_;
             uint8_t address_{ADDRESS_ANY};

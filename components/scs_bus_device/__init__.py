@@ -79,10 +79,17 @@ async def scs_bus_device_send_to_code(config, action_id, template_args, args):
 @automation.register_action(
     "scs_bus_device.open_door",
     SCSBusDeviceOpenDoorAction,
-    automation.maybe_simple_id({cv.GenerateID(): cv.use_id(SCSBusDeviceComponent)}),
+    cv.Schema(
+        {
+            cv.GenerateID(): cv.use_id(SCSBusDeviceComponent),
+            # Address of the outdoor station
+            cv.Required(CONF_ADDRESS): cv.templatable(cv.hex_uint16_t),
+        }
+    ),
     synchronous=True,
 )
 async def scs_bus_device_open_door_to_code(config, action_id, template_args, args):
     var = cg.new_Pvariable(action_id, template_args)
     await cg.register_parented(var, config[CONF_ID])
+    cg.add(var.set_address(await cg.templatable(config[CONF_ADDRESS], args, cg.uint16)))
     return var
