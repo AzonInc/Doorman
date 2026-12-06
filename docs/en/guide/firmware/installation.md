@@ -24,6 +24,8 @@ export default {
             bus_options: [
                 {
                     key: 'tc-bus',
+                    brand: 'TCS / Koch',
+                    title: 'TC:BUS',
                     name: 'TC:BUS',
                     icon: '',
                     iconColor: '',
@@ -31,6 +33,8 @@ export default {
                 },
                 {
                     key: 'scs-bus',
+                    brand: 'BTicino / Legrand',
+                    title: 'SCS:BUS',
                     experimental: true,
                     name: 'SCS:BUS',
                     icon: '',
@@ -39,6 +43,8 @@ export default {
                 },
                 {
                     key: 'siedle-in-home-bus',
+                    brand: 'Siedle',
+                    title: 'IN-HOME-BUS',
                     experimental: true,
                     name: 'SIEDLE:IN-HOME-BUS',
                     icon: '',
@@ -47,6 +53,8 @@ export default {
                 },
                 {
                     key: 'siedle-1n',
+                    brand: 'Siedle',
+                    title: '1+n',
                     experimental: true,
                     name: 'SIEDLE:1+n',
                     icon: '',
@@ -416,7 +424,8 @@ This guided process ensures seamless integration with the Home Assistant API and
             <span class="checkmark">
                 <span v-if="option.experimental" class="fw_experimental_corner" title="Experimental"><icon-ph-barricade-bold /></span>
                 <div class="icon" :style="{ 'background-color': option.iconColor }" v-if="option.icon" v-html="option.icon"></div>
-                <div class="title" v-html="option.name"></div>
+                <div v-if="option.brand" class="fw_overline">{{ option.brand }}</div>
+                <div class="title" v-html="option.title || option.name"></div>
                 <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
             </span>
         </label>

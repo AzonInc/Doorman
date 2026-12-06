@@ -443,3 +443,13 @@ video
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.fw_wizard .firmware_option .fw_overline
+{
+    line-height: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--vp-c-text-3);
+}
