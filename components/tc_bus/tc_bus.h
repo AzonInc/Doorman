@@ -12,6 +12,8 @@
 #include "esphome/core/helpers.h"
 #include "esphome/core/preferences.h"
 
+#include "esp_timer.h"
+
 #ifdef USE_API
 #include "esphome/components/api/custom_api_device.h"
 #endif
@@ -142,6 +144,8 @@ namespace esphome::tc_bus
     struct TCBusComponentStore
     {
         static void gpio_intr(TCBusComponentStore *arg);
+        static void timer_intr(TCBusComponentStore *arg);
+
         volatile uint32_t last_bit_change{0};
         volatile uint32_t last_telegram_raw{0};
         volatile bool retransmission_pending{false};
@@ -149,6 +153,22 @@ namespace esphome::tc_bus
         volatile bool expect_echo{false};
         volatile bool expect_echo_isr{false};
         ISRInternalGPIOPin rx_pin;
+
+        // Transmitter, driven by the one-shot timer ISR. Each pulse re-arms the timer with the
+        // duration of the next pulse so the main loop never blocks while a telegram goes out.
+        enum TxPhase : uint8_t { TX_IDLE, TX_GAP, TX_START, TX_DATA, TX_PARITY };
+        ISRInternalGPIOPin tx_pin;
+        esp_timer_handle_t tx_timer{nullptr};
+        uint32_t tx_data{0};
+        uint8_t tx_length{0};
+        bool tx_is_long{false};
+        bool tx_parity{false};
+        bool tx_needs_retransmission{false};
+        volatile TxPhase tx_phase{TX_IDLE};
+        volatile uint8_t tx_bits_left{0};
+        volatile uint32_t tx_end_us{0};
+        volatile bool tx_complete{false};
+        volatile bool tx_failed{false};
 
         /*static constexpr uint8_t DEBUG_BUF_SIZE = 128; // must be a power of 2
         volatile uint32_t debug_buffer[DEBUG_BUF_SIZE];
@@ -225,7 +245,7 @@ namespace esphome::tc_bus
         TelegramData send_telegram(const TelegramData& telegram_data, uint8_t sender_listener_id = 0);
 
         void process_telegram_queue();
-        void transmit_telegram(const TelegramData& telegram_data, uint8_t sender_listener_id = 0);
+        void transmit_telegram(const TelegramData& telegram_data, uint8_t sender_listener_id = 0, uint32_t delay_us = 0);
         void handle_telegram(const TelegramData& telegram_data, TelegramSource source = TelegramSource::BUS_RECEIVED);
         void notify_peer_listeners(const TelegramData& telegram_data, uint8_t sender_listener_id);
 
@@ -286,9 +306,13 @@ namespace esphome::tc_bus
         TCBusComponentStore store_;
         std::vector<PrioritizedListener> remote_listeners_;
 
-        uint32_t retransmit_wait_start_us_{0};
         TelegramData retransmit_telegram_{};
         uint8_t retransmit_sender_listener_id_{0};
+
+        // Telegram currently going out, finished in loop() once the timer ISR is done
+        TelegramData tx_telegram_{};
+        uint8_t tx_sender_listener_id_{0};
+        void finish_transmission_();
 
         // Telegram binary listeners
         #ifdef USE_BINARY_SENSOR

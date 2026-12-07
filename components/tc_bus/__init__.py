@@ -1,6 +1,7 @@
 import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome import pins, automation
+from esphome.components.esp32 import add_idf_sdkconfig_option
 from esphome.const import CONF_ID, CONF_TRIGGER_ID, CONF_TYPE
 
 CODEOWNERS = ["@azoninc"]
@@ -120,6 +121,11 @@ CONFIG_SCHEMA = cv.All(
 )
 
 async def to_code(config):
+    # The transmitter runs from an esp_timer with ISR dispatch, which the IDF only
+    # compiles in when these sdkconfig options are set
+    add_idf_sdkconfig_option("CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD", True)
+    add_idf_sdkconfig_option("CONFIG_ESP_TIMER_IN_IRAM", True)
+
     cg.add_global(tc_bus_ns.using)
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)

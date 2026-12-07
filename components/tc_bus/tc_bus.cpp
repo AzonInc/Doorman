@@ -55,6 +55,21 @@ namespace esphome::tc_bus
 
         auto &s = this->store_;
         s.rx_pin = this->rx_pin_->to_isr();
+        s.tx_pin = this->tx_pin_->to_isr();
+
+        const esp_timer_create_args_t timer_args = {
+            .callback = reinterpret_cast<esp_timer_cb_t>(&TCBusComponentStore::timer_intr),
+            .arg = &this->store_,
+            .dispatch_method = ESP_TIMER_ISR,
+            .name = "tc_bus_tx",
+        };
+        if (esp_timer_create(&timer_args, &s.tx_timer) != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Failed to create transmit timer");
+            this->mark_failed(LOG_STR("Failed to create transmit timer!"));
+            return;
+        }
+
         this->rx_pin_->attach_interrupt(TCBusComponentStore::gpio_intr, &this->store_, gpio::INTERRUPT_ANY_EDGE);
 
         #ifdef USE_BINARY_SENSOR
@@ -108,6 +123,13 @@ namespace esphome::tc_bus
 
     void TCBusComponent::loop()
     {
+        // Finish the telegram the timer ISR has sent
+        if (this->store_.tx_complete)
+        {
+            this->store_.tx_complete = false;
+            this->finish_transmission_();
+        }
+
         // Process received Telegrams
         TelegramData telegram;
         while (xQueueReceive(this->telegram_receive_queue, &telegram, 0) == pdTRUE)
@@ -138,7 +160,7 @@ namespace esphome::tc_bus
         // Process retransmission if pending
         if (this->store_.retransmission_pending)
         {
-            uint32_t elapsed_us = micros() - this->retransmit_wait_start_us_;
+            uint32_t elapsed_us = micros() - this->store_.tx_end_us;
             if (elapsed_us >= RETRANSMISSION_GAP_US)
             {
                 this->store_.retransmission_pending = false;
@@ -285,12 +307,14 @@ namespace esphome::tc_bus
             {
                 uint32_t time_since_last_bit = micros() - this->store_.last_bit_change;
                 uint32_t min_gap = queue_item.telegram_data.is_response ? 5000 : 130000;
+                uint32_t delay_us = 0;
 
                 if(time_since_last_bit < min_gap)
                 {
                     if (queue_item.telegram_data.is_response)
                     {
-                        delay_microseconds_safe(min_gap - time_since_last_bit);
+                        // Responses have to go out right after the request, let the timer wait for the gap
+                        delay_us = min_gap - time_since_last_bit;
                     }
                     else
                     {
@@ -298,7 +322,7 @@ namespace esphome::tc_bus
                     }
                 }
 
-                this->transmit_telegram(queue_item.telegram_data, queue_item.sender_listener_id);
+                this->transmit_telegram(queue_item.telegram_data, queue_item.sender_listener_id, delay_us);
                 this->telegram_transmit_queue.pop();
             }
         }
@@ -907,79 +931,182 @@ namespace esphome::tc_bus
         return telegram_data;
     }
 
-    void TCBusComponent::transmit_telegram(const TelegramData& telegram_data, uint8_t sender_listener_id)
-    {   
-        if (this->store_.sending)
+    void TCBusComponent::transmit_telegram(const TelegramData& telegram_data, uint8_t sender_listener_id, uint32_t delay_us)
+    {
+        auto &s = this->store_;
+
+        if (s.sending)
         {
             char hex_buf[9];
             format_telegram_hex(telegram_data.raw, telegram_data.is_long, telegram_data.type, hex_buf);
             ESP_LOGW(TAG, "Transmission of telegram %s cancelled, another transmission is in progress!", hex_buf);
+            return;
+        }
+
+        ESP_LOGV(TAG, "Last bit %" PRIu32 " us ago", micros() - s.last_bit_change);
+
+        // Calculate length based on telegram type
+        // Status Acknowledge telegrams only have 4 bits
+        s.tx_data = telegram_data.raw;
+        s.tx_is_long = telegram_data.is_long;
+        s.tx_length = telegram_data.is_long ? 32 : (telegram_data.type == TELEGRAM_TYPE_ACK_STATUS ? 4 : 16);
+        s.tx_bits_left = s.tx_length;
+
+        // Parity bit (odd parity)
+        s.tx_parity = (__builtin_parity(s.tx_data) ^ 1) != 0;
+
+        // Every telegram except acknowledges and retransmissions is sent twice
+        s.tx_needs_retransmission = !telegram_data.is_retransmission
+            && telegram_data.type != TELEGRAM_TYPE_ACK_STATUS
+            && telegram_data.type != TELEGRAM_TYPE_ACK_DATA;
+
+        this->tx_telegram_ = telegram_data;
+        this->tx_sender_listener_id_ = sender_listener_id;
+
+        if (s.tx_needs_retransmission)
+        {
+            this->retransmit_telegram_ = telegram_data;
+            this->retransmit_telegram_.is_retransmission = true;
+            this->retransmit_sender_listener_id_ = sender_listener_id;
+        }
+
+        s.last_telegram_raw = telegram_data.raw;
+        s.expect_echo = true;
+        s.tx_failed = false;
+        s.tx_complete = false;
+        s.sending = true;
+
+        uint32_t first_pulse_us;
+        if (delay_us > 0)
+        {
+            // Keep the bus idle until the gap has passed, the ISR begins with the start pulse
+            s.tx_phase = TCBusComponentStore::TX_GAP;
+            first_pulse_us = delay_us;
         }
         else
         {
-            uint32_t start_us = micros();
-            uint32_t time_between = start_us - this->store_.last_bit_change;
-            ESP_LOGV(TAG, "Last bit %" PRIu32 " us ago", time_between);
-
-            this->store_.sending = true;
-            this->store_.last_telegram_raw = telegram_data.raw;
-            this->store_.expect_echo = true;
-            this->store_.expect_echo_isr = true;
-
-            // Calculate length based on telegram type
-            // Status Acknowledge telegrams only have 4 bits
-            uint8_t length = (telegram_data.is_long ? 32 : (telegram_data.type == TELEGRAM_TYPE_ACK_STATUS ? 4 : 16));
-
-            uint32_t data = telegram_data.raw;
-
-            // Parity bit (odd parity)
-            uint8_t parity = __builtin_parity(data) ^ 1;
-
-            // Begin transmission
+            // Begin transmission with the start pulse
+            s.tx_phase = TCBusComponentStore::TX_START;
+            s.expect_echo_isr = true;
             this->tx_pin_->digital_write(true);
-            delay_microseconds_safe(PULSE_START);
+            first_pulse_us = PULSE_START;
+        }
 
-            // Length: 32 or 16 (4) bits
+        if (esp_timer_start_once(s.tx_timer, first_pulse_us) != ESP_OK)
+        {
             this->tx_pin_->digital_write(false);
-            delay_microseconds_safe(telegram_data.is_long ? PULSE_BIT_1 : PULSE_BIT_0);
+            s.tx_phase = TCBusComponentStore::TX_IDLE;
+            s.sending = false;
+            s.expect_echo = false;
+            s.expect_echo_isr = false;
+            ESP_LOGE(TAG, "Failed to start transmission of telegram 0x%08" PRIX32, telegram_data.raw);
+        }
+    }
 
-            // Process bits
-            for (int i = length; i-- > 0;)
+    void TCBusComponent::finish_transmission_()
+    {
+        const TelegramData &telegram_data = this->tx_telegram_;
+        const uint8_t sender_listener_id = this->tx_sender_listener_id_;
+
+        if (this->store_.tx_failed)
+        {
+            this->store_.tx_failed = false;
+            this->store_.expect_echo = false;
+            ESP_LOGE(TAG, "Transmission of telegram 0x%08" PRIX32 " aborted, timer could not be re-armed", telegram_data.raw);
+            return;
+        }
+
+        this->handle_telegram(telegram_data, TelegramSource::LOCAL_SENT);
+
+        if (sender_listener_id != 0)
+        {
+            this->notify_peer_listeners(telegram_data, sender_listener_id);
+        }
+        else
+        {
+            for (auto &entry : this->remote_listeners_)
             {
-                bool bit = (data >> i) & 1;
-                this->tx_pin_->digital_write(i & 1);
-                delay_microseconds_safe(bit ? PULSE_BIT_1 : PULSE_BIT_0);
+                entry.listener->on_receive(telegram_data, TelegramSource::BUS_RECEIVED);
+            }
+        }
+    }
+
+    void IRAM_ATTR HOT TCBusComponentStore::timer_intr(TCBusComponentStore *arg)
+    {
+        uint32_t duration_us;
+
+        switch (arg->tx_phase)
+        {
+            case TX_GAP:
+            {
+                // Gap to the previous telegram has passed, begin with the start pulse
+                arg->expect_echo_isr = true;
+                arg->tx_pin.digital_write(true);
+                duration_us = PULSE_START;
+                arg->tx_phase = TX_START;
+                break;
             }
 
-            // Parity
-            this->tx_pin_->digital_write(true);
-            delay_microseconds_safe(parity ? PULSE_BIT_1 : PULSE_BIT_0);
-            this->tx_pin_->digital_write(false);
-
-            this->store_.sending = false;
-
-            if (!telegram_data.is_retransmission && telegram_data.type != TELEGRAM_TYPE_ACK_STATUS && telegram_data.type != TELEGRAM_TYPE_ACK_DATA)
+            case TX_START:
             {
-                this->store_.retransmission_pending = true;
-                this->retransmit_wait_start_us_ = micros();
-                this->retransmit_telegram_ = telegram_data;
-                this->retransmit_telegram_.is_retransmission = true;
-                this->retransmit_sender_listener_id_ = sender_listener_id;
+                // Length bit: 32 or 16 (4) bits
+                arg->tx_pin.digital_write(false);
+                duration_us = arg->tx_is_long ? PULSE_BIT_1 : PULSE_BIT_0;
+                arg->tx_phase = TX_DATA;
+                break;
             }
 
-            this->handle_telegram(telegram_data, TelegramSource::LOCAL_SENT);
-
-            if (sender_listener_id != 0)
+            case TX_DATA:
             {
-                this->notify_peer_listeners(telegram_data, sender_listener_id);
-            }
-            else
-            {
-                for (auto &entry : this->remote_listeners_)
+                if (arg->tx_bits_left > 0)
                 {
-                    entry.listener->on_receive(telegram_data, TelegramSource::BUS_RECEIVED);
+                    // Data bits, MSB first, the level alternates with every bit
+                    const uint8_t i = --arg->tx_bits_left;
+                    arg->tx_pin.digital_write(i & 1);
+                    duration_us = ((arg->tx_data >> i) & 1) ? PULSE_BIT_1 : PULSE_BIT_0;
                 }
+                else
+                {
+                    // Parity
+                    arg->tx_pin.digital_write(true);
+                    duration_us = arg->tx_parity ? PULSE_BIT_1 : PULSE_BIT_0;
+                    arg->tx_phase = TX_PARITY;
+                }
+                break;
             }
+
+            case TX_PARITY:
+            {
+                // Telegram complete
+                arg->tx_pin.digital_write(false);
+                arg->tx_end_us = micros();
+                arg->tx_phase = TX_IDLE;
+                if (arg->tx_needs_retransmission)
+                {
+                    arg->retransmission_pending = true;
+                }
+                arg->tx_complete = true;
+                arg->sending = false;
+                return;
+            }
+
+            default:
+            {
+                arg->tx_pin.digital_write(false);
+                arg->tx_phase = TX_IDLE;
+                arg->sending = false;
+                return;
+            }
+        }
+
+        if (esp_timer_start_once(arg->tx_timer, duration_us) != ESP_OK)
+        {
+            // Release the bus, loop() reports the failure
+            arg->tx_pin.digital_write(false);
+            arg->tx_phase = TX_IDLE;
+            arg->tx_failed = true;
+            arg->tx_complete = true;
+            arg->sending = false;
         }
     }
 
