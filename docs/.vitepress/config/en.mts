@@ -150,8 +150,8 @@ function sidebarReference(): DefaultTheme.SidebarItem[] {
     {
       text: 'Hardware',
       items: [
+        { text: 'Core Board', link: 'core-board' },
         { text: 'Schematics', link: 'schematics' },
-        { text: 'Specifications', link: 'specifications' },
         { text: 'GPIO Pinout', link: 'gpio' },
       ]
     },

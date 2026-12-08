@@ -4,6 +4,7 @@ description: Explore the complete history of PCB revisions, including new featur
 
 # Core Board Changelog
 This page highlights the new features, improvements, and changes made in each revision.
+For an overview of which features each revision supports, see the [Core Board](../reference/core-board#revisions) reference.
 
 ## 2.3.0 <Badge type="warning" text="Next" />
 - Added `SCS` RX circuit (BTicino, Legrand, Tegui) with GPIO12, using an MCP6561 comparator (U5) against a filtered reference of the bus voltage

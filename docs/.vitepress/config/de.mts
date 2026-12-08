@@ -177,8 +177,8 @@ function sidebarReference(): DefaultTheme.SidebarItem[] {
     {
       text: 'Hardware',
       items: [
+        { text: 'Core Board', link: 'core-board' },
         { text: 'Schaltpläne', link: 'schematics' },
-        { text: 'Spezifikationen', link: 'specifications' },
         { text: 'GPIO Pinbelegung', link: 'gpio' },
       ]
     },
