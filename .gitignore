@@ -25,3 +25,4 @@ __pycache__
 /.esphome/
 secrets.yaml
 firmware/configurations/.gitignore
+.history/
