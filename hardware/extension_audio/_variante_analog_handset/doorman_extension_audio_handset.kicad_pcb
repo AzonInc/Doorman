@@ -5714,7 +5714,7 @@
 				)
 			)
 		)
-		(property "Value" "10nF"
+		(property "Value" "100pF"
 			(at 0 1.43 270)
 			(layer "F.Fab")
 			(uuid "898bd046-0e64-40c6-905c-38950ef01799")
@@ -5749,7 +5749,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C57112"
+		(property "LCSC" ""
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7294,7 +7294,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "10nF"
 			(at 0.01 -0.84 90)
 			(layer "F.Fab")
 			(uuid "97ec9d8b-8c34-43b6-971b-9b6425380771")
@@ -7317,11 +7317,23 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e517cf72-48c4-40ba-8ff3-f9f39c3a324a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6f72501-ac77-442f-bc43-8fb19e34eb4d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12839,7 +12851,7 @@
 				)
 			)
 		)
-		(property "Value" "1nF"
+		(property "Value" "150pF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "9b6b83b4-d9b6-41a5-9a95-3528ccbb1b1f")
@@ -12874,7 +12886,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1588"
+		(property "LCSC" ""
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

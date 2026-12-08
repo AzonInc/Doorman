@@ -20542,7 +20542,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "10nF"
 			(at 241.554 59.436 0)
 			(effects
 				(font
@@ -20569,7 +20569,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "4.7nF 50V C0G ±5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 243.84 58.42 0)
 			(effects
 				(font
@@ -20614,7 +20614,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C85980"
+		(property "LCSC" "C57112"
 			(at 243.84 58.42 0)
 			(effects
 				(font
@@ -20623,7 +20623,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM1885C1H472JA01D"
+		(property "MPN" "0603B103K500NT"
 			(at 243.84 58.42 0)
 			(effects
 				(font
@@ -20641,7 +20641,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "FH (Guangdong Fenghua Advanced Tech)"
 			(at 243.84 58.42 0)
 			(effects
 				(font

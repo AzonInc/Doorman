@@ -15412,7 +15412,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "10nF"
 			(at 241.554 59.436 0)
 			(effects
 				(font
@@ -15439,7 +15439,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 243.84 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C57112"
 			(at 243.84 58.42 0)
 			(effects
 				(font
@@ -17136,7 +17145,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1nF"
+		(property "Value" "150pF"
 			(at 118.618 136.906 0)
 			(effects
 				(font
@@ -17172,7 +17181,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1588"
+		(property "LCSC" ""
 			(at 116.84 134.62 0)
 			(effects
 				(font
@@ -18455,7 +18464,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10nF"
+		(property "Value" "100pF"
 			(at 113.284 160.02 90)
 			(effects
 				(font
@@ -18491,7 +18500,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C57112"
+		(property "LCSC" ""
 			(at 110.49 156.21 0)
 			(effects
 				(font

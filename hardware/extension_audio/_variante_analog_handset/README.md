@@ -13,9 +13,9 @@ Zum Weiterarbeiten beide Dateien in den Projektordner kopieren und auf
 
 ## Inhalt
 - J1: Stiftleiste 1x04, 1 MIC, 2 SPK, 3 GND, 4 GND (nicht bestückt).
-- Mikrofon: R21 1K5, C23 10uF, R22 3K3, C24 1nF, C25 100nF, R23 100K.
+- Mikrofon: R21 1K5, C23 10uF, R22 3K3, C24 150pF, C25 100nF, R23 100K.
 - U4 TS5A23157 (+ C26): Hälfte 1 wählt Sendequelle (ES8311 oder Mikrofon), Hälfte 2 die Lautsprecherquelle.
-- Hörerstufe: Q5 BC817-40, R25 330K, R26 1K5, R24 22R, C27 100nF, C28 10nF.
+- Hörerstufe: Q5 BC817-40, R25 330K, R26 1K5, R24 22R, C27 100nF, C28 100pF.
 - Zusatzversorgung nur im Analogbetrieb: Q6 DTC114E, R27 33K, Q7 DTA114E, R28 4K7 (0805) parallel zu R11.
 - ES8311 auf Lautsprecher: OUTN -> C29 1uF -> R30 1K -> U4 NC2.
 - LED D3 rot 0603 mit R29 10K an +3.3V, leuchtet bei U3 P2 = Low.
@@ -31,6 +31,6 @@ Zum Weiterarbeiten beide Dateien in den Projektordner kopieren und auf
 - Platz: linke Platinenseite zu gut 80 % mit Courtyards belegt. Kleineres Gehäuse für U4 oder
   Doppeltransistor für Q6/Q7 würde helfen.
 - LCSC-Nummern der neuen Werte sind ungeprüft.
-- C24, C25, C28 sind geschätzt (im USB-Interface "TBD").
+- C24, C28 und C9 nach den am USB-Interface gemessenen Werten gesetzt (2026-12-07): C24 = C8+C9 des Interfaces (39pF+120pF), C28 = C14 (100pF), C9 = C12 (10nF). LCSC-Nummern für C24/C28 noch offen.
 - Ausgelegt für eine Hörerkapsel (ca. 150 Ohm), nicht für 8-Ohm-Lautsprecher.
 - Sendepegel am Schalter geht einige zehn mV unter GND: am Prototyp auf Verzerrung prüfen.
