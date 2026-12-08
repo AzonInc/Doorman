@@ -167,6 +167,7 @@ function sidebarReference(): DefaultTheme.SidebarItem[] {
         { text: 'SIEDLE:IN-HOME-BUS Device', link: 'esphome-component-siedle-in-home-bus-device' },
         { text: 'SIEDLE:1+n', link: 'esphome-component-siedle-1n' },
         { text: 'Status Indicator', link: 'esphome-component-status-indicator' },
+        { text: 'ES8311 Audio Codec', link: 'esphome-component-es8311' },
         { text: 'HomeKit Bridge', link: 'esphome-component-homekit-bridge' },
         { text: 'HomeKit', link: 'esphome-component-homekit' },
         { text: 'Hardware', link: 'esphome-component-hardware' }

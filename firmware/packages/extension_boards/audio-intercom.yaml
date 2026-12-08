@@ -10,36 +10,6 @@ network:
 script:
   - id: !extend boot_component_init
     then:
-      # Configure ES8311 for digital feedback AEC
-      # Register 0x44 bits[6:4] = ADCDAT_SEL: 4 = DACL + ADC
-      # This makes ASDOUT output stereo: L=DAC loopback (reference), R=ADC (mic)
-      - lambda: |-
-          ESP_LOGI("es8311", "Configuring ES8311 register 0x44 for digital feedback...");
-          uint8_t reg = 0x44;
-          uint8_t current_val = 0;
-          id(i2c_bus).write(0x19, &reg, 1);
-          id(i2c_bus).read(0x19, &current_val, 1);
-          ESP_LOGI("es8311", "Register 0x44 current value: 0x%02X", current_val);
-          uint8_t data[2] = {0x44, 0x48};
-          auto err = id(i2c_bus).write(0x19, data, 2);
-          if (err == esphome::i2c::ERROR_OK) {
-            ESP_LOGI("es8311", "Wrote register 0x44=0x48 for digital feedback AEC");
-            // Veify
-            id(i2c_bus).write(0x19, &reg, 1);
-            id(i2c_bus).read(0x19, &current_val, 1);
-            ESP_LOGI("es8311", "Register 0x44 after write: 0x%02X", current_val);
-          } else {
-            ESP_LOGE("es8311", "Failed to write register 0x44: error %d", (int)err);
-          }
-
-          // volume
-          // uint8_t data2[2] = {0x32, 0xD3};
-          // id(i2c_bus).write(0x19, data2, 2);
-
-      - lambda: |-
-          float vol = 0.15 + (id(speaker_volume).state / 100.0) * 0.60;
-          id(es8311_dac).set_volume(vol);
-
       - if:
           condition:
             lambda: 'return !id(es8311_dac).is_failed();'
@@ -62,6 +32,8 @@ audio_dac:
     sample_rate: 48000
     mic_gain: 24DB # Default 42DB is too hot. Try 24DB first.
     address: 0x19
+    # L = DAC playback (AEC reference), R = ADC (mic); replaces the former raw write of register 0x44
+    adc_data_select: dac_left_adc
 
 esp_aec:
   id: aec_processor
@@ -293,18 +265,18 @@ number:
       id: mic_gain
       name: "Mic Gain"
 
-  - platform: template
-    id: speaker_volume
-    name: "Speaker Volume"
-    icon: "mdi:volume-high"
-    min_value: 0
-    max_value: 100
-    step: 5
-    initial_value: 50
-    optimistic: true
-    restore_value: true
-    unit_of_measurement: "%"
-    set_action:
-      - lambda: |-
-          float es8311_vol = 0.15 + (x / 100.0) * 0.60;
-          id(es8311_dac).set_volume(es8311_vol);
+  # ES8311 codec controls (values are restored from flash on boot)
+  - platform: es8311
+    es8311_id: es8311_dac
+    dac_volume:
+      id: speaker_volume
+      name: "Speaker Volume"
+      min_value: -60
+      max_value: 0
+      step: 1
+    pga_gain:
+      id: mic_analog_gain
+      name: "Mic Analog Gain"
+    mic_gain:
+      id: mic_digital_gain
+      name: "Mic Digital Gain"
