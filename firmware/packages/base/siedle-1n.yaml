@@ -32,8 +32,8 @@ esphome:
       name: "SIEDLE:1+n"
       relation: child
 
-# 1+n only reads the line. Keep the transmitter transistors of all
-# bus circuits actively low, so that none of them loads the line.
+# 1+n only reads the line voltage with the ADC. Keep the transmitter
+# transistors of all bus circuits actively low, so that none of them loads the line.
 output:
   - platform: gpio
     id: siedle_1n_tc_tx_idle
@@ -54,7 +54,14 @@ output:
 # Setup SIEDLE:1+n Component
 siedle_1n:
   id: siedle_1n_id
-  pin: ${tc_rx_pin}
+  # The call line is read with the bus voltage ADC: idle around 15 to 18 V,
+  # around 24 V while the bell button is pressed. The RX comparator of the
+  # core board is not used, its threshold sits between those levels.
+  adc_id: doorman_bus_voltage
+  voltage_multiplier: ${bus_voltage_multiplier}
+  voltage_offset: ${bus_voltage_offset}
+  idle_voltage: 19.5V
+  call_voltage: 21.5V
   on_door_call:
     - if:
         condition:

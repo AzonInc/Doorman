@@ -35,6 +35,9 @@ substitutions:
   relay_pin: "GPIO42"
   external_button_pin: "GPIO41"
   adc_input_pin: "GPIO10"
+  # Bus voltage = ADC voltage * multiplier + offset
+  bus_voltage_multiplier: "11.0"
+  bus_voltage_offset: "2.63"
   ert_detect_pin: "GPIO4"
   # SIEDLE:IN-HOME-BUS (Core Board 2.1.0+)
   ihb_rx_pin: "GPIO11"
@@ -48,5 +51,5 @@ substitutions:
 sensor:
   - id: !extend doorman_bus_voltage
     filters:
-      - multiply: 11.0
-      - offset: 2.63
+      - multiply: ${bus_voltage_multiplier}
+      - offset: ${bus_voltage_offset}

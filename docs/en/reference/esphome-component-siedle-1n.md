@@ -9,13 +9,18 @@ The SIEDLE:1+n Component for ESPHome detects door calls of Siedle intercom syste
 
 | Line state | Voltage | Meaning |
 | :----- | :----- | :----- |
-| `idle` | around 15 V DC | Nothing happens. |
+| `idle` | around 15 to 18 V DC | Nothing happens. |
 | `door_call` | around 24 V DC | The bell button of the door station is pressed. |
 
-The detection circuit of the Doorman S3 core board turns the line voltage into a digital signal, it triggers at around 15.5 V. The component reads that signal and debounces it.
+The component reads the line in one of two ways:
+
+- **ADC** (`adc_id`): the line voltage is sampled with an ADC sensor and compared with two thresholds. Below `idle_voltage` the line is idle, above `call_voltage` a door call is signalled, in between the previous state is kept. The Doorman firmware uses the bus voltage measurement of the core board this way.
+- **GPIO** (`pin`): a detection circuit turns the line voltage into a digital signal that is active during a door call.
+
+In both cases the reading is debounced over several samples.
 
 ::: warning
-The component is not yet verified on real hardware. The voltages differ between installations, depending on the power supply, the cable length and the number of telephones. The Siedle system manual gives an idle voltage of 18 V, which is above the trigger voltage of the circuit. If the `Line State` stays at `door_call`, check the `Bus Voltage` sensor while idle.
+The component is not yet verified on real hardware. The voltages differ between installations, depending on the power supply, the cable length and the number of telephones. The Siedle system manual gives an idle voltage of 18 V. If the `Line State` is wrong, check the `Bus Voltage` sensor while idle and while the bell button is pressed and adjust `idle_voltage` and `call_voltage`.
 :::
 
 ::: tip DOOR RELEASE
@@ -26,19 +31,46 @@ The door is opened with the relay of Doorman. Connect the relay to the door rele
 | Option             | Description                                                                              | Required | Default |
 |--------------------|------------------------------------------------------------------------------------------|----------|---------|
 | `id`               | Unique ID for the component.                                                             | ✅ | |
-| `pin`              | GPIO pin of the call line detection. Active while the bell button is pressed.            | ✅ | |
+| `adc_id`           | ID of an `adc` sensor that measures the line voltage. Either this or `pin`.              | | |
+| `voltage_multiplier` | Factor from the ADC voltage to the line voltage, like the `multiply` filter of the sensor. | | `1.0` |
+| `voltage_offset`   | Offset added after the multiplier, like the `offset` filter of the sensor.               | | `0.0` |
+| `idle_voltage`     | Line voltage below which the line is idle.                                               | | `19.5V` |
+| `call_voltage`     | Line voltage above which a door call is signalled. Must be greater than `idle_voltage`.  | | `21.5V` |
+| `pin`              | GPIO pin of a call line detection circuit. Active while the bell button is pressed. Either this or `adc_id`. | | |
 | `debounce_samples` | Samples in a row that are needed for a state change.                                     | | `3` |
 | `update_interval`  | Time between two samples.                                                                | | `10ms` |
 | `on_door_call`     | Automation that runs when the line state changes from `idle` to `door_call`.             | | |
 
-Use `inverted: true` in the pin configuration if your circuit is low during a door call.
+The ADC is sampled by the component itself at `update_interval`, independent of the `update_interval` of the sensor. The sensor's own filters are not applied, so pass the same conversion as `voltage_multiplier` and `voltage_offset`.
+
+```yaml
+sensor:
+  - platform: adc
+    id: bus_voltage
+    pin: GPIO10
+    attenuation: 12dB
+    update_interval: 5s
+    filters:
+      - multiply: 11.0
+      - offset: 2.63
+
+siedle_1n:
+  id: siedle_1n_id
+  adc_id: bus_voltage
+  voltage_multiplier: 11.0
+  voltage_offset: 2.63
+  idle_voltage: 19.5V
+  call_voltage: 21.5V
+  on_door_call:
+    - logger.log: "Someone rings at the entrance"
+```
+
+With a detection circuit on a GPIO, use `pin` instead and `inverted: true` if your circuit is low during a door call:
 
 ```yaml
 siedle_1n:
   id: siedle_1n_id
   pin: GPIO9
-  on_door_call:
-    - logger.log: "Someone rings at the entrance"
 ```
 
 ## Binary Sensors
@@ -68,7 +100,7 @@ text_sensor:
 ## Doorman Firmware
 The `SIEDLE:1+n` firmware for the Doorman S3 2.x.x uses the component like this:
 
-- **Entrance Doorbell**: detected with the call line on GPIO9. Connect terminal 7 and terminal 1 to the line terminals of Doorman.
+- **Entrance Doorbell**: detected with the bus voltage measurement of the core board. Connect terminal 7 and terminal 1 to the line terminals of Doorman. The thresholds are 19.5 V (idle) and 21.5 V (door call).
 - **Apartment Doorbell**: the storey call, connect the ERT terminal to `ET` (0 V idle, around 24 V while pressed).
 - **Entrance Door**: a lock that closes the door release contact `c` / `Tö` with the relay.
 - **Door Release Duration**: how long the relay stays closed, 3 seconds by default.
