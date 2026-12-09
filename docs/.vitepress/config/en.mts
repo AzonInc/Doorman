@@ -195,7 +195,7 @@ function sidebarChangelog(): DefaultTheme.SidebarItem[] {
       items: [
         { text: 'Doorman S3', link: 'core-board' },
         { text: 'Audio Extension', link: 'extension-audio' },
-        { text: 'Smart Slot', link: 'smart-slot' }
+        { text: 'Doorman FFI', link: 'smart-slot' }
       ]
     },
     {

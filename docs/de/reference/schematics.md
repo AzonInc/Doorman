@@ -28,7 +28,7 @@ Klicke [hier](../../core_board_ibom.html){target="_self"}, um den interaktiven B
 ### Interactive BOM
 Klicke [hier](../../extension_audio_ibom.html){target="_self"}, um den interaktiven BOM-Viewer zu öffnen.
 
-## Smart Slot
+## Doorman FFI
 ### Schaltplan-Viewer
 
 <kicanvas-embed src="https://raw.githubusercontent.com/azoninc/doorman/master/hardware/smart_slot/doorman_smart_slot.kicad_sch" controls="full"></kicanvas-embed>

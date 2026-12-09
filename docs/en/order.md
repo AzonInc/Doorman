@@ -22,6 +22,14 @@ import IconTwemojiFlagEuropeanUnion from '~icons/twemoji/flag-european-union'
 import EmojioneV1GlobeShowingAmericas from '~icons/emojione-v1/globe-showing-americas';
 import IconLogosPaypal from '~icons/logos/paypal';
 import IconSimpleIconsSepa from '~icons/simple-icons/sepa';
+import IconMdiPackageVariantClosed from '~icons/mdi/package-variant-closed';
+import IconMdiTruckOutline from '~icons/mdi/truck-outline';
+import IconMdiHomeOutline from '~icons/mdi/home-outline';
+import IconMdiAccountOutline from '~icons/mdi/account-outline';
+import IconMdiCreditCardOutline from '~icons/mdi/credit-card-outline';
+import IconMdiClipboardCheckOutline from '~icons/mdi/clipboard-check-outline';
+import IconMdiChevronLeft from '~icons/mdi/chevron-left';
+import IconMdiChevronRight from '~icons/mdi/chevron-right';
 </script>
 
 <script lang="ts">
@@ -127,6 +135,7 @@ export default {
                     name: 'Core Board',
                     image: '/base-board.png',
                     details: 'Core Board only. For mounting inside a wall box or indoor station enclosure.',
+                    info: '<p>The Core Board is the Doorman S3 itself: an ESP32-S3 based intercom gateway with bus circuits, power supply and a relay.</p><p>You wire it to the screw terminals of your indoor station. It works with <b>TC:BUS</b> systems (TCS, Koch, rebranded Niko, Scantron and older Jung models) and, depending on the revision, with further systems like the Siedle In-Home bus.</p><p>Choose it if your indoor station has no Smart Slot, or if you need the relay, the screw terminals or the Audio Extension.</p><p>See the <a href="/reference/core-board">Core Board reference</a> for the supported systems of each revision.</p>',
                     price: 0,
                     available: false,
                     available_units: 0,
@@ -177,6 +186,17 @@ export default {
                     name: 'All inclusive Pack',
                     image: '/enclosure-audio-extension.png',
                     details: 'Core Board, Audio Extension, and Enclosure. This is everything you will ever need.',
+                    price: 0,
+                    available: false,
+                    available_units: 0,
+                    available_timestamp: 0
+                },
+                {
+                    key: 'doorman_ffi',
+                    name: 'Doorman FFI',
+                    image: '/doorman-ffi.png',
+                    details: 'Plug-in gateway for the Smart Slot of TCS TASTA and SENSO, Koch 60 and 70 series indoor stations.',
+                    info: '<p>Doorman FFI is a compact plug-in gateway with an ESP32. It plugs directly into the Smart Slot of the indoor station and is powered by it, so no wiring to the bus terminals is needed.</p><p>It only fits indoor stations of the <b>TCS TASTA</b> and <b>SENSO</b> series and the <b>Koch 60</b> and <b>70</b> series.</p><p>It has no relay and no screw terminals, and it cannot be combined with the Audio Extension or the Enclosure. For all other indoor stations choose the Core Board.</p>',
                     price: 0,
                     available: false,
                     available_units: 0,
@@ -305,10 +325,19 @@ export default {
                     defaultCountry: 'RS'
                 }
             ],
-            step: 1,
+            steps: ['product', 'shipping', 'address', 'contact', 'payment', 'summary'],
+            step_index: 0,
+            max_step: 0,
+            step_labels: {"product": "Package", "shipping": "Shipping", "address": "Address", "contact": "Contact", "payment": "Payment", "summary": "Submit"},
+            step_titles: {"product": "Choose your Doorman package", "shipping": "Where should it be shipped?", "address": "Your shipping address", "contact": "How can I reach you?", "payment": "How would you like to pay?", "summary": "Almost done!"},
+            step_descriptions: {"product": "Pick the package that fits your intercom. The info button on a card explains what it is for.", "shipping": "Choose the destination and how your Doorman should be shipped.", "address": "This is where your Doorman will be sent.", "contact": "I use this to send you updates about your inquiry. Notifications are automated, so please check your spam folder.", "payment": "You don't pay yet. Once your inquiry is reviewed and your Doorman is available, you will receive an email with the payment request.", "summary": "Check your details and submit your non-binding inquiry."},
+            summary_labels: {"product": "Package", "model": "Indoor Station", "shipping": "Shipping", "address": "Address", "contact": "Contact", "payment": "Payment"},
             modalOpen: false,
             result_title: '',
             result_text: '',
+            infoOpen: false,
+            info_title: '',
+            info_html: '',
             availability_extra_text: ''
         }
     },
@@ -415,6 +444,27 @@ export default {
 
             return (productPrice + shippingPrice);
         },
+        current_step() {
+            return this.steps[this.step_index];
+        },
+        summary_rows() {
+            const f = this.form;
+            const labels = this.summary_labels;
+            const product = this.products.find(p => p.key === f.product);
+            const region = this.shipping_regions.find(r => r.key === f.shipping_region);
+            const method = this.available_shipping_options.find(o => o.key === f.shipping_method);
+            const country = allCountries.find(c => c.value === f.country);
+            const payment = this.payment_options.find(o => o.key === f.payment_option);
+
+            return [
+                { key: 'product', step: 'product', label: labels.product, value: f.amount + ' × ' + (product ? product.name : '—') },
+                { key: 'model', step: 'product', label: labels.model, value: f.model },
+                { key: 'shipping', step: 'shipping', label: labels.shipping, value: (method ? method.name : '—') + ' (' + (region ? region.name : '—') + ')' },
+                { key: 'address', step: 'address', label: labels.address, value: [f.name, f.address_extra, f.street, f.zip + ' ' + f.city, country ? country.label : f.country].filter(Boolean).join(', ') },
+                { key: 'contact', step: 'contact', label: labels.contact, value: [f.fullname, f.email, f.discord].filter(Boolean).join(', ') },
+                { key: 'payment', step: 'payment', label: labels.payment, value: payment ? payment.name : '—' },
+            ];
+        },
         last_update() {
             return dayjs.unix(this.status.updated_timestamp).fromNow();
         }
@@ -440,38 +490,51 @@ export default {
             this.result_title = title;
             this.result_text = text;
         },
-        validate() {
-            const { fullname, name, email, street, zip, city, country, model } = this.form;
-
-            // Reset errors
-            for (const key in this.errors) this.errors[key] = false;
+        showInfo(product) {
+            this.info_title = product.name;
+            this.info_html = product.info;
+            this.infoOpen = true;
+        },
+        validate_step(step) {
+            const f = this.form;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const checks = {
+                product: { model: !!f.model },
+                address: {
+                    name: !!f.name,
+                    street: !!f.street && f.street.split(' ').length >= 2 && /\d/.test(f.street),
+                    zip: !!f.zip,
+                    city: !!f.city,
+                    country: !!f.country
+                },
+                contact: { fullname: !!f.fullname, email: emailRegex.test(f.email) }
+            }[step] || {};
 
             let valid = true;
-
-            if (!fullname) { this.errors.fullname = true; valid = false; }
-            if (!name) { this.errors.name = true; valid = false; }
-            if (!email) { this.errors.email = true; valid = false; }
-
-            if (!street) { this.errors.street = true; valid = false; }
-            if (street.split(' ').length < 2) { this.errors.street = true; valid = false; }
-            if (/\d/.test(street) == false) { this.errors.street = true; valid = false; }
-
-            if (!zip) { this.errors.zip = true; valid = false; }
-            if (!city) { this.errors.city = true; valid = false; }
-            if (!country) { this.errors.country = true; valid = false; }
-            if (!model) { this.errors.model = true; valid = false; }
-
+            for (const [field, ok] of Object.entries(checks)) {
+                this.errors[field] = !ok;
+                if (!ok) valid = false;
+            }
             return valid;
         },
-        nextStep() {
-            if (this.validate()) {
-                this.step++;
-            } else {
-                this.showModal("Sorry!", "Please fill all the required fields to continue.");
-            }
+        next_step() {
+            this.go_to(this.step_index + 1, true);
         },
-        previousStep() {
-            this.step--;
+        go_to(index, force = false) {
+            if (index < 0 || index >= this.steps.length) return;
+            if (!force && index > this.max_step) return;
+
+            // Every step on the way forward has to be valid
+            for (let i = this.step_index; i < index; i++) {
+                if (!this.validate_step(this.steps[i])) {
+                    this.step_index = i;
+                    this.showModal("Sorry!", "Please fill all the required fields to continue.");
+                    return;
+                }
+            }
+
+            this.step_index = index;
+            this.max_step = Math.max(this.max_step, index);
         },
         async fetchProductData() {
             try {
@@ -513,6 +576,12 @@ export default {
             }
         },
         async submit() {
+            // Pressing enter in a field only moves on to the next step
+            if (this.current_step !== 'summary') {
+                this.next_step();
+                return;
+            }
+
             this.processing = true;
 
             api.post('/order', this.form, { 
@@ -522,6 +591,8 @@ export default {
                 this.processing = false;
                 this.showModal("Received!", "Thank you. I will reach out to you as soon as possible.");
                 this.status = response.data;
+                this.step_index = 0;
+                this.max_step = 0;
 
                 this.fetchProductData();
             })
@@ -707,6 +778,42 @@ textarea {
   border: 1px solid var(--vp-c-red-2) !important;
 }
 
+.info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-style: italic;
+  font-family: Georgia, serif;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .25s, border-color .25s;
+}
+
+.info-button:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.info-content :deep(p) {
+  margin: 0 0 12px 0;
+  max-width: 520px;
+}
+
+.info-content :deep(p:last-child) {
+  margin-bottom: 0;
+}
+
 .stock-hint {
   font-size: 12px;
   color: var(--vp-c-text-3);
@@ -767,6 +874,15 @@ Availability is limited and occurs **without a fixed schedule**. Any notificatio
     </template>
     <template #body>
         {{ result_text }}
+    </template>
+</ContactModal>
+
+<ContactModal :show="infoOpen" @close="infoOpen = false">
+    <template #header>
+        <h3>{{ info_title }}</h3>
+    </template>
+    <template #body>
+        <div class="info-content" v-html="info_html"></div>
     </template>
 </ContactModal>
 
@@ -844,167 +960,184 @@ Availability is limited and occurs **without a fixed schedule**. Any notificatio
     </p>
 </div>
 <form v-else-if="status.status == 'none'" @submit.prevent="submit">
-    <div v-if="step == 1">
-        <h5 class="firmware_title_row">Already submitted a request?</h5>
-        <div style="display: flex; gap: 15px;justify-content: space-between; align-items: center;">
-            <input type="text" name="order_hash" id="order_hash" maxlength="8" v-model="orderHash" placeholder="Request Number #A1B2C3D4" style="text-transform: uppercase; margin: 0px;" />
-            <VPButton type="button" text="Check Status" :disabled="orderHash.length != 8" @click="checkOrder" />
-        </div>
-        <br>
-        <hr />
-        <h5 class="firmware_title_row">Choose your Doorman package</h5>
-        <div class="firmware_option_row" :class="{ half: products.length <= 2 }">
-            <label class="firmware_option" v-for="product in products" :key="product.key">
-                <input type="radio" class="reset_default" v-model="form.product" :value="product.key" :disabled="!product.available">
-                <span class="checkmark">
-                    <div class="image" v-if="product.image">
-                        <img :src="product.image" />
-                    </div>
-                    <div class="title">{{ product.name }} <Badge type="tip">{{ product.price.toFixed(2) }}€</Badge></div>
-                    <div class="details" v-html="product.details"></div>
-                    <div class="stock-hint" v-if="productAvailabilityText(product)">{{ productAvailabilityText(product) }}</div>
-                    <div class="amount-control" v-if="form.product == product.key">
-                        <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
-                        <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Unit' : 'Units' }}</span>
-                        <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
-                    </div>
-                </span>
-            </label>
-        </div>
-        <h5 class="firmware_title_row">Tell me something about your System</h5>
-        <div class="form-element">
-            <label for="model">Indoor Station Model</label>
-            <input type="text" name="model" id="model" placeholder="e.g. TCS ISH3030" maxlength="30" v-model="form.model" :class="{ 'invalid': errors.model }" required />
-        </div>
-        <h5 class="firmware_title_row">Where should it be shipped?</h5>
-        <div class="firmware_option_row" :class="{ half: shipping_regions.length <= 2 }">
-            <label class="firmware_option" v-for="destination in shipping_regions" :key="destination.key">
-                <input type="radio" class="reset_default" v-model="form.shipping_region" :value="destination.key">
-                <span class="checkmark">
-                    <div class="icon" v-if="destination.icon"><component :is="destination.icon" /></div>
-                    <div class="title">{{ destination.name }}</div>
-                    <div class="details" v-html="destination.details"></div>
-                </span>
-            </label>
-        </div>
-        <h5 class="firmware_title_row">How should it be shipped?</h5>
-        <div class="firmware_option_row" :class="{ half: available_shipping_options.length <= 2 }">
-            <label class="firmware_option" v-for="option in available_shipping_options" :key="option.key">
-                <input type="radio" class="reset_default" :disabled="option.max_items != 0 && form.amount > option.max_items" v-model="form.shipping_method" :value="option.key">
-                <span class="checkmark">
-                    <div class="icon" v-if="option.icon"><component :is="option.icon" /></div>
-                    <div class="title">{{ option.name }} <Badge type="tip">{{ option.price.toFixed(2) }} €</Badge></div>
-                    <div class="details" v-html="option.details"></div>
-                </span>
-            </label>
-        </div>
-        <h5 class="firmware_title_row">Your shipping address</h5>
-        <div class="form-element">   
-            <label for="name">Name</label>
-            <input type="text" name="name" id="name" placeholder="Max Mustermann" v-model="form.name" :class="{ 'invalid': errors.name }" required />
-        </div>
-        <div class="form-element">
-            <label for="address_extra">Additional address information <Badge type="info">Optional</Badge></label>
-            <input type="text" name="address_extra" id="address_extra" placeholder="" v-model="form.address_extra" />
-        </div>
-        <div class="form-element">
-            <label for="street">Street & House number</label>
-            <input type="text" name="street" id="street" placeholder="Musterstrasse 1" v-model="form.street" :class="{ 'invalid': errors.street }" required />
-        </div>
-        <div class="form-element top name-container">
-            <label for="zip">Postal Code</label>
-            <input type="text" name="zip" id="zip" placeholder="97080" v-model="form.zip" :class="{ 'invalid': errors.zip }" required />
-        </div>
-        <div class="form-element top email-container">
-            <label for="city">Town/city</label>
-            <input type="text" name="city" id="city" placeholder="Würzburg" v-model="form.city" :class="{ 'invalid': errors.city }" required />
-        </div>
-        <div class="form-element">
-            <label for="city">Country</label>
-            <select name="country" class="form-control" id="country" v-model="form.country" required>
-                <option v-for="country in countryOptions" :key="country.value" :value="country.value" :label="country.label">{{ country.label }}</option>
-            </select>
-        </div>
-        <h5 class="firmware_title_row">How can I reach you?</h5>
-        <div class="form-element">
-            <label for="fullname">Name</label>
-            <input type="text" name="fullname" id="fullname" placeholder="Max" v-model="form.fullname" :class="{ 'invalid': errors.fullname }" required />
-        </div>
-        <div class="form-element top name-container">
-            <label for="email">Email</label>
-            <input type="email" name="email" id="email" placeholder="max@mustermann.net" v-model="form.email" :class="{ 'invalid': errors.email }" required />
-        </div>
-        <div class="form-element top email-container">
-            <label for="discord">Discord Tag <Badge type="info">Optional</Badge></label>
-            <input type="text" name="discord" id="discord" placeholder="azonflo" v-model="form.discord" />
-        </div>
-        <h5 class="firmware_title_row">Anything else you'd like to share?</h5>
-        <div class="form-element">
-            <label for="discord">Notes <Badge type="info">Optional</Badge></label>
-            <textarea id="message" name="message" v-model="form.message" placeholder="Any special requirements or something else you want to ask?"></textarea>
-        </div>
-        <div class="submit">
-            <VPButton type="button" text="Next" @click="nextStep" />
-        </div>
+    <h5 class="firmware_title_row">Already submitted a request?</h5>
+    <div style="display: flex; gap: 15px;justify-content: space-between; align-items: center;">
+        <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Request Number #A1B2C3D4" style="text-transform: uppercase; margin: 0px;" />
+        <VPButton type="button" text="Check Status" :disabled="orderHash.length != 8" @click="checkOrder" />
     </div>
-    <div v-else-if="step == 2">
-        <h5 class="firmware_title_row">How would you like to pay?</h5>
-        <div class="firmware_option_row" :class="{ half: payment_options.length <= 2 }">
-            <label class="firmware_option" v-for="option in payment_options" :key="option.key">
-                <input type="radio" class="reset_default" v-model="form.payment_option" :value="option.key">
-                <span class="checkmark">
-                    <div class="icon" v-if="option.icon"><component :is="option.icon" /></div>
-                    <div class="title">{{ option.name }}</div>
-                    <div class="details" v-html="option.details"></div>
-                </span>
-            </label>
+    <div class="fw_wizard">
+        <div class="fw_wizard_tabs">
+            <a v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)"><icon-mdi-package-variant-closed v-if="s === 'product'" class="fw_inline_icon" /><icon-mdi-truck-outline v-else-if="s === 'shipping'" class="fw_inline_icon" /><icon-mdi-home-outline v-else-if="s === 'address'" class="fw_inline_icon" /><icon-mdi-account-outline v-else-if="s === 'contact'" class="fw_inline_icon" /><icon-mdi-credit-card-outline v-else-if="s === 'payment'" class="fw_inline_icon" /><icon-mdi-clipboard-check-outline v-else class="fw_inline_icon" /> {{ step_labels[s] }}</a>
         </div>
-        <h5 class="firmware_title_row">Order summary</h5>
-        <ul class="estimate-list">
-            <li>
-                <span>
-                    {{ form.amount }} &times; {{
-                        (products.find(p => p.key === form.product)?.name || '—')
-                    }}
-                </span>
-                <span>
-                    <Badge type="tip">
-                        {{
-                            ((products.find(p => p.key === form.product)?.price || 0) * form.amount).toFixed(2)
-                        }} €
-                    </Badge>
-                </span>
-            </li>
-            <li>
-                <span>
-                    1 &times; {{
-                        (available_shipping_options.find(o => o.key === form.shipping_method)?.name || '—')
-                    }} ({{
-                        (shipping_regions.find(o => o.key === form.shipping_region)?.name || '—')
-                    }})
-                </span>
-                <span>
-                    <Badge type="tip">
-                        {{
-                            available_shipping_options.find(o => o.key === form.shipping_method)?.price?.toFixed(2)
-                        }} €
-                    </Badge>
-                </span>
-            </li>
-            <hr>
-            <li>
-                <span><strong>Estimated Total: </strong></span>
-                <span>
-                    <Badge type="warning">{{ total_price.toFixed(2) }} €</Badge>
-                </span>
-            </li>
-        </ul>
-        <div class="warning custom-block" style="padding-top: 8px">
-            This is a non-binding estimate including your selected product and shipping. You will receive a confirmation and payment instructions by email after submitting your request.
+        <div class="tip custom-block fw_wizard_intro">
+            <p class="custom-block-title">{{ step_titles[current_step] }}</p>
+            <p>{{ step_descriptions[current_step] }}</p>
         </div>
-        <div class="submit">
-            <VPButton type="button" text="Back" @click="previousStep" />
-            <VPButton type="submit" text="Submit Inquiry" :disabled="processing" />
+        <div v-if="current_step === 'product'">
+            <div class="firmware_option_row" :class="{ half: products.length <= 2 }">
+                <label class="firmware_option" v-for="product in products" :key="product.key">
+                    <input type="radio" class="reset_default" v-model="form.product" :value="product.key" :disabled="!product.available">
+                    <span class="checkmark">
+                        <button v-if="product.info" type="button" class="info-button" title="What is this for?" aria-label="What is this for?" @click.prevent.stop="showInfo(product)">i</button>
+                        <div class="image" v-if="product.image">
+                            <img :src="product.image" />
+                        </div>
+                        <div class="title">{{ product.name }} <Badge v-if="product.price > 0" type="tip">{{ product.price.toFixed(2) }}€</Badge></div>
+                        <div class="details" v-html="product.details"></div>
+                        <div class="stock-hint" v-if="productAvailabilityText(product)">{{ productAvailabilityText(product) }}</div>
+                        <div class="amount-control" v-if="form.product == product.key">
+                            <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
+                            <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Unit' : 'Units' }}</span>
+                            <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
+                        </div>
+                    </span>
+                </label>
+            </div>
+            <h5 class="firmware_title_row">Tell me something about your System</h5>
+            <div class="form-element">
+                <label for="model">Indoor Station Model</label>
+                <input type="text" name="model" id="model" placeholder="e.g. TCS ISH3030" maxlength="30" v-model="form.model" :class="{ 'invalid': errors.model }" required />
+            </div>
+        </div>
+        <div v-else-if="current_step === 'shipping'">
+            <div class="firmware_option_row" :class="{ half: shipping_regions.length <= 2 }">
+                <label class="firmware_option" v-for="destination in shipping_regions" :key="destination.key">
+                    <input type="radio" class="reset_default" v-model="form.shipping_region" :value="destination.key">
+                    <span class="checkmark">
+                        <div class="icon" v-if="destination.icon"><component :is="destination.icon" /></div>
+                        <div class="title">{{ destination.name }}</div>
+                        <div class="details" v-html="destination.details"></div>
+                    </span>
+                </label>
+            </div>
+            <h5 class="firmware_title_row">How should it be shipped?</h5>
+            <div class="firmware_option_row" :class="{ half: available_shipping_options.length <= 2 }">
+                <label class="firmware_option" v-for="option in available_shipping_options" :key="option.key">
+                    <input type="radio" class="reset_default" :disabled="option.max_items != 0 && form.amount > option.max_items" v-model="form.shipping_method" :value="option.key">
+                    <span class="checkmark">
+                        <div class="icon" v-if="option.icon"><component :is="option.icon" /></div>
+                        <div class="title">{{ option.name }} <Badge type="tip">{{ option.price.toFixed(2) }} €</Badge></div>
+                        <div class="details" v-html="option.details"></div>
+                    </span>
+                </label>
+            </div>
+        </div>
+        <div v-else-if="current_step === 'address'">
+            <div class="form-element">   
+                <label for="name">Name</label>
+                <input type="text" name="name" id="name" placeholder="Max Mustermann" v-model="form.name" :class="{ 'invalid': errors.name }" required />
+            </div>
+            <div class="form-element">
+                <label for="address_extra">Additional address information <Badge type="info">Optional</Badge></label>
+                <input type="text" name="address_extra" id="address_extra" placeholder="" v-model="form.address_extra" />
+            </div>
+            <div class="form-element">
+                <label for="street">Street & House number</label>
+                <input type="text" name="street" id="street" placeholder="Musterstrasse 1" v-model="form.street" :class="{ 'invalid': errors.street }" required />
+            </div>
+            <div class="form-element top name-container">
+                <label for="zip">Postal Code</label>
+                <input type="text" name="zip" id="zip" placeholder="97080" v-model="form.zip" :class="{ 'invalid': errors.zip }" required />
+            </div>
+            <div class="form-element top email-container">
+                <label for="city">Town/city</label>
+                <input type="text" name="city" id="city" placeholder="Würzburg" v-model="form.city" :class="{ 'invalid': errors.city }" required />
+            </div>
+            <div class="form-element">
+                <label for="city">Country</label>
+                <select name="country" class="form-control" id="country" v-model="form.country" required>
+                    <option v-for="country in countryOptions" :key="country.value" :value="country.value" :label="country.label">{{ country.label }}</option>
+                </select>
+            </div>
+        </div>
+        <div v-else-if="current_step === 'contact'">
+            <div class="form-element">
+                <label for="fullname">Name</label>
+                <input type="text" name="fullname" id="fullname" placeholder="Max" v-model="form.fullname" :class="{ 'invalid': errors.fullname }" required />
+            </div>
+            <div class="form-element top name-container">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" placeholder="max@mustermann.net" v-model="form.email" :class="{ 'invalid': errors.email }" required />
+            </div>
+            <div class="form-element top email-container">
+                <label for="discord">Discord Tag <Badge type="info">Optional</Badge></label>
+                <input type="text" name="discord" id="discord" placeholder="azonflo" v-model="form.discord" />
+            </div>
+            <h5 class="firmware_title_row">Anything else you'd like to share?</h5>
+            <div class="form-element">
+                <label for="discord">Notes <Badge type="info">Optional</Badge></label>
+                <textarea id="message" name="message" v-model="form.message" placeholder="Any special requirements or something else you want to ask?"></textarea>
+            </div>
+        </div>
+        <div v-else-if="current_step === 'payment'">
+            <div class="firmware_option_row" :class="{ half: payment_options.length <= 2 }">
+                <label class="firmware_option" v-for="option in payment_options" :key="option.key">
+                    <input type="radio" class="reset_default" v-model="form.payment_option" :value="option.key">
+                    <span class="checkmark">
+                        <div class="icon" v-if="option.icon"><component :is="option.icon" /></div>
+                        <div class="title">{{ option.name }}</div>
+                        <div class="details" v-html="option.details"></div>
+                    </span>
+                </label>
+            </div>
+        </div>
+        <div v-else>
+            <table class="fw_wizard_summary">
+                <tbody>
+                    <tr v-for="row in summary_rows" :key="row.key">
+                        <td>{{ row.label }}</td>
+                        <td><strong>{{ row.value }}</strong></td>
+                        <td><a @click="go_to(steps.indexOf(row.step))">Change</a></td>
+                    </tr>
+                </tbody>
+            </table>
+            <ul class="estimate-list">
+                <li>
+                    <span>
+                        {{ form.amount }} &times; {{
+                            (products.find(p => p.key === form.product)?.name || '—')
+                        }}
+                    </span>
+                    <span>
+                        <Badge type="tip">
+                            {{
+                                ((products.find(p => p.key === form.product)?.price || 0) * form.amount).toFixed(2)
+                            }} €
+                        </Badge>
+                    </span>
+                </li>
+                <li>
+                    <span>
+                        1 &times; {{
+                            (available_shipping_options.find(o => o.key === form.shipping_method)?.name || '—')
+                        }} ({{
+                            (shipping_regions.find(o => o.key === form.shipping_region)?.name || '—')
+                        }})
+                    </span>
+                    <span>
+                        <Badge type="tip">
+                            {{
+                                available_shipping_options.find(o => o.key === form.shipping_method)?.price?.toFixed(2)
+                            }} €
+                        </Badge>
+                    </span>
+                </li>
+                <hr>
+                <li>
+                    <span><strong>Estimated Total: </strong></span>
+                    <span>
+                        <Badge type="warning">{{ total_price.toFixed(2) }} €</Badge>
+                    </span>
+                </li>
+            </ul>
+            <div class="warning custom-block" style="padding-top: 8px">
+                This is a non-binding estimate including your selected product and shipping. After submitting, your inquiry is reviewed first and, if necessary, a unit is reserved for you. As soon as it is available, you will receive an email with the payment request.
+            </div>
+        </div>
+        <div class="fw_wizard_nav custom-layout">
+            <a class="btn alt" :class="{ hidden: step_index === 0 }" @click="go_to(step_index - 1)"><icon-mdi-chevron-left /> Back</a>
+            <a v-if="current_step !== 'summary'" class="btn" @click="next_step()">Next <icon-mdi-chevron-right /></a>
+            <VPButton v-else type="submit" text="Submit Inquiry" :disabled="processing" />
         </div>
     </div>
 </form>
