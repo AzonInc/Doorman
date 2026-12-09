@@ -38,6 +38,7 @@ The door is opened with the relay of Doorman. Connect the relay to the door rele
 | `call_voltage`     | Line voltage above which a door call is signalled. Must be greater than `idle_voltage`.  | | `21.5V` |
 | `pin`              | GPIO pin of a call line detection circuit. Active while the bell button is pressed. Either this or `adc_id`. | | |
 | `debounce_samples` | Samples in a row that are needed for a state change.                                     | | `3` |
+| `hold_time`        | For call signals that pulsate, like the AC call of [6+n](#siedle-6-n): the door call ends only after no call level was sampled for this time. `0ms` turns it off. | | `0ms` |
 | `update_interval`  | Time between two samples.                                                                | | `10ms` |
 | `on_door_call`     | Automation that runs when the line state changes from `idle` to `door_call`.             | | |
 
@@ -96,6 +97,36 @@ text_sensor:
   - platform: siedle_1n
     name: "Line State"
 ```
+
+## Siedle 6+n
+The older 6+n technology is not a bus either, so the same component can read it. It differs from 1+n in the call signal:
+
+| | 1+n | 6+n |
+| :----- | :----- | :----- |
+| Call wire | terminal 7 against terminal 1 | terminal 7 against `c` |
+| Idle | around 15 to 18 V DC | 0 V |
+| Door call | around 24 V DC | around 12 V AC |
+| Door release | contact `c` / `Tö` | contact `c` / `I` (`Tö`) |
+
+The AC call voltage pulsates, so the samples alternate between both levels. Set `hold_time` to bridge the gaps and lower the thresholds. Use an `update_interval` that is not a divisor of the mains period (10 ms or 20 ms), otherwise the samples can hit the zero crossings for a long time.
+
+```yaml
+siedle_1n:
+  id: siedle_1n_id
+  adc_id: bus_voltage
+  voltage_multiplier: 11.0
+  voltage_offset: 2.63
+  idle_voltage: 3V
+  call_voltage: 8V
+  hold_time: 100ms
+  update_interval: 3ms
+```
+
+With the Doorman firmware, set the substitutions `siedle_idle_voltage`, `siedle_call_voltage`, `siedle_hold_time` and `siedle_update_interval` instead.
+
+::: warning
+6+n is untested. The terminals and voltages above come from user reports, not from a Siedle document, and it is not verified that the line input of the Doorman core board reads a 12 V AC call correctly. Measure terminal 7 against `c` with a multimeter first, and check the `Bus Voltage` sensor while the bell button is pressed. Doorman cannot be powered from a 6+n call wire, use USB-C.
+:::
 
 ## Doorman Firmware
 The `SIEDLE:1+n` firmware for the Doorman S3 2.x.x uses the component like this:

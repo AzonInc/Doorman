@@ -2,6 +2,7 @@
 
 #include "esphome/core/log.h"
 
+#include <cinttypes>
 #include <cmath>
 
 namespace esphome::siedle_1n
@@ -42,6 +43,10 @@ namespace esphome::siedle_1n
         }
 #endif
         ESP_LOGCONFIG(TAG, "  Debounce samples: %u", this->debounce_samples_);
+        if (this->hold_time_ms_ > 0)
+        {
+            ESP_LOGCONFIG(TAG, "  Hold time: %" PRIu32 " ms", this->hold_time_ms_);
+        }
         LOG_UPDATE_INTERVAL(this);
     }
 
@@ -82,6 +87,33 @@ namespace esphome::siedle_1n
     void Siedle1nComponent::update()
     {
         LineState state = this->read_state_();
+
+        if (this->hold_time_ms_ > 0)
+        {
+            // Pulsating call signal: the call level is only sampled now and then. The
+            // door call starts after debounce_samples call levels and ends when none
+            // was sampled for the hold time.
+            if (state == LINE_STATE_UNKNOWN) return;
+
+            const uint32_t now = millis();
+            if (state == LINE_STATE_DOOR_CALL)
+            {
+                if (this->call_samples_ < UINT8_MAX) this->call_samples_++;
+                this->last_call_ms_ = now;
+            }
+            else if (this->call_samples_ > 0 && now - this->last_call_ms_ >= this->hold_time_ms_)
+            {
+                this->call_samples_ = 0;
+            }
+
+            LineState target = this->state_;
+            if (this->call_samples_ >= this->debounce_samples_) target = LINE_STATE_DOOR_CALL;
+            else if (this->call_samples_ == 0) target = LINE_STATE_IDLE;
+
+            if (target != this->state_) this->set_state_(target);
+            return;
+        }
+
         if (state == LINE_STATE_UNKNOWN || state == this->state_)
         {
             this->candidate_count_ = 0;

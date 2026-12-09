@@ -15,6 +15,14 @@ substitutions:
   # Device of the indoor station entities, used by the bus independent packages
   indoor_station_device_id: siedle_1n_general
 
+  # Call detection. The defaults fit 1+n (around 15 to 18 V idle, around 24 V call).
+  # For 6+n (0 V idle, 12 V AC call on terminal 7) use for example
+  # 3V / 8V / 100ms / 3ms, see the component documentation.
+  siedle_idle_voltage: "19.5V"
+  siedle_call_voltage: "21.5V"
+  siedle_hold_time: "0ms"
+  siedle_update_interval: "10ms"
+
 esphome:
   on_boot:
     - priority: 350.0
@@ -60,8 +68,10 @@ siedle_1n:
   adc_id: doorman_bus_voltage
   voltage_multiplier: ${bus_voltage_multiplier}
   voltage_offset: ${bus_voltage_offset}
-  idle_voltage: 19.5V
-  call_voltage: 21.5V
+  idle_voltage: ${siedle_idle_voltage}
+  call_voltage: ${siedle_call_voltage}
+  hold_time: ${siedle_hold_time}
+  update_interval: ${siedle_update_interval}
   on_door_call:
     - if:
         condition:

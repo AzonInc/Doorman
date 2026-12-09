@@ -20,6 +20,7 @@ CONF_VOLTAGE_OFFSET = "voltage_offset"
 CONF_IDLE_VOLTAGE = "idle_voltage"
 CONF_CALL_VOLTAGE = "call_voltage"
 CONF_DEBOUNCE_SAMPLES = "debounce_samples"
+CONF_HOLD_TIME = "hold_time"
 
 CONF_ON_DOOR_CALL = "on_door_call"
 
@@ -49,6 +50,9 @@ CONFIG_SCHEMA = cv.All(
             cv.Optional(CONF_CALL_VOLTAGE, default="21.5V"): cv.voltage,
             # Samples in a row that are needed for a state change
             cv.Optional(CONF_DEBOUNCE_SAMPLES, default=3): cv.int_range(min=1, max=50),
+            # For call signals that pulsate, like the 12 V AC call of Siedle 6+n: the door
+            # call ends only after no call level was sampled for this time. 0 = off.
+            cv.Optional(CONF_HOLD_TIME, default="0ms"): cv.positive_time_period_milliseconds,
             cv.Optional(CONF_ON_DOOR_CALL): automation.validate_automation(
                 {
                     cv.GenerateID(CONF_TRIGGER_ID): cv.declare_id(DoorCallTrigger),
@@ -79,6 +83,7 @@ async def to_code(config):
         cg.add(var.set_call_voltage(config[CONF_CALL_VOLTAGE]))
 
     cg.add(var.set_debounce_samples(config[CONF_DEBOUNCE_SAMPLES]))
+    cg.add(var.set_hold_time(config[CONF_HOLD_TIME]))
 
     for conf in config.get(CONF_ON_DOOR_CALL, []):
         trigger = cg.new_Pvariable(conf[CONF_TRIGGER_ID], var)

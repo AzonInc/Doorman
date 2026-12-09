@@ -18,6 +18,8 @@ namespace esphome::siedle_1n
     // with the line voltage: around 15 to 18 V DC idle, around 24 V DC while the bell
     // button is pressed. The line is read either through a detection circuit on a GPIO
     // or by sampling the line voltage with an ADC and comparing it with two thresholds.
+    // Siedle 6+n signals the door call with 12 V AC on terminal 7 instead. The samples
+    // then alternate between both levels, which is bridged with the hold time.
     enum LineState : uint8_t
     {
         LINE_STATE_UNKNOWN = 0,
@@ -50,6 +52,7 @@ namespace esphome::siedle_1n
             void set_idle_voltage(float voltage) { this->idle_voltage_ = voltage; }
             void set_call_voltage(float voltage) { this->call_voltage_ = voltage; }
             void set_debounce_samples(uint8_t samples) { this->debounce_samples_ = samples; }
+            void set_hold_time(uint32_t ms) { this->hold_time_ms_ = ms; }
 
             LineState get_line_state() const { return this->state_; }
 
@@ -81,6 +84,11 @@ namespace esphome::siedle_1n
             LineState state_{LINE_STATE_UNKNOWN};
             LineState candidate_{LINE_STATE_UNKNOWN};
             uint8_t candidate_count_{0};
+
+            // Pulsating call signals (hold_time)
+            uint32_t hold_time_ms_{0};
+            uint32_t last_call_ms_{0};
+            uint8_t call_samples_{0};
 
             std::vector<Siedle1nListener *> listeners_{};
             LazyCallbackManager<void()> door_call_callback_{};
