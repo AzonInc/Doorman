@@ -4,6 +4,14 @@
 	(generator_version "10.0")
 	(uuid "12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4")
 	(paper "A4")
+	(title_block
+		(title "Doorman FFI")
+		(date "2026-12-09")
+		(rev "1.0.0")
+		(comment 2 "Koch 60 series, Koch 70 series")
+		(comment 3 "TCS TASTA series, TCS SENSO series")
+		(comment 4 "Intercom Gateway for")
+	)
 	(lib_symbols
 		(symbol "70AAJ:70AAJ-4-M0"
 			(exclude_from_sim no)
@@ -3859,10 +3867,6 @@
 		(uuid "a346715c-49bc-467f-99ef-076d7d0c74ae")
 	)
 	(no_connect
-		(at 69.85 69.85)
-		(uuid "b90bdf32-cd7f-4b47-b6f4-d1a5d72d1605")
-	)
-	(no_connect
 		(at 58.42 139.7)
 		(uuid "e04805a5-e1e9-45e2-ba21-08f7e037982f")
 	)
@@ -4772,7 +4776,7 @@
 			)
 		)
 	)
-	(global_label "GPIO4"
+	(global_label "BUS_TX"
 		(shape input)
 		(at 138.43 118.11 180)
 		(fields_autoplaced yes)
@@ -4820,7 +4824,7 @@
 			)
 		)
 	)
-	(global_label "GPIO27"
+	(global_label "LED"
 		(shape input)
 		(at 99.06 168.91 180)
 		(fields_autoplaced yes)
@@ -4988,7 +4992,7 @@
 			)
 		)
 	)
-	(global_label "GPIO26"
+	(global_label "BUS_RX"
 		(shape input)
 		(at 245.11 135.89 0)
 		(fields_autoplaced yes)
@@ -5036,7 +5040,7 @@
 			)
 		)
 	)
-	(global_label "GPIO27"
+	(global_label "LED"
 		(shape input)
 		(at 69.85 74.93 0)
 		(fields_autoplaced yes)
@@ -5132,7 +5136,7 @@
 			)
 		)
 	)
-	(global_label "GPIO26"
+	(global_label "BUS_RX"
 		(shape input)
 		(at 69.85 72.39 0)
 		(fields_autoplaced yes)
@@ -5145,6 +5149,30 @@
 		(uuid "e2426dbe-5577-4262-8149-8639f5d723e5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 79.7295 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "BUS_RX"
+		(shape input)
+		(at 69.85 69.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e745e452-2861-486d-96b1-f1ea6fa3a6f2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 79.7295 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5180,7 +5208,7 @@
 			)
 		)
 	)
-	(global_label "GPIO4"
+	(global_label "BUS_TX"
 		(shape input)
 		(at 39.37 64.77 180)
 		(fields_autoplaced yes)
@@ -5259,7 +5287,7 @@
 				)
 			)
 		)
-		(property "Description" "1uF 10V X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "1uF 25V X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 33.02 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -5293,6 +5321,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 33.02 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 33.02 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -5451,7 +5490,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "22uF 6.3V X5R ±20% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 161.29 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -5485,6 +5524,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 161.29 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 161.29 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -5744,6 +5794,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 34.29 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 34.29 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -6019,6 +6080,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 33.02 34.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9d80d61e-7ddc-4554-a5ee-a61d446e265d")
 		)
@@ -6066,7 +6138,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_MiniMELF"
+		(property "Footprint" "Diode_SMD:D_SOD-123"
 			(at 163.83 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -6088,7 +6160,7 @@
 				)
 			)
 		)
-		(property "Description" "1 Independent 100nA@2V 10Ω 200Ω 500mW 6.08V~6.32V 6.2V MiniMELF Zener Diodes ROHS"
+		(property "Description" "-55℃~+150℃ 1 Independent 1uA@3V 5.8V~6.6V 500mW 50Ω 6.2V SOD-123 Zener Diodes ROHS"
 			(at 163.83 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -6121,7 +6193,7 @@
 				)
 			)
 		)
-		(property "MPN" "ZMM6B2"
+		(property "MPN" "MM1Z6V2"
 			(at 163.83 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -6132,7 +6204,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C3041470"
+		(property "LCSC" "C22379464"
+			(at 163.83 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 163.83 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -6213,7 +6296,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "22uF 6.3V X5R ±20% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 218.44 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -6247,6 +6330,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 218.44 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 218.44 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -6370,6 +6464,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 105.41 168.91 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fc92da78-2880-4735-845d-2861f0f87e1e")
 		)
@@ -6387,7 +6492,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 196.85 173.99 0)
+		(at 148.59 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6398,7 +6503,7 @@
 		(fields_autoplaced yes)
 		(uuid "330f6af5-3eed-4273-a206-fc0df302bea3")
 		(property "Reference" "#FLG02"
-			(at 196.85 172.085 0)
+			(at 148.59 165.735 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6409,7 +6514,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 196.85 168.91 0)
+			(at 148.59 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6419,7 +6524,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 196.85 173.99 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6430,7 +6535,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 196.85 173.99 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6441,7 +6546,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 196.85 173.99 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6628,6 +6733,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 124.46 45.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "84a4f8f9-ffcc-4fe7-b688-50c5d7a867bf")
 		)
@@ -6773,7 +6889,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "-40℃~+85℃ -97dBm 111mA 19.5dBm 2.4GHz 368mA 3V~3.6V Bluetooth4.2 ESP32 Chip On-board PCB Antenna UART、SPI、I2C、I2S SMD-53P,16.6x13.2mm WiFi Modules ROHS"
 			(at 54.61 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -6963,6 +7079,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 54.61 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 54.61 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -7254,6 +7381,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 248.92 46.99 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "21e6ef73-aa72-4ad2-9bed-61c096b271fe")
 		)
@@ -7355,6 +7493,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 92.71 144.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "59abe0e6-d444-421d-9479-904561c0aa16")
 		)
@@ -7420,7 +7569,7 @@
 				)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 100kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
 			(at 231.14 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -7454,6 +7603,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 231.14 135.89 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 231.14 135.89 90)
 			(hide yes)
 			(show_name no)
@@ -7535,7 +7695,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "Bourns Male 4 Way Modular Contact, Surface Mount, 3A, 60 V"
+		(property "Description" "Spring Loaded RoHS"
 			(at 58.42 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -7663,6 +7823,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 58.42 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "7426ad51-9242-427b-9756-501d52b51422")
 		)
@@ -7698,7 +7869,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 208.28 173.99 0)
+		(at 160.02 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7709,7 +7880,7 @@
 		(fields_autoplaced yes)
 		(uuid "569beff4-6226-45e2-b0ab-6b3d68616dbc")
 		(property "Reference" "#FLG01"
-			(at 208.28 172.085 0)
+			(at 160.02 165.735 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7720,7 +7891,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 208.28 168.91 0)
+			(at 160.02 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7730,7 +7901,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 208.28 173.99 0)
+			(at 160.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7741,7 +7912,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 208.28 173.99 0)
+			(at 160.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7752,7 +7923,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 208.28 173.99 0)
+			(at 160.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7861,6 +8032,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 157.48 118.11 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 157.48 118.11 90)
 			(hide yes)
 			(show_name no)
@@ -8295,6 +8477,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 35.56 167.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "6498f2e2-2b19-4698-8fb5-b7385d120fd9")
 		)
@@ -8312,7 +8505,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 196.85 173.99 180)
+		(at 148.59 167.64 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8323,7 +8516,7 @@
 		(fields_autoplaced yes)
 		(uuid "699e7704-53f3-4145-b2ba-1759422b486f")
 		(property "Reference" "#PWR08"
-			(at 196.85 170.18 0)
+			(at 148.59 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8334,7 +8527,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 196.85 179.07 0)
+			(at 148.59 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8344,7 +8537,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 196.85 173.99 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8355,7 +8548,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 196.85 173.99 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8366,7 +8559,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 196.85 173.99 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8475,6 +8668,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 144.78 118.11 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 144.78 118.11 90)
 			(hide yes)
 			(show_name no)
@@ -8657,6 +8861,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 92.71 119.38 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 92.71 119.38 90)
 			(hide yes)
 			(show_name no)
@@ -8932,6 +9147,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 181.61 57.15 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7a680312-4a86-4a76-8ea1-6e05eeb7820c")
 		)
@@ -9036,6 +9262,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 92.71 135.89 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "db69140b-13d1-494b-bc12-ed426bde63ee")
 		)
@@ -9103,7 +9340,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "22uF 6.3V X5R ±20% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 142.24 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -9137,6 +9374,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 142.24 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 142.24 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -9240,6 +9488,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 27.94 39.37 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 27.94 39.37 90)
 			(hide yes)
 			(show_name no)
@@ -9395,7 +9654,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "22uF 6.3V X5R ±20% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 227.33 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -9429,6 +9688,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 227.33 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 227.33 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -9620,6 +9890,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 223.52 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b63fac1b-fff1-48ad-bfce-3669c6033218")
 		)
@@ -9687,7 +9968,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "22uF 6.3V X5R ±20% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 152.4 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -9721,6 +10002,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 152.4 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 152.4 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -9777,7 +10069,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0402_1005Metric"
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
 			(at 114.3 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -9799,7 +10091,7 @@
 				)
 			)
 		)
-		(property "Description" "Light emitting diode"
+		(property "Description" "-40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS"
 			(at 114.3 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -9810,7 +10102,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C130719"
+		(property "LCSC" "C2286"
 			(at 114.3 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -9822,6 +10114,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 114.3 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 114.3 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -10058,7 +10361,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "22uF 6.3V X5R ±20% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 245.11 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -10092,6 +10395,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 245.11 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 245.11 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -10249,7 +10563,7 @@
 				)
 			)
 		)
-		(property "Description" "700mA, Low Drop-out Voltage Regulator, Fixed Output 3.3V, SOT-23-5"
+		(property "Description" "-40℃~+85℃@(Ta) 1 25uA 3.3V 450mV@(800mA) 5.5V 70dB@(1kHz) 800mA Fixed Over Current Protection、Over Temperature Protection Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS"
 			(at 200.66 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -10283,6 +10597,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 200.66 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 200.66 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -10607,7 +10932,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "22uF 6.3V X5R ±20% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 236.22 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -10641,6 +10966,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 236.22 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 236.22 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -10764,7 +11100,7 @@
 				)
 			)
 		)
-		(property "Value" "16K"
+		(property "Value" "15K"
 			(at 240.03 143.51 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10796,7 +11132,7 @@
 				)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 16kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 15kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 240.03 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -10807,7 +11143,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25759"
+		(property "LCSC" "C25756"
 			(at 240.03 143.51 90)
 			(hide yes)
 			(show_name no)
@@ -10840,6 +11176,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 240.03 143.51 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6a9c090f-1075-4948-9a91-08d46b80abb4")
 		)
@@ -10857,7 +11204,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 208.28 173.99 0)
+		(at 160.02 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10868,7 +11215,7 @@
 		(fields_autoplaced yes)
 		(uuid "c163d33d-c9d6-4f62-ac11-8798ca701d79")
 		(property "Reference" "#PWR01"
-			(at 208.28 180.34 0)
+			(at 160.02 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10879,7 +11226,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 208.28 179.07 0)
+			(at 160.02 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10889,7 +11236,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 208.28 173.99 0)
+			(at 160.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10900,7 +11247,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 208.28 173.99 0)
+			(at 160.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10911,7 +11258,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 208.28 173.99 0)
+			(at 160.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10990,7 +11337,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "0.8A Ic, 45V Vce, NPN Transistor, SOT-23"
+		(property "Description" "-55℃~+150℃ 1 NPN 100 100MHz 100nA 300mW 45V 500mA 5V 700mV NPN SOT-23 Bipolar (BJT) ROHS"
 			(at 151.13 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -11001,7 +11348,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C52801"
+		(property "LCSC" "C20069155"
 			(at 151.13 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -11024,6 +11371,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 151.13 133.35 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 151.13 133.35 90)
 			(hide yes)
 			(show_name no)
@@ -11219,6 +11577,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 240.03 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "63f9830b-87e8-4ad8-acd0-21c14216535c")
 		)
@@ -11329,6 +11698,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 135.89 52.07 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a9f9410b-a4e0-402a-b0fd-0834f7dc7040")
 		)
@@ -11423,6 +11803,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 100.33 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 100.33 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -11544,6 +11935,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" ""
+			(at 185.42 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b8caf486-9824-4c12-b9f4-e483d2d4e426")
 		)
@@ -11614,7 +12016,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "Bourns Male 4 Way Modular Contact, Surface Mount, 3A, 60 V"
+		(property "Description" "Spring Loaded RoHS"
 			(at 58.42 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -11732,6 +12134,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 58.42 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 58.42 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -11932,6 +12345,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 92.71 127 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 92.71 127 90)
 			(hide yes)
 			(show_name no)
@@ -12165,7 +12589,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "22uF 6.3V X5R ±20% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 254 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -12199,6 +12623,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 254 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 254 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -12279,7 +12714,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "22uF 6.3V X5R ±20% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 168.91 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -12313,6 +12748,17 @@
 			)
 		)
 		(property "Sim.Pins" ""
+			(at 168.91 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 168.91 58.42 0)
 			(hide yes)
 			(show_name no)
