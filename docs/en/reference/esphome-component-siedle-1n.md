@@ -108,7 +108,7 @@ The older 6+n technology is not a bus either, so the same component can read it.
 | Door call | around 24 V DC | around 12 V AC |
 | Door release | contact `c` / `Tö` | contact `c` / `I` (`Tö`) |
 
-The AC call voltage pulsates, so the samples alternate between both levels. Set `hold_time` to bridge the gaps and lower the thresholds. Use an `update_interval` that is not a divisor of the mains period (10 ms or 20 ms), otherwise the samples can hit the zero crossings for a long time.
+The line input of the Doorman core board has a bridge rectifier, so the AC call arrives as a positive voltage and the polarity of the two wires does not matter. Lower the thresholds, as the line is at 0 V while idle. If the rectified voltage is not smoothed it still pulsates at twice the mains frequency and the samples alternate between both levels. `hold_time` bridges these gaps, and an `update_interval` that is not a divisor of 10 ms keeps the samples from hitting the gaps for a long time. With a steady voltage both options are not needed, but they do no harm.
 
 ```yaml
 siedle_1n:
@@ -125,7 +125,7 @@ siedle_1n:
 With the Doorman firmware, set the substitutions `siedle_idle_voltage`, `siedle_call_voltage`, `siedle_hold_time` and `siedle_update_interval` instead.
 
 ::: warning
-6+n is untested. The terminals and voltages above come from user reports, not from a Siedle document, and it is not verified that the line input of the Doorman core board reads a 12 V AC call correctly. Measure terminal 7 against `c` with a multimeter first, and check the `Bus Voltage` sensor while the bell button is pressed. Doorman cannot be powered from a 6+n call wire, use USB-C.
+6+n is untested. The terminals and voltages above come from user reports, not from a Siedle document, and the thresholds are estimates. Measure terminal 7 against `c` with a multimeter first, and check the `Bus Voltage` sensor while the bell button is pressed. Doorman cannot be powered from a 6+n call wire, use USB-C.
 :::
 
 ## Doorman Firmware
