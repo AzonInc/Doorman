@@ -9,8 +9,10 @@ The SIEDLE:1+n Component for ESPHome detects door calls of Siedle intercom syste
 
 | Line state | Voltage | Meaning |
 | :----- | :----- | :----- |
-| `idle` | around 15 to 18 V DC | Nothing happens. |
-| `door_call` | around 24 V DC | The bell button of the door station is pressed. |
+| `idle` | 17 to 19 V DC | Nothing happens. For 30 seconds after a call, and during a conversation, the telephone is active and the line is at 14 to 16 V. |
+| `door_call` | 22 to 24 V DC | The bell button of the door station is pressed. |
+
+The values are the test data of the Siedle service manual (SHB 2000) for the HT 711.
 
 The component reads the line in one of two ways:
 
@@ -103,10 +105,14 @@ The older 6+n technology is not a bus either, so the same component can read it.
 
 | | 1+n | 6+n |
 | :----- | :----- | :----- |
+| Supply | 24 V DC | 8.3 V DC for speech (`+` / `9`), 12 V AC for call, door release and light (`b` / `c`) |
 | Call wire | terminal 7 against terminal 1 | terminal 7 against `c` |
-| Idle | around 15 to 18 V DC | 0 V |
-| Door call | around 24 V DC | around 12 V AC |
-| Door release | contact `c` / `Tö` | contact `c` / `I` (`Tö`) |
+| Idle | 17 to 19 V DC | 0 V |
+| Door call | 22 to 24 V DC | 12 V AC while the bell button is pressed |
+| Storey call | `ERT` terminal | terminal 10 against `c`, 12 V AC from `b` while pressed |
+| Door release | contact `c` / `Tö` | button between `6.1` (`I`) and `c`, 12 V AC |
+
+In a 6+n system the call current flows from `b` of the power supply through the bell button of the door station to terminal 7 of the telephone, through its call device and back to `c`. Connect terminal 7 and `c` to the line terminals of Doorman, and the relay to `6.1` and `c` for the door release.
 
 The line input of the Doorman core board has a bridge rectifier, so the AC call arrives as a positive voltage and the polarity of the two wires does not matter. Lower the thresholds, as the line is at 0 V while idle. If the rectified voltage is not smoothed it still pulsates at twice the mains frequency and the samples alternate between both levels. `hold_time` bridges these gaps, and an `update_interval` that is not a divisor of 10 ms keeps the samples from hitting the gaps for a long time. With a steady voltage both options are not needed, but they do no harm.
 
@@ -125,7 +131,7 @@ siedle_1n:
 With the Doorman firmware, set the substitutions `siedle_idle_voltage`, `siedle_call_voltage`, `siedle_hold_time` and `siedle_update_interval` instead.
 
 ::: warning
-6+n is untested. The terminals and voltages above come from user reports, not from a Siedle document, and the thresholds are estimates. Measure terminal 7 against `c` with a multimeter first, and check the `Bus Voltage` sensor while the bell button is pressed. Doorman cannot be powered from a 6+n call wire, use USB-C.
+6+n is untested. The terminals and voltages above are taken from the Siedle service manual (SHB 2000), the thresholds are estimates. Whether the `ET` input reads the AC storey call of terminal 10 is not verified. Measure terminal 7 against `c` with a multimeter first, and check the `Bus Voltage` sensor while the bell button is pressed. Doorman cannot be powered from a 6+n call wire, use USB-C.
 :::
 
 ## Doorman Firmware
