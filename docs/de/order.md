@@ -1274,7 +1274,8 @@ textarea {
 
 # Hol dir deinen Doorman
 
-Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentlich vollständig gelötete Doorman-Hardware** zur Verfügung. Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, sodass du sie direkt in dein Home Assistant Setup einbinden kannst – ganz ohne Stress.
+Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentlich vollständig gelötete Doorman-Hardware** zur Verfügung.  
+Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, sodass du sie direkt in dein Home Assistant Setup einbinden kannst – ganz ohne Stress.
 
 <div v-if="availability_extra_text" class="warning custom-block">
     <p class="custom-block-title">ANKÜNDIGUNG</p>

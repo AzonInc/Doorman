@@ -1271,7 +1271,8 @@ textarea {
 
 # Get your own Doorman
 
-As part of this open-source, community-driven project, I occasionally make fully assembled Doorman hardware available. It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed — ready for seamless integration with Home Assistant.
+As part of this open-source, community-driven project, I occasionally make fully assembled Doorman hardware available.  
+It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed — ready for seamless integration with Home Assistant.
 
 <div v-if="availability_extra_text" class="warning custom-block">
     <p class="custom-block-title">ANNOUNCEMENT</p>
