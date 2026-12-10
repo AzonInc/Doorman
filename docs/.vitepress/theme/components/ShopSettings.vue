@@ -83,8 +83,13 @@ function errorText(error: any) {
   return error?.response?.data?.error || 'Something went wrong.'
 }
 
+let messageTimer: ReturnType<typeof setTimeout> | undefined
+
+/** A confirmation disappears again, an error stays until the next action */
 function show(id: string, text: string, error = false) {
+  clearTimeout(messageTimer)
   Object.assign(message, { id, text, error })
+  if (!error) messageTimer = setTimeout(() => Object.assign(message, { id: '', text: '' }), 3000)
 }
 
 async function load() {
@@ -304,7 +309,7 @@ onMounted(load)
             <div class="shop-title">
               <div class="shop-name">{{ product.name || product.key }} <Badge :type="product.available ? 'tip' : 'danger'" :text="product.available ? 'Offered' : 'Hidden'" /></div>
               <div class="shop-meta">
-                <span>{{ Number(product.price || 0).toFixed(2) }} €</span>
+                <span class="shop-price">{{ Number(product.price || 0).toFixed(2) }} €</span>
                 <span>{{ contents(product) }}</span>
               </div>
             </div>
@@ -555,17 +560,18 @@ onMounted(load)
   color: var(--vp-c-text-2);
 }
 
+/* The actions keep their place at the right, a long title wraps inside its own column */
 .shop-card-header {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 15px;
 }
 
 .shop-title {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -588,14 +594,22 @@ onMounted(load)
   display: flex;
   flex-wrap: wrap;
   gap: 0 12px;
+  line-height: 20px;
   font-size: var(--vp-custom-block-font-size);
   color: var(--vp-c-text-3);
 }
 
+.shop-meta .shop-price {
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
 .shop-actions {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 12px;
+  max-width: 60%;
 }
 
 .shop-details {
@@ -655,6 +669,7 @@ onMounted(load)
 
 .shop-dialog p {
   margin: 0;
+  text-align: left;
 }
 
 .shop-dialog-row {
@@ -849,6 +864,9 @@ onMounted(load)
 }
 
 .shop-message {
+  min-width: 0;
+  line-height: 18px;
+  text-align: right;
   font-size: 13px;
   color: var(--vp-c-tip-1);
 }
