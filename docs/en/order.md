@@ -810,13 +810,14 @@ export default {
                 this.processing = false;
             }
         },
-        // Logged in: delete the cancelled order, then the page is free for the next lookup
+        // Logged in: delete the cancelled order, then go on in the order management
         async adminDelete() {
             if (!confirm('Are you sure you want to delete the order?')) return;
             this.processing = true;
             try {
                 await api.post('/order/' + this.status.id + '/delete', {}, { withCredentials: true });
-                await this.resetOrder();
+                await api.post('/order/reset', {}, { withCredentials: true }).catch(() => {});
+                window.location.href = '/order-management';
             } catch (error) {
                 this.showModal("Oops!", this.getErrorMessage(error, 'Failed to delete order!'));
             } finally {
