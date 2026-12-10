@@ -1271,12 +1271,12 @@ textarea {
 
 # Get your own Doorman
 
+As part of this open-source, community-driven project, I occasionally make fully assembled Doorman hardware available with the [Doorman Firmware](guide/firmware/installation) pre-installed — ready for seamless integration with Home Assistant.
+
 <div v-if="availability_extra_text" class="info custom-block">
     <p class="custom-block-title">ANNOUNCEMENT</p>
     <p v-html="availability_extra_text"></p>
 </div>
-
-As part of this open-source, community-driven project, I occasionally make fully assembled Doorman S3 hardware available with the [Doorman Firmware](guide/firmware/installation) pre-installed — ready for seamless integration with Home Assistant.
 
 <ContactModal :show="modalOpen" @close="modalOpen = false">
     <template #header>

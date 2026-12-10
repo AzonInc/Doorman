@@ -1274,12 +1274,12 @@ textarea {
 
 # Hol dir deinen Doorman
 
+Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentlich vollständig gelötete Doorman-Hardware** mit vorinstallierter [Doorman-Firmware](guide/firmware/installation) zur Verfügung. Die kannst du direkt in dein Home Assistant Setup einbinden – ganz ohne Stress.
+
 <div v-if="availability_extra_text" class="info custom-block">
     <p class="custom-block-title">ANKÜNDIGUNG</p>
     <p v-html="availability_extra_text"></p>
 </div>
-
-Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentlich vollständig gelötete Doorman-S3** mit vorinstallierter [Doorman-Firmware](guide/firmware/installation) zur Verfügung. Den kannst du direkt in dein Home Assistant Setup einbinden – ganz ohne Stress.
 
 <ContactModal :show="modalOpen" @close="modalOpen = false">
     <template #header>
