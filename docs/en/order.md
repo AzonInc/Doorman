@@ -34,6 +34,7 @@ import MingcuteTimeFill from '~icons/mingcute/time-fill';
 import IonMail from '~icons/ion/mail';
 import IcBaselineDiscord from '~icons/ic/baseline-discord';
 import PhCpuBold from '~icons/ph/cpu-bold';
+import IconMdiUpdate from '~icons/mdi/update';
 </script>
 
 <script lang="ts">
@@ -1507,7 +1508,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
         <span v-if="status.email"><IonMail /> <a :href="'mailto:' + status.email">{{ status.email }}</a></span>
         <span v-if="status.discord"><IcBaselineDiscord /> {{ status.discord }}</span>
         <span v-if="status.model"><PhCpuBold /> {{ status.model }}</span>
-        <span>Last update {{ last_update }}</span>
+        <span><IconMdiUpdate /> Last update {{ last_update }}</span>
     </div>
     <div v-else class="request_meta">
         <span>Requested on {{ dayjs.unix(status.timestamp).format('DD.MM.YYYY') }}</span>
