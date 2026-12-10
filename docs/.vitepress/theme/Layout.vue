@@ -4,6 +4,7 @@ import DefaultTheme from 'vitepress/theme'
 import { nextTick, onMounted, provide } from 'vue'
 import AudioCampaign from './components/AudioCampaign.vue'
 import AudioCampaignPopup from './components/AudioCampaignPopup.vue'
+import SystemDialog from './components/SystemDialog.vue'
 import SystemSwitch from './components/SystemSwitch.vue'
 import { restoreSystem } from './system'
 
@@ -58,6 +59,7 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }: MouseEvent) => {
     </template>
     <template #layout-bottom>
       <AudioCampaignPopup />
+      <SystemDialog />
     </template>
   </DefaultTheme.Layout>
 </template>

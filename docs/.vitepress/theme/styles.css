@@ -462,12 +462,6 @@ video
     padding-top: 6px;
 }
 
-/* System selection of the getting started guide */
-.guide_system_select
-{
-    margin: 20px 0 8px 0;
-}
-
 /* The sidebar only lists the pages of the selected intercom system (theme/system.ts) */
 html[data-system]:not([data-system="tc-bus"]) .VPSidebarItem:has(> .item > a[href$="/esphome-component"]),
 html[data-system]:not([data-system="tc-bus"]) .VPSidebarItem:has(> .item > a[href$="/esphome-component.html"]),

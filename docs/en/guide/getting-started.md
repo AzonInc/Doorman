@@ -4,7 +4,10 @@ description: Step-by-step guide to set up your Doorman intercom gateway, from ha
 
 <script setup>
 // Selected intercom system, shared with the switch in the sidebar. TC:BUS is the default.
-import { system, selectSystem } from '../../.vitepress/theme/system'
+import { computed } from 'vue'
+import { SYSTEMS, system } from '../../.vitepress/theme/system'
+
+const systemName = computed(() => SYSTEMS.find((s) => s.key === system.value)?.name)
 </script>
 
 # Getting Started
@@ -33,35 +36,9 @@ Some tools and materials aren't usually found in every household. To set up Door
 
 Got everything? Great! Now [RTFM](https://wikipedia.org/wiki/RTFM)!!
 
-## Choose Your System
-Doorman supports several intercom systems, each with its own firmware. Wiring and setup differ between them, so choose your system here and the rest of this page adapts to it.
-
-If you don't choose anything, the guide shows **TC:BUS**, the system of TCS and Koch intercoms and the firmware of all pre-flashed units.
-
-<div class="fw_wizard guide_system_select">
-<div class="firmware_option_row">
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="tc-bus" :checked="system === 'tc-bus'" @change="selectSystem('tc-bus')">
-        <span class="checkmark"><div class="fw_overline">TCS / Koch</div><div class="title">TC:BUS</div><div class="details">TCS and Koch, as well as rebranded Niko, Scantron and older Jung models.</div></span>
-    </label>
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="scs-bus" :checked="system === 'scs-bus'" @change="selectSystem('scs-bus')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">BTicino / Legrand / Tegui</div><div class="title">SCS:BUS</div><div class="details">BTicino, Legrand and Tegui 2-wire systems.</div></span>
-    </label>
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="siedle-in-home-bus" :checked="system === 'siedle-in-home-bus'" @change="selectSystem('siedle-in-home-bus')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle / Jung</div><div class="title">IN-HOME-BUS</div><div class="details">Siedle systems and newer Jung models with the In-Home bus.</div></span>
-    </label>
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="siedle-1n" :checked="system === 'siedle-1n'" @change="selectSystem('siedle-1n')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">1+n</div><div class="details">1+n technology, e.g. HTS 711 or HTS 811.</div></span>
-    </label>
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="siedle-6n" :checked="system === 'siedle-6n'" @change="selectSystem('siedle-6n')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">6+n</div><div class="details">Older 6+n technology, e.g. HT 511 or HT 611.</div></span>
-    </label>
-</div>
-</div>
+:::tip
+This guide shows the steps for <b>{{ systemName }}</b>. If you have another intercom system, change it with the **Intercom System** switch in the sidebar.
+:::
 
 ## Flashing the Firmware
 If you bought a **pre-flashed Doorman PCB**, you're good to go — skip this step! 🎉

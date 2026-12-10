@@ -1,6 +1,9 @@
 <script setup>
 // Selected intercom system, shared with the switch in the sidebar. TC:BUS is the default.
-import { system, selectSystem } from '../../.vitepress/theme/system'
+import { computed } from 'vue'
+import { SYSTEMS, system } from '../../.vitepress/theme/system'
+
+const systemName = computed(() => SYSTEMS.find((s) => s.key === system.value)?.name)
 </script>
 
 # Erste Schritte
@@ -31,35 +34,9 @@ Einige Werkzeuge und Materialien sind nicht in jedem Haushalt vorhanden. Um Door
 
 Hast du alles? Super! Dann [RTFM](https://de.wikipedia.org/wiki/RTFM)!!
 
-## Wähle dein System
-Doorman unterstützt mehrere Sprechanlagen-Systeme, jedes mit eigener Firmware. Verkabelung und Einrichtung unterscheiden sich, wähle deshalb hier dein System aus, der Rest dieser Seite passt sich an.
-
-Wenn du nichts auswählst, zeigt die Anleitung **TC:BUS**, das System der Sprechanlagen von TCS und Koch und die Firmware aller vorgeflashten Geräte.
-
-<div class="fw_wizard guide_system_select">
-<div class="firmware_option_row">
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="tc-bus" :checked="system === 'tc-bus'" @change="selectSystem('tc-bus')">
-        <span class="checkmark"><div class="fw_overline">TCS / Koch</div><div class="title">TC:BUS</div><div class="details">TCS und Koch sowie umgelabelte Modelle von Niko, Scantron und ältere von Jung.</div></span>
-    </label>
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="scs-bus" :checked="system === 'scs-bus'" @change="selectSystem('scs-bus')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">BTicino / Legrand / Tegui</div><div class="title">SCS:BUS</div><div class="details">2-Draht-Anlagen von BTicino, Legrand und Tegui.</div></span>
-    </label>
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="siedle-in-home-bus" :checked="system === 'siedle-in-home-bus'" @change="selectSystem('siedle-in-home-bus')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle / Jung</div><div class="title">IN-HOME-BUS</div><div class="details">Siedle-Anlagen und neuere Jung-Modelle mit In-Home-Bus.</div></span>
-    </label>
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="siedle-1n" :checked="system === 'siedle-1n'" @change="selectSystem('siedle-1n')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">1+n</div><div class="details">1+n-Technik, z.B. HTS 711 oder HTS 811.</div></span>
-    </label>
-    <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="siedle-6n" :checked="system === 'siedle-6n'" @change="selectSystem('siedle-6n')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">6+n</div><div class="details">Ältere 6+n-Technik, z.B. HT 511 oder HT 611.</div></span>
-    </label>
-</div>
-</div>
+:::tip
+Diese Anleitung zeigt die Schritte für <b>{{ systemName }}</b>. Wenn du ein anderes System hast, ändere es mit dem Umschalter **Sprechanlagen-System** in der Seitenleiste.
+:::
 
 ## Firmware flashen
 Wenn du ein **vorgeflashtes Doorman-Board** gekauft hast, kannst du diesen Schritt einfach überspringen — du bist startklar! 🎉
