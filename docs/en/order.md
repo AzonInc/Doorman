@@ -441,20 +441,18 @@ export default {
         compatible_products() {
             return this.products.filter(p => !p.systems || p.systems.includes(this.model_system));
         },
-        reservedComponentsText() {
+        // What the looked up request consists of, component by component
+        status_components() {
             const product = this.products.find(p => p.key === this.status.product);
             const amount = this.status.amount || 1;
-
             if (!product || !product.components) {
-                return amount + ' × ' + (product ? product.name : this.status.product);
+                return [{ key: this.status.product, name: product ? product.name : this.status.product, amount }];
             }
-
-            return Object.entries(product.components)
-                .map(([key, qty]) => {
-                    const meta = this.products.find(p => p.key === key);
-                    return (qty * amount) + ' × ' + (meta ? meta.name : key);
-                })
-                .join(', ');
+            return Object.entries(product.components).map(([key, quantity]) => ({
+                key,
+                name: this.products.find(p => p.key === key)?.name || key,
+                amount: quantity * amount,
+            }));
         },
         available_shipping_options() {
             return this.shipping_regions.find(dest => dest.key === this.form.shipping_region)?.options || [];
@@ -966,6 +964,64 @@ export default {
     color: var(--vp-c-text-2);
 }
 
+/* Middle part: what was requested, one line per component with its state */
+.request_content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 48px;
+    margin: 0 -24px;
+    padding: 20px 24px 0;
+    border-top: 1px solid var(--vp-c-divider);
+}
+
+.request_package {
+    display: flex;
+    flex: 0 1 220px;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.request_package span {
+    font-size: 13px;
+    color: var(--vp-c-text-3);
+}
+
+.request_package b {
+    font-size: 16px;
+    color: var(--vp-c-text-1);
+}
+
+.request_items {
+    display: flex;
+    flex: 1 1 280px;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 460px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.request_items li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: var(--vp-c-bg);
+    font-size: 14px;
+    color: var(--vp-c-text-1);
+}
+
+.request_items .VPBadge {
+    flex: none;
+    margin: 0;
+    transform: none;
+}
+
 .request_meta {
     display: flex;
     flex-wrap: wrap;
@@ -1305,7 +1361,6 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
 <div v-if="tracker_index >= 0" class="request_tracker">
     <div class="request_head">
         <b>Request #{{ status.hash }}</b>
-        <span>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</span>
         <a @click="resetOrder">Look up another request</a>
     </div>
     <div class="request_meta">
@@ -1316,6 +1371,20 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
     <ol class="order_stepper">
         <li v-for="(step, index) in tracker_steps" :key="step" :class="{ done: index < tracker_index, active: index === tracker_index }" :aria-current="index === tracker_index ? 'step' : undefined"><span class="dot">{{ index < tracker_index ? '✓' : index + 1 }}</span><span class="label">{{ step }}</span></li>
     </ol>
+    <div class="request_content">
+        <div class="request_package">
+            <span>Your request</span>
+            <b>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</b>
+        </div>
+        <ul class="request_items">
+            <li v-for="item in status_components" :key="item.key">
+                <span>{{ item.amount }} &times; {{ item.name }}</span>
+                <Badge v-if="tracker_index >= 4" type="tip" text="Shipped" />
+                <Badge v-else-if="tracker_index >= 1" type="tip" text="Reserved" />
+                <Badge v-else type="info" text="Requested" />
+            </li>
+        </ul>
+    </div>
 </div>
 <div v-if="status.status == 'error'" class="danger custom-block">
     <p class="custom-block-title">SORRY</p>
@@ -1331,7 +1400,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
 </div>
 <div v-else-if="status.status == 'reserved'" class="warning custom-block">
     <p class="custom-block-title">RESERVED</p>
-    <p>I've reserved <b>{{ reservedComponentsText }}</b> for you! You'll receive payment instructions as soon as everything is prepared.</p>
+    <p>Everything listed above is reserved for you. You'll receive payment instructions as soon as everything is prepared.</p>
     <p>
         <VPButton theme="alt" text="Cancel Order" @click="cancelOrder" />
     </p>
