@@ -2,6 +2,21 @@
 description: Step-by-step guide to set up your Doorman intercom gateway, from hardware assembly to initial configuration.
 ---
 
+<script setup>
+import { ref, onMounted, watch } from 'vue'
+
+// Selected intercom system, TC:BUS is the default
+const system = ref('tc-bus')
+const systems = ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n', 'siedle-6n']
+
+onMounted(() => {
+    const saved = localStorage.getItem('doorman-guide-system')
+    if (systems.includes(saved)) system.value = saved
+})
+
+watch(system, (value) => localStorage.setItem('doorman-guide-system', value))
+</script>
+
 # Getting Started
 
 First time here? Don't worry — we've got you covered! 😊
@@ -29,17 +44,34 @@ Some tools and materials aren't usually found in every household. To set up Door
 Got everything? Great! Now [RTFM](https://wikipedia.org/wiki/RTFM)!!
 
 ## Choose Your System
-Doorman supports several intercom systems, each with its own firmware. Wiring and setup differ between them, so the sections **Connect the Wires** and **Interactive Setup** have a tab for every system. Choose yours once, the other section follows.
+Doorman supports several intercom systems, each with its own firmware. Wiring and setup differ between them, so choose your system here and the rest of this page adapts to it.
 
 If you don't choose anything, the guide shows **TC:BUS**, the system of TCS and Koch intercoms and the firmware of all pre-flashed units.
 
-| System | Intercoms | Firmware |
-| :----- | :----- | :----- |
-| TC:BUS | TCS, Koch, and rebranded Niko, Scantron and older Jung models | Default |
-| SCS:BUS | BTicino, Legrand | Experimental, Core Board 2.3.0 or newer |
-| SIEDLE:IN-HOME-BUS | Siedle In-Home bus | Experimental, Core Board 2.2.x or newer |
-| SIEDLE:1+n | Siedle 1+n technology, for example HTS 711 and HTS 811 | Experimental, Core Board 2.2.x or newer |
-| SIEDLE:6+n | Older Siedle 6+n technology, for example HT 511 and HT 611 | Experimental, Core Board 2.2.x or newer |
+<div class="fw_wizard guide_system_select">
+<div class="firmware_option_row">
+    <label class="firmware_option">
+        <input type="radio" class="reset_default" name="guide_system" value="tc-bus" v-model="system">
+        <span class="checkmark"><div class="fw_overline">TCS / Koch</div><div class="title">TC:BUS</div><div class="details">TCS and Koch, as well as rebranded Niko, Scantron and older Jung models.</div></span>
+    </label>
+    <label class="firmware_option">
+        <input type="radio" class="reset_default" name="guide_system" value="scs-bus" v-model="system">
+        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">BTicino / Legrand</div><div class="title">SCS:BUS</div><div class="details">BTicino and Legrand 2-wire systems.</div></span>
+    </label>
+    <label class="firmware_option">
+        <input type="radio" class="reset_default" name="guide_system" value="siedle-in-home-bus" v-model="system">
+        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">IN-HOME-BUS</div><div class="details">Siedle systems with the In-Home bus.</div></span>
+    </label>
+    <label class="firmware_option">
+        <input type="radio" class="reset_default" name="guide_system" value="siedle-1n" v-model="system">
+        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">1+n</div><div class="details">1+n technology, e.g. HTS 711 or HTS 811.</div></span>
+    </label>
+    <label class="firmware_option">
+        <input type="radio" class="reset_default" name="guide_system" value="siedle-6n" v-model="system">
+        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">6+n</div><div class="details">Older 6+n technology, e.g. HT 511 or HT 611.</div></span>
+    </label>
+</div>
+</div>
 
 ## Flashing the Firmware
 If you bought a **pre-flashed Doorman PCB**, you're good to go — skip this step! 🎉
@@ -54,8 +86,8 @@ Pre-flashed units come with the **TC:BUS** firmware. For another system, choose 
 :::
 
 ## Connect the Wires
-::::tabs key:system
-== TC:BUS
+<div v-if="system === 'tc-bus'">
+
 Start by opening your indoor station's enclosure. On most models, you'll find screw terminals labeled `a`, `b`, `E`, and `P`.
 
 The Doorman connects **in parallel** to the bus — just like any other device.
@@ -143,7 +175,10 @@ Example:
 ![2-wire external via usb](./images/2wire_power_usb_c.png){width=300px}
 :::
 
-== SCS:BUS
+</div>
+
+<div v-if="system === 'scs-bus'">
+
 Start by opening your indoor station's enclosure. BTicino and Legrand 2-wire stations have two screw terminals labeled `BUS`.
 
 Doorman connects **in parallel** to the bus, like any other device. Connect the two `BUS` wires to the bus terminals labeled `A` and `B` on your Doorman. The polarity does not matter.
@@ -161,7 +196,10 @@ Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or
 The SCS:BUS firmware is not yet verified on real hardware and requires Core Board revision 2.3.0 or newer.
 :::
 
-== SIEDLE:IN-HOME-BUS
+</div>
+
+<div v-if="system === 'siedle-in-home-bus'">
+
 Start by opening your indoor station's enclosure. Siedle In-Home bus stations have two bus terminals labeled `Ta` and `Tb`.
 
 Doorman connects **in parallel** to the bus, like any other device. Connect `Ta` and `Tb` to the bus terminals labeled `A` and `B` on your Doorman. The polarity does not matter.
@@ -179,7 +217,10 @@ Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or
 The SIEDLE:IN-HOME-BUS firmware is not yet verified on all installations and requires Core Board revision 2.2.x or newer.
 :::
 
-== SIEDLE:1+n
+</div>
+
+<div v-if="system === 'siedle-1n'">
+
 Start by opening your in-house telephone's enclosure. Siedle 1+n telephones have the terminals `1`, `7`, `ERT`, and for the door release `c` and `Tö`.
 
 1+n is not a bus. Doorman reads the voltage of the call wire and opens the door with its relay:
@@ -203,11 +244,33 @@ Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or
 The SIEDLE:1+n firmware is not yet verified on real hardware and requires Core Board revision 2.2.x or newer. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n) for the voltages.
 :::
 
-::: tip SIEDLE:6+n
-The SIEDLE:6+n firmware works the same way with other terminals: connect `7` and `c` to `A` and `B`, and the relay to `6.1` and `c`. The details are described for the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n#siedle-6-n).
+</div>
+
+<div v-if="system === 'siedle-6n'">
+
+Start by opening your in-house telephone's enclosure. Siedle 6+n telephones have the terminals `7`, `10`, `6.1` and `c`, next to the terminals for speech.
+
+6+n is not a bus. Doorman reads the voltage of the call wire and opens the door with its relay:
+
+| Telephone | Doorman | Function |
+| :----- | :----- | :----- |
+| `7` + `c` | `A` + `B` | **Door call**, the polarity does not matter |
+| `6.1` + `c` | Relay | **Door release**, the relay closes this contact |
+
+::: danger CAUTION
+**NEVER connect ANY POWER SOURCE to the BUS terminals of Doorman.**
+
+Always **double-check every connection** before plugging anything in.
 :::
 
-::::
+### Power supply
+Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or with the `P` (+5V to +30V) and `G` (Ground) screw terminals.
+
+::: warning EXPERIMENTAL
+The SIEDLE:6+n firmware is not yet verified on real hardware and requires Core Board revision 2.2.x or newer. The storey call of terminal `10` is not supported yet. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n#siedle-6-n) for the voltages.
+:::
+
+</div>
 
 ## Connect to Wi-Fi
 When you power on your **Doorman S3** for the first time, the LED will **blink rapidly in yellow/orange**, indicating that it's ready to connect to Wi-Fi.
@@ -298,8 +361,8 @@ You can skip this step if you haven't flashed the `HomeKit` Smart Home integrati
 <!--@include: ./firmware/instructions/homekit.md-->
 
 ## Interactive Setup
-::::tabs key:system
-== TC:BUS
+<div v-if="system === 'tc-bus'">
+
 ::: tip
 When you first connect your Doorman to Home Assistant, it will be in `Setup Mode` for interactive setup already.
 
@@ -368,7 +431,10 @@ The LED will remain solid green-turquoise for 3 seconds, then turn off, and Setu
 The entrance door entities require address configuration before they appear. Indoor station settings require the model to be set first. If entities are still missing after configuration, restart Doorman or reload the ESPHome integration in Home Assistant.
 :::
 
-== SCS:BUS
+</div>
+
+<div v-if="system === 'scs-bus'">
+
 ::: tip
 The `Setup Mode` turns on automatically at each boot as long as the addresses are not set.
 :::
@@ -395,7 +461,10 @@ If no indoor station answers within 10 seconds, the setup mode ends. Enter the `
 
 A second entrance is not part of the setup mode, set the `Second Entrance Station Address` manually.
 
-== SIEDLE:IN-HOME-BUS
+</div>
+
+<div v-if="system === 'siedle-in-home-bus'">
+
 ::: tip
 The `Setup Mode` turns on automatically at each boot as long as the addresses are not set.
 :::
@@ -415,21 +484,28 @@ Press your doorbell button at the entrance. The door call is sent by the door st
 
 A second entrance is not part of the setup mode, set the `Second Entrance Station Address` manually.
 
-== SIEDLE:1+n
-1+n has no addresses, so there is no setup mode. Check the installation instead:
+</div>
+
+<div v-if="system === 'siedle-1n' || system === 'siedle-6n'">
+
+This system has no addresses, so there is no setup mode. Check the installation instead:
 
 ### 1. Ring the Doorbell
 Press your doorbell button at the entrance. The `Entrance Doorbell` entity turns on while the button is pressed.
 
-If nothing happens, watch the `Bus Voltage` sensor while idle and while the button is pressed. The firmware expects less than 19.5 V idle and more than 21.5 V during a door call.
+If nothing happens, watch the `Bus Voltage` sensor while idle and while the button is pressed. The firmware expects less than <span v-if="system === 'siedle-6n'">3 V</span><span v-else>19.5 V</span> idle and more than <span v-if="system === 'siedle-6n'">8 V</span><span v-else>21.5 V</span> during a door call.
 
 ### 2. Open the Door
 Unlock the `Entrance Door` lock. The relay closes the door release contact for the `Door Release Duration`, 3 seconds by default.
 
+<div v-if="system === 'siedle-1n'">
+
 ### 3. Storey Call
 If you connected `ERT`, press the doorbell button at your apartment door. The `Apartment Doorbell` entity turns on.
 
-::::
+</div>
+
+</div>
 
 ## Next Steps
 You're probably looking to configure your Doorman. To get started, open the Doorman web interface or the Home Assistant [device dashboard](https://my.home-assistant.io/redirect/integration/?domain=esphome).
