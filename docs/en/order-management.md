@@ -12,6 +12,11 @@ lastUpdated: false
 import type { DefaultTheme } from 'vitepress/theme'
 import { VPButton } from 'vitepress/theme'
 
+// Imported by hand: the automatic import of components does not reach the built pages
+import ShopSettings from '../.vitepress/theme/components/ShopSettings.vue'
+import OrderCard from '../.vitepress/theme/components/OrderCard.vue'
+import LabelPrinter from '../.vitepress/theme/components/LabelPrinter.vue'
+
 import { printerState } from '../.vitepress/theme/labelPrinter'
 </script>
 

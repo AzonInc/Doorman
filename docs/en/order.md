@@ -9,6 +9,10 @@ lastUpdated: false
 import type { DefaultTheme } from 'vitepress/theme'
 import { VPButton } from 'vitepress/theme'
 
+// Imported by hand: the automatic import of components does not reach the built pages
+import OrderCard from '../.vitepress/theme/components/OrderCard.vue'
+import LabelPrinter from '../.vitepress/theme/components/LabelPrinter.vue'
+
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 dayjs.extend(relativeTime);
@@ -965,13 +969,41 @@ export default {
 
 
 
+/* Too narrow for a sidebar: its content comes first, as a normal section of the page above the form */
 @media (max-width: 1100px) {
     .order_layout {
         grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
     }
 
     .order_aside {
         position: static;
+        order: -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 24px 48px;
+        border-left: 0;
+        padding: 0 0 24px;
+        border-bottom: 1px solid var(--vp-c-divider);
+        font-size: 14px;
+    }
+
+    .aside_card {
+        flex: 1 1 280px;
+        min-width: 0;
+    }
+
+    .aside_card > b {
+        font-size: 16px;
+    }
+
+    .aside_card input[type=text] {
+        font-size: 14px;
+    }
+
+    .how_steps li b,
+    .how_note {
+        font-size: 14px;
     }
 }
 
