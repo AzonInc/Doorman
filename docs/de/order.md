@@ -1041,6 +1041,21 @@ export default {
     color: var(--vp-c-text-3);
 }
 
+/* Product name at the left, price fixed at the right, so a long name wraps without pushing the price down */
+.product_title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.product_title .VPBadge {
+    flex: none;
+    margin: 1px 0 0;
+    white-space: nowrap;
+    transform: none;
+}
+
 /* Steps of the form: numbered dots joined by a line that fills up as you go */
 .order_stepper {
     display: flex;
@@ -1409,7 +1424,7 @@ Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentli
                         <div class="image" v-if="product.image">
                             <img :src="product.image" />
                         </div>
-                        <div class="title">{{ product.name }} <Badge v-if="product.price > 0" type="tip">{{ product.price.toFixed(2) }}€</Badge></div>
+                        <div class="title product_title"><span>{{ product.name }}</span><Badge v-if="product.price > 0" type="tip">{{ product.price.toFixed(2) }} €</Badge></div>
                         <div class="details" v-html="product.details"></div>
                         <div class="stock-hint" v-if="productAvailabilityText(product)">{{ productAvailabilityText(product) }}</div>
                         <div class="amount-control" v-if="form.product == product.key">
