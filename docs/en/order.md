@@ -34,6 +34,7 @@ import IconMdiChevronRight from '~icons/mdi/chevron-right';
 
 <script lang="ts">
 import axios from 'axios'
+import { advanceOrder } from '../.vitepress/theme/orderAdmin'
 
 const api = axios.create({
    withCredentials: true,
@@ -487,20 +488,24 @@ export default {
                 : [['amount', payment.amount + ' €'], ['holder', d.holder], ['address', d.address], ['iban', d.iban], ['bic', d.bic], ['bank', d.bank], ['reference', payment.reference]];
             return rows.filter(([, value]) => value).map(([key, value]) => ({ key, label: labels[key], value }));
         },
-        // Logged in: what the next step of the looked up order is called. The payment is confirmed in the management, where the labels are printed.
-        admin_next() {
-            return { pending_review: 'Reserve', reserved: 'Request payment', pending_shipment: 'Mark as shipped', shipped: 'Mark as received' }[this.status.status] || '';
-        },
         admin_country() {
             const code = this.status.country;
             return allCountries.find(c => c.value === code)?.label || this.country_names[code] || code;
         },
-        admin_prices() {
-            const product = this.products.find(p => p.key === this.status.product);
-            const region = this.shipping_regions.find(r => r.key === this.status.shipping_region);
-            const option = region?.options.find(o => o.key === this.status.shipping_method);
-            const prices = { product: (product ? product.price : 0) * (this.status.amount || 1), shipping: option ? option.price : 0 };
-            return { ...prices, total: prices.product + prices.shipping };
+        // Logged in: the looked up order with the details the order card shows
+        admin_order() {
+            const order = this.status;
+            const region = this.shipping_regions.find(r => r.key === order.shipping_region);
+            return {
+                ...order,
+                product_details: this.products.find(p => p.key === order.product),
+                shipping_details: region?.options.find(o => o.key === order.shipping_method),
+                payment_details: this.payment_options.find(o => o.key === order.payment_option),
+                country_details: { name: this.admin_country },
+            };
+        },
+        admin_component_names() {
+            return Object.fromEntries(this.products.map(p => [p.key, p.name]));
         },
         tracker_steps() {
             return ['Review', 'Reserved', 'Payment', 'Preparing', 'Shipped', 'Completed'];
@@ -773,19 +778,15 @@ export default {
             const { data } = await api.get('/order', { withCredentials: true });
             this.status = data;
         },
-        // Logged in: move the looked up order one step on
+        // Logged in: move the looked up order one step on. Confirming a payment prints the labels first.
         async adminNext() {
-            if (!confirm(this.admin_next + ' - continue?')) return;
-            let tracking = '';
-            if (this.status.shipping_method == 'tracking' && this.status.status == 'pending_shipment') {
-                tracking = prompt('Provide the Tracking ID:') || '';
-                if (!tracking) return;
-            }
             this.processing = true;
             try {
-                await api.post('/order/' + this.status.id + '/next', { tracking }, { withCredentials: true });
-                await this.refreshStatus();
+                if (await advanceOrder(api, this.status, order => this.$refs.printer.printLabels(order))) {
+                    await this.refreshStatus();
+                }
             } catch (error) {
+                console.log(error);
                 this.showModal("Oops!", this.getErrorMessage(error, 'Failed to update order status!'));
             } finally {
                 this.processing = false;
@@ -1107,107 +1108,9 @@ export default {
     font-size: 14px;
 }
 
-/* Logged in: the order as in the order management. Customer and actions in one line, the details in tinted sections. */
+/* Logged in: the order as in the order management */
 .request_tracker + .custom-block.admin_panel {
     padding-top: 20px;
-}
-
-.admin_head {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-}
-
-.admin_title {
-    display: flex;
-    flex: 1 1 260px;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-}
-
-.admin_title b {
-    font-size: 18px;
-    color: var(--vp-c-text-1);
-}
-
-.admin_meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 16px;
-    font-size: 14px;
-    color: var(--vp-c-text-3);
-    overflow-wrap: anywhere;
-}
-
-.admin_meta a {
-    font-weight: 400;
-    text-decoration: none;
-    color: var(--vp-c-text-2);
-}
-
-.admin_meta a:hover {
-    color: var(--vp-c-brand-1);
-}
-
-.admin_actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.admin_actions a.VPButton {
-    text-decoration: none;
-}
-
-.admin_sections {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.admin_sections .section {
-    display: flex;
-    flex: 1 1 240px;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    padding: 14px 16px;
-    border-radius: 10px;
-    background-color: var(--vp-c-bg);
-    line-height: 22px;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.admin_sections .section > b {
-    margin-bottom: 4px;
-    color: var(--vp-c-text-1);
-}
-
-.admin_sections .line {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.admin_sections .line span:last-child {
-    flex: none;
-    color: var(--vp-c-text-1);
-}
-
-.admin_sections .line.total {
-    margin-top: 6px;
-    padding-top: 6px;
-    border-top: 1px solid var(--vp-c-divider);
-    font-weight: 600;
-    color: var(--vp-c-text-1);
-}
-
-.admin_sections .notes {
-    white-space: pre-wrap;
 }
 
 /* Payment details: label, value, copy */
@@ -1589,44 +1492,12 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
     </div>
 </div>
 <div v-if="user && status.id > 0" class="info custom-block admin_panel">
-    <div class="admin_head">
-        <div class="admin_title">
-            <b>{{ status.fullname }}</b>
-            <div class="admin_meta">
-                <a v-if="status.email" :href="'mailto:' + status.email">{{ status.email }}</a>
-                <span v-if="status.discord">Discord: {{ status.discord }}</span>
-                <span v-if="status.model">{{ status.model }}</span>
-            </div>
-        </div>
-        <div class="admin_actions">
-            <VPButton v-if="admin_next" :text="admin_next" :disabled="processing" @click="adminNext" />
-            <VPButton v-if="status.status == 'pending_payment'" text="Confirm payment" href="/order-management" />
-            <VPButton v-if="['pending_review', 'reserved', 'pending_payment', 'pending_shipment'].includes(status.status)" theme="alt" text="Cancel" :disabled="processing" @click="adminCancel" />
-            <VPButton v-if="status.status != 'pending_payment'" theme="alt" text="All orders" href="/order-management" />
-        </div>
-    </div>
-    <p v-if="status.status == 'pending_payment'" class="request_next">The payment is confirmed in the Order Management, because the labels are printed in that step.</p>
-    <div class="admin_sections">
-        <div class="section">
-            <b>Summary</b>
-            <div class="line"><span>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</span><span>{{ admin_prices.product.toFixed(2) }} €</span></div>
-            <div class="line"><span>{{ status_shipping || status.shipping_method }}</span><span>{{ admin_prices.shipping.toFixed(2) }} €</span></div>
-            <div class="line total"><span>Total via {{ payment_options.find(o => o.key === status.payment_option)?.name || status.payment_option }}</span><span>{{ admin_prices.total.toFixed(2) }} €</span></div>
-            <div v-if="status.tracking" class="line"><span>Tracking</span><span>{{ status.tracking }}</span></div>
-        </div>
-        <div class="section">
-            <b>Address</b>
-            <span>{{ status.name }}</span>
-            <span v-if="status.address_extra">{{ status.address_extra }}</span>
-            <span>{{ status.street }}</span>
-            <span>{{ status.zip }} {{ status.city }}</span>
-            <span>{{ admin_country }}</span>
-        </div>
-        <div v-if="status.message" class="section">
-            <b>Notes</b>
-            <span class="notes">{{ status.message }}</span>
-        </div>
-    </div>
+    <OrderCard flat :order="admin_order" :component-names="admin_component_names" :processing="processing" @next="adminNext" @cancel="adminCancel">
+        <template #actions>
+            <VPButton theme="alt" text="All orders" href="/order-management" />
+        </template>
+    </OrderCard>
+    <LabelPrinter ref="printer" @error="showModal" />
 </div>
 <div v-else-if="status.status == 'error'" class="danger custom-block">
     <p class="custom-block-title">SORRY</p>

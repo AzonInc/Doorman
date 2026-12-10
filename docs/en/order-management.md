@@ -12,26 +12,12 @@ lastUpdated: false
 import type { DefaultTheme } from 'vitepress/theme'
 import { VPButton } from 'vitepress/theme'
 
-import MingcuteTimeFill from '~icons/mingcute/time-fill';
-import IonMail from '~icons/ion/mail';
-import IcBaselineDiscord from '~icons/ic/baseline-discord';
-import PepiconsPopHash from '~icons/pepicons-pop/hash';
-import PhCpuBold from '~icons/ph/cpu-bold';
-
-import QRCode from 'qrcode';
-
-import {
-  Utils,
-  RequestCommandId,
-  ResponseCommandId,
-  NiimbotBluetoothClient,
-  ImageEncoder,
-  NiimbotSerialClient,
-} from "@mmote/niimbluelib";
+import { printerState } from '../.vitepress/theme/labelPrinter'
 </script>
 
 <script lang="ts">
 import axios from 'axios'
+import { advanceOrder } from '../.vitepress/theme/orderAdmin'
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -68,13 +54,7 @@ export default {
             result_text: '',
 
             view: 'orders',
-            printerOpen: false,
             notifyOpen: false,
-
-            printerClient: null,
-            printerClientIsConnecting: false,
-            printerClientIsConnected: false,
-            printerDebug: false,
 
             notifyStatus: 'pending_review',
             notifyTitle: 'Doorman',
@@ -149,28 +129,9 @@ export default {
         reservedOrderItemCount() {
             return this.orders.filter(x => { return x.status == 'reserved'; }).reduce((sum, order) => sum + order.amount, 0);
         },
-        orderTotal() {
-            return (order) => {
-                const productPrice = (order.product_details ? order.product_details.price : 0) * order.amount;
-                const shippingPrice = order.shipping_details ? order.shipping_details.price : 0;
-                const price = productPrice + shippingPrice;
-
-                return price;
-            }
-        },
-        orderComponentLines() {
-            return (order) => {
-                const components = order.product_details?.components;
-
-                if (!components) {
-                    return [{ key: order.product, name: order.product_details?.name || order.product, amount: order.amount }];
-                }
-
-                return Object.entries(components).map(([key, qty]) => {
-                    const meta = this.product_data?.components?.find(c => c.key === key);
-                    return { key, name: meta ? meta.name : key, amount: qty * order.amount };
-                });
-            }
+        // Names of the components by key, for the order cards
+        componentNames() {
+            return Object.fromEntries((this.product_data?.components || []).map(c => [c.key, c.name]));
         },
         statusPriority(){
             return (status) => {
@@ -193,74 +154,10 @@ export default {
                 }
             };
         },
-        statusLabel(){
-            return (status) => {
-                if(status == 'pending_review') {
-                    return 'New';
-                } else if(status == 'reserved') {
-                    return 'Reserved';
-                } else if(status == 'pending_payment') {
-                    return 'Pending payment';
-                } else if(status == 'pending_shipment') {
-                    return 'Pending shipment';
-                } else if(status == 'shipped') {
-                    return 'Waiting for arrival';
-                } else if(status == 'closed') {
-                    return 'Closed';
-                } else if(status == 'cancelled') {
-                    return 'Cancelled';
-                } else {
-                    return 'Unknown';
-                }
-            };
-        },
-        statusLabelColor(){
-            return (status) => {
-                if(status == 'pending_review') {
-                    return 'warning';
-                } else if(status == 'reserved') {
-                    return 'warning';
-                } else if(status == 'pending_payment') {
-                    return 'warning';
-                } else if(status == 'pending_shipment') {
-                    return 'danger';
-                } else if(status == 'shipped') {
-                    return 'danger';
-                } else if(status == 'closed') {
-                    return 'tip';
-                } else if(status == 'cancelled') {
-                    return 'info';
-                } else {
-                    return 'info';
-                }
-            };
-        },
-        nextStepButtonText(){
-            return (status) => {
-                if(status == 'pending_review') {
-                    return 'Reserve';
-                } else if(status == 'reserved') {
-                    return 'Ready';
-                } else if(status == 'pending_payment') {
-                    return 'Paid';
-                } else if(status == 'pending_shipment') {
-                    return 'Shipped';
-                } else if(status == 'shipped') {
-                    return 'Received';
-                } else if(status == 'closed') {
-                    return '';
-                } else if(status == 'cancelled') {
-                    return '';
-                } else {
-                    return '';
-                }
-            };
-        },
     },
     watch: {
         user(user) {
             if (!user) {
-                this.printerOpen = false;
                 this.view = 'orders';
             }
         },
@@ -347,65 +244,21 @@ export default {
                 this.processing = false;
             });
         },
+        // Next step of an order. Confirming a payment prints the labels first.
         async updateOrderStatus(order) {
-            if (!confirm('Are you sure you want update the order status?')) return;
-
             this.processing = true;
-
-            if(order.status == 'pending_payment') {
-                if (!this.printerClientIsConnected) {
-                    this.printerOpen = true;
-                    this.processing = false;
-                    return;
+            try {
+                if (await advanceOrder(api, order, o => this.$refs.printer.printLabels(o))) {
+                    this.updateAvailability();
+                    this.loadOrders();
+                    this.showModal("Updated!", "The order status was updated successfully.");
                 }
-
-                try {
-                    if(order.shipping_method == 'envelope' && order.shipping_region == 'DE') {
-                        await this.generateLabel(order, 'standard_sender');
-                        await this.print();
-
-                        await this.generateLabel(order, 'standard_receiver');
-                        await this.print();
-                    } else {
-                        await this.generateLabel(order, 'quickstart');
-                        await this.print();
-                    }
-                } catch (e) {
-                    console.log(e);
-                    this.showModal('Print Error!', e.message);
-                    this.processing = false;
-                    return;
-                }
-            }
-
-            if(order.shipping_method == 'tracking' && order.status == 'pending_shipment') {
-                const trackingUrl = prompt('Provide the Tracking ID:');
-                if (!trackingUrl) {
-                    this.showModal('Aborted!', 'No tracking provided!');
-                    this.processing = false;
-                    return;
-                }
-                this.nextStep(order.id, trackingUrl);
-            } else {
-                this.nextStep(order.id, '');
-            }
-        },
-        async nextStep(id, tracking) {
-            this.processing = true;
-
-            api.post('/order/' + id + '/next', { tracking }, { 
-                withCredentials: true 
-            })
-            .then(response => {
-                this.updateAvailability();
-                this.loadOrders();
-                this.showModal("Updated!", "The order status was updated successfully.");
-                this.processing = false;
-            })
-            .catch(error => {
+            } catch (error) {
+                console.log(error);
                 this.showModal("Oops!", this.getErrorMessage(error, 'Failed to update order status!'));
+            } finally {
                 this.processing = false;
-            });
+            }
         },
         async cancelOrder(id) {
             if (!confirm('Are you sure you want to cancel the order?')) return;
@@ -456,279 +309,6 @@ export default {
                 return error.message || defaultMessage;
             }
         },
-        disconnect() {
-            this.printerClient.disconnect();
-            this.printerClient = null;
-
-            this.printerClientIsConnecting = false;
-            this.printerClientIsConnected = false;
-        },
-        async connectBLE() {
-            this.setupPrinterClient("ble");
-            try {
-                this.printerClientIsConnecting = true;
-                await this.printerClient.connect();
-            } catch (e) {
-                console.log(e);
-                this.showModal('Connection Error!', e.message);
-                this.printerClientIsConnecting = false;
-            }
-        },
-        async connectSerial() {
-            this.setupPrinterClient("serial");
-            try {
-                this.printerClientIsConnecting = true;
-                await this.printerClient.connect();
-            } catch (e) {
-                console.log(e);
-                this.showModal('Connection Error!', e.message);
-                this.printerClientIsConnecting = false;
-            }
-        },
-        async print() {
-            if(!this.printerClientIsConnected) {
-                this.printerOpen = true;
-                return;
-            }
-            
-            const printDirection = "top";
-            const quantity = 1;
-
-            const canvasEl = this.$refs.labelCanvas;
-            if (!canvasEl) {
-                this.showModal('Error!', 'Canvas not available for printing!');
-                return;
-            }
-            const encoded = ImageEncoder.encodeCanvas(canvasEl, printDirection);
-
-            const printTaskName = this.printerClient.getPrintTaskType() ?? "B1";
-
-            const printTask = this.printerClient.abstraction.newPrintTask(printTaskName, {
-                totalPages: quantity,
-                statusPollIntervalMs: 100,
-                statusTimeoutMs: 8_000,
-                labelType: 1 // WithGaps
-            });
-
-            try {
-                await printTask.printInit();
-                await printTask.printPage(encoded, quantity);
-                await printTask.waitForFinished();
-            } catch (e) {
-                console.log(e);
-                this.showModal('Print Error!', e.message);
-            } finally {
-                await printTask.printEnd();
-            }
-        },
-        setupPrinterClient(transport) {
-            if (this.printerClient) {
-                this.printerClient.disconnect();
-            }
-
-            if (transport === "ble") {
-                this.printerClient = new NiimbotBluetoothClient();
-            } else if (transport === "serial") {
-                this.printerClient = new NiimbotSerialClient();
-            }
-
-            this.printerClient.on("packetsent", (e) => {
-                console.log(`>> ${Utils.bufToHex(e.packet.toBytes())} (${RequestCommandId[e.packet.command]})`);
-            });
-
-            this.printerClient.on("packetreceived", (e) => {
-                console.log(`<< ${Utils.bufToHex(e.packet.toBytes())} (${ResponseCommandId[e.packet.command]})`);
-            });
-
-            this.printerClient.on("connect", (r) => {
-                console.log("connected");
-            });
-
-            this.printerClient.on("heartbeatfailed", (res) => {
-                if(res.failedAttempts >= 3) {
-                    if(!this.printerClientIsConnected) {
-                        this.showModal('Oops!', 'Connection to label printer could not be established!');
-                    }
-                    if (this.printerClient) {
-                        this.printerClient.disconnect();
-                    }
-                }
-            });
-
-            this.printerClient.on("packetreceived", (res) => {
-                if(!this.printerClientIsConnected) {
-                    this.printerClientIsConnecting = false;
-                    this.printerClientIsConnected = true;
-                    this.printerOpen = false;
-                }
-            });
-
-            this.printerClient.on("heartbeat", (res) => {
-                if(!this.printerClientIsConnected) {
-                    this.printerClientIsConnecting = false;
-                    this.printerClientIsConnected = true;
-                    this.printerOpen = false;
-                }
-            });
-
-            this.printerClient.on("disconnect", () => {
-                console.log("disconnected");
-                this.printerClientIsConnecting = false;
-                this.printerClientIsConnected = false;
-            });
-
-            this.printerClient.on("printprogress", (e) => {
-                console.log(`Page ${e.page}/${e.pagesTotal}, Page print ${e.pagePrintProgress}%, Page feed ${e.pageFeedProgress}%`);
-            });
-        },
-        async generateLabel(order, type) {
-            console.log("label: " + type);
-
-            const canvas = this.$refs.labelCanvas;
-
-            if (!canvas) {
-                console.warn("repaint: canvas ref not found");
-                return;
-            }
-
-            const ctx = canvas.getContext("2d");
-            ctx.fillStyle = "white";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = "black";
-            ctx.textBaseline = "top";
-
-            let x = 5;
-            let y = 10;
-            const lineHeight = 40;
-            const maxWidth = canvas.width - x * 2;
-            const bigFont = "bold 32px Inter";
-            const normalFont = "32px Inter";
-            const smallFont = "28px Inter";
-
-            const loadImage = (src) =>
-                new Promise((resolve, reject) => {
-                    const img = new Image();
-                    img.onload = () => resolve(img);
-                    img.onerror = reject;
-                    img.src = src;
-                });
-
-            const drawQRCodeAndLogo = async (hash) => {
-                const size = 90;
-                const qrUrl = await QRCode.toDataURL(
-                    `https://order.doorman.azon.ai/order/${hash}`,
-                    { margin: 1, width: size }
-                );
-
-                try {
-                    const [qrImg, logoImg] = await Promise.all([
-                        loadImage(qrUrl),
-                        loadImage(
-                            "data:image/png;base64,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"
-                        )
-                    ]);
-
-                    ctx.drawImage(qrImg, 295, 10, size, size);
-                    ctx.drawImage(logoImg, 5, 145, 90, 90);
-                } catch (err) {
-                    console.error("Image load failed", err);
-                }
-
-                ctx.font = "19px monospace";
-                ctx.fillText(order.hash, 298, 105);
-                this.drawWrappedText(
-                    ctx,
-                    order.language == 'de' ? "Scanne den QR Code für die Schnellstart Anleitung" : "Scan the QR Code to open the Quickstart Guide",
-                    "20px Inter",
-                    "20px Inter",
-                    110,
-                    170,
-                    lineHeight,
-                    0,
-                    "",
-                    260
-                );
-            };
-
-            if (type === "standard_sender") {
-                ctx.font = "32px Inter";
-                ctx.fillText("Florian Heß", x, y);
-                y += lineHeight;
-                ctx.fillText("Petrinistr. 19", x, y);
-                y += lineHeight;
-                ctx.fillText("97080 Würzburg", x, y);
-                y += lineHeight + 20;
-                await drawQRCodeAndLogo(order.hash);
-
-            } else if (type === "quickstart") {
-                if(order.language == 'de')
-                {
-                    y = this.drawWrappedText(ctx, "Vielen Dank", normalFont, normalFont, x, y, lineHeight, 0, "", 260);
-                    y = this.drawWrappedText(ctx, `dass du Doorman unterstützt, ${order.fullname.split(" ")[0]}.`, "20px Inter", "20px Inter", x, y, lineHeight, 0, "", 270);
-                }
-                else
-                {
-                    y = this.drawWrappedText(ctx, "Thank you", normalFont, normalFont, x, y, lineHeight, 0, "", 260);
-                    y = this.drawWrappedText(ctx, `for supporting the Doorman project, ${order.fullname.split(" ")[0]}.`, "20px Inter", "20px Inter", x, y, lineHeight, 0, "", 270);
-                }
-                await drawQRCodeAndLogo(order.hash);
-
-            } else if (type === "standard_receiver") {
-                y = this.drawWrappedText(ctx, order.name, smallFont, smallFont, x, y, lineHeight, 0, "-", maxWidth);
-                if (order.address_extra) {
-                    y = this.drawWrappedText(ctx, order.address_extra, smallFont, smallFont, x, y, lineHeight, 0, "-", maxWidth);
-                }
-                y = this.drawWrappedText(ctx, order.street, smallFont, smallFont, x, y, lineHeight, 0, "-", maxWidth);
-                y = this.drawWrappedText(ctx, `${order.zip} ${order.city}`, smallFont, smallFont, x, y, lineHeight, 0, "", maxWidth);
-            }
-
-            return true;
-        },
-        drawWrappedText(ctx, text, font, smallFont, x, y, lineHeight, offset, divider, maxWidth) {
-            ctx.font = font;
-            const words = text.split(' ');
-            let line = '';
-            let lines = [];
-            
-            // Precompute wrapping
-            for (let n = 0; n < words.length; n++) {
-                const testLine = line + words[n] + ' ';
-                const testWidth = ctx.measureText(testLine).width;
-                if (testWidth > maxWidth && n > 0) {
-                    lines.push(line.trim());
-                    line = words[n] + ' ';
-                } else {
-                    line = testLine;
-                }
-            }
-            lines.push(line.trim());
-
-            // If wrapped to multiple lines → use smaller font
-            const isWrapped = lines.length > 1;
-            if (isWrapped) {
-                ctx.font = smallFont;
-            }
-
-            y = y + offset;
-
-            // Draw each line
-            lines.forEach((l, i) => {
-                if (i < lines.length - 1) {
-                    ctx.fillText(isWrapped ? (l + divider) : l, x, y);
-                    // Only add smaller spacing between wrapped lines
-                    y += isWrapped ? lineHeight - 10 : lineHeight;
-                }
-                else {
-                    ctx.fillText(l, x, y);
-                }
-            });
-
-            // After last line, always add normal spacing
-            y += lineHeight;
-
-            return y;
-        }
     }
 }
 </script>
@@ -759,51 +339,6 @@ textarea:hover,input:hover,select:hover {
 
 textarea {
     height: 100px
-}
-
-.printer-status {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    width: 400px;
-    max-width: 100%;
-    padding: 14px 16px;
-    border-radius: 12px;
-    background-color: var(--vp-c-bg-soft);
-}
-
-.printer-status div {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.printer-status b {
-    line-height: 20px;
-    color: var(--vp-c-text-1);
-}
-
-.printer-status div span {
-    line-height: 20px;
-    font-size: 14px;
-    color: var(--vp-c-text-2);
-}
-
-.printer-status .dot {
-    flex-shrink: 0;
-    width: 10px;
-    height: 10px;
-    margin-top: 5px;
-    border-radius: 50%;
-    background-color: var(--vp-c-danger-1);
-}
-
-.printer-status .dot.connecting {
-    background-color: var(--vp-c-warning-1);
-}
-
-.printer-status .dot.connected {
-    background-color: var(--vp-c-success-1);
 }
 
 .page-actions {
@@ -841,151 +376,6 @@ textarea {
     display: flex;
     flex-direction: column;
     gap: 15px;
-}
-
-.order_row {
-    display: flex;
-    flex-direction: column;
-    padding: 15px;
-    border-radius: 12px;
-    background-color: var(--vp-c-bg-soft);
-    color: var(--vp-c-text-2);
-}
-
-.order_row .header {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    flex-wrap: wrap; /* erlaubt Umbruch */
-    margin-bottom: 15px;
-}
-
-.order_row .header .title {
-    flex: 1 1 auto; /* Titel nimmt verfügbaren Platz */
-    display: flex;
-    flex-direction: column;
-    width: 60%;
-}
-
-.order_row .header .title .VPBadge {
-    font-size: 11px;
-    padding: 0 5px;
-    line-height: 17px;
-}
-
-.order_row .header .title .name {
-    line-height: 24px;
-    font-weight: 600;
-    font-size: var(--vp-custom-block-font-size);
-}
-
-.order_row .header .title .meta {
-    display: flex;
-    gap: 0 7px;
-    font-size: var(--vp-custom-block-font-size);
-    color: var(--vp-c-text-3);
-    flex-wrap: wrap;
-    align-items: center;
-}
-
-.order_row .header .title .meta span {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-}
-
-.order_row .header .title .meta span svg {
-    display: inline;
-}
-
-/* ACTIONS CONTAINER */
-.order_row .header .actions {
-    display: flex;
-    gap: 10px;
-    flex: 1 1 50px;
-    min-width: 200px;
-}
-
-/* BUTTONS */
-.order_row .header .actions button {
-    flex: 1 1 0;
-    min-width: 80px;
-}
-
-.order_row .details {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.order_row .details .section {
-    flex: 1 1 220px;
-    background-color: var(--vp-custom-block-info-bg);
-    padding: 12px;
-    border-radius: 10px;
-    white-space: pre-wrap;
-}
-
-.order_row .details .full-row {
-    flex: 1 1 100%;
-}
-
-.order_row .details b {
-    font-size: 14px;
-    color: var(--vp-c-text-1);
-    margin-bottom: 3px;
-    line-height: 14px;
-}
-
-.order_row .details .address {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 14px;
-    color: var(--vp-c-text-2);
-}
-
-.order_row .details .address span {
-    line-height: 17px;
-}
-
-.order_summary {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 14px;
-    color: var(--vp-c-text-2);
-    margin-top: 4px;
-}
-
-.order_summary .item_row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    line-height: 17px;
-}
-
-.order_summary .price {
-    text-align: right;
-    min-width: 70px;
-    font-weight: 500;
-    color: var(--vp-c-text-1);
-}
-
-.order_summary .price.dimmed {
-    font-weight: 400;
-    color: var(--vp-c-text-3);
-}
-
-.order_summary .total {
-    margin-top: 6px;
-    padding-top: 6px;
-    border-top: 1px solid var(--vp-c-gray-3);
-}
-
-canvas {
-    border: 1px solid gray;
-    border-radius: 8px;
 }
 
 .switch {
@@ -1036,37 +426,6 @@ canvas {
     cursor: not-allowed;
 }
 </style>
-
-<ContactModal :show="printerOpen" @close="printerOpen = false">
-    <template #header>
-        <h3>Label Printer</h3>
-    </template>
-    <template #body>
-      <div class="printer-status">
-        <span class="dot" :class="{ connecting: printerClientIsConnecting, connected: printerClientIsConnected }"></span>
-        <div>
-            <b v-if="printerClientIsConnected">Connected</b>
-            <b v-else-if="printerClientIsConnecting">Connecting…</b>
-            <b v-else>Not connected</b>
-            <span v-if="printerClientIsConnected">Labels are printed when you confirm a payment.</span>
-            <span v-else-if="printerClientIsConnecting">Choose the printer in the browser prompt.</span>
-            <span v-else>Switch the printer on and connect it. It prints the labels when you confirm a payment.</span>
-        </div>
-      </div>
-    </template>
-    <template #footer>
-        <template v-if="printerClientIsConnected">
-            <VPButton theme="alt" type="button" @click="printerDebug = !printerDebug; printerOpen = false" :text="printerDebug ? 'Hide test print' : 'Test print'" />
-            <VPButton theme="alt" type="button" @click="disconnect" text="Disconnect" />
-            <VPButton type="button" @click="printerOpen = false" text="Done" />
-        </template>
-        <template v-else>
-            <VPButton type="button" @click="connectBLE" :disabled="printerClientIsConnecting" text="Bluetooth" />
-            <VPButton type="button" @click="connectSerial" :disabled="printerClientIsConnecting" text="USB" />
-            <VPButton theme="alt" type="button" @click="printerOpen = false" text="Not now" />
-        </template>
-    </template>
-</ContactModal>
 
 <ContactModal :show="notifyOpen" @close="notifyOpen = false">
     <template #header>
@@ -1125,7 +484,7 @@ canvas {
 </ContactModal>
 
 <div style="display: flex;justify-content: space-between;align-items:center;">
-    <h1 class="firmware_title_row" style="margin-bottom: 10px;margin-top: 10px;">Order Management <Badge v-if="printerClientIsConnected" type="tip" text="Printer connected" style="cursor: pointer;" title="Label printer" @click="printerOpen = true" /></h1>
+    <h1 class="firmware_title_row" style="margin-bottom: 10px;margin-top: 10px;">Order Management <Badge v-if="printerState.connected" type="tip" text="Printer connected" style="cursor: pointer;" title="Label printer" @click="$refs.printer?.show()" /></h1>
     <div v-if="user" class="page-actions">
         <VPButton theme="alt" type="button" :text="view === 'settings' ? '‹ Orders' : '⚙️ Settings'" @click="view = view === 'settings' ? 'orders' : 'settings'" />
         <VPButton theme="alt" type="button" text="Logout" @click="logout" />
@@ -1162,14 +521,7 @@ canvas {
     <ShopSettings @changed="updateAvailability" />
 </div>
 <div v-show="view === 'orders'">
-    <div v-show="printerDebug" >
-        <h5 class="firmware_title_row" style="margin-bottom: 5px;margin-top: 0px;">Print Debugging</h5>
-        <canvas ref="labelCanvas" width="384" height="240"></canvas>
-        <br>
-        <VPButton type="button" @click="print" v-if="printerClientIsConnected" text="Print" />
-        <VPButton theme="alt" type="button" @click="printerDebug = false" text="Close" />
-        <hr>
-    </div>
+    <LabelPrinter ref="printer" @error="showModal" />
     <div style="
         margin-bottom: 25px;
         margin-top: 25px;
@@ -1203,59 +555,7 @@ canvas {
             <p class="custom-block-title">SORRY</p>
             <p>No order matches your filter!</p>
         </div>
-        <div v-for="order in paginatedOrders" :key="order.id" class="order_row">
-            <div class="header">
-                <div class="title">
-                    <div class="name">ORDER FROM {{ order.fullname.split(' ')[0].toUpperCase() }} <Badge :type="statusLabelColor(order.status)">{{ statusLabel(order.status) }}</Badge></div>
-                    <div class="meta">
-                        <span><MingcuteTimeFill /> {{ dayjs.unix(order.timestamp).format('DD.MM.YYYY') }}</span>
-                        <span v-if="order.email"><IonMail /> {{ order.email }}</span>
-                        <span v-if="order.discord"><IcBaselineDiscord /> {{ order.discord }}</span>
-                        <span v-if="order.model"><PhCpuBold /> {{ order.model }}</span>
-                        <span><PepiconsPopHash  /> {{ order.hash }}</span>
-                    </div>
-                </div>
-                <div class="actions">
-                    <VPButton v-if="nextStepButtonText(order.status)" :disabled="processing" type="button" :text="nextStepButtonText(order.status)" @click="updateOrderStatus(order)" />
-                    <VPButton v-if="order.status != 'closed' && order.status != 'cancelled' && order.status != 'shipped'" theme="alt" :disabled="processing" type="button" text="Cancel" @click="cancelOrder(order.id)" />
-                    <VPButton v-if="order.status == 'cancelled'" theme="alt" :disabled="processing" type="button" text="Delete" @click="deleteOrder(order.id)" />
-                </div>
-            </div>
-            <div class="details">
-                <div class="section">
-                    <b>Summary</b>
-                    <div class="order_summary">
-                        <div v-for="(line, idx) in orderComponentLines(order)" :key="line.key" class="item_row">
-                            <span>{{ line.amount }} × {{ line.name }}</span>
-                            <span class="price" :class="{ dimmed: idx !== 0 }">{{ (idx === 0 ? (order.product_details?.price || 0) * order.amount : 0).toFixed(2) }} €</span>
-                        </div>
-                        <div class="item_row">
-                            <span>1 × {{ order.shipping_details?.name || order.shipping_method }} ({{ order.shipping_region }})</span>
-                            <span class="price">{{ (order.shipping_details?.price || 0).toFixed(2) }} €</span>
-                        </div>
-                        <div class="item_row total">
-                            <span><b>Total via {{ order.payment_details?.name || order.payment_option }}</b></span>
-                            <span class="price"><b>{{ orderTotal(order).toFixed(2) }} €</b></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="section">
-                    <b>Address in {{ order.country_details?.name || order.country }}</b>
-                    <div class="address">
-                        <span>{{ order.name }}</span>
-                        <span v-if="order.address_extra">{{ order.address_extra }}</span>
-                        <span>{{ order.street }}</span>
-                        <span>{{ order.zip }} {{ order.city }}</span>
-                    </div>
-                </div>
-                <div v-if="order.message" class="section" :class="{ 'full-row': order.message.length > 100 }">
-                    <b>Notes</b>
-                    <div class="address">
-                        {{ order.message }}
-                    </div>
-                </div>
-            </div>
-        </div>
+        <OrderCard v-for="order in paginatedOrders" :key="order.id" :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @cancel="cancelOrder(order.id)" @delete="deleteOrder(order.id)" />
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px;">
             <div style="display: flex; align-items: center; gap: 10px;">
                 Show:
