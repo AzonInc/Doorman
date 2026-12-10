@@ -133,7 +133,7 @@ The `SIEDLE:6+n` firmware of the [web installer](../guide/firmware/installation)
 ### Storey call
 The storey call of 6+n is 12 V AC on terminal 10. Behind the voltage divider of the `ET` input (100 kΩ / 10 kΩ) this is a positive half wave of about 1.5 V, which is too low for a digital input and pulsates. The `SIEDLE:6+n` firmware therefore reads the `ET` input with the ADC instead (`base/siedle-6n.yaml`): above 0.5 V the button is pressed, and the gaps between the half waves are bridged for 100 ms.
 
-The `ET` input has no diode. Put a diode into the wire from terminal 10 to `ET` (cathode towards Doorman), so that the negative half wave does not reach the input. The storey call returns through `c`, which is already connected to a bus terminal for the door call.
+A diode at the `ET` input of the core board (D9, from revision 2.3.0) blocks the negative half wave. The storey call returns through `c`, which is already connected to a bus terminal for the door call.
 
 ::: warning
 6+n is untested. The terminals and voltages above are taken from the Siedle service manual (SHB 2000), the thresholds are estimates. Measure terminal 7 against `c` with a multimeter first, and check the `Bus Voltage` sensor while the bell button is pressed. Doorman cannot be powered from a 6+n call wire, use USB-C.

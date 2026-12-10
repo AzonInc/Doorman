@@ -249,10 +249,6 @@ Die SIEDLE:1+n Firmware ist noch nicht auf echter Hardware verifiziert und benö
 ### Stromversorgung
 Entferne die Jumper-Kappe auf `BUS PWR` und versorge deinen Doorman über den USB-C-Anschluss oder über die Schraubklemmen `P` (+5V bis +30V) und `G` (Ground).
 
-::: warning ETAGENRUF
-Der Etagenruf bei 6+n ist 12 V Wechselspannung. Der `ET`-Eingang des Doorman hat keine Diode, die negative Halbwelle erreicht den Eingang deshalb über seinen 100-kΩ-Widerstand, was außerhalb der Grenzwerte des Mikrocontrollers liegt. Setze eine Diode (zum Beispiel eine 1N4148 oder eine Schottky-Diode wie die PMEG6010CEJ) in die Ader von Klemme `10` zu `ET`, mit der Kathode (der markierten Seite) zum Doorman.
-:::
-
 ::: warning EXPERIMENTELL
 Die SIEDLE:6+n Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.3.0 oder neuer. Die Spannungen stehen bei der [SIEDLE:1+n Komponente](../reference/esphome-component-siedle-1n#siedle-6-n).
 :::
