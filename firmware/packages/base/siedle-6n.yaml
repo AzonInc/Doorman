@@ -1,0 +1,37 @@
+# SIEDLE:6+n additions
+# Requires base/siedle-1n.yaml, which is used for 6+n with other substitutions
+# (see scripts/generate_firmware_yaml.py).
+#
+# The storey call of 6+n is 12 V AC on terminal 10 against c. Behind the voltage
+# divider of the ET input this is a positive half wave of about 1.5 V, which is too
+# low for a digital input and pulsates. The ET input is therefore read with the ADC:
+# above 0.5 V the button is pressed, and the gaps between the half waves are bridged.
+
+# The generated configurations set the substitution siedle_et_source to et_detect_analog.
+
+sensor:
+  - platform: adc
+    id: et_voltage
+    pin: ${ert_detect_pin}
+    attenuation: 12dB
+    update_interval: 7ms
+    internal: true
+
+binary_sensor:
+  # The digital ET input cannot be used together with the ADC
+  - id: !remove et_detect
+
+  - platform: analog_threshold
+    id: et_detect_analog
+    sensor_id: et_voltage
+    threshold:
+      upper: 0.5
+      lower: 0.3
+    filters:
+      - delayed_off: 100ms
+    name: "ET Detection"
+    icon: "mdi:gesture-tap-button"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 250

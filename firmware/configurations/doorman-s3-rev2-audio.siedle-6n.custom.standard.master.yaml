@@ -22,6 +22,7 @@ substitutions:
   siedle_call_voltage: "8V"
   siedle_hold_time: "100ms"
   siedle_update_interval: "3ms"
+  siedle_et_source: "et_detect_analog"
 
 esphome:
   name: "${name}"
@@ -40,6 +41,7 @@ packages:
   external_components: github://azoninc/doorman/firmware/packages/common/external-components.yaml@${branch}
   system: github://azoninc/doorman/firmware/packages/base/system.yaml@${branch}
   base: github://azoninc/doorman/firmware/packages/base/siedle-1n.yaml@${branch}
+  base_siedle_6n: github://azoninc/doorman/firmware/packages/base/siedle-6n.yaml@${branch}
   wifi: github://azoninc/doorman/firmware/packages/common/wifi.yaml@${branch}
   wifi_psram: github://azoninc/doorman/firmware/packages/common/wifi.psram.yaml@${branch}
   ota_esphome: github://azoninc/doorman/firmware/packages/ota/esphome.yaml@${branch}

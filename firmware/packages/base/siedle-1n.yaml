@@ -15,6 +15,9 @@ substitutions:
   # Device of the indoor station entities, used by the bus independent packages
   indoor_station_device_id: siedle_1n_general
 
+  # Input of the storey call, the 6+n firmware reads it with the ADC (base/siedle-6n.yaml)
+  siedle_et_source: et_detect
+
   # Name of the device, the 6+n firmware uses the same packages
   siedle_system_name: "SIEDLE:1+n"
 
@@ -140,7 +143,7 @@ binary_sensor:
 
   # Storey call (ERT terminal)
   - platform: copy
-    source_id: et_detect
+    source_id: ${siedle_et_source}
     id: apartment_doorbell
     device_id: siedle_1n_general
     name: "Apartment Doorbell"

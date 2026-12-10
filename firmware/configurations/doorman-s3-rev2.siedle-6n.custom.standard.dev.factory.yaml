@@ -22,6 +22,7 @@ substitutions:
   siedle_call_voltage: "8V"
   siedle_hold_time: "100ms"
   siedle_update_interval: "3ms"
+  siedle_et_source: "et_detect_analog"
 
 esphome:
   name: "${name}"
@@ -35,6 +36,7 @@ packages:
   external_components: !include ../packages/common/external-components.yaml
   system: !include ../packages/base/system.yaml
   base: !include ../packages/base/siedle-1n.yaml
+  base_siedle_6n: !include ../packages/base/siedle-6n.yaml
   wifi: !include ../packages/common/wifi.yaml
   wifi_psram: !include ../packages/common/wifi.psram.yaml
   ota_esphome: !include ../packages/ota/esphome.yaml

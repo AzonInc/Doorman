@@ -255,6 +255,7 @@ Start by opening your in-house telephone's enclosure. Siedle 6+n telephones have
 | Telephone | Doorman | Function |
 | :----- | :----- | :----- |
 | `7` + `c` | `A` + `B` | **Door call**, the polarity does not matter |
+| `10` | `ET` | **Storey call** of the apartment doorbell, optional |
 | `6.1` + `c` | Relay | **Door release**, the relay closes this contact |
 
 ::: danger CAUTION
@@ -266,8 +267,12 @@ Always **double-check every connection** before plugging anything in.
 ### Power supply
 Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or with the `P` (+5V to +30V) and `G` (Ground) screw terminals.
 
+::: warning STOREY CALL
+The storey call of 6+n is 12 V AC. The `ET` input of Doorman has no diode, so the negative half wave reaches the input through its 100 kΩ resistor, which is outside the limits of the microcontroller. Put a diode (for example a 1N4148 or a Schottky diode like the PMEG6010CEJ) into the wire from terminal `10` to `ET`, with the cathode (the marked side) towards Doorman.
+:::
+
 ::: warning EXPERIMENTAL
-The SIEDLE:6+n firmware is not yet verified on real hardware and requires Core Board revision 2.2.x or newer. The storey call of terminal `10` is not supported yet. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n#siedle-6-n) for the voltages.
+The SIEDLE:6+n firmware is not yet verified on real hardware and requires Core Board revision 2.2.x or newer. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n#siedle-6-n) for the voltages.
 :::
 
 </div>

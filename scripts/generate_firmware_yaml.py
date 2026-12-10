@@ -91,6 +91,8 @@ BUSES = {
             'siedle_call_voltage': '8V',
             'siedle_hold_time': '100ms',
             'siedle_update_interval': '3ms',
+            # Storey call input, see base/siedle-6n.yaml
+            'siedle_et_source': 'et_detect_analog',
         },
         # Core Board 2.1.0+
         'hosts': ['doorman-s3-rev2', 'doorman-s3-rev2-audio'],
@@ -133,8 +135,11 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
     is_doorman_s3 = "doorman-s3" in host
     is_doorman_s3_rev_2 = "doorman-s3-rev2" in host
 
-    # A bus can use the package files of another bus
+    # A bus can use the package files of another bus, with its own additions (base/<bus>.yaml)
+    variant_bus = bus
     bus = BUSES[bus].get('packages', bus)
+    bus_variant_package = f'base/{variant_bus}.yaml'
+    has_bus_variant_package = variant_bus != bus and os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', bus_variant_package))
 
     # Packages that only work with the TC:BUS components
     is_tc_bus = bus == 'tc-bus'
@@ -185,6 +190,7 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
         ('system', 'base/system.yaml', True),
         ### Bus specific base
         ('base', f'base/{bus}.yaml', True),
+        (f'base_{variant_bus.replace("-", "_")}', bus_variant_package, has_bus_variant_package),
 
         ## WiFi
         ('wifi', 'common/wifi.yaml', True),
