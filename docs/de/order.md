@@ -497,11 +497,12 @@ export default {
             const code = this.status.country;
             return allCountries.find(c => c.value === code)?.label || this.country_names[code] || code;
         },
-        admin_total() {
+        admin_prices() {
             const product = this.products.find(p => p.key === this.status.product);
             const region = this.shipping_regions.find(r => r.key === this.status.shipping_region);
             const option = region?.options.find(o => o.key === this.status.shipping_method);
-            return (product ? product.price : 0) * (this.status.amount || 1) + (option ? option.price : 0);
+            const prices = { product: (product ? product.price : 0) * (this.status.amount || 1), shipping: option ? option.price : 0 };
+            return { ...prices, total: prices.product + prices.shipping };
         },
         tracker_steps() {
             return ['Prüfung', 'Reserviert', 'Zahlung', 'Vorbereitung', 'Verschickt', 'Abgeschlossen'];
@@ -1108,38 +1109,106 @@ export default {
     font-size: 14px;
 }
 
-/* Logged in: customer, address and order side by side */
-.admin_grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px 32px;
-    margin: 12px 0 4px;
+/* Logged in: the order as in the order management. Customer and actions in one line, the details in tinted sections. */
+.request_tracker + .custom-block.admin_panel {
+    padding-top: 20px;
 }
 
-.admin_grid > div {
+.admin_head {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.admin_title {
+    display: flex;
+    flex: 1 1 260px;
     flex-direction: column;
     gap: 2px;
     min-width: 0;
+}
+
+.admin_title b {
+    font-size: 18px;
+    color: var(--vp-c-text-1);
+}
+
+.admin_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    font-size: 14px;
+    color: var(--vp-c-text-3);
+    overflow-wrap: anywhere;
+}
+
+.admin_meta a {
+    font-weight: 400;
+    text-decoration: none;
+    color: var(--vp-c-text-2);
+}
+
+.admin_meta a:hover {
+    color: var(--vp-c-brand-1);
+}
+
+.admin_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin_actions a.VPButton {
+    text-decoration: none;
+}
+
+.admin_sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.admin_sections .section {
+    display: flex;
+    flex: 1 1 240px;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background-color: var(--vp-c-bg);
     line-height: 22px;
     font-size: 14px;
     overflow-wrap: anywhere;
 }
 
-.admin_grid .wide {
-    grid-column: 1 / -1;
-}
-
-.admin_grid .label {
-    font-size: 13px;
-    color: var(--vp-c-text-3);
-}
-
-.admin_grid b {
+.admin_sections .section > b {
+    margin-bottom: 4px;
     color: var(--vp-c-text-1);
 }
 
-.admin_grid .notes {
+.admin_sections .line {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.admin_sections .line span:last-child {
+    flex: none;
+    color: var(--vp-c-text-1);
+}
+
+.admin_sections .line.total {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--vp-c-divider);
+    font-weight: 600;
+    color: var(--vp-c-text-1);
+}
+
+.admin_sections .notes {
     white-space: pre-wrap;
 }
 
@@ -1523,40 +1592,44 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
     </div>
 </div>
 <div v-if="user && status.id > 0" class="info custom-block admin_panel">
-    <p class="custom-block-title">ORDER MANAGEMENT</p>
-    <div class="admin_grid">
-        <div>
-            <span class="label">Customer</span>
+    <div class="admin_head">
+        <div class="admin_title">
             <b>{{ status.fullname }}</b>
-            <a v-if="status.email" :href="'mailto:' + status.email">{{ status.email }}</a>
-            <span v-if="status.discord">Discord: {{ status.discord }}</span>
+            <div class="admin_meta">
+                <a v-if="status.email" :href="'mailto:' + status.email">{{ status.email }}</a>
+                <span v-if="status.discord">Discord: {{ status.discord }}</span>
+                <span v-if="status.model">{{ status.model }}</span>
+            </div>
         </div>
-        <div>
-            <span class="label">Address</span>
-            <b>{{ status.name }}</b>
+        <div class="admin_actions">
+            <VPButton v-if="admin_next" :text="admin_next" :disabled="processing" @click="adminNext" />
+            <VPButton v-if="status.status == 'pending_payment'" text="Confirm payment" href="/order-management" />
+            <VPButton v-if="['pending_review', 'reserved', 'pending_payment', 'pending_shipment'].includes(status.status)" theme="alt" text="Cancel" :disabled="processing" @click="adminCancel" />
+            <VPButton v-if="status.status != 'pending_payment'" theme="alt" text="All orders" href="/order-management" />
+        </div>
+    </div>
+    <p v-if="status.status == 'pending_payment'" class="request_next">The payment is confirmed in the Order Management, because the labels are printed in that step.</p>
+    <div class="admin_sections">
+        <div class="section">
+            <b>Summary</b>
+            <div class="line"><span>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</span><span>{{ admin_prices.product.toFixed(2) }} €</span></div>
+            <div class="line"><span>{{ status_shipping || status.shipping_method }}</span><span>{{ admin_prices.shipping.toFixed(2) }} €</span></div>
+            <div class="line total"><span>Total via {{ payment_options.find(o => o.key === status.payment_option)?.name || status.payment_option }}</span><span>{{ admin_prices.total.toFixed(2) }} €</span></div>
+            <div v-if="status.tracking" class="line"><span>Tracking</span><span>{{ status.tracking }}</span></div>
+        </div>
+        <div class="section">
+            <b>Address</b>
+            <span>{{ status.name }}</span>
             <span v-if="status.address_extra">{{ status.address_extra }}</span>
             <span>{{ status.street }}</span>
             <span>{{ status.zip }} {{ status.city }}</span>
             <span>{{ admin_country }}</span>
         </div>
-        <div>
-            <span class="label">Order</span>
-            <b>{{ admin_total.toFixed(2) }} € via {{ payment_options.find(o => o.key === status.payment_option)?.name || status.payment_option }}</b>
-            <span v-if="status.model">Indoor station: {{ status.model }}</span>
-            <span v-if="status.tracking">Tracking: {{ status.tracking }}</span>
-        </div>
-        <div v-if="status.message" class="wide">
-            <span class="label">Notes</span>
+        <div v-if="status.message" class="section">
+            <b>Notes</b>
             <span class="notes">{{ status.message }}</span>
         </div>
     </div>
-    <p v-if="status.status == 'pending_payment'" class="request_next">Confirm the payment in the Order Management, the labels are printed in that step.</p>
-    <p>
-        <VPButton v-if="admin_next" :text="admin_next" :disabled="processing" @click="adminNext" />
-        <VPButton v-if="status.status == 'pending_payment'" text="Open Order Management" href="/order-management" />
-        <VPButton v-if="['pending_review', 'reserved', 'pending_payment', 'pending_shipment'].includes(status.status)" theme="alt" text="Cancel order" :disabled="processing" @click="adminCancel" />
-        <VPButton v-if="status.status != 'pending_payment'" theme="alt" text="Order Management" href="/order-management" />
-    </p>
 </div>
 <div v-else-if="status.status == 'error'" class="danger custom-block">
     <p class="custom-block-title">SORRY</p>
