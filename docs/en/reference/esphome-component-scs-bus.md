@@ -3,7 +3,7 @@ description: Complete documentation for the SCS:BUS ESPHome component, including
 ---
 
 # SCS:BUS Component <Badge type="tip" text="scs_bus" /> <Badge type="warning" text="Experimental" />
-The SCS:BUS Component for ESPHome allows you to interface with intercom systems that use the SCS bus (BTicino / Legrand, e.g. Tegui door entry systems). It is built like the [TC:BUS](./esphome-component) component: same configuration layout, `on_telegram` trigger, `send` action and listener binary sensors.
+The SCS:BUS Component for ESPHome allows you to interface with intercom systems that use the SCS bus (BTicino, Legrand and Tegui door entry systems). It is built like the [TC:BUS](./esphome-component) component: same configuration layout, `on_telegram` trigger, `send` action and listener binary sensors.
 
 It is based on the findings of [MrMarble/tegui-bus-protocol](https://github.com/MrMarble/tegui-bus-protocol) and [krahabb/esphome scs_bridge](https://github.com/krahabb/esphome/wiki/scs_bridge).
 

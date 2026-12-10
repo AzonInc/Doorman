@@ -44,7 +44,7 @@ Wenn du nichts auswählst, zeigt die Anleitung **TC:BUS**, das System der Sprech
     </label>
     <label class="firmware_option">
         <input type="radio" class="reset_default" name="guide_system" value="scs-bus" :checked="system === 'scs-bus'" @change="selectSystem('scs-bus')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">BTicino / Legrand</div><div class="title">SCS:BUS</div><div class="details">2-Draht-Anlagen von BTicino und Legrand.</div></span>
+        <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">BTicino / Legrand / Tegui</div><div class="title">SCS:BUS</div><div class="details">2-Draht-Anlagen von BTicino, Legrand und Tegui.</div></span>
     </label>
     <label class="firmware_option">
         <input type="radio" class="reset_default" name="guide_system" value="siedle-in-home-bus" :checked="system === 'siedle-in-home-bus'" @change="selectSystem('siedle-in-home-bus')">
@@ -161,7 +161,7 @@ Beispiel:
 
 <div v-if="system === 'scs-bus'">
 
-Öffne zuerst das Gehäuse deiner Innenstation. 2-Draht-Stationen von BTicino und Legrand haben zwei Schraubklemmen mit der Beschriftung `BUS`.
+Öffne zuerst das Gehäuse deiner Innenstation. 2-Draht-Stationen von BTicino, Legrand und Tegui haben zwei Schraubklemmen mit der Beschriftung `BUS`.
 
 Doorman wird **parallel** an den Bus angeschlossen, wie jedes andere Gerät. Verbinde die beiden `BUS`-Adern mit den Bus-Klemmen `A` und `B` deines Doorman. Die Polung spielt keine Rolle.
 

@@ -46,7 +46,7 @@ If you don't choose anything, the guide shows **TC:BUS**, the system of TCS and 
     </label>
     <label class="firmware_option">
         <input type="radio" class="reset_default" name="guide_system" value="scs-bus" :checked="system === 'scs-bus'" @change="selectSystem('scs-bus')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">BTicino / Legrand</div><div class="title">SCS:BUS</div><div class="details">BTicino and Legrand 2-wire systems.</div></span>
+        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">BTicino / Legrand / Tegui</div><div class="title">SCS:BUS</div><div class="details">BTicino, Legrand and Tegui 2-wire systems.</div></span>
     </label>
     <label class="firmware_option">
         <input type="radio" class="reset_default" name="guide_system" value="siedle-in-home-bus" :checked="system === 'siedle-in-home-bus'" @change="selectSystem('siedle-in-home-bus')">
@@ -169,7 +169,7 @@ Example:
 
 <div v-if="system === 'scs-bus'">
 
-Start by opening your indoor station's enclosure. BTicino and Legrand 2-wire stations have two screw terminals labeled `BUS`.
+Start by opening your indoor station's enclosure. BTicino, Legrand and Tegui 2-wire stations have two screw terminals labeled `BUS`.
 
 Doorman connects **in parallel** to the bus, like any other device. Connect the two `BUS` wires to the bus terminals labeled `A` and `B` on your Doorman. The polarity does not matter.
 
