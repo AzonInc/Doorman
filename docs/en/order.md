@@ -206,6 +206,7 @@ export default {
                 },
                 {
                     key: 'doorman_ffi',
+                    systems: ['tc_bus', 'other'],
                     name: 'Doorman FFI',
                     image: '/doorman-ffi.png',
                     details: 'Plug-in gateway for the Smart Slot of TCS TASTA and SENSO, Koch 60 and 70 series indoor stations.',
@@ -415,6 +416,11 @@ export default {
         },
         model_system() {
             this.updateModel();
+            // A product that does not fit the new system gives way to the first one that does
+            const fitting = this.compatible_products;
+            if (!fitting.some(p => p.key === this.form.product)) {
+                this.form.product = (fitting.find(p => p.available) || fitting[0])?.key || this.form.product;
+            }
         },
         model_name() {
             this.updateModel();
@@ -431,6 +437,10 @@ export default {
         },
     },
     computed: {
+        // Products that could work with the chosen intercom system
+        compatible_products() {
+            return this.products.filter(p => !p.systems || p.systems.includes(this.model_system));
+        },
         reservedComponentsText() {
             const product = this.products.find(p => p.key === this.status.product);
             const amount = this.status.amount || 1;
@@ -1046,8 +1056,21 @@ Availability is limited and occurs **without a fixed schedule**. Any notificatio
             <p>{{ step_descriptions[current_step] }}</p>
         </div>
         <div v-if="current_step === 'product'">
-            <div class="firmware_option_row" :class="{ half: products.length <= 2 }">
-                <label class="firmware_option" v-for="product in products" :key="product.key">
+            <h5 class="firmware_title_row">Which intercom system do you have?</h5>
+            <div class="firmware_option_row">
+                <label class="firmware_option" v-for="system in intercom_systems" :key="system.key">
+                    <input type="radio" class="reset_default" v-model="model_system" :value="system.key" @change="$nextTick(() => $refs.modelInput?.[0]?.focus())">
+                    <span class="checkmark">
+                        <div class="title">{{ system.name }}</div>
+                        <div class="details">{{ system.details }}</div>
+                        <input v-if="model_system === system.key" type="text" name="model" id="model" ref="modelInput" class="model_input" aria-label="Indoor Station Model" :placeholder="system.examples ? 'e.g. ' + system.examples.split(', ')[0] : 'Brand and model'" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
+                        <div v-else class="model_examples">{{ system.examples ? 'e.g. ' + system.examples : 'Brand and model' }}</div>
+                    </span>
+                </label>
+            </div>
+            <h5 class="firmware_title_row">What do you need?</h5>
+            <div class="firmware_option_row" :class="{ half: compatible_products.length <= 2 }">
+                <label class="firmware_option" v-for="product in compatible_products" :key="product.key">
                     <input type="radio" class="reset_default" v-model="form.product" :value="product.key" :disabled="!product.available">
                     <span class="checkmark">
                         <button v-if="product.info" type="button" class="info-button" title="What is this for?" aria-label="What is this for?" @click.prevent.stop="showInfo(product)">i</button>
@@ -1062,18 +1085,6 @@ Availability is limited and occurs **without a fixed schedule**. Any notificatio
                             <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Unit' : 'Units' }}</span>
                             <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
                         </div>
-                    </span>
-                </label>
-            </div>
-            <h5 class="firmware_title_row">Which intercom system do you have?</h5>
-            <div class="firmware_option_row">
-                <label class="firmware_option" v-for="system in intercom_systems" :key="system.key">
-                    <input type="radio" class="reset_default" v-model="model_system" :value="system.key" @change="$nextTick(() => $refs.modelInput?.[0]?.focus())">
-                    <span class="checkmark">
-                        <div class="title">{{ system.name }}</div>
-                        <div class="details">{{ system.details }}</div>
-                        <input v-if="model_system === system.key" type="text" name="model" id="model" ref="modelInput" class="model_input" aria-label="Indoor Station Model" :placeholder="system.examples ? 'e.g. ' + system.examples.split(', ')[0] : 'Brand and model'" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
-                        <div v-else class="model_examples">{{ system.examples ? 'e.g. ' + system.examples : 'Brand and model' }}</div>
                     </span>
                 </label>
             </div>
