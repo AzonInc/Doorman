@@ -115,6 +115,17 @@ export default {
                 model: ''
             },
             max_items: 4,
+            // Supported intercom systems. The choice and the model are sent as one text.
+            intercom_systems: [
+                { key: 'tc_bus', name: 'TC:BUS', details: 'TCS, Koch, Niko, Scantron and older Jung models', placeholder: 'e.g. TCS ISH3030' },
+                { key: 'scs_bus', name: 'SCS:BUS', details: 'BTicino and Legrand 2-wire systems', placeholder: 'e.g. BTicino Classe 100' },
+                { key: 'siedle_in_home', name: 'Siedle In-Home', details: 'Siedle In-Home bus', placeholder: 'e.g. Siedle BTS 850-02' },
+                { key: 'siedle_1n', name: 'Siedle 1+n', details: 'Siedle 1+n systems', placeholder: 'e.g. Siedle HTS 811-0' },
+                { key: 'siedle_6n', name: 'Siedle 6+n', details: 'Siedle 6+n systems', placeholder: 'e.g. Siedle HT 611-01' },
+                { key: 'other', name: 'Other / not sure', details: 'Tell me what you have and I will check it', placeholder: 'Brand and model' },
+            ],
+            model_system: 'tc_bus',
+            model_name: '',
             // Names of countries the management added, by country code
             country_names: {},
             payment_options: [
@@ -402,6 +413,12 @@ export default {
         'form.model'(val) {
             this.errors.model = !val;
         },
+        model_system() {
+            this.updateModel();
+        },
+        model_name() {
+            this.updateModel();
+        },
         'form.amount'(newAmount, oldAmount) {
             const shipping_region = this.shipping_regions.find(d => d.key === this.form.shipping_region);
             const shipping_option = shipping_region.options.find(d => d.key === this.form.shipping_method);
@@ -501,6 +518,12 @@ export default {
             this.info_title = product.name;
             this.info_html = product.info;
             this.infoOpen = true;
+        },
+        // The server stores one text: system and model, e.g. "TC:BUS: TCS ISH3030"
+        updateModel() {
+            const system = this.intercom_systems.find(s => s.key === this.model_system);
+            const name = this.model_name.trim();
+            this.form.model = name ? (system && system.key !== 'other' ? system.name + ': ' : '') + name : '';
         },
         validate_step(step) {
             const f = this.form;
@@ -1021,10 +1044,19 @@ Availability is limited and occurs **without a fixed schedule**. Any notificatio
                     </span>
                 </label>
             </div>
-            <h5 class="firmware_title_row">Tell me something about your System</h5>
+            <h5 class="firmware_title_row">Which intercom system do you have?</h5>
+            <div class="firmware_option_row">
+                <label class="firmware_option" v-for="system in intercom_systems" :key="system.key">
+                    <input type="radio" class="reset_default" v-model="model_system" :value="system.key">
+                    <span class="checkmark">
+                        <div class="title">{{ system.name }}</div>
+                        <div class="details">{{ system.details }}</div>
+                    </span>
+                </label>
+            </div>
             <div class="form-element">
                 <label for="model">Indoor Station Model</label>
-                <input type="text" name="model" id="model" placeholder="e.g. TCS ISH3030" maxlength="30" v-model="form.model" :class="{ 'invalid': errors.model }" required />
+                <input type="text" name="model" id="model" :placeholder="intercom_systems.find(s => s.key === model_system)?.placeholder" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
             </div>
         </div>
         <div v-else-if="current_step === 'shipping'">
