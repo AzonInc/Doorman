@@ -117,12 +117,12 @@ export default {
             max_items: 4,
             // Supported intercom systems. The choice and the model are sent as one text.
             intercom_systems: [
-                { key: 'tc_bus', name: 'TC:BUS', details: 'TCS, Koch, Niko, Scantron and older Jung models', placeholder: 'e.g. TCS ISH3030' },
-                { key: 'scs_bus', name: 'SCS:BUS', details: 'BTicino, Legrand and Tegui 2-wire systems', placeholder: 'e.g. BTicino Classe 100' },
-                { key: 'siedle_in_home', name: 'Siedle In-Home', details: 'Siedle In-Home bus', placeholder: 'e.g. Siedle BTS 850-02' },
-                { key: 'siedle_1n', name: 'Siedle 1+n', details: 'Siedle 1+n systems', placeholder: 'e.g. Siedle HTS 811-0' },
-                { key: 'siedle_6n', name: 'Siedle 6+n', details: 'Siedle 6+n systems', placeholder: 'e.g. Siedle HT 611-01' },
-                { key: 'other', name: 'Other / not sure', details: 'Tell me what you have and I will check it', placeholder: 'Brand and model' },
+                { key: 'tc_bus', name: 'TC:BUS', details: 'TCS, Koch, Niko, Scantron and older Jung models', examples: 'TCS ISH3030, TCS ISW3030, Koch TTS25' },
+                { key: 'scs_bus', name: 'SCS:BUS', details: 'BTicino, Legrand and Tegui 2-wire systems', examples: 'BTicino Classe 100, BTicino Sprint L2' },
+                { key: 'siedle_in_home', name: 'Siedle In-Home', details: 'Siedle In-Home bus', examples: 'BTS 850-02, AIB 150-01' },
+                { key: 'siedle_1n', name: 'Siedle 1+n', details: 'Siedle 1+n systems', examples: 'HTS 711-01, HTS 811-0' },
+                { key: 'siedle_6n', name: 'Siedle 6+n', details: 'Siedle 6+n systems', examples: 'HT 611-01, HT 411-02' },
+                { key: 'other', name: 'Other / not sure', details: 'Tell me what you have and I will check it', examples: '' },
             ],
             model_system: 'tc_bus',
             model_name: '',
@@ -758,6 +758,27 @@ export default {
 </script>
 
 <style scoped>
+/* Model of the indoor station inside the chosen system, the other systems show examples in its place */
+.firmware_option_row .firmware_option input.model_input {
+    position: static;
+    opacity: 1;
+    margin-top: 14px;
+    font-weight: 400;
+    cursor: text;
+}
+
+.model_examples {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--vp-c-divider);
+    line-height: 20px;
+    font-size: 13px;
+    color: var(--vp-c-text-3);
+}
+
 form {
     width: 100%
 }
@@ -1047,16 +1068,14 @@ Availability is limited and occurs **without a fixed schedule**. Any notificatio
             <h5 class="firmware_title_row">Which intercom system do you have?</h5>
             <div class="firmware_option_row">
                 <label class="firmware_option" v-for="system in intercom_systems" :key="system.key">
-                    <input type="radio" class="reset_default" v-model="model_system" :value="system.key">
+                    <input type="radio" class="reset_default" v-model="model_system" :value="system.key" @change="$nextTick(() => $refs.modelInput?.[0]?.focus())">
                     <span class="checkmark">
                         <div class="title">{{ system.name }}</div>
                         <div class="details">{{ system.details }}</div>
+                        <input v-if="model_system === system.key" type="text" name="model" id="model" ref="modelInput" class="model_input" aria-label="Indoor Station Model" :placeholder="system.examples ? 'e.g. ' + system.examples.split(', ')[0] : 'Brand and model'" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
+                        <div v-else class="model_examples">{{ system.examples ? 'e.g. ' + system.examples : 'Brand and model' }}</div>
                     </span>
                 </label>
-            </div>
-            <div class="form-element">
-                <label for="model">Indoor Station Model</label>
-                <input type="text" name="model" id="model" :placeholder="intercom_systems.find(s => s.key === model_system)?.placeholder" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
             </div>
         </div>
         <div v-else-if="current_step === 'shipping'">
