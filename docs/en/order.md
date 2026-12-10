@@ -1036,6 +1036,20 @@ export default {
     font-size: 14px;
 }
 
+/* Actions stand a little apart from the text, in one row */
+.request_tracker + .custom-block p:has(.VPButton) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.request_head .VPBadge {
+    margin-left: 6px;
+    vertical-align: middle;
+    transform: none;
+}
+
 .request_next b {
     color: var(--vp-c-text-1);
 }
@@ -1343,9 +1357,9 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
 
 <div class="order_layout" :class="{ single: status.status != 'none' }">
 <div class="order_main">
-<div v-if="tracker_index >= 0" class="request_tracker">
+<div v-if="tracker_index >= 0 || status.status == 'cancelled'" class="request_tracker">
     <div class="request_head">
-        <b>Request #{{ status.hash }}</b>
+        <b>Request #{{ status.hash }} <Badge v-if="status.status == 'cancelled'" type="danger" text="Cancelled" /></b>
         <a @click="resetOrder">Look up another request</a>
     </div>
     <div class="request_meta">
@@ -1353,7 +1367,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
         <span v-if="status_shipping">{{ status_shipping }}</span>
         <span>Last update {{ last_update }}</span>
     </div>
-    <ol class="order_stepper">
+    <ol v-if="tracker_index >= 0" class="order_stepper">
         <li v-for="(step, index) in tracker_steps" :key="step" :class="{ done: index < tracker_index, active: index === tracker_index }" :aria-current="index === tracker_index ? 'step' : undefined"><span class="dot">{{ index < tracker_index ? '✓' : index + 1 }}</span><span class="label">{{ step }}</span></li>
     </ol>
     <div class="request_content">
@@ -1409,11 +1423,11 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
         <br><br>Once it's delivered, kindly let me know here. Thank you!
     </p>
     <p v-if="user" style="display:flex;gap: 10px;">
-        <VPButton v-if="status.tracking" text="Tracking" @click="openTracking" />
+        <VPButton v-if="status.tracking" theme="alt" text="Tracking" @click="openTracking" />
         <VPButton text="Close order (admin)" @click="closeOrder" />
     </p>
     <p v-else style="display:flex;gap: 10px;">
-        <VPButton v-if="status.tracking" text="Tracking" @click="openTracking" />
+        <VPButton v-if="status.tracking" theme="alt" text="Tracking" @click="openTracking" />
         <VPButton text="I received my Doorman" @click="closeOrder" />
     </p>
 </div>
