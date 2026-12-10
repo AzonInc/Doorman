@@ -15,7 +15,6 @@ substitutions:
   firmware_type: "standard"
   api_variant: "custom"
   host_platform: "doorman-s3-rev2-audio"
-  bus: "siedle-1n"
   firmware_bus: ".siedle-1n"
 
 esphome:

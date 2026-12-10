@@ -15,7 +15,6 @@ substitutions:
   firmware_type: "nuki-bridge"
   api_variant: "homekit"
   host_platform: "doorman-s3-rev2"
-  bus: "siedle-1n"
   firmware_bus: ".siedle-1n"
 
 esphome:

@@ -11,7 +11,6 @@ substitutions:
   firmware_type: "standard"
   api_variant: "ha"
   host_platform: "doorman-s3-rev2-audio"
-  bus: "siedle-6n"
   firmware_bus: ".siedle-6n"
   siedle_system_name: "SIEDLE:6+n"
   siedle_idle_voltage: "3V"

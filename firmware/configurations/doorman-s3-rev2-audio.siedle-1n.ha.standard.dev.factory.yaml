@@ -11,7 +11,6 @@ substitutions:
   firmware_type: "standard"
   api_variant: "ha"
   host_platform: "doorman-s3-rev2-audio"
-  bus: "siedle-1n"
   firmware_bus: ".siedle-1n"
 
 esphome:
@@ -19,7 +18,7 @@ esphome:
   friendly_name: "${friendly_name}"
 
 dashboard_import:
-  package_import_url: github://azoninc/doorman/firmware/configurations/${host_platform}.${bus}.${api_variant}.${firmware_type}.${branch}.yaml@${branch}
+  package_import_url: github://azoninc/doorman/firmware/configurations/${host_platform}${firmware_bus}.${api_variant}.${firmware_type}.${branch}.yaml@${branch}
   import_full_config: true
 
 packages:

@@ -15,7 +15,6 @@ substitutions:
   firmware_type: "standard"
   api_variant: "custom"
   host_platform: "doorman-s3-rev2-audio"
-  bus: "scs-bus"
   firmware_bus: ".scs-bus"
 
 esphome:

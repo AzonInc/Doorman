@@ -298,7 +298,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bu
         f'  firmware_type: "{firmware}"',
         f'  api_variant: "{api_variant}"',
         f'  host_platform: "{host}"',
-        *([f'  bus: "{bus}"', f'  firmware_bus: ".{bus}"'] if bus_config['prefix'] else []),
+        *([f'  firmware_bus: ".{bus}"'] if bus_config['prefix'] else []),
         *[f'  {key}: "{value}"' for key, value in bus_config.get('substitutions', {}).items()],
         '',
         'esphome:',
@@ -313,7 +313,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bu
             content += [
                 '',
                 'dashboard_import:',
-                f'  package_import_url: github://azoninc/doorman/firmware/configurations/${{host_platform}}{".${bus}" if bus_config["prefix"] else ""}.${{api_variant}}.${{firmware_type}}.${{branch}}.yaml@${{branch}}',
+                f'  package_import_url: github://azoninc/doorman/firmware/configurations/${{host_platform}}{"${firmware_bus}" if bus_config["prefix"] else ""}.${{api_variant}}.${{firmware_type}}.${{branch}}.yaml@${{branch}}',
                 '  import_full_config: true',
             ]
     else:

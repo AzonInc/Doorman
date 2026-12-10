@@ -15,7 +15,6 @@ substitutions:
   firmware_type: "nuki-bridge"
   api_variant: "custom"
   host_platform: "doorman-s3-rev2"
-  bus: "siedle-6n"
   firmware_bus: ".siedle-6n"
   siedle_system_name: "SIEDLE:6+n"
   siedle_idle_voltage: "3V"

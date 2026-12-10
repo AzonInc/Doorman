@@ -15,7 +15,6 @@ substitutions:
   firmware_type: "standard"
   api_variant: "homekit"
   host_platform: "doorman-s3-rev2-audio"
-  bus: "siedle-in-home-bus"
   firmware_bus: ".siedle-in-home-bus"
 
 esphome:
