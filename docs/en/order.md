@@ -487,6 +487,20 @@ export default {
                 : [['amount', payment.amount + ' €'], ['holder', d.holder], ['address', d.address], ['iban', d.iban], ['bic', d.bic], ['bank', d.bank], ['reference', payment.reference]];
             return rows.filter(([, value]) => value).map(([key, value]) => ({ key, label: labels[key], value }));
         },
+        // Logged in: what the next step of the looked up order is called. The payment is confirmed in the management, where the labels are printed.
+        admin_next() {
+            return { pending_review: 'Reserve', reserved: 'Request payment', pending_shipment: 'Mark as shipped', shipped: 'Mark as received' }[this.status.status] || '';
+        },
+        admin_country() {
+            const code = this.status.country;
+            return allCountries.find(c => c.value === code)?.label || this.country_names[code] || code;
+        },
+        admin_total() {
+            const product = this.products.find(p => p.key === this.status.product);
+            const region = this.shipping_regions.find(r => r.key === this.status.shipping_region);
+            const option = region?.options.find(o => o.key === this.status.shipping_method);
+            return (product ? product.price : 0) * (this.status.amount || 1) + (option ? option.price : 0);
+        },
         tracker_steps() {
             return ['Review', 'Reserved', 'Payment', 'Preparing', 'Shipped', 'Completed'];
         },
@@ -752,6 +766,40 @@ export default {
                 setTimeout(() => { if (this.copied === row.key) this.copied = ''; }, 2000);
             } catch (error) {
                 // No clipboard access: the value can still be selected by hand
+            }
+        },
+        async refreshStatus() {
+            const { data } = await api.get('/order', { withCredentials: true });
+            this.status = data;
+        },
+        // Logged in: move the looked up order one step on
+        async adminNext() {
+            if (!confirm(this.admin_next + ' - continue?')) return;
+            let tracking = '';
+            if (this.status.shipping_method == 'tracking' && this.status.status == 'pending_shipment') {
+                tracking = prompt('Provide the Tracking ID:') || '';
+                if (!tracking) return;
+            }
+            this.processing = true;
+            try {
+                await api.post('/order/' + this.status.id + '/next', { tracking }, { withCredentials: true });
+                await this.refreshStatus();
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to update order status!'));
+            } finally {
+                this.processing = false;
+            }
+        },
+        async adminCancel() {
+            if (!confirm('Cancel this order? The customer is notified.')) return;
+            this.processing = true;
+            try {
+                await api.post('/order/' + this.status.id + '/cancel', {}, { withCredentials: true });
+                await this.refreshStatus();
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to cancel order!'));
+            } finally {
+                this.processing = false;
             }
         },
         async resetOrder() {
@@ -1056,6 +1104,41 @@ export default {
 
 .request_next {
     font-size: 14px;
+}
+
+/* Logged in: customer, address and order side by side */
+.admin_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px 32px;
+    margin: 12px 0 4px;
+}
+
+.admin_grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    line-height: 22px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin_grid .wide {
+    grid-column: 1 / -1;
+}
+
+.admin_grid .label {
+    font-size: 13px;
+    color: var(--vp-c-text-3);
+}
+
+.admin_grid b {
+    color: var(--vp-c-text-1);
+}
+
+.admin_grid .notes {
+    white-space: pre-wrap;
 }
 
 /* Payment details: label, value, copy */
@@ -1436,7 +1519,43 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
         </ul>
     </div>
 </div>
-<div v-if="status.status == 'error'" class="danger custom-block">
+<div v-if="user && status.id > 0" class="info custom-block admin_panel">
+    <p class="custom-block-title">ORDER MANAGEMENT</p>
+    <div class="admin_grid">
+        <div>
+            <span class="label">Customer</span>
+            <b>{{ status.fullname }}</b>
+            <a v-if="status.email" :href="'mailto:' + status.email">{{ status.email }}</a>
+            <span v-if="status.discord">Discord: {{ status.discord }}</span>
+        </div>
+        <div>
+            <span class="label">Address</span>
+            <b>{{ status.name }}</b>
+            <span v-if="status.address_extra">{{ status.address_extra }}</span>
+            <span>{{ status.street }}</span>
+            <span>{{ status.zip }} {{ status.city }}</span>
+            <span>{{ admin_country }}</span>
+        </div>
+        <div>
+            <span class="label">Order</span>
+            <b>{{ admin_total.toFixed(2) }} € via {{ payment_options.find(o => o.key === status.payment_option)?.name || status.payment_option }}</b>
+            <span v-if="status.model">Indoor station: {{ status.model }}</span>
+            <span v-if="status.tracking">Tracking: {{ status.tracking }}</span>
+        </div>
+        <div v-if="status.message" class="wide">
+            <span class="label">Notes</span>
+            <span class="notes">{{ status.message }}</span>
+        </div>
+    </div>
+    <p v-if="status.status == 'pending_payment'" class="request_next">Confirm the payment in the Order Management, the labels are printed in that step.</p>
+    <p>
+        <VPButton v-if="admin_next" :text="admin_next" :disabled="processing" @click="adminNext" />
+        <VPButton v-if="status.status == 'pending_payment'" text="Open Order Management" href="/order-management" />
+        <VPButton v-if="['pending_review', 'reserved', 'pending_payment', 'pending_shipment'].includes(status.status)" theme="alt" text="Cancel order" :disabled="processing" @click="adminCancel" />
+        <VPButton v-if="status.status != 'pending_payment'" theme="alt" text="Order Management" href="/order-management" />
+    </p>
+</div>
+<div v-else-if="status.status == 'error'" class="danger custom-block">
     <p class="custom-block-title">SORRY</p>
     <p>The inquiry form is currently down. I'm probably working to fix it already—please try again later, or contact me directly in the meantime.</p>
 </div>
