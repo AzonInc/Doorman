@@ -345,8 +345,8 @@ export default {
             step_index: 0,
             max_step: 0,
             step_labels: {"product": "Paket", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung", "summary": "Absenden"},
-            step_titles: {"product": "Wähle dein Doorman-Paket", "shipping": "Wohin soll's geschickt werden?", "address": "Deine Lieferadresse", "contact": "Wie kann ich dich erreichen?", "payment": "Wie willst du bezahlen?", "summary": "Fast geschafft!"},
-            step_descriptions: {"product": "Wähle das Paket, das zu deiner Anlage passt. Der Info-Button auf einer Karte erklärt, wofür es gedacht ist.", "shipping": "Wähle das Ziel und wie dein Doorman verschickt werden soll.", "address": "Hierhin wird dein Doorman geschickt.", "contact": "Darüber bekommst du Updates zu deiner Anfrage. Benachrichtigungen werden automatisch versendet, schau also auch in deinen Spam-Ordner.", "payment": "Bezahlt wird noch nicht. Sobald deine Anfrage geprüft und dein Doorman verfügbar ist, bekommst du eine E-Mail mit der Zahlungsaufforderung.", "summary": "Prüfe deine Angaben und sende deine unverbindliche Anfrage ab."},
+            step_titles: {"product": "Welche Sprechanlage hast du?", "shipping": "Wohin soll's geschickt werden?", "address": "Deine Lieferadresse", "contact": "Wie kann ich dich erreichen?", "payment": "Wie willst du bezahlen?", "summary": "Fast geschafft!"},
+            step_descriptions: {"product": "Wähle dein System und gib das Modell deiner Innenstation ein.", "shipping": "Wähle das Ziel und wie dein Doorman verschickt werden soll.", "address": "Hierhin wird dein Doorman geschickt.", "contact": "Darüber bekommst du Updates zu deiner Anfrage. Benachrichtigungen werden automatisch versendet, schau also auch in deinen Spam-Ordner.", "payment": "Bezahlt wird noch nicht. Sobald deine Anfrage geprüft und dein Doorman verfügbar ist, bekommst du eine E-Mail mit der Zahlungsaufforderung.", "summary": "Prüfe deine Angaben und sende deine unverbindliche Anfrage ab."},
             summary_labels: {"product": "Paket", "model": "Innenstation", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung"},
             modalOpen: false,
             result_title: '',
@@ -1009,25 +1009,46 @@ export default {
     }
 }
 
-/* Model of the indoor station inside the chosen system, the other systems show examples in its place */
+/* Systems are compact cards. Each ends with the same field: editable in the chosen one, an example in the others. */
+.system_row .firmware_option .checkmark {
+    padding: 16px;
+}
+
+.system_row .firmware_option .checkmark .details {
+    padding-top: 2px;
+    line-height: 20px;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.firmware_option_row .firmware_option input.model_input,
+.model_examples {
+    height: 40px;
+    margin-top: 12px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 400;
+}
+
 .firmware_option_row .firmware_option input.model_input {
     position: static;
     opacity: 1;
-    margin-top: 14px;
-    font-weight: 400;
     cursor: text;
 }
 
 .model_examples {
-    display: flex;
-    align-items: center;
-    min-height: 40px;
-    margin-top: 14px;
-    padding-top: 10px;
-    border-top: 1px solid var(--vp-c-divider);
-    line-height: 20px;
-    font-size: 13px;
+    overflow: hidden;
+    border: 1px dashed var(--vp-c-divider);
+    line-height: 38px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     color: var(--vp-c-text-3);
+}
+
+/* The help starts level with the tabs of the form */
+.order_main .fw_wizard {
+    margin-top: 0;
 }
 
 form {
@@ -1289,8 +1310,7 @@ Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentli
             <span>{{ step_descriptions[current_step] }}</span>
         </div>
         <div v-if="current_step === 'product'">
-            <h5 class="firmware_title_row">Welche Sprechanlage hast du?</h5>
-            <div class="firmware_option_row">
+            <div class="firmware_option_row system_row">
                 <label class="firmware_option" v-for="system in intercom_systems" :key="system.key">
                     <input type="radio" class="reset_default" v-model="model_system" :value="system.key" @change="$nextTick(() => $refs.modelInput?.[0]?.focus())">
                     <span class="checkmark">
