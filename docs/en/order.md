@@ -911,7 +911,6 @@ export default {
 /* A request that was looked up: one card with number, content, progress and below it what happens now */
 .order_layout.single {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 880px;
 }
 
 .request_tracker {
