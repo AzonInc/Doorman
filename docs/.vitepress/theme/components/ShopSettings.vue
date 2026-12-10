@@ -4,7 +4,7 @@ import axios from 'axios'
 import { VPButton } from 'vitepress/theme'
 
 // Shop settings of the order management: products, stock, shipping, payment and the announcement.
-// Every card is saved on its own, so a mistake in one does not block the others.
+// The lists only show, editing happens in a dialog on a copy, so closing it discards the changes.
 const emit = defineEmits<{ (e: 'changed'): void }>()
 
 const api = axios.create({ withCredentials: true, baseURL: 'https://order.doorman.azon.ai' })
@@ -14,7 +14,7 @@ interface ShippingOption { key: string, name: string, price: number, max_items: 
 interface Country { key: string, name: string }
 interface Region { key: string, options: ShippingOption[], countries: Country[] }
 interface PaymentOption { key: string, name: string, enabled: boolean }
-interface StockItem { key: string, name: string, stock: number, reserved: number, available_units: number, add: number | null, date: string }
+interface StockItem { key: string, name: string, stock: number, reserved: number, available_units: number, date: string }
 
 const TABS = [
   { key: 'products', label: 'Products & Stock' },
@@ -59,20 +59,17 @@ function dateValue(date: Date) {
 }
 
 /** Stock and announcement come from the public product list, which also has the reserved units */
-async function loadStock(keepInputs = false) {
+async function loadStock(stockOnly = false) {
   const { data } = await api.get('/products')
-  const before = new Map(stock.value.map((item) => [item.key, item]))
   stock.value = (data.components || []).map((c: any) => ({
     key: c.key,
     name: c.name,
     stock: c.stock,
     reserved: c.reserved,
     available_units: c.available_units,
-    add: keepInputs ? before.get(c.key)?.add ?? null : null,
     date: dateValue(c.available_timestamp ? new Date(c.available_timestamp * 1000) : new Date())
   }))
-  for (const item of stock.value) saved['date:' + item.key] = item.date
-  if (!keepInputs) {
+  if (!stockOnly) {
     announcement.value = data.availability_extra_text || ''
     saved.announcement = announcement.value
   }
@@ -101,7 +98,6 @@ async function load() {
     products.value = data.products
     regions.value = data.shipping_regions
     paymentOptions.value = data.payment_options
-    for (const product of products.value) saved['product:' + product.key] = productState(product)
     for (const r of regions.value) saved['region:' + r.key] = regionState(r)
     if (!regions.value.some((r) => r.key === regionKey.value)) regionKey.value = regions.value[0]?.key || ''
     await loadStock()
@@ -125,13 +121,72 @@ async function save(id: string, action: () => Promise<void>, done: string) {
   }
 }
 
-function saveProduct(product: Product) {
-  const id = 'product:' + product.key
-  return save(id, async () => {
-    await api.put(`/admin/products/${product.key}`, { name: product.name, price: product.price, components: cleanComponents(product) })
-    saved[id] = productState(product)
-  }, 'Saved')
+// Dialogs
+const productDraft = ref<Product | null>(null)
+const stockDraft = ref<{ key: string, name: string, add: number | null, date: string, savedDate: string } | null>(null)
+const dialogError = ref('')
+
+/** What a product consists of, as text */
+function contents(product: Product) {
+  const parts = Object.entries(cleanComponents(product)).map(([key, quantity]) => `${quantity} × ${baseComponents.value.find((c) => c.key === key)?.name || key}`)
+  return parts.length ? parts.join(', ') : 'No components'
 }
+
+function editProduct(product: Product) {
+  dialogError.value = ''
+  productDraft.value = JSON.parse(JSON.stringify(product))
+}
+
+function editStock(item: StockItem) {
+  dialogError.value = ''
+  stockDraft.value = { key: item.key, name: item.name, add: null, date: item.date, savedDate: item.date }
+}
+
+/** Saves a dialog: it stays open with the error when something fails */
+async function saveDialog(id: string, action: () => Promise<void>) {
+  saving.value = 'dialog'
+  dialogError.value = ''
+  try {
+    await action()
+    productDraft.value = null
+    stockDraft.value = null
+    show(id, 'Saved')
+    emit('changed')
+  } catch (error) {
+    dialogError.value = errorText(error)
+  } finally {
+    saving.value = ''
+  }
+}
+
+function saveProduct() {
+  const draft = productDraft.value
+  if (!draft) return
+  return saveDialog('product:' + draft.key, async () => {
+    const changes = { name: draft.name, price: Number(draft.price), components: cleanComponents(draft) }
+    await api.put(`/admin/products/${draft.key}`, changes)
+    Object.assign(products.value.find((p) => p.key === draft.key) || {}, changes)
+  })
+}
+
+function saveStock() {
+  const draft = stockDraft.value
+  if (!draft) return
+  return saveDialog('stock:' + draft.key, async () => {
+    if (Number(draft.add) > 0) await api.post(`/product/${draft.key}/increase`, { amount: Number(draft.add) })
+    if (draft.date && draft.date !== draft.savedDate) {
+      await api.post(`/product/${draft.key}/availability`, { timestamp: Math.floor(new Date(draft.date + 'T00:00:00').getTime() / 1000) })
+    }
+    await loadStock(true)
+  })
+}
+
+const productChanged = computed(() => {
+  const draft = productDraft.value
+  const current = draft && products.value.find((p) => p.key === draft.key)
+  return !!draft && !!current && productState(draft) !== productState(current)
+})
+const stockChanged = computed(() => !!stockDraft.value && (Number(stockDraft.value.add) > 0 || (!!stockDraft.value.date && stockDraft.value.date !== stockDraft.value.savedDate)))
 
 function toggleProduct(product: Product) {
   const available = !product.available
@@ -182,22 +237,6 @@ function togglePayment(option: PaymentOption) {
   }, enabled ? 'Enabled' : 'Disabled')
 }
 
-function addStock(item: StockItem) {
-  const amount = Number(item.add)
-  return save('stock:' + item.key, async () => {
-    await api.post(`/product/${item.key}/increase`, { amount })
-    item.add = null
-    await loadStock(true)
-  }, `Added ${amount}`)
-}
-
-function saveRestockDate(item: StockItem) {
-  return save('stock:' + item.key, async () => {
-    await api.post(`/product/${item.key}/availability`, { timestamp: Math.floor(new Date(item.date + 'T00:00:00').getTime() / 1000) })
-    saved['date:' + item.key] = item.date
-  }, 'Date saved')
-}
-
 function saveAnnouncement() {
   return save('announcement', async () => {
     await api.post('/settings/announcement', { value: announcement.value })
@@ -222,72 +261,51 @@ onMounted(load)
 
     <!-- Products and stock -->
     <template v-else-if="tab === 'products'">
-      <div class="shop-card">
-        <div class="shop-card-header">
-          <div class="shop-title">
-            <div class="shop-name">Stock</div>
-            <div class="shop-meta"><span>Counted per component. Reserved units belong to open orders, the restock date is shown while a component is sold out.</span></div>
-          </div>
-        </div>
-        <div class="shop-table shop-table-stock">
-          <div class="shop-row shop-row-head">
-            <span>Component</span><span>In stock</span><span>Reserved</span><span>Available</span><span>Add stock</span><span>Restock date</span>
-          </div>
-          <div v-for="item in stock" :key="item.key" class="shop-row">
-            <div class="shop-cell shop-cell-title"><b>{{ item.name }}</b></div>
-            <div class="shop-cell" data-label="In stock">{{ item.stock }}</div>
-            <div class="shop-cell" data-label="Reserved">{{ item.reserved }}</div>
-            <div class="shop-cell" data-label="Available"><Badge :type="item.available_units > 0 ? 'tip' : 'danger'" :text="String(item.available_units)" /></div>
-            <form class="shop-cell shop-cell-wide" data-label="Add stock" @submit.prevent="addStock(item)">
-              <div class="shop-inline">
-                <input v-model.number="item.add" type="number" min="1" step="1" placeholder="0" :aria-label="'Units of ' + item.name + ' to add'">
-                <VPButton text="Add" :disabled="!!saving || !(Number(item.add) > 0)" />
+      <div class="shop-group">
+        <b>Stock</b>
+        <span>Counted per component. Reserved units belong to open orders.</span>
+      </div>
+      <div class="shop-list">
+        <div v-for="item in stock" :key="item.key" class="shop-card">
+          <div class="shop-card-header">
+            <div class="shop-title">
+              <div class="shop-name">{{ item.name }} <Badge :type="item.available_units > 0 ? 'tip' : 'danger'" :text="item.available_units + ' available'" /></div>
+              <div class="shop-meta">
+                <span>{{ item.stock }} in stock</span>
+                <span>{{ item.reserved }} reserved</span>
+                <span v-if="item.available_units <= 0">Restock {{ new Date(item.date + 'T00:00:00').toLocaleDateString('de-DE') }}</span>
               </div>
-            </form>
-            <form class="shop-cell shop-cell-wide" data-label="Restock date" @submit.prevent="saveRestockDate(item)">
-              <div class="shop-inline">
-                <input v-model="item.date" type="date" :aria-label="'Restock date of ' + item.name">
-                <VPButton theme="alt" text="Save" :disabled="!!saving || !item.date || !isDirty('date:' + item.key, item.date)" />
-              </div>
-            </form>
-            <span v-if="message.id === 'stock:' + item.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+            </div>
+            <div class="shop-actions">
+              <span v-if="message.id === 'stock:' + item.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+              <VPButton theme="alt" type="button" text="Update" @click="editStock(item)" />
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="shop-card">
-        <div class="shop-card-header">
-          <div class="shop-title">
-            <div class="shop-name">Products</div>
-            <div class="shop-meta"><span>Name and price appear in the mails and on the order page. The numbers say how many of each component a product contains. Texts and pictures are part of the order page.</span></div>
-          </div>
-        </div>
-        <div class="shop-table" :style="{ '--shop-columns': `minmax(180px, 1fr) 110px repeat(${baseComponents.length}, 84px) 64px 90px` }">
-          <div class="shop-row shop-row-head">
-            <span>Name</span><span>Price (€)</span>
-            <span v-for="component in baseComponents" :key="component.key">{{ component.name }}</span>
-            <span>Offered</span><span></span>
-          </div>
-          <div v-for="product in products" :key="product.key" class="shop-row">
-            <div class="shop-cell shop-cell-title" data-label="Name">
-              <input v-model="product.name" type="text" maxlength="100" :title="product.key" :aria-label="'Name of ' + product.key">
+      <div class="shop-group">
+        <b>Products</b>
+        <span>Name and price appear in the mails and on the order page. Texts and pictures are part of the order page.</span>
+      </div>
+      <div class="shop-list">
+        <div v-for="product in products" :key="product.key" class="shop-card">
+          <div class="shop-card-header">
+            <div class="shop-title">
+              <div class="shop-name">{{ product.name || product.key }} <Badge :type="product.available ? 'tip' : 'danger'" :text="product.available ? 'Offered' : 'Hidden'" /></div>
+              <div class="shop-meta">
+                <span>{{ Number(product.price || 0).toFixed(2) }} €</span>
+                <span>{{ contents(product) }}</span>
+              </div>
             </div>
-            <div class="shop-cell" data-label="Price (€)">
-              <input v-model.number="product.price" type="number" min="0" step="0.01" :aria-label="'Price of ' + product.name">
-            </div>
-            <div v-for="component in baseComponents" :key="component.key" class="shop-cell" :data-label="component.name">
-              <input v-model.number="product.components[component.key]" type="number" min="0" max="100" placeholder="–" :class="{ unused: !(Number(product.components[component.key]) > 0) }" :aria-label="component.name + ' in ' + product.name">
-            </div>
-            <div class="shop-cell" data-label="Offered">
+            <div class="shop-actions">
+              <span v-if="message.id === 'product:' + product.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
               <label class="shop-switch" :title="product.available ? 'Offered on the order page' : 'Not offered'">
                 <input type="checkbox" :checked="product.available" :disabled="!!saving" @change="toggleProduct(product)">
                 <span class="shop-slider"></span>
               </label>
+              <VPButton theme="alt" type="button" text="Edit" @click="editProduct(product)" />
             </div>
-            <div class="shop-cell shop-cell-action">
-              <VPButton type="button" text="Save" :disabled="!!saving || !isDirty('product:' + product.key, productState(product))" @click="saveProduct(product)" />
-            </div>
-            <span v-if="message.id === 'product:' + product.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
           </div>
         </div>
       </div>
@@ -385,6 +403,64 @@ onMounted(load)
         </div>
       </div>
     </template>
+
+    <ContactModal :show="!!stockDraft" @close="stockDraft = null">
+      <template #header>
+        <h3>{{ stockDraft?.name }}</h3>
+      </template>
+      <template #body>
+        <form v-if="stockDraft" id="shop-stock-form" class="shop-dialog" @submit.prevent="saveStock">
+          <label class="shop-field">
+            <span>Add stock</span>
+            <input v-model.number="stockDraft.add" type="number" min="1" step="1" placeholder="0">
+            <small>Units that arrived. They are added to the current stock.</small>
+          </label>
+          <label class="shop-field">
+            <span>Restock date</span>
+            <input v-model="stockDraft.date" type="date">
+            <small>Shown on the order page while the component is sold out.</small>
+          </label>
+          <p v-if="dialogError" class="shop-message error">{{ dialogError }}</p>
+        </form>
+      </template>
+      <template #footer>
+        <VPButton theme="alt" type="button" text="Cancel" @click="stockDraft = null" />
+        <VPButton type="button" text="Save" :disabled="!!saving || !stockChanged" @click="saveStock" />
+      </template>
+    </ContactModal>
+
+    <ContactModal :show="!!productDraft" @close="productDraft = null">
+      <template #header>
+        <h3>Edit product</h3>
+      </template>
+      <template #body>
+        <form v-if="productDraft" class="shop-dialog" @submit.prevent="saveProduct">
+          <div class="shop-dialog-row">
+            <label class="shop-field">
+              <span>Name</span>
+              <input v-model="productDraft.name" type="text" maxlength="100">
+            </label>
+            <label class="shop-field shop-field-price">
+              <span>Price (€)</span>
+              <input v-model.number="productDraft.price" type="number" min="0" step="0.01">
+            </label>
+          </div>
+          <div class="shop-field">
+            <span>Contains</span>
+            <label v-for="component in baseComponents" :key="component.key" class="shop-part" :class="{ used: Number(productDraft.components[component.key]) > 0 }">
+              <input v-model.number="productDraft.components[component.key]" type="number" min="0" max="100" placeholder="0">
+              <span>× {{ component.name }}</span>
+            </label>
+            <small>The components decide which stock the product uses.</small>
+          </div>
+          <p v-if="dialogError" class="shop-message error">{{ dialogError }}</p>
+        </form>
+      </template>
+      <template #footer>
+        <VPButton theme="alt" type="button" text="Cancel" @click="productDraft = null" />
+        <VPButton type="button" text="Save" :disabled="!!saving || !productChanged" @click="saveProduct" />
+      </template>
+    </ContactModal>
   </div>
 </template>
 
@@ -534,82 +610,86 @@ onMounted(load)
   color: var(--vp-c-text-1);
 }
 
-/* Tables: one head line, one tinted line per entry. In a narrow container every entry becomes a small card with its own labels. */
-.shop-table {
+/* Heading of a list */
+.shop-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  margin-top: 6px;
 }
 
-.shop-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.shop-cell::before {
-  display: none;
-  line-height: 16px;
-  font-size: 12px;
-  color: var(--vp-c-text-3);
-  content: attr(data-label);
-}
-
-.shop-cell b {
+.shop-group b {
+  font-size: 16px;
   color: var(--vp-c-text-1);
 }
 
-.shop-table-stock {
-  --shop-columns: minmax(180px, 1fr) 80px 80px 80px 200px 260px;
-}
-
-.shop-row {
-  display: grid;
-  grid-template-columns: var(--shop-columns);
-  align-items: center;
-  gap: 6px 12px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background-color: var(--vp-custom-block-info-bg);
+.shop-group span {
   font-size: 14px;
+  color: var(--vp-c-text-2);
 }
 
-.shop-row-head {
-  align-items: end;
-  padding-top: 0;
-  padding-bottom: 2px;
-  background-color: transparent;
-  line-height: 16px;
+.shop-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 12px;
+}
+
+/* Dialogs */
+.shop-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 440px;
+  max-width: 100%;
+}
+
+.shop-dialog p {
+  margin: 0;
+}
+
+.shop-dialog-row {
+  display: flex;
+  gap: 12px;
+}
+
+.shop-field {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.shop-field-price {
+  flex: 0 0 120px;
+}
+
+.shop-field > span:first-child {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+
+.shop-field small {
+  line-height: 18px;
   font-size: 12px;
   color: var(--vp-c-text-3);
 }
 
-.shop-row > .shop-message {
-  grid-column: 1 / -1;
-}
-
-.shop-row :deep(.VPBadge) {
-  margin: 0;
-  transform: none;
-}
-
-.shop-settings .shop-row input:not([type='checkbox']) {
-  height: 40px;
-  padding: 8px 10px;
-}
-
-.shop-settings .shop-row input.unused {
+.shop-part {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
   color: var(--vp-c-text-3);
 }
 
-.shop-row :deep(.VPButton) {
-  flex-shrink: 0;
+.shop-part.used {
+  color: var(--vp-c-text-1);
 }
 
-.shop-inline {
-  display: flex;
-  gap: 8px;
+.shop-settings .shop-part input {
+  flex: none;
+  width: 72px;
 }
 
 .shop-settings textarea {
@@ -783,42 +863,6 @@ onMounted(load)
 .shop-switch input:disabled + .shop-slider {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-@container (max-width: 1000px) {
-  .shop-row-head {
-    display: none;
-  }
-
-  .shop-row {
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    align-items: start;
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .shop-cell[data-label]::before {
-    display: block;
-  }
-
-  .shop-cell-title,
-  .shop-cell-action {
-    grid-column: 1 / -1;
-  }
-
-  .shop-cell-wide {
-    grid-column: span 2;
-  }
-
-  .shop-cell-action {
-    align-items: flex-end;
-  }
-}
-
-@container (max-width: 420px) {
-  .shop-cell-wide {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 560px) {
