@@ -444,6 +444,15 @@ video
     cursor: not-allowed;
 }
 
+/* Four options are shown as two rows of two */
+@media (min-width: 601px) {
+    .fw_wizard .firmware_option_row.half .firmware_option
+    {
+        flex: 1 1 calc(50% - 10px);
+        max-width: calc(50% - 10px);
+    }
+}
+
 /* Following group of options, e.g. the generic boards after the Doorman boards */
 .fw_wizard .firmware_option_row.fw_option_group
 {

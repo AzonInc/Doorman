@@ -79,9 +79,10 @@ export default {
             platform_options: [
                 {
                     key: 'doorman-s3-rev2',
-                    brand: 'Doorman',
-                    title: 'Core Board S3 <span class="VPBadge tip">2.x.x</span>',
-                    name: 'Doorman Core Board S3 (2.x.x)',
+                    group: 'doorman',
+                    brand: 'Core Board',
+                    title: 'Doorman S3 <span class="VPBadge tip">2.x.x</span>',
+                    name: 'Doorman S3 (2.x.x)',
                     icon: '',
                     iconColor: '',
                     details: 'Revision <code>2.0.0</code> oder neuer, mit Steckverbinder für Erweiterungen.',
@@ -105,9 +106,10 @@ export default {
                 },
                 {
                     key: 'doorman-s3',
-                    brand: 'Doorman',
-                    title: 'Core Board S3 <span class="VPBadge tip">1.x.x</span>',
-                    name: 'Doorman Core Board S3 (1.x.x)',
+                    group: 'doorman',
+                    brand: 'Core Board',
+                    title: 'Doorman S3 <span class="VPBadge tip">1.x.x</span>',
+                    name: 'Doorman S3 (1.x.x)',
                     icon: '',
                     iconColor: '',
                     details: 'Revision <code>1.x.x</code>, außer <code>1.4.0</code>.',
@@ -115,9 +117,10 @@ export default {
                 },
                 {
                     key: 'doorman-s3-quad',
-                    brand: 'Doorman',
-                    title: 'Core Board S3 <span class="VPBadge tip">1.4.0</span>',
-                    name: 'Doorman Core Board S3 (1.4.0)',
+                    group: 'doorman',
+                    brand: 'Core Board',
+                    title: 'Doorman S3 <span class="VPBadge tip">1.4.0</span>',
+                    name: 'Doorman S3 (1.4.0)',
                     icon: '',
                     iconColor: '',
                     details: 'Nur Revision <code>1.4.0</code>.',
@@ -126,9 +129,10 @@ export default {
                 {
                     // Gets its own firmware without audio and relay, not available yet
                     key: 'doorman-smart-slot',
-                    brand: 'Doorman',
-                    title: 'Smart Slot',
-                    name: 'Doorman Smart Slot',
+                    group: 'doorman',
+                    brand: 'Smart Slot',
+                    title: 'Doorman FFI',
+                    name: 'Doorman FFI',
                     icon: '',
                     iconColor: '',
                     details: 'Steck-Gateway für den Smart Slot von TCS TASTA und SENSO, Koch 60 und 70 Innenstationen.',
@@ -138,6 +142,7 @@ export default {
                 },
                 {
                     key: 'esp32-s3',
+                    group: 'generic',
                     brand: 'Generisch',
                     title: 'ESP32-S3 <span class="VPBadge tip">Octal</span>',
                     name: 'ESP32-S3 (Octal)',
@@ -148,6 +153,7 @@ export default {
                 },
                 {
                     key: 'esp32-s3-quad',
+                    group: 'generic',
                     brand: 'Generisch',
                     title: 'ESP32-S3 <span class="VPBadge tip">Quad</span>',
                     name: 'ESP32-S3 (Quad)',
@@ -158,6 +164,7 @@ export default {
                 },
                 {
                     key: 'esp32',
+                    group: 'generic',
                     brand: 'Generisch',
                     title: 'ESP32',
                     name: 'ESP32',
@@ -398,7 +405,7 @@ export default {
             const groups = [];
             for (const option of options) {
                 const last = groups[groups.length - 1];
-                if (last && last[0].brand === option.brand) last.push(option);
+                if (last && last[0].group === option.group) last.push(option);
                 else groups.push([option]);
             }
             return groups;
@@ -478,7 +485,7 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
         <p v-html="step_descriptions[current_step]"></p>
     </div>
     <template v-if="current_step !== 'summary'">
-    <div v-for="(group, group_index) in option_groups(current_step)" :key="current_step + group_index" class="firmware_option_row" :class="{ fw_option_group: group_index > 0 }">
+    <div v-for="(group, group_index) in option_groups(current_step)" :key="current_step + group_index" class="firmware_option_row" :class="{ fw_option_group: group_index > 0, half: group.length === 4 }">
         <label class="firmware_option" v-for="option in group" :key="current_step + option.key">
             <input type="radio" class="reset_default" :name="'fw_' + current_step" :disabled="is_option_disabled(current_step, option)" :checked="selection(current_step) === option.key" @change="select(current_step, option.key)">
             <span class="checkmark">
