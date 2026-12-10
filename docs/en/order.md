@@ -783,31 +783,56 @@ export default {
 </script>
 
 <style scoped>
-/* How the process works, as numbered steps */
+/* How the process works: a slim line of numbered steps */
 .how_steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-    margin: 16px 0;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px 24px;
+    margin: 24px 0 12px;
     padding: 0;
     list-style: none;
 }
 
 .how_steps li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 2px 10px;
+    margin: 0;
+    line-height: 20px;
+    font-size: 13px;
+    color: var(--vp-c-text-2);
+}
+
+.how_steps li b {
+    align-self: center;
+    font-size: 15px;
+    color: var(--vp-c-text-1);
+}
+
+.how_steps .number {
+    grid-row: span 2;
+}
+
+.how_note {
+    margin: 0 0 24px;
+    line-height: 20px;
+    font-size: 13px;
+    color: var(--vp-c-text-3);
+}
+
+.wizard_intro {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin: 0;
-    padding: 16px;
-    border-radius: 12px;
-    background-color: var(--vp-c-bg-soft);
+    gap: 2px;
+    margin: 20px 0;
     line-height: 22px;
     font-size: 14px;
     color: var(--vp-c-text-2);
 }
 
-.how_steps li b {
-    font-size: 15px;
+.wizard_intro b {
+    font-size: 18px;
+    line-height: 28px;
     color: var(--vp-c-text-1);
 }
 
@@ -826,7 +851,6 @@ export default {
 }
 
 .how_steps .number {
-    margin-bottom: 6px;
     background-color: var(--vp-c-brand-soft);
     color: var(--vp-c-brand-1);
 }
@@ -837,8 +861,8 @@ export default {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px 20px;
-    margin-bottom: 24px;
-    padding: 16px 20px;
+    margin-bottom: 20px;
+    padding: 12px 12px 12px 20px;
     border-radius: 12px;
     background-color: var(--vp-c-bg-soft);
 }
@@ -853,13 +877,13 @@ export default {
 }
 
 .request_lookup .text b {
-    font-size: 16px;
+    font-size: 15px;
     color: var(--vp-c-text-1);
 }
 
 .request_lookup .field {
     display: flex;
-    flex: 1 1 280px;
+    flex: 0 1 420px;
     align-items: center;
     gap: 10px;
 }
@@ -1118,15 +1142,13 @@ textarea {
 
 As part of this open-source, community-driven project, I occasionally make fully assembled Doorman S3 hardware available with the [Doorman Firmware](guide/firmware/installation) pre-installed — ready for seamless integration with Home Assistant.
 
-:::tip PLEASE NOTE
+:::details Please note: this is not a shop and your request is non-binding
 This is **not an official, commercial or certified product**.  
 Both the hardware and firmware are outcomes of reverse-engineering work and are offered without any **warranties concerning safety, reliability, or compatibility**.
 
 This page does **not** constitute a shop, sale, or checkout process.  
 Completing the form below simply registers your **non-binding interest** to help me understand demand and organize requests.
 :::
-
-## How it works {#how-it-works}
 
 <ol class="how_steps">
     <li><span class="number">1</span><b>Send a request</b>Choose your intercom system and what you need. The request is free and non-binding.</li>
@@ -1135,9 +1157,7 @@ Completing the form below simply registers your **non-binding interest** to help
     <li><span class="number">4</span><b>Shipping</b>Your Doorman arrives with the firmware pre-installed. Every device supports the development of the project.</li>
 </ol>
 
-Availability is limited and has **no fixed schedule**. Notifications are automated, so **please check your spam folder** if you don't hear back within a month.
-
-<hr />
+<p class="how_note">Availability is limited and has <b>no fixed schedule</b>. Notifications are automated, so <b>please check your spam folder</b> if you don't hear back within a month.</p>
 
 <ContactModal :show="modalOpen" @close="modalOpen = false">
     <template #header>
@@ -1244,7 +1264,6 @@ Availability is limited and has **no fixed schedule**. Notifications are automat
     <div class="request_lookup">
         <div class="text">
             <b>Already sent a request?</b>
-            <span>Enter the request number from your confirmation mail to see where it stands.</span>
         </div>
         <div class="field">
             <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Request Number #A1B2C3D4" aria-label="Request Number #A1B2C3D4" />
@@ -1255,9 +1274,9 @@ Availability is limited and has **no fixed schedule**. Notifications are automat
         <div class="fw_wizard_tabs">
             <a v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)"><icon-mdi-package-variant-closed v-if="s === 'product'" class="fw_inline_icon" /><icon-mdi-truck-outline v-else-if="s === 'shipping'" class="fw_inline_icon" /><icon-mdi-home-outline v-else-if="s === 'address'" class="fw_inline_icon" /><icon-mdi-account-outline v-else-if="s === 'contact'" class="fw_inline_icon" /><icon-mdi-credit-card-outline v-else-if="s === 'payment'" class="fw_inline_icon" /><icon-mdi-clipboard-check-outline v-else class="fw_inline_icon" /> {{ step_labels[s] }}</a>
         </div>
-        <div class="tip custom-block fw_wizard_intro">
-            <p class="custom-block-title">{{ step_titles[current_step] }}</p>
-            <p>{{ step_descriptions[current_step] }}</p>
+        <div class="wizard_intro">
+            <b>{{ step_titles[current_step] }}</b>
+            <span>{{ step_descriptions[current_step] }}</span>
         </div>
         <div v-if="current_step === 'product'">
             <h5 class="firmware_title_row">Which intercom system do you have?</h5>
