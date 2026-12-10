@@ -79,10 +79,12 @@ export default {
             platform_options: [
                 {
                     key: 'doorman-s3-rev2',
-                    name: 'Doorman S3 <span class="VPBadge tip">2.x.x</span>',
+                    brand: 'Doorman',
+                    title: 'Core Board S3 (2.x.x)',
+                    name: 'Doorman Core Board S3 (2.x.x)',
                     icon: '',
                     iconColor: '',
-                    details: 'Empfohlen für den <b>Doorman S3</b> revision <code>2.x.x</code> mit Erweiterungs Board Connector.',
+                    details: 'Revision <code>2.0.0</code> oder neuer, mit Steckverbinder für Erweiterungen.',
                     buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n', 'siedle-6n'],
                     extensions: [
                         {
@@ -103,42 +105,52 @@ export default {
                 },
                 {
                     key: 'doorman-s3',
-                    name: 'Doorman S3 <span class="VPBadge tip">1.x.x</span>',
+                    brand: 'Doorman',
+                    title: 'Core Board S3 (1.x.x)',
+                    name: 'Doorman Core Board S3 (1.x.x)',
                     icon: '',
                     iconColor: '',
-                    details: 'Empfohlen für alle <b>Doorman S3</b> revison <code>1.x.x</code>, außer <code>1.4.0</code>.',
+                    details: 'Revision <code>1.x.x</code>, außer <code>1.4.0</code>.',
                     extensions: null
                 },
                 {
                     key: 'doorman-s3-quad',
-                    name: 'Doorman S3 <span class="VPBadge tip">1.4.0</span>',
+                    brand: 'Doorman',
+                    title: 'Core Board S3 (1.4.0)',
+                    name: 'Doorman Core Board S3 (1.4.0)',
                     icon: '',
                     iconColor: '',
-                    details: 'Nur für den <b>Doorman S3</b> revision <code>1.4.0</code> geeignet.',
+                    details: 'Nur Revision <code>1.4.0</code>.',
                     extensions: null
                 },
                 {
                     key: 'esp32-s3',
-                    name: 'ESP32-S3 <span class="VPBadge tip">Octal</span>',
+                    brand: 'Generisch',
+                    title: 'ESP32-S3 (Octal)',
+                    name: 'ESP32-S3 (Octal)',
                     icon: '',
                     iconColor: '',
-                    details: 'Empfohlen für alle ESP32-S3 Boards mit mindestens 8&nbsp;MB PSRAM.',
+                    details: 'ESP32-S3 Boards mit mindestens 8&nbsp;MB PSRAM.',
                     extensions: null
                 },
                 {
                     key: 'esp32-s3-quad',
-                    name: 'ESP32-S3 <span class="VPBadge tip">Quad</span>',
+                    brand: 'Generisch',
+                    title: 'ESP32-S3 (Quad)',
+                    name: 'ESP32-S3 (Quad)',
                     icon: '',
                     iconColor: '',
-                    details: 'Empfohlen für alle ESP32-S3 Boards mit bis zu 4&nbsp;MB PSRAM.',
+                    details: 'ESP32-S3 Boards mit bis zu 4&nbsp;MB PSRAM.',
                     extensions: null
                 },
                 {
                     key: 'esp32',
+                    brand: 'Generisch',
+                    title: 'ESP32',
                     name: 'ESP32',
                     icon: '',
                     iconColor: '',
-                    details: 'Empfohlen für <b>alle ESP32-Boards ohne PSRAM</b>.',
+                    details: 'ESP32 Boards (keine Variante) ohne PSRAM.',
                     extensions: null
                 },
             ],
