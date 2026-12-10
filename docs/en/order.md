@@ -1560,7 +1560,7 @@ As part of this open-source, community-driven project, I occasionally make fully
             <div class="tip custom-block">
                 <p class="custom-block-title">PLEASE NOTE</p>
                 <p>This is <b>not an official, commercial or certified product</b>.<br>Both the hardware and firmware are outcomes of reverse-engineering work and are offered without any <b>warranties concerning safety, reliability, or compatibility</b>.</p>
-                <p>This page does <b>not</b> constitute a shop, sale, or checkout process.<br>Completing the form below simply registers your <b>non-binding interest</b> to help me understand demand and organize requests.</p>
+                <p>This page does <b>not</b> constitute a shop, sale, or checkout process.<br>Completing this form simply registers your <b>non-binding interest</b> to help me understand demand and organize requests.</p>
             </div>
         </div>
         <div class="fw_wizard_nav custom-layout">

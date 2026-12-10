@@ -1563,7 +1563,7 @@ Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentli
             <div class="tip custom-block">
                 <p class="custom-block-title">BITTE BEACHTEN</p>
                 <p>Dies ist <b>kein offizielles, kommerzielles oder zertifiziertes Produkt</b>.<br>Hardware und Firmware sind das Ergebnis von Reverse-Engineering und werden ohne jegliche <b>Garantie hinsichtlich Sicherheit, Zuverlässigkeit oder Kompatibilität</b> bereitgestellt.</p>
-                <p>Diese Seite stellt <b>keinen Shop, Verkauf oder Bestellvorgang</b> dar.<br>Das Ausfüllen des untenstehenden Formulars ist lediglich eine <b>unverbindliche Interessensbekundung</b>, die mir hilft, die Nachfrage einzuschätzen und Anfragen zu organisieren</p>
+                <p>Diese Seite stellt <b>keinen Shop, Verkauf oder Bestellvorgang</b> dar.<br>Das Ausfüllen dieses Formulars ist lediglich eine <b>unverbindliche Interessensbekundung</b>, die mir hilft, die Nachfrage einzuschätzen und Anfragen zu organisieren</p>
             </div>
         </div>
         <div class="fw_wizard_nav custom-layout">
