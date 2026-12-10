@@ -980,10 +980,6 @@ export default {
     gap: 2px;
 }
 
-.request_package span {
-    font-size: 13px;
-    color: var(--vp-c-text-3);
-}
 
 .request_package b {
     font-size: 16px;
@@ -1362,7 +1358,6 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
     </ol>
     <div class="request_content">
         <div class="request_package">
-            <span>Your request</span>
             <b>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</b>
         </div>
         <ul class="request_items">
