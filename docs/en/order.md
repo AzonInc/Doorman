@@ -115,6 +115,8 @@ export default {
                 model: ''
             },
             max_items: 4,
+            // Names of countries the management added, by country code
+            country_names: {},
             payment_options: [
                 {
                     key: 'paypal',
@@ -368,10 +370,10 @@ export default {
         'form.shipping_region'(newRegion, oldRegion) {
             const destination = this.shipping_regions.find(d => d.key === newRegion);
             if (!destination) return;
-            this.form.country = destination.defaultCountry;
+            this.form.country = destination.countries.includes(destination.defaultCountry) ? destination.defaultCountry : destination.countries[0];
             const shipping_option = destination.options.find(d => d.key === this.form.shipping_method);
             if (!shipping_option) {
-                this.form.shipping_method = 'standard';
+                this.form.shipping_method = destination.options.some(o => o.key === 'standard') ? 'standard' : destination.options[0]?.key;
             }
         },
         'form.name'(val) {
@@ -403,9 +405,11 @@ export default {
         'form.amount'(newAmount, oldAmount) {
             const shipping_region = this.shipping_regions.find(d => d.key === this.form.shipping_region);
             const shipping_option = shipping_region.options.find(d => d.key === this.form.shipping_method);
+            if (!shipping_option) return;
 
             if (shipping_option.max_items != 0 && newAmount > shipping_option.max_items) {
-                this.form.shipping_method = 'standard';
+                const fits = shipping_region.options.filter(o => o.max_items == 0 || newAmount <= o.max_items);
+                this.form.shipping_method = (fits.find(o => o.key === 'standard') || fits[0] || shipping_option).key;
             }
         },
     },
@@ -431,7 +435,10 @@ export default {
         countryOptions() {
             const destination = this.shipping_regions.find(d => d.key === this.form.shipping_region);
             if (!destination) return [];
-            return allCountries.filter(c => destination.countries.includes(c.value));
+            // Countries the management added are not in the list above, the service sends their names
+            return destination.countries
+                .map(code => allCountries.find(c => c.value === code) || { value: code, label: this.country_names[code] || code })
+                .sort((a, b) => a.label.localeCompare(b.label));
         },
         total_price() {
             const product = this.products.find(p => p.key === this.form.product);
@@ -556,9 +563,11 @@ export default {
                         const override = res.data.shipping_regions.find(x => x.key === r.key);
                         if (!override) return r;
 
-                        const mergedOptions = r.options.map(opt => {
-                            const optOverride = override.options?.find(o => o.key === opt.key);
-                            return optOverride ? { ...opt, ...optOverride, name: opt.name } : opt;
+                        // Only options the service offers. New ones have no texts here and show the name of the service.
+                        const offered = override.options || r.options;
+                        const mergedOptions = offered.map(optOverride => {
+                            const opt = r.options.find(o => o.key === optOverride.key);
+                            return opt ? { ...opt, ...optOverride, name: opt.name } : { icon: '', details: '', ...optOverride };
                         });
 
                         // destructure name out of override so it doesn't overwrite r.name
@@ -570,6 +579,25 @@ export default {
                             options: mergedOptions 
                         };
                     });
+                }
+
+                this.country_names = res.data.country_names || {};
+
+                // Payment options the management switched off are not offered
+                if (res.data.payment_options) {
+                    this.payment_options = this.payment_options.filter(o => res.data.payment_options.some(p => p.key === o.key));
+                }
+
+                // The preselected values may not be offered any more
+                const region = this.shipping_regions.find(r => r.key === this.form.shipping_region);
+                if (region && !region.options.some(o => o.key === this.form.shipping_method)) {
+                    this.form.shipping_method = region.options[0]?.key || '';
+                }
+                if (region && !region.countries.includes(this.form.country)) {
+                    this.form.country = region.countries.includes(region.defaultCountry) ? region.defaultCountry : region.countries[0];
+                }
+                if (!this.payment_options.some(o => o.key === this.form.payment_option)) {
+                    this.form.payment_option = this.payment_options[0]?.key || '';
                 }
             } catch (err) {
                 console.error('Failed to fetch product data:', err);

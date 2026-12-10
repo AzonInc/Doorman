@@ -28,6 +28,7 @@ declare module 'vue' {
     IconPhFlaskBold: typeof import('~icons/ph/flask-bold')['default']
     LEDBadge: typeof import('./.vitepress/theme/components/LEDBadge.vue')['default']
     ModelViewer: typeof import('./.vitepress/theme/components/ModelViewer.vue')['default']
+    ShopSettings: typeof import('./.vitepress/theme/components/ShopSettings.vue')['default']
     STLLoader: typeof import('./.vitepress/theme/components/STLLoader.vue')['default']
     SystemDialog: typeof import('./.vitepress/theme/components/SystemDialog.vue')['default']
     SystemSwitch: typeof import('./.vitepress/theme/components/SystemSwitch.vue')['default']

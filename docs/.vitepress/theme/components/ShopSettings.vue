@@ -1,0 +1,583 @@
+<script setup lang="ts">
+import { computed, onMounted, reactive, ref } from 'vue'
+import axios from 'axios'
+import { VPButton } from 'vitepress/theme'
+
+// Shop settings of the order management: products, shipping and payment.
+// Every card is saved on its own, so a mistake in one does not block the others.
+const emit = defineEmits<{ (e: 'changed'): void }>()
+
+const api = axios.create({ withCredentials: true, baseURL: 'https://order.doorman.azon.ai' })
+
+interface Product { key: string, name: string, price: number, available: boolean, components: Record<string, number> }
+interface ShippingOption { key: string, name: string, price: number, max_items: number, isNew?: boolean }
+interface Country { key: string, name: string }
+interface Region { key: string, options: ShippingOption[], countries: Country[] }
+interface PaymentOption { key: string, name: string, enabled: boolean }
+
+const TABS = [
+  { key: 'products', label: 'Products' },
+  { key: 'shipping', label: 'Shipping' },
+  { key: 'payment', label: 'Payment' }
+] as const
+const REGION_NAMES: Record<string, string> = { DE: 'Germany', CH: 'Switzerland', EU: 'Europe', INT: 'International' }
+
+const tab = ref<typeof TABS[number]['key']>('products')
+const loading = ref(true)
+const loadError = ref('')
+const saving = ref('')
+// Message of the card that was saved last: { id, text, error }
+const message = reactive({ id: '', text: '', error: false })
+
+const baseComponents = ref<{ key: string, name: string }[]>([])
+const products = ref<Product[]>([])
+const regions = ref<Region[]>([])
+const paymentOptions = ref<PaymentOption[]>([])
+// State on the server, to see what was changed
+const saved = reactive<Record<string, string>>({})
+
+const regionKey = ref('DE')
+const region = computed(() => regions.value.find((r) => r.key === regionKey.value))
+const newCountry = reactive({ key: '', name: '' })
+
+const snapshot = (value: unknown) => JSON.stringify(value)
+const productState = (p: Product) => snapshot({ name: p.name, price: Number(p.price), components: cleanComponents(p) })
+const regionState = (r: Region) => snapshot({
+  options: r.options.map((o) => ({ key: o.key, name: o.name, price: Number(o.price), max_items: Number(o.max_items) })),
+  countries: r.countries
+})
+const isDirty = (id: string, state: string) => saved[id] !== state
+
+/** Components with a quantity, an empty or zero field means the product does not contain it */
+function cleanComponents(product: Product) {
+  return Object.fromEntries(Object.entries(product.components).filter(([, quantity]) => Number(quantity) > 0).map(([key, quantity]) => [key, Number(quantity)]))
+}
+
+function errorText(error: any) {
+  if (error?.response?.status === 404) return 'The order service does not support this yet.'
+  return error?.response?.data?.error || 'Something went wrong.'
+}
+
+function show(id: string, text: string, error = false) {
+  Object.assign(message, { id, text, error })
+}
+
+async function load() {
+  loading.value = true
+  loadError.value = ''
+  try {
+    const { data } = await api.get('/admin/catalog')
+    baseComponents.value = data.base_components
+    products.value = data.products
+    regions.value = data.shipping_regions
+    paymentOptions.value = data.payment_options
+    for (const product of products.value) saved['product:' + product.key] = productState(product)
+    for (const r of regions.value) saved['region:' + r.key] = regionState(r)
+    if (!regions.value.some((r) => r.key === regionKey.value)) regionKey.value = regions.value[0]?.key || ''
+  } catch (error) {
+    loadError.value = errorText(error)
+  } finally {
+    loading.value = false
+  }
+}
+
+async function save(id: string, action: () => Promise<void>, done: string) {
+  saving.value = id
+  try {
+    await action()
+    show(id, done)
+    emit('changed')
+  } catch (error) {
+    show(id, errorText(error), true)
+  } finally {
+    saving.value = ''
+  }
+}
+
+function saveProduct(product: Product) {
+  const id = 'product:' + product.key
+  return save(id, async () => {
+    await api.put(`/admin/products/${product.key}`, { name: product.name, price: product.price, components: cleanComponents(product) })
+    saved[id] = productState(product)
+  }, 'Saved')
+}
+
+function toggleProduct(product: Product) {
+  const available = !product.available
+  return save('product:' + product.key, async () => {
+    await api.post(`/product/${product.key}/toggle-available`, { available })
+    product.available = available
+  }, available ? 'Enabled' : 'Disabled')
+}
+
+function saveRegion(r: Region) {
+  const id = 'region:' + r.key
+  return save(id, async () => {
+    const { data } = await api.put(`/admin/shipping-regions/${r.key}`, {
+      options: r.options.map(({ key, name, price, max_items }) => ({ key, name, price, max_items })),
+      countries: r.countries
+    })
+    r.options = data.options
+    r.countries = data.countries
+    saved[id] = regionState(r)
+  }, 'Saved')
+}
+
+function addOption(r: Region) {
+  r.options.push({ key: '', name: '', price: 0, max_items: 0, isNew: true })
+}
+
+/** A new option gets its key from its name, the key is what orders store */
+function nameOption(option: ShippingOption) {
+  if (option.isNew) option.key = option.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 32)
+}
+
+function addCountry(r: Region) {
+  const key = newCountry.key.trim().toUpperCase()
+  const name = newCountry.name.trim()
+  if (!/^[A-Z]{2}$/.test(key) || !name) return show('region:' + r.key, 'A country needs a two letter code and a name.', true)
+  if (regions.value.some((other) => other.countries.some((c) => c.key === key))) return show('region:' + r.key, `${key} is in a region already.`, true)
+  r.countries.push({ key, name })
+  r.countries.sort((a, b) => a.name.localeCompare(b.name))
+  Object.assign(newCountry, { key: '', name: '' })
+  show('', '')
+}
+
+function togglePayment(option: PaymentOption) {
+  const enabled = !option.enabled
+  return save('payment:' + option.key, async () => {
+    await api.put(`/admin/payment-options/${option.key}`, { enabled })
+    option.enabled = enabled
+  }, enabled ? 'Enabled' : 'Disabled')
+}
+
+onMounted(load)
+</script>
+
+<template>
+  <div class="shop-settings">
+    <div class="shop-tabs" role="tablist">
+      <button v-for="t in TABS" :key="t.key" type="button" role="tab" :aria-selected="tab === t.key" :class="{ active: tab === t.key }" @click="tab = t.key">{{ t.label }}</button>
+    </div>
+
+    <p v-if="loading" class="shop-hint">Loading…</p>
+    <div v-else-if="loadError" class="danger custom-block">
+      <p>{{ loadError }}</p>
+      <VPButton theme="alt" type="button" text="Try again" @click="load" />
+    </div>
+
+    <!-- Products -->
+    <template v-else-if="tab === 'products'">
+      <p class="shop-hint">Name and price appear in the mails and on the order page. The components decide which stock a product uses. Texts and pictures of a product are part of the order page.</p>
+      <div v-for="product in products" :key="product.key" class="shop-card">
+        <div class="shop-card-header">
+          <div>
+            <b>{{ product.name || product.key }}</b>
+            <span class="shop-key">{{ product.key }}</span>
+          </div>
+          <label class="shop-switch" :title="product.available ? 'Offered on the order page' : 'Not offered'">
+            <input type="checkbox" :checked="product.available" :disabled="!!saving" @change="toggleProduct(product)">
+            <span class="shop-slider"></span>
+          </label>
+        </div>
+        <div class="shop-grid">
+          <label class="shop-field shop-field-wide">
+            <span>Name</span>
+            <input v-model="product.name" type="text" maxlength="100">
+          </label>
+          <label class="shop-field">
+            <span>Price (€)</span>
+            <input v-model.number="product.price" type="number" min="0" step="0.01">
+          </label>
+        </div>
+        <div class="shop-field">
+          <span>Contains</span>
+          <div class="shop-components">
+            <label v-for="component in baseComponents" :key="component.key" :class="{ used: Number(product.components[component.key]) > 0 }">
+              <input v-model.number="product.components[component.key]" type="number" min="0" max="100" placeholder="0">
+              <span>× {{ component.name }}</span>
+            </label>
+          </div>
+        </div>
+        <div class="shop-card-footer">
+          <span v-if="message.id === 'product:' + product.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+          <VPButton type="button" text="Save" :disabled="!!saving || !isDirty('product:' + product.key, productState(product))" @click="saveProduct(product)" />
+        </div>
+      </div>
+    </template>
+
+    <!-- Shipping -->
+    <template v-else-if="tab === 'shipping'">
+      <div class="shop-pills">
+        <button v-for="r in regions" :key="r.key" type="button" :class="{ active: regionKey === r.key }" @click="regionKey = r.key">
+          {{ REGION_NAMES[r.key] || r.key }}<i v-if="isDirty('region:' + r.key, regionState(r))" title="Not saved yet">•</i>
+        </button>
+      </div>
+      <div v-if="region" class="shop-card">
+        <div class="shop-field">
+          <span>Shipping options</span>
+          <div class="shop-options">
+            <div class="shop-option shop-option-head">
+              <span>Name</span><span>Price (€)</span><span title="0 = no limit">Max. items</span><span></span>
+            </div>
+            <div v-for="(option, index) in region.options" :key="index" class="shop-option">
+              <input v-model="option.name" type="text" maxlength="100" placeholder="e.g. DHL Paket" aria-label="Name" @input="nameOption(option)">
+              <input v-model.number="option.price" type="number" min="0" step="0.01" aria-label="Price">
+              <input v-model.number="option.max_items" type="number" min="0" aria-label="Maximum items, 0 for no limit">
+              <button type="button" class="shop-remove" title="Remove this option" :disabled="region.options.length <= 1" @click="region.options.splice(index, 1)">×</button>
+            </div>
+          </div>
+          <div><VPButton theme="alt" type="button" text="Add option" @click="addOption(region)" /></div>
+          <span class="shop-hint">Max. items limits how many items fit into this option, 0 means no limit. The names here are used in the order management, the order page has its own texts.</span>
+        </div>
+
+        <div class="shop-field">
+          <span>Countries</span>
+          <div class="shop-chips">
+            <span v-for="(country, index) in region.countries" :key="country.key" class="shop-chip">
+              {{ country.name }} <small>{{ country.key }}</small>
+              <button type="button" :title="'Remove ' + country.name" :disabled="region.countries.length <= 1" @click="region.countries.splice(index, 1)">×</button>
+            </span>
+          </div>
+          <form class="shop-add-country" @submit.prevent="addCountry(region)">
+            <input v-model="newCountry.key" type="text" maxlength="2" placeholder="Code" aria-label="Two letter country code">
+            <input v-model="newCountry.name" type="text" maxlength="100" placeholder="Country name" aria-label="Country name">
+            <VPButton theme="alt" text="Add country" />
+          </form>
+        </div>
+
+        <div class="shop-card-footer">
+          <span v-if="message.id === 'region:' + region.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+          <VPButton type="button" text="Save region" :disabled="!!saving || !isDirty('region:' + region.key, regionState(region))" @click="saveRegion(region)" />
+        </div>
+      </div>
+    </template>
+
+    <!-- Payment -->
+    <template v-else>
+      <p class="shop-hint">Switch off a payment option to hide it on the order page. Orders that already use it are not affected.</p>
+      <div v-for="option in paymentOptions" :key="option.key" class="shop-card shop-card-row">
+        <div>
+          <b>{{ option.name }}</b>
+          <span v-if="message.id === 'payment:' + option.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+        </div>
+        <label class="shop-switch">
+          <input type="checkbox" :checked="option.enabled" :disabled="!!saving" @change="togglePayment(option)">
+          <span class="shop-slider"></span>
+        </label>
+      </div>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.shop-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shop-tabs,
+.shop-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shop-tabs {
+  padding: 4px;
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.shop-tabs button {
+  flex: 1;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  transition: color .25s, background-color .25s;
+}
+
+.shop-tabs button.active {
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg);
+  box-shadow: var(--vp-shadow-1);
+}
+
+.shop-pills button {
+  padding: 4px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  transition: color .25s, border-color .25s;
+}
+
+.shop-pills button.active {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.shop-pills button i {
+  margin-left: 4px;
+  font-style: normal;
+  color: var(--vp-c-warning-1);
+}
+
+.shop-hint {
+  margin: 0;
+  line-height: 20px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.shop-card-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shop-card-header,
+.shop-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shop-card-footer {
+  justify-content: flex-end;
+}
+
+.shop-key {
+  margin-left: 8px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.shop-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.shop-field > span:first-child {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.shop-settings input[type='text'],
+.shop-settings input[type='number'] {
+  width: 100%;
+  height: 40px;
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color .25s;
+}
+
+.shop-settings input[type='text']:hover,
+.shop-settings input[type='number']:hover,
+.shop-settings input[type='text']:focus,
+.shop-settings input[type='number']:focus {
+  border-color: var(--vp-button-brand-active-bg);
+  outline: none;
+}
+
+.shop-components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.shop-components label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--vp-c-text-3);
+}
+
+.shop-components label.used {
+  color: var(--vp-c-text-1);
+}
+
+.shop-settings .shop-components input {
+  width: 64px;
+}
+
+.shop-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shop-option {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+.shop-option-head {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.shop-remove,
+.shop-chip button {
+  border-radius: 50%;
+  line-height: 1;
+  color: var(--vp-c-text-3);
+  transition: color .25s, background-color .25s;
+}
+
+.shop-remove {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+}
+
+.shop-remove:hover:not(:disabled),
+.shop-chip button:hover:not(:disabled) {
+  color: var(--vp-c-danger-1);
+  background-color: var(--vp-c-danger-soft);
+}
+
+.shop-remove:disabled,
+.shop-chip button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.shop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+  background-color: var(--vp-c-bg);
+  font-size: 13px;
+}
+
+.shop-chip small {
+  color: var(--vp-c-text-3);
+}
+
+.shop-chip button {
+  width: 22px;
+  height: 22px;
+  font-size: 16px;
+}
+
+.shop-add-country {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.shop-message {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--vp-c-tip-1);
+}
+
+.shop-message.error {
+  color: var(--vp-c-danger-1);
+}
+
+.shop-switch {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+}
+
+.shop-switch input {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.shop-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background-color: var(--vp-c-gray-3);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.shop-slider:before {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: white;
+  content: '';
+  transition: .2s;
+}
+
+.shop-switch input:checked + .shop-slider {
+  background-color: var(--vp-button-brand-bg);
+}
+
+.shop-switch input:checked + .shop-slider:before {
+  transform: translateX(18px);
+}
+
+.shop-switch input:focus-visible + .shop-slider {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.shop-switch input:disabled + .shop-slider {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .shop-grid,
+  .shop-add-country {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shop-option {
+    grid-template-columns: minmax(0, 1fr) 70px 60px 32px;
+  }
+}
+</style>

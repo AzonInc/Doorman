@@ -70,6 +70,7 @@ export default {
             result_text: '',
 
             settingsOpen: false,
+            settingsTab: 'general',
             notifyOpen: false,
 
             printerClient: null,
@@ -859,6 +860,39 @@ textarea {
     margin: 25px 0;
 }
 
+.settings-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 640px;
+    max-width: 100%;
+}
+
+.settings-tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.settings-tabs button {
+    padding: 6px 14px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--vp-c-text-2);
+    transition: color .25s, border-color .25s;
+}
+
+.settings-tabs button:hover {
+    color: var(--vp-c-text-1);
+}
+
+.settings-tabs button.active {
+    border-bottom-color: var(--vp-c-brand-1);
+    color: var(--vp-c-brand-1);
+}
+
 .order_list {
     display: flex;
     flex-direction: column;
@@ -1067,7 +1101,13 @@ canvas {
         <VPButton theme="alt" type="button" @click="settingsOpen = false" text="Close Settings" />
     </template>
     <template #body>
-      <div>
+      <div class="settings-body">
+        <div class="settings-tabs" role="tablist">
+            <button type="button" role="tab" :aria-selected="settingsTab === 'general'" :class="{ active: settingsTab === 'general' }" @click="settingsTab = 'general'">General</button>
+            <button type="button" role="tab" :aria-selected="settingsTab === 'shop'" :class="{ active: settingsTab === 'shop' }" @click="settingsTab = 'shop'">Shop</button>
+        </div>
+        <ShopSettings v-if="settingsTab === 'shop'" @changed="updateAvailability" />
+        <div v-show="settingsTab === 'general'">
         <div class="settings-section">
             <div class="settings-section-header">
                 <h5 class="firmware_title_row" @click="printerDebug = !printerDebug">
@@ -1122,27 +1162,6 @@ canvas {
         <hr class="settings-divider" />
         <div class="settings-section">
             <div class="settings-section-header">
-                <h5 class="firmware_title_row">Products</h5>
-                <div class="settings-section-description">Enable or disable products for ordering. A product also becomes unavailable if a component it requires is disabled.</div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 12px;">
-                <div v-for="product in product_data?.products || []" :key="product.key" style="display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 15px; border-radius: 12px; background-color: var(--vp-c-bg-soft);">
-                    <div>
-                        <span>{{ product.name }}</span>
-                        <div v-if="product.manual_available && !product.available" style="font-size: 12px; color: var(--vp-c-text-3); margin-top: 2px;">
-                            Blocked — a required component is disabled
-                        </div>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" :checked="product.manual_available" :disabled="processing" @change="toggleProductAvailable(product)">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-            </div>
-        </div>
-        <hr class="settings-divider" />
-        <div class="settings-section">
-            <div class="settings-section-header">
                 <h5 class="firmware_title_row">Announcement</h5>
                 <div class="settings-section-description">Shown to customers when nothing is currently available to order.</div>
             </div>
@@ -1158,6 +1177,7 @@ canvas {
                 <div class="settings-section-description">Send notifications to customers.</div>
             </div>
             <VPButton type="button" @click="notifyOpen = true" text="Send Notification" style="align-self: flex-start;" />
+        </div>
         </div>
       </div>
     </template>
