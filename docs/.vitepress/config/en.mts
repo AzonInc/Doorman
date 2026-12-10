@@ -165,7 +165,7 @@ function sidebarReference(): DefaultTheme.SidebarItem[] {
         { text: 'SCS:BUS Device', link: 'esphome-component-scs-bus-device' },
         { text: 'SIEDLE:IN-HOME-BUS', link: 'esphome-component-siedle-in-home-bus' },
         { text: 'SIEDLE:IN-HOME-BUS Device', link: 'esphome-component-siedle-in-home-bus-device' },
-        { text: 'SIEDLE:1+n', link: 'esphome-component-siedle-1n' },
+        { text: 'SIEDLE:1+n / 6+n', link: 'esphome-component-siedle-1n' },
         { text: 'Status Indicator', link: 'esphome-component-status-indicator' },
         { text: 'ES8311 Audio Codec', link: 'esphome-component-es8311' },
         { text: 'HomeKit Bridge', link: 'esphome-component-homekit-bridge' },

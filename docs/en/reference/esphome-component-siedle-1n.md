@@ -1,9 +1,9 @@
 ---
-description: Complete documentation for the SIEDLE:1+n ESPHome component, including setup, configuration, and usage details.
+description: Complete documentation for the SIEDLE:1+n ESPHome component, which also supports Siedle 6+n, including setup, configuration, and usage details.
 ---
 
-# SIEDLE:1+n Component <Badge type="tip" text="siedle_1n" /> <Badge type="warning" text="Experimental" />
-The SIEDLE:1+n Component for ESPHome detects door calls of Siedle intercom systems that use the 1+n technology, for example with the in-house telephones HTS 711 and HTS 811.
+# SIEDLE:1+n / 6+n Component <Badge type="tip" text="siedle_1n" /> <Badge type="warning" text="Experimental" />
+The SIEDLE:1+n Component for ESPHome detects door calls of Siedle intercom systems that use the 1+n technology, for example with the in-house telephones HTS 711 and HTS 811. It also supports the older [6+n technology](#siedle-6-n), for example HT 511 and HT 611.
 
 1+n is not a bus and carries no data. The door station signals a door call with the voltage of the call wire (terminal 7 against terminal 1), and the storey call uses a separate wire (ERT terminal).
 
