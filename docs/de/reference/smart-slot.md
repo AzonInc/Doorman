@@ -13,15 +13,17 @@ Die Firmware für Doorman FFI ist noch in Arbeit und nicht verfügbar.
 | GPIO | Verwendungszweck |
 | :----- | :----- |
 | GPIO00 | Boot-Modus, als Testpunkt herausgeführt |
-| GPIO04 | Bus TX |
+| GPIO04 | Bus TX, nur bei normalen TASTA Modellen |
 | GPIO13 | Smart-Slot-Signal |
 | GPIO14 | Smart-Slot-Signal |
 | GPIO15 | Smart-Slot-Signal |
-| GPIO25 | Bus RX |
+| GPIO25 | Bus RX, nur bei normalen TASTA Modellen |
 | GPIO26 | Bus RX (verbunden mit GPIO25) |
 | GPIO27 | Status-LED |
 | GPIO33 | Smart-Slot-Signal |
 | RXD0 / TXD0 | Serielle Schnittstelle zum Flashen, als Testpunkte herausgeführt |
+
+Der Smart Slot führt den Bus nur bei normalen TASTA Modellen. Bei TASTA Pro und SENSO Modellen liegt der Bus nicht am Slot an, `Bus RX` und `Bus TX` lassen sich dort also nicht nutzen.
 
 ## Schaltpläne
 Die Hardware ist vollständig Open Source. Die KiCad-Dateien liegen im [GitHub-Repository](https://github.com/azoninc/doorman/tree/master/hardware/smart_slot). Lade die Seite neu, falls du Probleme mit den Viewern hast.
