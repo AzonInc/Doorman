@@ -3,9 +3,9 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import { SYSTEMS, system } from '../system'
 
-// Test page for the firmware build service (scripts/firmware_build_server.py).
+// Test page for the firmware build service, which runs next to the order service.
 // The server decides which combinations exist, this page only shows them.
-const API = (import.meta as any).env?.VITE_FIRMWARE_BUILD_API || 'http://localhost:30003'
+const API = (import.meta as any).env?.VITE_FIRMWARE_BUILD_API || 'https://order.doorman.azon.ai/firmware'
 const STORAGE_KEY = 'doorman-firmware-build'
 const STEPS = ['bus', 'host', 'api_variant', 'firmware', 'audio_package'] as const
 type Step = typeof STEPS[number]

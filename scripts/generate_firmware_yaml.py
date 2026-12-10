@@ -1,3 +1,5 @@
+import argparse
+import json
 import os
 from itertools import product
 
@@ -116,7 +118,7 @@ API_PACKAGES = {
 
 # Packages for the audio extension board (host doorman-s3-rev2-audio).
 # The generated configurations use DEFAULT_AUDIO_PACKAGE, the others can be
-# selected with the firmware build service (scripts/firmware_build_server.py).
+# selected with the firmware build service, which calls this script (see cli).
 #   path:         Package file
 #   api_variants: Supported API variants (None = all)
 #   buses:        Supported bus package sets (None = all)
@@ -431,5 +433,45 @@ def main():
 
         print(f'Generated: {filename}')
 
+def cli():
+    """
+    Without arguments all configuration files are generated.
+
+    The firmware build service uses the other two commands, so it offers
+    exactly what this script knows:
+      options  prints the available combinations as JSON
+      config   prints the configuration of one combination
+    """
+    parser = argparse.ArgumentParser(description='Generates the Doorman firmware configurations')
+    commands = parser.add_subparsers(dest='command')
+    commands.add_parser('options', help='Print the available option combinations as JSON')
+    config = commands.add_parser('config', help='Print the configuration of one combination')
+    config.add_argument('--bus', required=True)
+    config.add_argument('--host', required=True)
+    config.add_argument('--api-variant', required=True)
+    config.add_argument('--firmware', required=True)
+    config.add_argument('--audio-package', default=DEFAULT_AUDIO_PACKAGE)
+    config.add_argument('--branch', required=True, choices=BRANCHES)
+    config.add_argument('--factory', action='store_true', help='Configuration of a prebuilt firmware, with the packages of this checkout')
+    args = parser.parse_args()
+
+    if args.command == 'options':
+        print(json.dumps({
+            'combinations': [
+                [bus, host, api_variant, firmware, audio_package]
+                for bus in BUSES
+                for host, api_variant, firmware, audio_package in product(HOST_ARCHITECTURES, API_VARIANTS, FIRMWARES, AUDIO_PACKAGES)
+                if is_valid_combination(bus, host, api_variant, firmware, audio_package)
+            ],
+            'audio_host': AUDIO_HOST,
+            'default_audio_package': DEFAULT_AUDIO_PACKAGE,
+        }))
+    elif args.command == 'config':
+        if not is_valid_combination(args.bus, args.host, args.api_variant, args.firmware, args.audio_package):
+            parser.error('This combination of options is not available')
+        print(generate_yaml_content(args.host, args.api_variant, args.firmware, args.branch, args.factory, args.bus, args.audio_package))
+    else:
+        main()
+
 if __name__ == '__main__':
-    main()
+    cli()

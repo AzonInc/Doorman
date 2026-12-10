@@ -27,5 +27,5 @@ secrets.yaml
 firmware/configurations/.gitignore
 .history/
 
-# Firmware build service (scripts/firmware_build_server.py)
+# Working folder of the firmware build service
 firmware/.build_service/
