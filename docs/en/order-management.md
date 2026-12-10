@@ -258,11 +258,7 @@ export default {
         },
     },
     watch: {
-        // After the login the label printer is needed first, so offer to connect it
-        user(user, before) {
-            if (user && !before && !this.printerClientIsConnected) {
-                this.printerOpen = true;
-            }
+        user(user) {
             if (!user) {
                 this.printerOpen = false;
                 this.view = 'orders';
@@ -579,10 +575,6 @@ export default {
                 console.log("disconnected");
                 this.printerClientIsConnecting = false;
                 this.printerClientIsConnected = false;
-                // Lost connection: offer to connect again
-                if (this.user) {
-                    this.printerOpen = true;
-                }
             });
 
             this.printerClient.on("printprogress", (e) => {
