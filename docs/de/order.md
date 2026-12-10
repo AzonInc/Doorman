@@ -862,24 +862,14 @@ export default {
     font-size: 12px;
 }
 
-.how_note,
-.aside_note {
+.how_note {
     margin: 8px 0 0;
     line-height: 20px;
     font-size: 13px;
     color: var(--vp-c-text-3);
 }
 
-.aside_note summary {
-    cursor: pointer;
-    font-weight: 500;
-    color: var(--vp-c-text-2);
-}
 
-.aside_note p {
-    margin: 8px 0 0;
-    line-height: 20px;
-}
 
 @media (max-width: 1100px) {
     .order_layout {
@@ -1570,6 +1560,11 @@ Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentli
             <div class="warning custom-block" style="padding-top: 8px">
                 Das ist nur ein unverbindlicher Kostenvoranschlag für das ausgewählte Produkt und Versand. Nach dem Absenden wird deine Anfrage zuerst geprüft und bei Bedarf für dich reserviert. Sobald dein Doorman verfügbar ist, bekommst du eine E-Mail mit der Zahlungsaufforderung.
             </div>
+            <div class="tip custom-block">
+                <p class="custom-block-title">BITTE BEACHTEN</p>
+                <p>Dies ist <b>kein offizielles, kommerzielles oder zertifiziertes Produkt</b>.<br>Hardware und Firmware sind das Ergebnis von Reverse-Engineering und werden ohne jegliche <b>Garantie hinsichtlich Sicherheit, Zuverlässigkeit oder Kompatibilität</b> bereitgestellt.</p>
+                <p>Diese Seite stellt <b>keinen Shop, Verkauf oder Bestellvorgang</b> dar.<br>Das Ausfüllen des untenstehenden Formulars ist lediglich eine <b>unverbindliche Interessensbekundung</b>, die mir hilft, die Nachfrage einzuschätzen und Anfragen zu organisieren</p>
+            </div>
         </div>
         <div class="fw_wizard_nav custom-layout">
             <a class="btn alt" :class="{ hidden: step_index === 0 }" @click="go_to(step_index - 1)"><icon-mdi-chevron-left /> Zurück</a>
@@ -1602,11 +1597,6 @@ Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentli
             <li title="Dein Doorman kommt mit vorinstallierter Firmware. Jedes Gerät unterstützt die Weiterentwicklung des Projekts."><span class="number">4</span><b>Versand</b></li>
         </ol>
         <p class="how_note">Kein fester Zeitplan. Benachrichtigungen kommen automatisch, prüfe auch deinen Spam-Ordner.</p>
-        <details class="aside_note">
-            <summary>Kein Shop, deine Anfrage ist unverbindlich</summary>
-            <p>Dies ist <b>kein offizielles, kommerzielles oder zertifiziertes Produkt</b>.<br>Hardware und Firmware sind das Ergebnis von Reverse-Engineering und werden ohne jegliche <b>Garantie hinsichtlich Sicherheit, Zuverlässigkeit oder Kompatibilität</b> bereitgestellt.</p>
-            <p>Diese Seite stellt <b>keinen Shop, Verkauf oder Bestellvorgang</b> dar.<br>Das Ausfüllen des untenstehenden Formulars ist lediglich eine <b>unverbindliche Interessensbekundung</b>, die mir hilft, die Nachfrage einzuschätzen und Anfragen zu organisieren</p>
-        </details>
     </div>
 </aside>
 </div>

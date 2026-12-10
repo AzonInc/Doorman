@@ -860,24 +860,14 @@ export default {
     font-size: 12px;
 }
 
-.how_note,
-.aside_note {
+.how_note {
     margin: 8px 0 0;
     line-height: 20px;
     font-size: 13px;
     color: var(--vp-c-text-3);
 }
 
-.aside_note summary {
-    cursor: pointer;
-    font-weight: 500;
-    color: var(--vp-c-text-2);
-}
 
-.aside_note p {
-    margin: 8px 0 0;
-    line-height: 20px;
-}
 
 @media (max-width: 1100px) {
     .order_layout {
@@ -1567,6 +1557,11 @@ As part of this open-source, community-driven project, I occasionally make fully
             <div class="warning custom-block" style="padding-top: 8px">
                 This is a non-binding estimate including your selected product and shipping. After submitting, your inquiry is reviewed first and, if necessary, a unit is reserved for you. As soon as it is available, you will receive an email with the payment request.
             </div>
+            <div class="tip custom-block">
+                <p class="custom-block-title">PLEASE NOTE</p>
+                <p>This is <b>not an official, commercial or certified product</b>.<br>Both the hardware and firmware are outcomes of reverse-engineering work and are offered without any <b>warranties concerning safety, reliability, or compatibility</b>.</p>
+                <p>This page does <b>not</b> constitute a shop, sale, or checkout process.<br>Completing the form below simply registers your <b>non-binding interest</b> to help me understand demand and organize requests.</p>
+            </div>
         </div>
         <div class="fw_wizard_nav custom-layout">
             <a class="btn alt" :class="{ hidden: step_index === 0 }" @click="go_to(step_index - 1)"><icon-mdi-chevron-left /> Back</a>
@@ -1599,11 +1594,6 @@ As part of this open-source, community-driven project, I occasionally make fully
             <li title="Your Doorman arrives with the firmware pre-installed. Every device supports the development of the project."><span class="number">4</span><b>Shipping</b></li>
         </ol>
         <p class="how_note">No fixed schedule. Notifications are automated, so check your spam folder.</p>
-        <details class="aside_note">
-            <summary>Not a shop, your request is non-binding</summary>
-            <p>This is <b>not an official, commercial or certified product</b>.<br>Both the hardware and firmware are outcomes of reverse-engineering work and are offered without any <b>warranties concerning safety, reliability, or compatibility</b>.</p>
-            <p>This page does <b>not</b> constitute a shop, sale, or checkout process.<br>Completing the form below simply registers your <b>non-binding interest</b> to help me understand demand and organize requests.</p>
-        </details>
     </div>
 </aside>
 </div>
