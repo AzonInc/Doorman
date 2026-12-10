@@ -6,7 +6,7 @@ description: Doorman S3 core board reference, which intercom systems and hardwar
 The Doorman S3 core board is the main PCB with the ESP32-S3, the bus circuits, the power supply and the relay. This page shows which intercom systems and hardware features each revision of the Doorman S3 core board supports. The firmware reads the revision from the EFuse, you can check it with the `Hardware Revision` sensor or the label on the board.
 
 ## Revisions
-| Revision | TC:BUS | SIEDLE:IN-HOME-BUS | SIEDLE:1+n | SCS:BUS | Bus Voltage Sensor | Extension Board Connector | `BUS PWR` Jumper |
+| Revision | TC:BUS | SIEDLE:IN-HOME-BUS | SIEDLE:1+n / 6+n | SCS:BUS | Bus Voltage Sensor | Extension Board Connector | `BUS PWR` Jumper |
 | :----- | :-----: | :-----: | :-----: | :-----: | :-----: | :-----: | :-----: |
 | 2.3.0 <Badge type="warning" text="Next" /> | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2.2.1 <Badge type="tip" text="Current" /> | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ |
@@ -22,7 +22,7 @@ The Doorman S3 core board is the main PCB with the ESP32-S3, the bus circuits, t
 
 - **TC:BUS** (TCS, Koch, rebranded Niko, Scantron and older Jung models) works on every revision.
 - **SIEDLE:IN-HOME-BUS** needs the redesigned RX and TX circuits of revision 2.2.x. Revision 2.0.0 has a first version of the circuit that is not stable enough for reliable use.
-- **SIEDLE:1+n** and **SCS:BUS** (BTicino, Legrand, Tegui) need revision 2.3.0 or newer.
+- **SIEDLE:1+n**, **SIEDLE:6+n** and **SCS:BUS** (BTicino, Legrand, Tegui) need revision 2.3.0 or newer.
 - **Bus Voltage Sensor** reads the current bus voltage on GPIO10, available from revision 2.1.0.
 - **Extension Board Connector** is the 2x7-pin header for extension boards like the [Audio Extension](../guide/hardware/audio-extension), available from revision 2.0.0.
 - **`BUS PWR` Jumper** powers the Doorman directly from the TC:BUS in 2-wire installations, available from revision 1.5.0.

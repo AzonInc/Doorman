@@ -1,5 +1,5 @@
 # SIEDLE:1+n base configuration
-# Requires base/system.yaml, common/relay.yaml and Core Board 2.1.0+.
+# Requires base/system.yaml, common/relay.yaml and Core Board 2.3.0+.
 #
 # 1+n is not a bus and carries no data. The door call is detected with the voltage of
 # the call line (terminal 7 against terminal 1): around 15 V idle, around 24 V while

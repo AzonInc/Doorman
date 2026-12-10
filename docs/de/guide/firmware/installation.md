@@ -58,7 +58,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Gegensprechanlagen von Siedle mit 1+n-Technik, z.B. HTS 711 oder HTS 811. Die Tür wird über das Relais geöffnet.',
-                    requirement: 'Benötigt Core Board Revision 2.2.x oder neuer.',
+                    requirement: 'Benötigt Core Board Revision 2.3.0 oder neuer.',
                 },
                 {
                     key: 'siedle-6n',
@@ -69,7 +69,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Ältere Gegensprechanlagen von Siedle mit 6+n-Technik, z.B. HT 511 oder HT 611. Die Tür wird über das Relais geöffnet.',
-                    requirement: 'Benötigt Core Board Revision 2.2.x oder neuer.',
+                    requirement: 'Benötigt Core Board Revision 2.3.0 oder neuer.',
                 },
             ],
             variant: '',

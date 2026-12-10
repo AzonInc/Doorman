@@ -241,7 +241,7 @@ Always **double-check every connection** before plugging anything in.
 Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or with the `P` (+5V to +30V) and `G` (Ground) screw terminals.
 
 ::: warning EXPERIMENTAL
-The SIEDLE:1+n firmware is not yet verified on real hardware and requires Core Board revision 2.2.x or newer. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n) for the voltages.
+The SIEDLE:1+n firmware is not yet verified on real hardware and requires Core Board revision 2.3.0 or newer. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n) for the voltages.
 :::
 
 </div>
@@ -272,7 +272,7 @@ The storey call of 6+n is 12 V AC. The `ET` input of Doorman has no diode, so th
 :::
 
 ::: warning EXPERIMENTAL
-The SIEDLE:6+n firmware is not yet verified on real hardware and requires Core Board revision 2.2.x or newer. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n#siedle-6-n) for the voltages.
+The SIEDLE:6+n firmware is not yet verified on real hardware and requires Core Board revision 2.3.0 or newer. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n#siedle-6-n) for the voltages.
 :::
 
 </div>

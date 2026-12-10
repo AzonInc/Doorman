@@ -6,7 +6,7 @@ description: Doorman S3 Core Board Referenz, welche Sprechanlagen-Systeme und Ha
 Das Doorman S3 Core Board ist die Hauptplatine mit dem ESP32-S3, den Bus-Schaltungen, der Stromversorgung und dem Relais. Diese Seite zeigt, welche Sprechanlagen-Systeme und Hardware-Funktionen die einzelnen Revisionen des Doorman S3 Core Boards unterstützen. Die Firmware liest die Revision aus dem EFuse, du findest sie im Sensor `Hardware Revision` oder auf dem Aufdruck der Platine.
 
 ## Revisionen
-| Revision | TC:BUS | SIEDLE:IN-HOME-BUS | SIEDLE:1+n | SCS:BUS | Bus-Spannungssensor | Erweiterungs-Steckverbinder | `BUS PWR` Jumper |
+| Revision | TC:BUS | SIEDLE:IN-HOME-BUS | SIEDLE:1+n / 6+n | SCS:BUS | Bus-Spannungssensor | Erweiterungs-Steckverbinder | `BUS PWR` Jumper |
 | :----- | :-----: | :-----: | :-----: | :-----: | :-----: | :-----: | :-----: |
 | 2.3.0 <Badge type="warning" text="Nächste" /> | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2.2.1 <Badge type="tip" text="Aktuell" /> | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ |
@@ -22,7 +22,7 @@ Das Doorman S3 Core Board ist die Hauptplatine mit dem ESP32-S3, den Bus-Schaltu
 
 - **TC:BUS** (TCS, Koch, umgelabelte Niko, Scantron und ältere Jung Modelle) funktioniert mit jeder Revision.
 - **SIEDLE:IN-HOME-BUS** benötigt die überarbeiteten RX- und TX-Schaltungen der Revision 2.2.x. Revision 2.0.0 hat eine erste Version der Schaltung, die für einen zuverlässigen Betrieb nicht stabil genug ist.
-- **SIEDLE:1+n** und **SCS:BUS** (BTicino, Legrand, Tegui) benötigen Revision 2.3.0 oder neuer.
+- **SIEDLE:1+n**, **SIEDLE:6+n** und **SCS:BUS** (BTicino, Legrand, Tegui) benötigen Revision 2.3.0 oder neuer.
 - **Bus-Spannungssensor** misst die aktuelle Busspannung an GPIO10, verfügbar ab Revision 2.1.0.
 - **Erweiterungs-Steckverbinder** ist der 2x7-Pin Steckverbinder für Erweiterungsplatinen wie die [Audio Erweiterung](../guide/hardware/audio-extension), verfügbar ab Revision 2.0.0.
 - **`BUS PWR` Jumper** versorgt den Doorman in 2-Draht-Installationen direkt aus dem TC:BUS, verfügbar ab Revision 1.5.0.

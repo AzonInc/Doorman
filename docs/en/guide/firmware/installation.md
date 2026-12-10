@@ -62,7 +62,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. The door is opened with the relay.',
-                    requirement: 'Requires Core Board revision 2.2.x or newer.',
+                    requirement: 'Requires Core Board revision 2.3.0 or newer.',
                 },
                 {
                     key: 'siedle-6n',
@@ -73,7 +73,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Older intercoms by Siedle that use the 6+n technology, e.g. HT 511 or HT 611. The door is opened with the relay.',
-                    requirement: 'Requires Core Board revision 2.2.x or newer.',
+                    requirement: 'Requires Core Board revision 2.3.0 or newer.',
                 },
             ],
             variant: '',
