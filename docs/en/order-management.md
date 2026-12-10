@@ -825,8 +825,7 @@ textarea {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    max-width: 760px;
-    margin: 25px auto 0;
+    margin-top: 25px;
 }
 
 .settings-page-header {
