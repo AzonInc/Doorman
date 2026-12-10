@@ -469,6 +469,13 @@ export default {
                 .map(code => allCountries.find(c => c.value === code) || { value: code, label: this.country_names[code] || code })
                 .sort((a, b) => a.label.localeCompare(b.label));
         },
+        // Where a looked up request stands, -1 without a request or after a cancellation
+        tracker_index() {
+            return ['pending_review', 'reserved', 'pending_payment', 'pending_shipment', 'shipped', 'closed'].indexOf(this.status.status);
+        },
+        tracker_steps() {
+            return ['Prüfung', 'Reserviert', 'Zahlung', 'Vorbereitung', 'Verschickt', 'Abgeschlossen'];
+        },
         total_price() {
             const product = this.products.find(p => p.key === this.form.product);
             const destination = this.shipping_regions.find(d => d.key === this.form.shipping_region);
@@ -503,6 +510,14 @@ export default {
         },
         last_update() {
             return dayjs.unix(this.status.updated_timestamp).fromNow();
+        }
+    },
+    mounted() {
+        // A link like /order?request=A1B2C3D4 opens the request right away
+        const request = new URLSearchParams(window.location.search).get('request');
+        if (request && /^[A-Za-z0-9]{8}$/.test(request)) {
+            this.orderHash = request.toUpperCase();
+            this.checkOrder();
         }
     },
     methods: {
@@ -770,6 +785,175 @@ export default {
 </script>
 
 <style scoped>
+/* How the process works, as numbered steps */
+.how_steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.how_steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+    line-height: 22px;
+    font-size: 14px;
+    color: var(--vp-c-text-2);
+}
+
+.how_steps li b {
+    font-size: 15px;
+    color: var(--vp-c-text-1);
+}
+
+.how_steps .number,
+.request_steps .dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--vp-c-default-soft);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vp-c-text-1);
+}
+
+.how_steps .number {
+    margin-bottom: 6px;
+    background-color: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+}
+
+/* Look up a request */
+.request_lookup {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+}
+
+.request_lookup .text {
+    display: flex;
+    flex: 1 1 260px;
+    flex-direction: column;
+    line-height: 22px;
+    font-size: 14px;
+    color: var(--vp-c-text-2);
+}
+
+.request_lookup .text b {
+    font-size: 16px;
+    color: var(--vp-c-text-1);
+}
+
+.request_lookup .field {
+    display: flex;
+    flex: 1 1 280px;
+    align-items: center;
+    gap: 10px;
+}
+
+.request_lookup .field input {
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* A request that was looked up: number, content and where it stands */
+.request_tracker {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+}
+
+.request_head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 14px;
+    color: var(--vp-c-text-2);
+}
+
+.request_head b {
+    font-size: 16px;
+    color: var(--vp-c-text-1);
+}
+
+.request_head a {
+    margin-left: auto;
+    cursor: pointer;
+}
+
+.request_steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.request_steps li {
+    display: flex;
+    flex: 1 1 120px;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    color: var(--vp-c-text-3);
+}
+
+.request_steps li.done {
+    color: var(--vp-c-text-2);
+}
+
+.request_steps li.done .dot {
+    background-color: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+}
+
+.request_steps li.active {
+    font-weight: 600;
+    color: var(--vp-c-text-1);
+}
+
+.request_steps li.active .dot {
+    background-color: var(--vp-button-brand-bg);
+    color: var(--vp-button-brand-text);
+}
+
+.wizard_total {
+    font-size: 14px;
+    color: var(--vp-c-text-2);
+}
+
+.wizard_total b {
+    color: var(--vp-c-text-1);
+}
+
+@media (max-width: 600px) {
+    .wizard_total span {
+        display: none;
+    }
+}
+
 /* Model of the indoor station inside the chosen system, the other systems show examples in its place */
 .firmware_option_row .firmware_option input.model_input {
     position: static;
@@ -940,11 +1124,16 @@ Diese Seite stellt **keinen Shop, Verkauf oder Bestellvorgang** dar.
 Das Ausfüllen des untenstehenden Formulars ist lediglich eine **unverbindliche Interessensbekundung**, die mir hilft, die Nachfrage einzuschätzen und Anfragen zu organisieren
 :::
 
-**Jede über mich erworbene Doorman unterstützt automatisch die Weiterentwicklung des Doorman-Projekts.**
+## So läuft es ab {#how-it-works}
 
-Nach dem Absenden deiner Anfrage melde ich mich nur, wenn ich zusätzliche Informationen benötige. Ansonsten erhältst du von mir eine Nachricht, sobald ein Gerät für dich verfügbar ist.
+<ol class="how_steps">
+    <li><span class="number">1</span><b>Anfrage senden</b>Wähle deine Sprechanlage und was du brauchst. Die Anfrage ist kostenlos und unverbindlich.</li>
+    <li><span class="number">2</span><b>Prüfung</b>Ich prüfe, ob es zu deiner Innenstation passt. Du hörst nur von mir, wenn etwas unklar ist.</li>
+    <li><span class="number">3</span><b>Reservierung und Zahlung</b>Sobald ein Gerät verfügbar ist, wird es für dich reserviert und du bekommst die Zahlungsinformationen per Mail.</li>
+    <li><span class="number">4</span><b>Versand</b>Dein Doorman kommt mit vorinstallierter Firmware. Jedes Gerät unterstützt die Weiterentwicklung des Projekts.</li>
+</ol>
 
-Die Verfügbarkeit ist **begrenzt und erfolgt ohne festen Zeitplan**. Benachrichtigungen werden automatisch versendet — **prüfe daher bitte auch deinen Spam-Ordner**, falls du innerhalb eines Monats nichts hörst.
+Die Verfügbarkeit ist begrenzt und hat **keinen festen Zeitplan**. Benachrichtigungen werden automatisch versendet, **prüfe daher bitte auch deinen Spam-Ordner**, falls du innerhalb eines Monats nichts hörst.
 
 <div v-if="availability_extra_text" class="info custom-block">
     <p class="custom-block-title">ANKÜNDIGUNG</p>
@@ -971,6 +1160,16 @@ Die Verfügbarkeit ist **begrenzt und erfolgt ohne festen Zeitplan**. Benachrich
     </template>
 </ContactModal>
 
+<div v-if="tracker_index >= 0" class="request_tracker">
+    <div class="request_head">
+        <b>Anfrage #{{ status.hash }}</b>
+        <span>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</span>
+        <a @click="resetOrder">Andere Anfrage abrufen</a>
+    </div>
+    <ol class="request_steps">
+        <li v-for="(step, index) in tracker_steps" :key="step" :class="{ done: index < tracker_index, active: index === tracker_index }"><span class="dot">{{ index < tracker_index ? '✓' : index + 1 }}</span>{{ step }}</li>
+    </ol>
+</div>
 <div v-if="status.status == 'error'" class="danger custom-block">
     <p class="custom-block-title">SORRY</p>
     <p>Das Anfrageformular ist derzeit nicht verfügbar. Wahrscheinlich arbeite ich bereits an einer Lösung – bitte versuche es später erneut oder kontaktiere mich direkt in der Zwischenzeit.</p>
@@ -1045,10 +1244,15 @@ Die Verfügbarkeit ist **begrenzt und erfolgt ohne festen Zeitplan**. Benachrich
     </p>
 </div>
 <form v-else-if="status.status == 'none'" @submit.prevent="submit">
-    <h5 class="firmware_title_row">Schon eine Anfrage gesendet?</h5>
-    <div style="display: flex; gap: 15px;justify-content: space-between; align-items: center;">
-        <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Anfragenummer #A1B2C3D4" style="text-transform: uppercase; margin: 0px;" />
-        <VPButton type="button" text="Status prüfen" :disabled="orderHash.length != 8" @click="checkOrder" />
+    <div class="request_lookup">
+        <div class="text">
+            <b>Schon eine Anfrage gesendet?</b>
+            <span>Gib die Anfragenummer aus deiner Bestätigungsmail ein, um den Stand zu sehen.</span>
+        </div>
+        <div class="field">
+            <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Anfragenummer #A1B2C3D4" aria-label="Anfragenummer #A1B2C3D4" />
+            <VPButton type="button" text="Status prüfen" :disabled="orderHash.length != 8" @click="checkOrder" />
+        </div>
     </div>
     <div class="fw_wizard">
         <div class="fw_wizard_tabs">
@@ -1229,6 +1433,7 @@ Die Verfügbarkeit ist **begrenzt und erfolgt ohne festen Zeitplan**. Benachrich
         </div>
         <div class="fw_wizard_nav custom-layout">
             <a class="btn alt" :class="{ hidden: step_index === 0 }" @click="go_to(step_index - 1)"><icon-mdi-chevron-left /> Zurück</a>
+            <span v-if="current_step !== 'summary'" class="wizard_total"><span>Voraussichtliche Summe: </span><b>{{ total_price.toFixed(2) }} €</b></span>
             <a v-if="current_step !== 'summary'" class="btn" @click="next_step()">Weiter <icon-mdi-chevron-right /></a>
             <VPButton v-else type="submit" text="Anfrage absenden" :disabled="processing" />
         </div>
