@@ -85,7 +85,7 @@ export default {
                     name: 'Doorman S3 (2.x.x)',
                     icon: '',
                     iconColor: '',
-                    details: 'Revision <code>2.0.0</code> oder neuer, mit Steckverbinder für Erweiterungen.',
+                    details: 'Boards mit Steckverbinder für Erweiterungen. Unterstützt je nach Revision weitere Systeme neben TC:BUS.',
                     buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n', 'siedle-6n'],
                     extensions: [
                         {
@@ -112,7 +112,7 @@ export default {
                     name: 'Doorman S3 (1.x.x)',
                     icon: '',
                     iconColor: '',
-                    details: 'Revision <code>1.x.x</code>, außer <code>1.4.0</code>.',
+                    details: 'Ältere Boards ohne Steckverbinder für Erweiterungen, nur für TC:BUS. Nicht für Revision <code>1.4.0</code>.',
                     extensions: null
                 },
                 {
@@ -123,7 +123,7 @@ export default {
                     name: 'Doorman S3 (1.4.0)',
                     icon: '',
                     iconColor: '',
-                    details: 'Nur Revision <code>1.4.0</code>.',
+                    details: 'Nur für Revision <code>1.4.0</code>, die einen anderen Speichertyp hat (Quad PSRAM).',
                     extensions: null
                 },
                 {

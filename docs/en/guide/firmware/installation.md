@@ -89,7 +89,7 @@ export default {
                     name: 'Doorman S3 (2.x.x)',
                     icon: '',
                     iconColor: '',
-                    details: 'Revision <code>2.0.0</code> or newer, with the extension board connector.',
+                    details: 'Boards with the extension board connector. Supports further intercom systems besides TC:BUS, depending on the revision.',
                     buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n', 'siedle-6n'],
                     extensions: [
                         {
@@ -116,7 +116,7 @@ export default {
                     name: 'Doorman S3 (1.x.x)',
                     icon: '',
                     iconColor: '',
-                    details: 'Revision <code>1.x.x</code>, except <code>1.4.0</code>.',
+                    details: 'Older boards without the extension board connector, for TC:BUS only. Not for revision <code>1.4.0</code>.',
                     extensions: null
                 },
                 {
@@ -127,7 +127,7 @@ export default {
                     name: 'Doorman S3 (1.4.0)',
                     icon: '',
                     iconColor: '',
-                    details: 'Revision <code>1.4.0</code> only.',
+                    details: 'Only for revision <code>1.4.0</code>, which has a different memory type (Quad PSRAM).',
                     extensions: null
                 },
                 {
