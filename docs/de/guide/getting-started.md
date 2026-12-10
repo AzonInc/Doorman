@@ -176,11 +176,11 @@ Die SIEDLE:IN-HOME-BUS Firmware ist noch nicht an allen Anlagen verifiziert und 
 
 1+n ist kein Bus. Doorman liest die Spannung der Rufader und öffnet die Tür mit seinem Relais:
 
-| Haustelefon | Doorman | Zweck |
+| Haustelefon | Doorman | Funktion |
 | :----- | :----- | :----- |
-| `7` und `1` | die Bus-Klemmen `A` und `B` | Türruf. Die Polung spielt keine Rolle. |
-| `ERT` | `ET` | Etagenruf (Wohnungsklingel), optional. |
-| `c` und `Tö` | die beiden Relais-Klemmen | Türöffner. Das Relais schließt diesen Kontakt. |
+| `7` + `1` | `A` + `B` | **Türruf**, die Polung spielt keine Rolle |
+| `ERT` | `ET` | **Etagenruf** der Wohnungsklingel, optional |
+| `c` + `Tö` | Relais | **Türöffner**, das Relais schließt diesen Kontakt |
 
 ::: danger VORSICHT
 **Schließe NIEMALS eine STROMQUELLE an die BUS-Klemmen des Doorman an.**

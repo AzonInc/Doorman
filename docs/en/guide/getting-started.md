@@ -184,11 +184,11 @@ Start by opening your in-house telephone's enclosure. Siedle 1+n telephones have
 
 1+n is not a bus. Doorman reads the voltage of the call wire and opens the door with its relay:
 
-| Telephone | Doorman | Purpose |
+| Telephone | Doorman | Function |
 | :----- | :----- | :----- |
-| `7` and `1` | the bus terminals labeled `A` and `B` | Door call. The polarity does not matter. |
-| `ERT` | `ET` | Storey call (apartment doorbell), optional. |
-| `c` and `Tö` | the two relay terminals | Door release. The relay closes this contact. |
+| `7` + `1` | `A` + `B` | **Door call**, the polarity does not matter |
+| `ERT` | `ET` | **Storey call** of the apartment doorbell, optional |
+| `c` + `Tö` | Relay | **Door release**, the relay closes this contact |
 
 ::: danger CAUTION
 **NEVER connect ANY POWER SOURCE to the BUS terminals of Doorman.**

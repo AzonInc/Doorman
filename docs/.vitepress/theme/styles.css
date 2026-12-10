@@ -461,3 +461,63 @@ video
     color: var(--vp-c-text-3);
     padding-top: 6px;
 }
+
+/* Content tabs (vitepress-plugin-tabs): no box, same look as the firmware wizard tabs */
+.vp-doc .plugin-tabs
+{
+    margin: 24px 0;
+    background-color: transparent;
+    border-radius: 0;
+}
+
+.vp-doc .plugin-tabs--tab-list
+{
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    overflow: visible;
+    border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .plugin-tabs--tab-list::after
+{
+    display: none;
+}
+
+.vp-doc .plugin-tabs--tab
+{
+    margin-bottom: -1px;
+    line-height: 44px;
+}
+
+.vp-doc .plugin-tabs--tab::after
+{
+    bottom: -2px;
+    left: 0;
+    right: 0;
+}
+
+.vp-doc .plugin-tabs--content
+{
+    padding: 4px 0 0 0;
+}
+
+/* Tables inside the tabs use the full width */
+.vp-doc .plugin-tabs--content table
+{
+    display: table;
+    width: 100%;
+}
+
+.vp-doc .plugin-tabs--content th,
+.vp-doc .plugin-tabs--content td
+{
+    white-space: nowrap;
+}
+
+.vp-doc .plugin-tabs--content td:last-child,
+.vp-doc .plugin-tabs--content th:last-child
+{
+    width: 100%;
+    white-space: normal;
+}
