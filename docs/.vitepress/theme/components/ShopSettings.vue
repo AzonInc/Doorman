@@ -226,37 +226,45 @@ onMounted(load)
       <p class="shop-hint">Name and price appear in the mails and on the order page. The components decide which stock a product uses. Texts and pictures of a product are part of the order page.</p>
       <div v-for="product in products" :key="product.key" class="shop-card">
         <div class="shop-card-header">
-          <div>
-            <b>{{ product.name || product.key }}</b>
-            <span class="shop-key">{{ product.key }}</span>
+          <div class="shop-title">
+            <div class="shop-name">{{ product.name || product.key }} <Badge :type="product.available ? 'tip' : 'danger'" :text="product.available ? 'Offered' : 'Hidden'" /></div>
+            <div class="shop-meta">
+              <span>{{ product.key }}</span>
+              <span>{{ Number(product.price || 0).toFixed(2) }} €</span>
+            </div>
           </div>
-          <label class="shop-switch" :title="product.available ? 'Offered on the order page' : 'Not offered'">
-            <input type="checkbox" :checked="product.available" :disabled="!!saving" @change="toggleProduct(product)">
-            <span class="shop-slider"></span>
-          </label>
-        </div>
-        <div class="shop-grid">
-          <label class="shop-field shop-field-wide">
-            <span>Name</span>
-            <input v-model="product.name" type="text" maxlength="100">
-          </label>
-          <label class="shop-field">
-            <span>Price (€)</span>
-            <input v-model.number="product.price" type="number" min="0" step="0.01">
-          </label>
-        </div>
-        <div class="shop-field">
-          <span>Contains</span>
-          <div class="shop-components">
-            <label v-for="component in baseComponents" :key="component.key" :class="{ used: Number(product.components[component.key]) > 0 }">
-              <input v-model.number="product.components[component.key]" type="number" min="0" max="100" placeholder="0">
-              <span>× {{ component.name }}</span>
+          <div class="shop-actions">
+            <span v-if="message.id === 'product:' + product.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+            <label class="shop-switch" :title="product.available ? 'Offered on the order page' : 'Not offered'">
+              <input type="checkbox" :checked="product.available" :disabled="!!saving" @change="toggleProduct(product)">
+              <span class="shop-slider"></span>
             </label>
+            <VPButton type="button" text="Save" :disabled="!!saving || !isDirty('product:' + product.key, productState(product))" @click="saveProduct(product)" />
           </div>
         </div>
-        <div class="shop-card-footer">
-          <span v-if="message.id === 'product:' + product.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
-          <VPButton type="button" text="Save" :disabled="!!saving || !isDirty('product:' + product.key, productState(product))" @click="saveProduct(product)" />
+        <div class="shop-details">
+          <div class="shop-section">
+            <b>Name and price</b>
+            <div class="shop-grid">
+              <label class="shop-field">
+                <span>Name</span>
+                <input v-model="product.name" type="text" maxlength="100">
+              </label>
+              <label class="shop-field">
+                <span>Price (€)</span>
+                <input v-model.number="product.price" type="number" min="0" step="0.01">
+              </label>
+            </div>
+          </div>
+          <div class="shop-section">
+            <b>Contains</b>
+            <div class="shop-components">
+              <label v-for="component in baseComponents" :key="component.key" :class="{ used: Number(product.components[component.key]) > 0 }">
+                <input v-model.number="product.components[component.key]" type="number" min="0" max="100" placeholder="0">
+                <span>× {{ component.name }}</span>
+              </label>
+            </div>
+          </div>
         </div>
       </div>
     </template>
@@ -266,41 +274,50 @@ onMounted(load)
       <p class="shop-hint">Stock is counted per component. Reserved units belong to open orders. The restock date is shown on the order page while a component is sold out.</p>
       <div v-for="item in stock" :key="item.key" class="shop-card">
         <div class="shop-card-header">
-          <div>
-            <b>{{ item.name }}</b>
-            <span class="shop-key">{{ item.stock }} in stock<template v-if="item.reserved > 0">, {{ item.reserved }} reserved</template></span>
+          <div class="shop-title">
+            <div class="shop-name">{{ item.name }} <Badge :type="item.available_units > 0 ? 'tip' : 'danger'" :text="item.available_units + ' available'" /></div>
+            <div class="shop-meta">
+              <span>{{ item.stock }} in stock</span>
+              <span>{{ item.reserved }} reserved</span>
+            </div>
           </div>
-          <Badge :type="item.available_units > 0 ? 'tip' : 'danger'" :text="item.available_units + ' available'" />
+          <div class="shop-actions">
+            <span v-if="message.id === 'stock:' + item.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+          </div>
         </div>
-        <div class="shop-grid shop-grid-even">
-          <form class="shop-field" @submit.prevent="addStock(item)">
-            <span>Add stock</span>
+        <div class="shop-details">
+          <form class="shop-section" @submit.prevent="addStock(item)">
+            <b>Add stock</b>
             <div class="shop-inline">
               <input v-model.number="item.add" type="number" min="1" step="1" placeholder="0" :aria-label="'Units of ' + item.name + ' to add'">
               <VPButton text="Add" :disabled="!!saving || !(Number(item.add) > 0)" />
             </div>
           </form>
-          <form class="shop-field" @submit.prevent="saveRestockDate(item)">
-            <span>Restock date</span>
+          <form class="shop-section" @submit.prevent="saveRestockDate(item)">
+            <b>Restock date</b>
             <div class="shop-inline">
               <input v-model="item.date" type="date" :aria-label="'Restock date of ' + item.name">
               <VPButton theme="alt" text="Save" :disabled="!!saving || !item.date || !isDirty('date:' + item.key, item.date)" />
             </div>
           </form>
         </div>
-        <span v-if="message.id === 'stock:' + item.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
       </div>
     </template>
 
     <!-- Announcement -->
     <template v-else-if="tab === 'announcement'">
-      <p class="shop-hint">Shown to customers on the order page when nothing is available to order.</p>
       <div class="shop-card">
-        <textarea v-model="announcement" rows="4" placeholder="e.g. The first batch of revision 2.x.x is currently in production."></textarea>
-        <div class="shop-card-footer">
-          <span v-if="message.id === 'announcement'" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
-          <VPButton type="button" text="Save" :disabled="!!saving || !isDirty('announcement', announcement)" @click="saveAnnouncement" />
+        <div class="shop-card-header">
+          <div class="shop-title">
+            <div class="shop-name">Announcement</div>
+            <div class="shop-meta"><span>Shown to customers on the order page when nothing is available to order.</span></div>
+          </div>
+          <div class="shop-actions">
+            <span v-if="message.id === 'announcement'" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+            <VPButton type="button" text="Save" :disabled="!!saving || !isDirty('announcement', announcement)" @click="saveAnnouncement" />
+          </div>
         </div>
+        <textarea v-model="announcement" rows="4" placeholder="e.g. The first batch of revision 2.x.x is currently in production."></textarea>
       </div>
     </template>
 
@@ -312,41 +329,50 @@ onMounted(load)
         </button>
       </div>
       <div v-if="region" class="shop-card">
-        <div class="shop-field">
-          <span>Shipping options</span>
-          <div class="shop-options">
-            <div class="shop-option shop-option-head">
-              <span>Name</span><span>Price (€)</span><span title="0 = no limit">Max. items</span><span></span>
-            </div>
-            <div v-for="(option, index) in region.options" :key="index" class="shop-option">
-              <input v-model="option.name" type="text" maxlength="100" placeholder="e.g. DHL Paket" aria-label="Name" @input="nameOption(option)">
-              <input v-model.number="option.price" type="number" min="0" step="0.01" aria-label="Price">
-              <input v-model.number="option.max_items" type="number" min="0" aria-label="Maximum items, 0 for no limit">
-              <button type="button" class="shop-remove" title="Remove this option" :disabled="region.options.length <= 1" @click="region.options.splice(index, 1)">×</button>
+        <div class="shop-card-header">
+          <div class="shop-title">
+            <div class="shop-name">{{ REGION_NAMES[region.key] || region.key }} <Badge v-if="isDirty('region:' + region.key, regionState(region))" type="warning" text="Not saved" /></div>
+            <div class="shop-meta">
+              <span>{{ region.options.length }} {{ region.options.length === 1 ? 'option' : 'options' }}</span>
+              <span>{{ region.countries.length }} {{ region.countries.length === 1 ? 'country' : 'countries' }}</span>
             </div>
           </div>
-          <div><VPButton theme="alt" type="button" text="Add option" @click="addOption(region)" /></div>
-          <span class="shop-hint">Max. items limits how many items fit into this option, 0 means no limit. The names here are used in the order management, the order page has its own texts.</span>
-        </div>
-
-        <div class="shop-field">
-          <span>Countries</span>
-          <div class="shop-chips">
-            <span v-for="(country, index) in region.countries" :key="country.key" class="shop-chip">
-              {{ country.name }} <small>{{ country.key }}</small>
-              <button type="button" :title="'Remove ' + country.name" :disabled="region.countries.length <= 1" @click="region.countries.splice(index, 1)">×</button>
-            </span>
+          <div class="shop-actions">
+            <span v-if="message.id === 'region:' + region.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+            <VPButton type="button" text="Save region" :disabled="!!saving || !isDirty('region:' + region.key, regionState(region))" @click="saveRegion(region)" />
           </div>
-          <form class="shop-add-country" @submit.prevent="addCountry(region)">
-            <input v-model="newCountry.key" type="text" maxlength="2" placeholder="Code" aria-label="Two letter country code">
-            <input v-model="newCountry.name" type="text" maxlength="100" placeholder="Country name" aria-label="Country name">
-            <VPButton theme="alt" text="Add country" />
-          </form>
         </div>
-
-        <div class="shop-card-footer">
-          <span v-if="message.id === 'region:' + region.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
-          <VPButton type="button" text="Save region" :disabled="!!saving || !isDirty('region:' + region.key, regionState(region))" @click="saveRegion(region)" />
+        <div class="shop-details">
+          <div class="shop-section shop-section-wide">
+            <b>Shipping options</b>
+            <div class="shop-options">
+              <div class="shop-option shop-option-head">
+                <span>Name</span><span>Price (€)</span><span title="0 = no limit">Max. items</span><span></span>
+              </div>
+              <div v-for="(option, index) in region.options" :key="index" class="shop-option">
+                <input v-model="option.name" type="text" maxlength="100" placeholder="e.g. DHL Paket" aria-label="Name" @input="nameOption(option)">
+                <input v-model.number="option.price" type="number" min="0" step="0.01" aria-label="Price">
+                <input v-model.number="option.max_items" type="number" min="0" aria-label="Maximum items, 0 for no limit">
+                <button type="button" class="shop-remove" title="Remove this option" :disabled="region.options.length <= 1" @click="region.options.splice(index, 1)">×</button>
+              </div>
+            </div>
+            <div><VPButton theme="alt" type="button" text="Add option" @click="addOption(region)" /></div>
+            <span class="shop-hint">Max. items limits how many items fit into this option, 0 means no limit. The names here are used in the order management, the order page has its own texts.</span>
+          </div>
+          <div class="shop-section shop-section-wide">
+            <b>Countries</b>
+            <div class="shop-chips">
+              <span v-for="(country, index) in region.countries" :key="country.key" class="shop-chip">
+                {{ country.name }} <small>{{ country.key }}</small>
+                <button type="button" :title="'Remove ' + country.name" :disabled="region.countries.length <= 1" @click="region.countries.splice(index, 1)">×</button>
+              </span>
+            </div>
+            <form class="shop-add-country" @submit.prevent="addCountry(region)">
+              <input v-model="newCountry.key" type="text" maxlength="2" placeholder="Code" aria-label="Two letter country code">
+              <input v-model="newCountry.name" type="text" maxlength="100" placeholder="Country name" aria-label="Country name">
+              <VPButton theme="alt" text="Add country" />
+            </form>
+          </div>
         </div>
       </div>
     </template>
@@ -354,15 +380,20 @@ onMounted(load)
     <!-- Payment -->
     <template v-else>
       <p class="shop-hint">Switch off a payment option to hide it on the order page. Orders that already use it are not affected.</p>
-      <div v-for="option in paymentOptions" :key="option.key" class="shop-card shop-card-row">
-        <div>
-          <b>{{ option.name }}</b>
-          <span v-if="message.id === 'payment:' + option.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+      <div v-for="option in paymentOptions" :key="option.key" class="shop-card">
+        <div class="shop-card-header shop-card-header-only">
+          <div class="shop-title">
+            <div class="shop-name">{{ option.name }} <Badge :type="option.enabled ? 'tip' : 'danger'" :text="option.enabled ? 'Offered' : 'Hidden'" /></div>
+            <div class="shop-meta"><span>{{ option.key }}</span></div>
+          </div>
+          <div class="shop-actions">
+            <span v-if="message.id === 'payment:' + option.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+            <label class="shop-switch">
+              <input type="checkbox" :checked="option.enabled" :disabled="!!saving" @change="togglePayment(option)">
+              <span class="shop-slider"></span>
+            </label>
+          </div>
         </div>
-        <label class="shop-switch">
-          <input type="checkbox" :checked="option.enabled" :disabled="!!saving" @change="togglePayment(option)">
-          <span class="shop-slider"></span>
-        </label>
       </div>
     </template>
   </div>
@@ -432,48 +463,91 @@ onMounted(load)
   color: var(--vp-c-text-2);
 }
 
+/* Cards follow the rows of the order list: soft card, title with badge and meta line, tinted sections */
 .shop-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
+  gap: 15px;
+  padding: 15px;
   border-radius: 12px;
   background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
 }
 
-.shop-card-row {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.shop-card-header,
-.shop-card-footer {
+.shop-card-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.shop-title {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shop-name {
+  line-height: 24px;
+  font-size: var(--vp-custom-block-font-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--vp-c-text-1);
+}
+
+.shop-name :deep(.VPBadge) {
+  padding: 0 5px;
+  line-height: 17px;
+  font-size: 11px;
+  text-transform: none;
+}
+
+.shop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: var(--vp-custom-block-font-size);
+  color: var(--vp-c-text-3);
+}
+
+.shop-actions {
+  display: flex;
+  align-items: center;
   gap: 12px;
 }
 
-.shop-card-footer {
-  justify-content: flex-end;
+.shop-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
-.shop-key {
-  margin-left: 8px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  color: var(--vp-c-text-3);
+.shop-section {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: var(--vp-custom-block-info-bg);
+}
+
+.shop-section-wide {
+  flex-basis: 440px;
+}
+
+.shop-section > b {
+  line-height: 14px;
+  font-size: 14px;
+  color: var(--vp-c-text-1);
 }
 
 .shop-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 12px;
-}
-
-.shop-grid.shop-grid-even {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
 .shop-inline {
@@ -627,7 +701,6 @@ onMounted(load)
 }
 
 .shop-message {
-  margin-left: 8px;
   font-size: 13px;
   color: var(--vp-c-tip-1);
 }

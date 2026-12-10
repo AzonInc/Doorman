@@ -769,33 +769,39 @@ textarea {
     height: 100px
 }
 
-.printer-dialog {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 420px;
-    max-width: 100%;
-}
-
-.printer-dialog p {
-    margin: 0;
-    color: var(--vp-c-text-2);
-    font-size: 14px;
-}
-
 .printer-status {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
+    align-items: flex-start;
+    gap: 12px;
+    width: 400px;
+    max-width: 100%;
+    padding: 14px 16px;
     border-radius: 12px;
     background-color: var(--vp-c-bg-soft);
-    font-weight: 500;
+}
+
+.printer-status div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.printer-status b {
+    line-height: 20px;
+    color: var(--vp-c-text-1);
+}
+
+.printer-status div span {
+    line-height: 20px;
+    font-size: 14px;
+    color: var(--vp-c-text-2);
 }
 
 .printer-status .dot {
+    flex-shrink: 0;
     width: 10px;
     height: 10px;
+    margin-top: 5px;
     border-radius: 50%;
     background-color: var(--vp-c-danger-1);
 }
@@ -806,12 +812,6 @@ textarea {
 
 .printer-status .dot.connected {
     background-color: var(--vp-c-success-1);
-}
-
-.printer-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
 }
 
 .page-actions {
@@ -1049,25 +1049,30 @@ canvas {
     <template #header>
         <h3>Label Printer</h3>
     </template>
-    <template #footer>
-        <VPButton theme="alt" type="button" @click="printerOpen = false" :text="printerClientIsConnected ? 'Close' : 'Not now'" />
-    </template>
     <template #body>
-      <div class="printer-dialog">
-        <div class="printer-status">
-            <span class="dot" :class="{ connecting: printerClientIsConnecting, connected: printerClientIsConnected }"></span>
-            <span v-if="printerClientIsConnected">Connected</span>
-            <span v-else-if="printerClientIsConnecting">Connecting…</span>
-            <span v-else>Not connected</span>
-        </div>
-        <p v-if="!printerClientIsConnected">The label printer is needed to confirm a payment, because the labels of the order are printed in that step. Switch the printer on and connect it.</p>
-        <div class="printer-actions">
-            <VPButton type="button" @click="connectBLE" v-if="!printerClientIsConnected" :disabled="printerClientIsConnecting" text="Connect via Bluetooth" />
-            <VPButton theme="alt" type="button" @click="connectSerial" v-if="!printerClientIsConnected" :disabled="printerClientIsConnecting" text="Connect via USB" />
-            <VPButton theme="alt" type="button" @click="disconnect" v-if="printerClientIsConnected" text="Disconnect" />
-            <VPButton theme="alt" type="button" @click="printerDebug = !printerDebug; printerOpen = false" v-if="printerClientIsConnected" :text="printerDebug ? 'Hide test print' : 'Test print'" />
+      <div class="printer-status">
+        <span class="dot" :class="{ connecting: printerClientIsConnecting, connected: printerClientIsConnected }"></span>
+        <div>
+            <b v-if="printerClientIsConnected">Connected</b>
+            <b v-else-if="printerClientIsConnecting">Connecting…</b>
+            <b v-else>Not connected</b>
+            <span v-if="printerClientIsConnected">Labels are printed when you confirm a payment.</span>
+            <span v-else-if="printerClientIsConnecting">Choose the printer in the browser prompt.</span>
+            <span v-else>Switch the printer on and connect it. It prints the labels when you confirm a payment.</span>
         </div>
       </div>
+    </template>
+    <template #footer>
+        <template v-if="printerClientIsConnected">
+            <VPButton theme="alt" type="button" @click="printerDebug = !printerDebug; printerOpen = false" :text="printerDebug ? 'Hide test print' : 'Test print'" />
+            <VPButton theme="alt" type="button" @click="disconnect" text="Disconnect" />
+            <VPButton type="button" @click="printerOpen = false" text="Done" />
+        </template>
+        <template v-else>
+            <VPButton type="button" @click="connectBLE" :disabled="printerClientIsConnecting" text="Bluetooth" />
+            <VPButton type="button" @click="connectSerial" :disabled="printerClientIsConnecting" text="USB" />
+            <VPButton theme="alt" type="button" @click="printerOpen = false" text="Not now" />
+        </template>
     </template>
 </ContactModal>
 
