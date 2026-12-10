@@ -37,7 +37,7 @@ The hardware is fully open source. The KiCad source files are in the [GitHub rep
 Click [here](../extension_audio_ibom.html){target="_self"} to open the interactive BOM viewer.
 
 ## Specifications
-| | |
+| Property | Value |
 | :----- | :----- |
 | Audio codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, connected with I²S and I²C |
 | IO expander | TCA9536 (I²C address `0x41`), switches the bus audio circuit on and off, from revision 2.3.0 |

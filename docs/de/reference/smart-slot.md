@@ -38,7 +38,7 @@ Die Hardware ist vollständig Open Source. Die KiCad-Dateien liegen im [GitHub-R
 Klicke [hier](../../smart_slot_ibom.html){target="_self"} um den interaktiven BOM-Viewer zu öffnen.
 
 ## Spezifikationen
-| | |
+| Eigenschaft | Wert |
 | :----- | :----- |
 | ESP32-Modul | ESP32-PICO-MINI-02 |
 | Stromversorgung | 5 V aus der Innenstation über den Smart Slot, 3,3-V-Regler auf dem Board |
