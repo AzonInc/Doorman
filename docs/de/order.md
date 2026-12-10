@@ -96,6 +96,7 @@ export default {
             user: null,
             status: {},
             orderHash: '',
+            copied: '',
             processing: false,
             form: {
                 language: 'de',
@@ -477,6 +478,17 @@ export default {
             const option = region?.options.find(o => o.key === this.status.shipping_method);
             return option ? option.name + ' · ' + region.name : '';
         },
+        // Where to pay, as the service sends it while a request waits for payment. Nothing of it is part of this page.
+        payment_rows() {
+            const payment = this.status.payment;
+            if (!payment) return [];
+            const labels = {'amount': 'Betrag', 'receiver': 'PayPal-Empfänger', 'note': 'Bemerkung', 'holder': 'Empfänger', 'address': 'Adresse', 'iban': 'IBAN', 'bic': 'BIC/SWIFT', 'bank': 'Bank', 'reference': 'Verwendungszweck'};
+            const d = payment.details || {};
+            const rows = payment.option === 'paypal'
+                ? [['amount', payment.amount + ' €'], ['receiver', d.receiver], ['note', payment.reference]]
+                : [['amount', payment.amount + ' €'], ['holder', d.holder], ['address', d.address], ['iban', d.iban], ['bic', d.bic], ['bank', d.bank], ['reference', payment.reference]];
+            return rows.filter(([, value]) => value).map(([key, value]) => ({ key, label: labels[key], value }));
+        },
         tracker_steps() {
             return ['Prüfung', 'Reserviert', 'Zahlung', 'Vorbereitung', 'Verschickt', 'Abgeschlossen'];
         },
@@ -733,6 +745,16 @@ export default {
             .catch(error => {
                 this.showModal("Entschuldigung!", this.getErrorMessage(error, 'Der Bestellstatus konnte nicht aktualisiert werden!'));
             });
+        },
+        // Copies a payment value, without the unit of the amount
+        async copyValue(row) {
+            try {
+                await navigator.clipboard.writeText(row.key === 'amount' ? row.value.replace(' €', '') : row.value);
+                this.copied = row.key;
+                setTimeout(() => { if (this.copied === row.key) this.copied = ''; }, 2000);
+            } catch (error) {
+                // No clipboard access: the value can still be selected by hand
+            }
         },
         async resetOrder() {
             api.post('/order/reset', {}, { 
@@ -1036,6 +1058,39 @@ export default {
 
 .request_next {
     font-size: 14px;
+}
+
+/* Payment details: label, value, copy */
+.payment_rows {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    align-items: baseline;
+    gap: 8px 20px;
+    max-width: 560px;
+    margin: 16px 0;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background-color: var(--vp-c-bg);
+    font-size: 14px;
+}
+
+.payment_rows .label {
+    font-size: 13px;
+    color: var(--vp-c-text-3);
+}
+
+.payment_rows b {
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    color: var(--vp-c-text-1);
+    user-select: all;
+}
+
+.payment_rows a {
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 /* Actions stand a little apart from the text, in one row */
@@ -1406,6 +1461,14 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
 <div v-else-if="status.status == 'pending_payment'" class="warning custom-block">
     <p class="custom-block-title">ZAHLUNG AUSSTEHEND</p>
     <p>Deine Bestellung ist bereit für den nächsten Schritt. Bitte führe die Zahlung gemäß den bereitgestellten Anweisungen durch, damit ich mit der Bearbeitung des Versands fortfahren kann.</p>
+    <div v-if="payment_rows.length" class="payment_rows">
+        <template v-for="row in payment_rows" :key="row.key">
+            <span class="label">{{ row.label }}</span>
+            <b>{{ row.value }}</b>
+            <a @click="copyValue(row)">{{ copied === row.key ? 'Kopiert' : 'Kopieren' }}</a>
+        </template>
+    </div>
+    <p v-if="status.payment?.option === 'paypal'" class="request_next">Bitte als <b>Freunde &amp; Familie</b> senden, nicht als Waren &amp; Dienstleistungen, damit keine Gebühren anfallen.</p>
     <p class="request_next"><b>Als Nächstes:</b> Sobald deine Zahlung eingegangen ist, wird der Versand vorbereitet.</p>
 </div>
 <div v-else-if="status.status == 'pending_shipment'" class="tip custom-block">
