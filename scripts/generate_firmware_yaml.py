@@ -49,7 +49,7 @@ BUSES = {
     'scs-bus': {
         'name': 'SCS:BUS',
         'prefix': True,
-        # Core Board 2.3.0+
+        # Core Board 2.3.x+
         'hosts': ['doorman-s3-rev2', 'doorman-s3-rev2-audio'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard', 'nuki-bridge'],
@@ -71,7 +71,7 @@ BUSES = {
     'siedle-1n': {
         'name': 'SIEDLE:1+n',
         'prefix': True,
-        # Core Board 2.3.0+
+        # Core Board 2.3.x+
         'hosts': ['doorman-s3-rev2', 'doorman-s3-rev2-audio'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard', 'nuki-bridge'],
@@ -94,7 +94,7 @@ BUSES = {
             # Storey call input, see base/siedle-6n.yaml
             'siedle_et_source': 'et_detect_analog',
         },
-        # Core Board 2.3.0+
+        # Core Board 2.3.x+
         'hosts': ['doorman-s3-rev2', 'doorman-s3-rev2-audio'],
         'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
         'firmwares': ['standard', 'nuki-bridge'],

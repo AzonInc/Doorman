@@ -1,5 +1,5 @@
 # SCS:BUS base configuration (BTicino / Legrand / Tegui)
-# Requires base/system.yaml and Core Board 2.3.0+.
+# Requires base/system.yaml and Core Board 2.3.x+.
 
 substitutions:
   # Device of the indoor station entities, used by the bus independent packages

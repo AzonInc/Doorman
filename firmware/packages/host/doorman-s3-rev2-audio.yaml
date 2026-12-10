@@ -44,7 +44,7 @@ substitutions:
   ihb_tx_pin: "GPIO6"
   ihb_load_pin: "GPIO5"
   ihb_carrier_pin: "GPIO9"
-  # SCS:BUS (Core Board 2.3.0+)
+  # SCS:BUS (Core Board 2.3.x+)
   scs_rx_pin: "GPIO12"
   scs_tx_pin: "GPIO38"
 

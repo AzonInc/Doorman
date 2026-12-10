@@ -57,9 +57,9 @@ CONF_ON_TELEGRAM = "on_telegram"
 CONFIG_SCHEMA = cv.Schema(
     {
         cv.GenerateID(): cv.declare_id(SCSBusComponent),
-        # Doorman core board 2.3.0: comparator U5 output, low during a bus pulse
+        # Doorman core board 2.3.x: comparator U5 output, low during a bus pulse
         cv.Optional(CONF_RX_PIN, default={"number": 12, "inverted": True}): pins.internal_gpio_input_pin_schema,
-        # Doorman core board 2.3.0: Q4 IRLML0040 + 100 R, high = bus loaded
+        # Doorman core board 2.3.x: Q4 IRLML0040 + 100 R, high = bus loaded
         cv.Optional(CONF_TX_PIN, default=38): pins.internal_gpio_output_pin_schema,
         # Door entry systems send every frame 3x, ~10.8 ms apart
         cv.Optional(CONF_REPEAT, default=3): cv.int_range(min=1, max=10),

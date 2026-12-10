@@ -34,7 +34,7 @@ namespace esphome::scs_bus
     //   - gaps between bytes are arbitrary, every byte resyncs on its start pulse
     //   - door entry systems send every frame 3x, ~10.8 ms apart
     //
-    // Hardware (Doorman core board 2.3.0):
+    // Hardware (Doorman core board 2.3.x):
     //   rx_pin: comparator U5 output, low during a bus pulse -> inverted
     //   tx_pin: Q4 IRLML0040 + 100 R, high = bus loaded
 

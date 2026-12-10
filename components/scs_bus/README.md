@@ -8,7 +8,7 @@ Based on the findings of [MrMarble/tegui-bus-protocol](https://github.com/MrMarb
 
 | Pin | Default | Function |
 |-----|---------|----------|
-| `rx_pin` | `GPIO12`, inverted | Comparator output (U5, core board 2.3.0), low during a bus pulse |
+| `rx_pin` | `GPIO12`, inverted | Comparator output (U5, core board 2.3.x), low during a bus pulse |
 | `tx_pin` | `GPIO38` | Q4 IRLML0040 + 100 Ω, high = bus loaded |
 
 Physical layer:
