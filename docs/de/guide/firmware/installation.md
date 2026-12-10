@@ -40,13 +40,13 @@ export default {
                 },
                 {
                     key: 'siedle-in-home-bus',
-                    brand: 'Siedle',
+                    brand: 'Siedle / Jung',
                     title: 'IN-HOME-BUS',
                     experimental: true,
                     name: 'SIEDLE:IN-HOME-BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Gegensprechanlagen von Siedle, die den In-Home-Bus nutzen.',
+                    details: 'Gegensprechanlagen von Siedle, die den In-Home-Bus nutzen. Neuere Jung-Modelle mit Siedle Systemtechnik nutzen denselben Bus und sollten ebenfalls kompatibel sein.',
                     requirement: 'Benötigt Core Board Revision 2.2.x oder neuer.',
                 },
                 {

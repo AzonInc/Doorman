@@ -3,7 +3,7 @@ description: Complete documentation for the Siedle In-Home Bus ESPHome component
 ---
 
 # SIEDLE:IN-HOME-BUS Component <Badge type="tip" text="siedle_in_home_bus" /> <Badge type="warning" text="Experimental" />
-The Siedle In-Home Bus Component for ESPHome allows you to receive and send telegrams on the [Siedle](https://www.siedle.de/) In-Home bus (2-wire bus system).
+The Siedle In-Home Bus Component for ESPHome allows you to receive and send telegrams on the [Siedle](https://www.siedle.de/) In-Home bus (2-wire bus system). Newer [Jung](https://www.jung-group.com/) intercoms with Siedle system technology use the same bus and should be compatible as well.
 
 ::: tip NOTE
 This is the only component required for communication on the bus. It can be extended with the [SIEDLE:IN-HOME-BUS Device](./esphome-component-siedle-in-home-bus-device) component, which holds the address of your indoor station.

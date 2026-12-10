@@ -4,7 +4,7 @@ description: Doorman is an open source intercom gateway that lets you connect TC
 
 # What is Doorman?
 
-Doorman allows you to connect your [TCS TC:BUS](https://www.tcsag.de/), [Koch TC:BUS](https://www.kochag.ch/) or [SIEDLE IN-HOME-BUS](https://www.siedle.de/) intercom to any home automation system. Additionally, some rebranded [Niko](https://www.niko.eu/), [Scantron](https://scantron.dk/) and older [Jung](https://www.jung-group.com/) TKM intercoms are counterparts to the TCS and Koch models.
+Doorman allows you to connect your [TCS TC:BUS](https://www.tcsag.de/), [Koch TC:BUS](https://www.kochag.ch/) or [SIEDLE IN-HOME-BUS](https://www.siedle.de/) intercom to any home automation system. Additionally, some rebranded [Niko](https://www.niko.eu/), [Scantron](https://scantron.dk/) and older [Jung](https://www.jung-group.com/) TKM intercoms are counterparts to the TCS and Koch models. Newer Jung models with Siedle system technology use the In-Home bus.
 
 <div style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 20px;align-items: center;" markdown>
    <div style="min-width:260px;flex: 1 1 260px;" markdown>

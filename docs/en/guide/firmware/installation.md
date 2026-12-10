@@ -44,13 +44,13 @@ export default {
                 },
                 {
                     key: 'siedle-in-home-bus',
-                    brand: 'Siedle',
+                    brand: 'Siedle / Jung',
                     title: 'IN-HOME-BUS',
                     experimental: true,
                     name: 'SIEDLE:IN-HOME-BUS',
                     icon: '',
                     iconColor: '',
-                    details: 'Intercoms by Siedle that use the In-Home bus.',
+                    details: 'Intercoms by Siedle that use the In-Home bus. Newer Jung models with Siedle system technology use the same bus and should be compatible as well.',
                     requirement: 'Requires Core Board revision 2.2.x or newer.',
                 },
                 {

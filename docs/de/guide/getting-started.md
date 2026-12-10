@@ -48,7 +48,7 @@ Wenn du nichts auswählst, zeigt die Anleitung **TC:BUS**, das System der Sprech
     </label>
     <label class="firmware_option">
         <input type="radio" class="reset_default" name="guide_system" value="siedle-in-home-bus" :checked="system === 'siedle-in-home-bus'" @change="selectSystem('siedle-in-home-bus')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">IN-HOME-BUS</div><div class="details">Siedle-Anlagen mit In-Home-Bus.</div></span>
+        <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle / Jung</div><div class="title">IN-HOME-BUS</div><div class="details">Siedle-Anlagen und neuere Jung-Modelle mit In-Home-Bus.</div></span>
     </label>
     <label class="firmware_option">
         <input type="radio" class="reset_default" name="guide_system" value="siedle-1n" :checked="system === 'siedle-1n'" @change="selectSystem('siedle-1n')">
@@ -182,7 +182,7 @@ Die SCS:BUS Firmware ist noch nicht auf echter Hardware verifiziert und benötig
 
 <div v-if="system === 'siedle-in-home-bus'">
 
-Öffne zuerst das Gehäuse deiner Innenstation. Stationen am Siedle In-Home-Bus haben zwei Bus-Klemmen mit der Beschriftung `Ta` und `Tb`.
+Öffne zuerst das Gehäuse deiner Innenstation. Stationen am Siedle In-Home-Bus haben zwei Bus-Klemmen mit der Beschriftung `Ta` und `Tb`. Das gilt auch für neuere Jung-Innenstationen mit Siedle Systemtechnik, die denselben Bus nutzen.
 
 Doorman wird **parallel** an den Bus angeschlossen, wie jedes andere Gerät. Verbinde `Ta` und `Tb` mit den Bus-Klemmen `A` und `B` deines Doorman. Die Polung spielt keine Rolle.
 

@@ -50,7 +50,7 @@ If you don't choose anything, the guide shows **TC:BUS**, the system of TCS and 
     </label>
     <label class="firmware_option">
         <input type="radio" class="reset_default" name="guide_system" value="siedle-in-home-bus" :checked="system === 'siedle-in-home-bus'" @change="selectSystem('siedle-in-home-bus')">
-        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">IN-HOME-BUS</div><div class="details">Siedle systems with the In-Home bus.</div></span>
+        <span class="checkmark"><span class="fw_experimental_corner" title="Experimental"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle / Jung</div><div class="title">IN-HOME-BUS</div><div class="details">Siedle systems and newer Jung models with the In-Home bus.</div></span>
     </label>
     <label class="firmware_option">
         <input type="radio" class="reset_default" name="guide_system" value="siedle-1n" :checked="system === 'siedle-1n'" @change="selectSystem('siedle-1n')">
@@ -190,7 +190,7 @@ The SCS:BUS firmware is not yet verified on real hardware and requires Core Boar
 
 <div v-if="system === 'siedle-in-home-bus'">
 
-Start by opening your indoor station's enclosure. Siedle In-Home bus stations have two bus terminals labeled `Ta` and `Tb`.
+Start by opening your indoor station's enclosure. Siedle In-Home bus stations have two bus terminals labeled `Ta` and `Tb`. This also applies to newer Jung indoor stations with Siedle system technology, which use the same bus.
 
 Doorman connects **in parallel** to the bus, like any other device. Connect `Ta` and `Tb` to the bus terminals labeled `A` and `B` on your Doorman. The polarity does not matter.
 
