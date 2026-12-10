@@ -30,6 +30,12 @@ This release **will impact your current setup** and **requires** you to go throu
    The Nuki Bridge firmware is now also available for SCS:BUS, SIEDLE:IN-HOME-BUS and SIEDLE:1+n. Ring To Open for the apartment door needs an apartment doorbell and is therefore offered with TC:BUS and SIEDLE:1+n only.
 
 ### ✨ Improvements
+- **Audio Extension: Bus Audio Switch**  
+   The audio firmware controls the IO expander of the audio extension (revision 2.3.0 and newer) with the new `Bus Audio` switch. The bus audio circuit is switched on while something is played and off again when the media player is idle.
+
+- **Audio Extension: Full Duplex**  
+   The audio firmware uses the full duplex mode of the ESPHome `i2s_audio` component, so speaker and microphone share one I²S bus. The microphone is set up but not used yet.
+
 - **Refactored Status LED Logic**  
    The RGB Status LED now properly works as expected when transitioning between multiple states ans respects several toggles.
 

@@ -47,6 +47,8 @@ Klicke [hier](../../extension_audio_ibom.html){target="_self"} um den interaktiv
 
 Die Firmware für die Audio Erweiterung steuert den IO-Expander über den Schalter `Bus Audio`. Sie schaltet die Bus-Audio-Schaltung ein, solange etwas abgespielt wird, und wieder aus, wenn der Media Player im Leerlauf ist. Das Board zieht also nur während der Wiedergabe Strom aus dem Bus. Die Status-LED des Boards leuchtet, solange die Schaltung eingeschaltet ist.
 
+Lautsprecher und Mikrofon teilen sich einen I²S Bus im Vollduplex-Betrieb, beide mit 48 kHz. Die Firmware richtet das Mikrofon ein, nutzt es aber noch nicht.
+
 ## Revisionen
 | Revision | Audio-Codec | Stand |
 | :----- | :----- | :----- |

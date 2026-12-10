@@ -58,24 +58,41 @@ audio_dac:
     id: es8311_dac
     i2c_id: i2c_bus
     bits_per_sample: 16bit
-    sample_rate: 16000
+    sample_rate: 48000
     use_microphone: false # analog mic input (MIC1P/MIC1N)
     mic_gain: 24DB # Default 42DB is too hot. Try 24DB first.
     address: 0x19
     # L = DAC playback (AEC reference), R = ADC (mic); replaces the former raw write of register 0x44
     adc_data_select: dac_left_adc
 
+# Speaker and microphone share one I2S bus and its clocks
 i2s_audio:
+  id: i2s_bus
   i2s_mclk_pin: GPIO7 #10
   i2s_lrclk_pin: GPIO18 #8
   i2s_bclk_pin: GPIO17 #7
+  full_duplex: true
+
+microphone:
+  - platform: i2s_audio
+    id: microphone_id
+    i2s_audio_id: i2s_bus
+    adc_type: external
+    i2s_din_pin: GPIO15 #12
+    # The codec sends the microphone signal in the right slot (see adc_data_select)
+    channel: right
+    # Must match the speaker, both directions run from the same clocks
+    sample_rate: 48000
+    bits_per_sample: 16bit
 
 speaker:
   - platform: i2s_audio
     id: speaker_id
+    i2s_audio_id: i2s_bus
     dac_type: external
     i2s_dout_pin: GPIO16 #5
     sample_rate: 48000
+    bits_per_sample: 16bit
 
   - platform: mixer
     id: mixer_speaker_id

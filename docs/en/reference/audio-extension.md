@@ -47,6 +47,8 @@ Click [here](../extension_audio_ibom.html){target="_self"} to open the interacti
 
 The firmware for the audio extension controls the IO expander with the `Bus Audio` switch. It turns the bus audio circuit on while something is played and off again when the media player is idle, so the board only draws bus current during playback. The status LED of the board is lit while the circuit is on.
 
+Speaker and microphone share one I²S bus in full duplex mode, both at 48 kHz. The firmware sets up the microphone, but nothing uses it yet.
+
 ## Revisions
 | Revision | Audio Codec | State |
 | :----- | :----- | :----- |
