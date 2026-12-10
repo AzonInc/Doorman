@@ -134,6 +134,17 @@ function contents(product: Product) {
   return parts.length ? parts.join(', ') : 'No components'
 }
 
+/**
+ * Components that keep a product from being offered although it is switched on:
+ * a product is not offered while one of its components is switched off as a product of its own.
+ */
+function blockedBy(product: Product) {
+  if (!product.available) return []
+  return Object.keys(cleanComponents(product))
+    .filter((key) => key !== product.key && products.value.some((other) => other.key === key && !other.available))
+    .map((key) => baseComponents.value.find((c) => c.key === key)?.name || key)
+}
+
 function editProduct(product: Product) {
   dialogError.value = ''
   productDraft.value = JSON.parse(JSON.stringify(product))
@@ -301,17 +312,22 @@ onMounted(load)
 
       <div class="shop-group">
         <b>Products</b>
-        <span>Name and price appear in the mails and on the order page. Texts and pictures are part of the order page.</span>
+        <span>Name and price appear in the mails and on the order page. A product is also not offered while one of its components is switched off.</span>
       </div>
       <div class="shop-list">
         <div v-for="product in products" :key="product.key" class="shop-card">
           <div class="shop-card-header">
             <div class="shop-title">
-              <div class="shop-name">{{ product.name || product.key }} <Badge :type="product.available ? 'tip' : 'danger'" :text="product.available ? 'Offered' : 'Hidden'" /></div>
+              <div class="shop-name">
+                {{ product.name || product.key }}
+                <Badge v-if="blockedBy(product).length" type="warning" text="Blocked" />
+                <Badge v-else :type="product.available ? 'tip' : 'danger'" :text="product.available ? 'Offered' : 'Hidden'" />
+              </div>
               <div class="shop-meta">
                 <span class="shop-price">{{ Number(product.price || 0).toFixed(2) }} €</span>
                 <span>{{ contents(product) }}</span>
               </div>
+              <div v-if="blockedBy(product).length" class="shop-meta shop-blocked">Not offered because {{ blockedBy(product).join(' and ') }} {{ blockedBy(product).length === 1 ? 'is' : 'are' }} switched off.</div>
             </div>
             <div class="shop-actions">
               <span v-if="message.id === 'product:' + product.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
@@ -597,6 +613,10 @@ onMounted(load)
   line-height: 20px;
   font-size: var(--vp-custom-block-font-size);
   color: var(--vp-c-text-3);
+}
+
+.shop-blocked {
+  color: var(--vp-c-warning-1);
 }
 
 .shop-meta .shop-price {
