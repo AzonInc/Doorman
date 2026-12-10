@@ -1133,9 +1133,8 @@ canvas {
 </ContactModal>
 
 <div style="display: flex;justify-content: space-between;align-items:center;">
-    <h1 class="firmware_title_row" style="margin-bottom: 10px;margin-top: 10px;">Order Management</h1>
+    <h1 class="firmware_title_row" style="margin-bottom: 10px;margin-top: 10px;">Order Management <Badge v-if="printerClientIsConnected" type="tip" text="Printer connected" style="cursor: pointer;" title="Label printer" @click="printerOpen = true" /></h1>
     <div v-if="user" class="page-actions">
-        <VPButton :theme="printerClientIsConnected ? 'alt' : 'brand'" type="button" :text="printerClientIsConnected ? '🖨️ Connected' : (printerClientIsConnecting ? '🖨️ Connecting…' : '🖨️ Connect printer')" @click="printerOpen = true" />
         <VPButton theme="alt" type="button" :text="view === 'settings' ? '‹ Orders' : '⚙️ Settings'" @click="view = view === 'settings' ? 'orders' : 'settings'" />
         <VPButton theme="alt" type="button" text="Logout" @click="logout" />
     </div>
