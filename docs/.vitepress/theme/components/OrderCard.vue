@@ -55,8 +55,15 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
   <div class="order-card" :class="{ flat }">
     <div class="header">
       <div class="title">
-        <div class="name">ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge></div>
-        <div class="meta">
+        <!-- Inside another card the number, date and status are already shown there -->
+        <div v-if="flat" class="name">{{ order.fullname }}</div>
+        <div v-else class="name">ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge></div>
+        <div v-if="flat" class="meta">
+          <span v-if="order.email"><a :href="'mailto:' + order.email">{{ order.email }}</a></span>
+          <span v-if="order.discord">Discord: {{ order.discord }}</span>
+          <span v-if="order.model">{{ order.model }}</span>
+        </div>
+        <div v-else class="meta">
           <span><MingcuteTimeFill /> {{ dayjs.unix(order.timestamp).format('DD.MM.YYYY') }}</span>
           <span v-if="order.email"><IonMail /> <a :href="'mailto:' + order.email">{{ order.email }}</a></span>
           <span v-if="order.discord"><IcBaselineDiscord /> {{ order.discord }}</span>
@@ -226,8 +233,48 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
   overflow-wrap: anywhere;
 }
 
+/* Flat: looks like the request card of the order page. Plain headings, no tinted boxes,
+   the lines set off by a rule on the left. */
+.flat .header {
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.flat .name {
+  font-size: 16px;
+  color: var(--vp-c-text-1);
+}
+
+.flat .meta {
+  gap: 2px 20px;
+  font-size: 13px;
+}
+
+.flat .details {
+  gap: 20px 40px;
+}
+
 .flat .section {
-  background-color: var(--vp-c-bg);
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.flat .lines,
+.flat .summary {
+  gap: 6px;
+  margin-top: 8px;
+  padding-left: 14px;
+  border-left: 2px solid var(--vp-c-divider);
+}
+
+.flat .lines span,
+.flat .row {
+  line-height: 22px;
+}
+
+.flat .total {
+  border-top-color: var(--vp-c-divider);
 }
 
 .section.full-row {
