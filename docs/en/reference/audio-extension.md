@@ -1,0 +1,57 @@
+---
+description: Doorman S3 audio extension board reference with revisions, specifications, GPIO assignment and schematics.
+---
+
+# Audio Extension
+The audio extension board plugs onto the extension board connector of the Doorman S3 core board and adds two-way audio on the intercom bus. See the [Audio Extension guide](../guide/hardware/audio-extension) for the assembly.
+
+::: warning IN DEVELOPMENT
+The audio extension is not finished yet. See the revisions below for the state of each one.
+:::
+
+## Revisions
+| Revision | Audio Codec | State |
+| :----- | :----- | :----- |
+| 2.3.0 <Badge type="warning" text="Next" /> | ES8311 | Redesigned bus audio circuit, not verified yet |
+| 2.2.0 <Badge type="danger" text="Fail" /> | ES8311 | Op-amp output buffer adds noise without improving the output |
+| 2.1.0 <Badge type="danger" text="Fail" /> | ES8311 | Audio output is limited, only about 50% reach the bus |
+| 2.0.0 | ES8311 | Audio output is limited, only about 50% reach the bus |
+| 1.0.0 <Badge type="danger" text="Fail" /> | ES8388 | Audio input and output do not work |
+
+See the [Audio Extension Changelog](../changelog/extension-audio) for all changes between the revisions.
+
+## Specifications
+| | |
+| :----- | :----- |
+| Audio codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, connected with I²S and I²C |
+| IO expander | TCA9536 (I²C address `0x41`), switches the bus audio circuit on and off, from revision 2.3.0 |
+| Power supply | The audio circuit is powered from the bus, limited by a 6.2 V zener diode, from revision 2.3.0 |
+| Connection | 2x7-pin extension board connector |
+| Required core board | Doorman S3 revision 2.x.x |
+
+## GPIO
+The extension uses these pins of the extension board connector. They are not available for other purposes while the board is plugged in.
+
+| GPIO | Purpose |
+| :----- | :----- |
+| GPIO07 | I²S MCLK |
+| GPIO13 | I²C CLK (shared I²C bus) |
+| GPIO14 | I²C DAT (shared I²C bus) |
+| GPIO15 | I²S data from the codec to the ESP32 |
+| GPIO16 | I²S data from the ESP32 to the codec |
+| GPIO17 | I²S BCLK |
+| GPIO18 | I²S LRCLK |
+
+## Schematics
+The hardware is fully open source. The KiCad source files are in the [GitHub repository](https://github.com/azoninc/doorman/tree/master/hardware/extension_audio). If you encounter any issues with the viewers, try refreshing the page.
+
+### Schematics Viewer
+
+<kicanvas-embed src="https://raw.githubusercontent.com/azoninc/doorman/master/hardware/extension_audio/doorman_extension_audio.kicad_sch" controls="full"></kicanvas-embed>
+
+### PCB Viewer
+
+<kicanvas-embed src="https://raw.githubusercontent.com/azoninc/doorman/master/hardware/extension_audio/doorman_extension_audio.kicad_pcb" controls="full"></kicanvas-embed>
+
+### Interactive BOM
+Click [here](../extension_audio_ibom.html){target="_self"} to open the interactive BOM viewer.

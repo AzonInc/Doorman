@@ -1,0 +1,57 @@
+---
+description: Doorman FFI reference, the plug-in gateway for the Smart Slot, with revisions, specifications, GPIO assignment and schematics.
+---
+
+# Smart Slot <Badge type="tip" text="Doorman FFI" />
+Doorman FFI is a compact plug-in gateway with an ESP32. It plugs directly into the Smart Slot of the indoor station and is powered by it, so no wiring to the bus terminals is needed.
+
+::: warning IN DEVELOPMENT
+Doorman FFI gets its own firmware without audio and relay support. This firmware is not available yet.
+:::
+
+## Revisions
+| Revision | State |
+| :----- | :----- |
+| 1.0.0 <Badge type="warning" text="Next" /> | Initial release |
+
+See the [Doorman FFI Changelog](../changelog/smart-slot) for all changes between the revisions.
+
+## Specifications
+| | |
+| :----- | :----- |
+| ESP32 module | ESP32-PICO-MINI-02 |
+| Power supply | 5 V from the indoor station through the Smart Slot, 3.3 V regulator on board |
+| Compatible indoor stations | TCS TASTA and SENSO series, Koch 60 and 70 series |
+| Relay | Not available |
+| Screw terminals | Not available |
+| Audio Extension | Not supported |
+
+For all other indoor stations use the [Core Board](core-board).
+
+## GPIO
+| GPIO | Purpose |
+| :----- | :----- |
+| GPIO00 | Boot mode, available as test point |
+| GPIO04 | Bus TX |
+| GPIO13 | Smart Slot signal |
+| GPIO14 | Smart Slot signal |
+| GPIO15 | Smart Slot signal |
+| GPIO25 | Bus RX |
+| GPIO26 | Bus RX (connected to GPIO25) |
+| GPIO27 | Status LED |
+| GPIO33 | Smart Slot signal |
+| RXD0 / TXD0 | Serial interface for flashing, available as test points |
+
+## Schematics
+The hardware is fully open source. The KiCad source files are in the [GitHub repository](https://github.com/azoninc/doorman/tree/master/hardware/smart_slot). If you encounter any issues with the viewers, try refreshing the page.
+
+### Schematics Viewer
+
+<kicanvas-embed src="https://raw.githubusercontent.com/azoninc/doorman/master/hardware/smart_slot/doorman_smart_slot.kicad_sch" controls="full"></kicanvas-embed>
+
+### PCB Viewer
+
+<kicanvas-embed src="https://raw.githubusercontent.com/azoninc/doorman/master/hardware/smart_slot/doorman_smart_slot.kicad_pcb" controls="full"></kicanvas-embed>
+
+### Interactive BOM
+Click [here](../smart_slot_ibom.html){target="_self"} to open the interactive BOM viewer.

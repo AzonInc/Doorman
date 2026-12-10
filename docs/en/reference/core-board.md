@@ -35,7 +35,7 @@ The Doorman S3 core board is the main PCB with the ESP32-S3, the bus circuits, t
 | 1.6.x | ESP32-S3-WROOM-1-N8R8 | WS2812B | 3.3V, GPIO40, GPIO41 (external button) |
 | 1.3.0 - 1.5.0 | ESP32-S3-WROOM-1-N8R8 | WS2812B | GPIO41 (external button, 10K pull-up) |
 
-See the [GPIO Pinout](gpio) for the complete pin assignment of each revision and the [Core Board Changelog](../changelog/core-board) for all changes between the revisions.
+See the [GPIO Pinout](#gpio) for the complete pin assignment of each revision and the [Core Board Changelog](../changelog/core-board) for all changes between the revisions.
 
 ## Specifications
 
@@ -65,3 +65,148 @@ The integrated RGB status LED draws approximately **4-7 mA** when active. This i
 
 ### Relay
 The relay is a solid-state type, capable of switching loads up to 40V with a maximum current of 2.5A.
+
+## GPIO
+The Doorman S3 uses certain GPIO pins for specific functions and provides additional GPIO pins for your own sensors and devices.
+
+### Revision 1.3.x - 1.4.x
+| GPIO | Purpose |
+| :----- | :-----|
+| GPIO01 | Red Status LED |
+| GPIO02 | WS2812B RGB Status LED |
+| GPIO08 | TC:BUS TX - Shorts the Bus to Ground |
+| GPIO09 | TC:BUS RX - Reads Bus Data / ADC input (with onboard Voltage Divider - 1M+160K) |
+| GPIO40 | Free I/O |
+| GPIO41 | 10K Onboard Resistor for External Button |
+| GPIO42 | Relay for Analog Door Opener or Light |
+| GPIO48 | Free I/O |
+
+### Revision 1.5.x
+| GPIO | Purpose |
+| :----- | :-----|
+| GPIO01 | Red Status LED |
+| GPIO02 | WS2812B RGB Status LED |
+| GPIO08 | TC:BUS TX - Shorts the Bus to Ground |
+| GPIO09 | TC:BUS RX - Reads Bus Data / ADC input (with onboard Voltage Divider - 1M+160K) |
+| GPIO10 | Connected to GPIO09, alternative ADC input |
+| GPIO40 | Free I/O |
+| GPIO41 | 10K Onboard Resistor for External Button |
+| GPIO42 | Relay for Analog Door Opener or Light |
+| GPIO48 | Free I/O |
+
+### Revision 1.6.x
+| GPIO | Purpose |
+| :----- | :-----|
+| GPIO01 | Red Status LED |
+| GPIO02 | WS2812B RGB Status LED |
+| GPIO08 | TC:BUS TX - Shorts the Bus to Ground |
+| GPIO09 | TC:BUS RX - Reads Bus Data / ADC input (with onboard Voltage Divider - 1M+147K) |
+| GPIO10 | Connected to GPIO09, alternative ADC input |
+| GPIO40 | Free I/O |
+| GPIO41 | External Button |
+| GPIO42 | Relay for Analog Door Opener or Light |
+
+### Revision 2.0.x
+| GPIO | Purpose |
+| :----- | :-----|
+| GPIO01 | Red Status LED |
+| GPIO02 | SK6812B RGB Status LED |
+| GPIO05 | SIEDLE:IN-HOME-BUS TX Carrier |
+| GPIO06 | SIEDLE:IN-HOME-BUS TX Data |
+| GPIO07 | Free I/O via Extension Board Connector |
+| GPIO08 | TC:BUS TX |
+| GPIO09 | TC:BUS RX / SIEDLE:IN-HOME-BUS RX Carrier |
+| GPIO10 | SIEDLE:IN-HOME-BUS RX Data |
+| GPIO12 | Free I/O via Extension Board Connector |
+| GPIO13 | I²C CLK via Extension Board Connector |
+| GPIO14 | I²C DAT via Extension Board Connector |
+| GPIO15 | Free I/O via Extension Board Connector |
+| GPIO16 | Free I/O via Extension Board Connector |
+| GPIO17 | Free I/O via Extension Board Connector |
+| GPIO18 | Free I/O via Extension Board Connector |
+| GPIO40 | Free I/O via Screw Terminal |
+| GPIO41 | External Button / Free I/O via Screw Terminal |
+| GPIO42 | Relay for Analog Door Opener or Light |
+
+### Revision 2.1.x
+| GPIO | Purpose |
+| :----- | :-----|
+| GPIO01 | Red Status LED |
+| GPIO02 | SK6812B RGB Status LED |
+| GPIO04 | SIEDLE:1+n Apartment Doorbell Button |
+| GPIO05 | SIEDLE:IN-HOME-BUS TX Carrier |
+| GPIO06 | SIEDLE:IN-HOME-BUS TX Data |
+| GPIO07 | Free I/O via Extension Board Connector |
+| GPIO08 | TC:BUS TX |
+| GPIO09 | TC:BUS RX / SIEDLE:IN-HOME-BUS RX Carrier / SIEDLE:1+n Call Line |
+| GPIO10 | Bus Voltage (Factor 11) |
+| GPIO11 | SIEDLE:IN-HOME-BUS RX Data |
+| GPIO12 | Free I/O via Extension Board Connector |
+| GPIO13 | I²C CLK via Extension Board Connector |
+| GPIO14 | I²C DAT via Extension Board Connector |
+| GPIO15 | Free I/O via Extension Board Connector |
+| GPIO16 | Free I/O via Extension Board Connector |
+| GPIO17 | Free I/O via Extension Board Connector |
+| GPIO18 | Free I/O via Extension Board Connector |
+| GPIO40 | Free I/O via Screw Terminal |
+| GPIO42 | Relay for Analog Door Opener or Light |
+
+### Revision 2.2.x
+| GPIO | Purpose |
+| :----- | :-----|
+| GPIO01 | Red Status LED |
+| GPIO02 | SK6812B RGB Status LED |
+| GPIO04 | SIEDLE:1+n Apartment Doorbell Button |
+| GPIO05 | SIEDLE:IN-HOME-BUS TX Carrier |
+| GPIO06 | SIEDLE:IN-HOME-BUS TX Data |
+| GPIO07 | Free I/O via Extension Board Connector |
+| GPIO08 | TC:BUS TX |
+| GPIO09 | TC:BUS RX / SIEDLE:IN-HOME-BUS RX Carrier / SIEDLE:1+n Call Line |
+| GPIO10 | Bus Voltage (Factor 11) |
+| GPIO11 | SIEDLE:IN-HOME-BUS RX Data |
+| GPIO13 | I²C CLK via Extension Board Connector |
+| GPIO14 | I²C DAT via Extension Board Connector |
+| GPIO15 | Free I/O via Extension Board Connector |
+| GPIO16 | Free I/O via Extension Board Connector |
+| GPIO17 | Free I/O via Extension Board Connector |
+| GPIO18 | Free I/O via Extension Board Connector |
+| GPIO40 | Free I/O via Screw Terminal |
+| GPIO42 | Relay for Analog Door Opener or Light |
+
+### Revision 2.3.x
+| GPIO | Purpose |
+| :----- | :-----|
+| GPIO01 | Red Status LED |
+| GPIO02 | SK6812B RGB Status LED |
+| GPIO04 | SIEDLE:1+n Apartment Doorbell Button |
+| GPIO05 | SIEDLE:IN-HOME-BUS TX Carrier |
+| GPIO06 | SIEDLE:IN-HOME-BUS TX Data |
+| GPIO07 | Free I/O via Extension Board Connector |
+| GPIO08 | TC:BUS TX |
+| GPIO09 | TC:BUS RX / SIEDLE:IN-HOME-BUS RX Carrier / SIEDLE:1+n Call Line |
+| GPIO10 | Bus Voltage (Factor 11) |
+| GPIO11 | SIEDLE:IN-HOME-BUS RX Data |
+| GPIO12 | SCS:BUS RX (Comparator, low during a bus pulse, use `inverted: true`) |
+| GPIO13 | I²C CLK via Extension Board Connector |
+| GPIO14 | I²C DAT via Extension Board Connector |
+| GPIO15 | Free I/O via Extension Board Connector |
+| GPIO16 | Free I/O via Extension Board Connector |
+| GPIO17 | Free I/O via Extension Board Connector |
+| GPIO18 | Free I/O via Extension Board Connector |
+| GPIO38 | SCS:BUS TX (High = Bus loaded with 100 Ω) |
+| GPIO40 | Free I/O via Screw Terminal |
+| GPIO42 | Relay for Analog Door Opener or Light |
+
+## Schematics
+The hardware is fully open source. The KiCad source files are in the [GitHub repository](https://github.com/azoninc/doorman/tree/master/hardware/core_board). If you encounter any issues with the viewers, try refreshing the page.
+
+### Schematics Viewer
+
+<kicanvas-embed src="https://raw.githubusercontent.com/azoninc/doorman/master/hardware/core_board/doorman_core_board.kicad_sch" controls="full"></kicanvas-embed>
+
+### PCB Viewer
+
+<kicanvas-embed src="https://raw.githubusercontent.com/azoninc/doorman/master/hardware/core_board/doorman_core_board.kicad_pcb" controls="full"></kicanvas-embed>
+
+### Interactive BOM
+Click [here](../core_board_ibom.html){target="_self"} to open the interactive BOM viewer.

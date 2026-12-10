@@ -178,8 +178,8 @@ function sidebarReference(): DefaultTheme.SidebarItem[] {
       text: 'Hardware',
       items: [
         { text: 'Core Board', link: 'core-board' },
-        { text: 'Schaltpläne', link: 'schematics' },
-        { text: 'GPIO Pinbelegung', link: 'gpio' },
+        { text: 'Audio Erweiterung', link: 'audio-extension' },
+        { text: 'Smart Slot', link: 'smart-slot' },
       ]
     },
     {
