@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import { DEFAULT_SYSTEM, SYSTEMS, system, systemUnset, selectSystem } from '../system'
 
@@ -16,14 +16,14 @@ const t = computed(() => de.value
       title: 'Welche Sprechanlage hast du?',
       text: 'Die Dokumentation zeigt dann nur, was zu deinem System passt.',
       hint: 'Du kannst das System jederzeit in der Seitenleiste ändern.',
-      skip: 'Später wählen',
+      confirm: 'Weiter',
       experimental: 'Experimentell'
     }
   : {
       title: 'Which intercom do you have?',
       text: 'The documentation then only shows what applies to your system.',
       hint: 'You can change the system in the sidebar at any time.',
-      skip: 'Choose later',
+      confirm: 'Continue',
       experimental: 'Experimental'
     })
 
@@ -34,13 +34,15 @@ const open = computed(() =>
   !EXCLUDED_PAGES.includes(page.value.relativePath.replace(/^de\//, ''))
 )
 
-// Keeps the current system (the default) and does not ask again
-function skip() {
-  selectSystem(system.value || DEFAULT_SYSTEM)
+// TC:BUS is preselected. Closing the dialog keeps the selection and does not ask again.
+const selected = ref(system.value || DEFAULT_SYSTEM)
+
+function confirm() {
+  selectSystem(selected.value)
 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && open.value) skip()
+  if (event.key === 'Escape' && open.value) confirm()
 }
 
 // The page behind the dialog must not scroll
@@ -58,14 +60,14 @@ onBeforeUnmount(() => {
 
 <template>
   <Transition name="system-dialog">
-    <div v-if="open" class="system-dialog-backdrop" @click.self="skip">
+    <div v-if="open" class="system-dialog-backdrop" @click.self="confirm">
       <div class="system-dialog" role="dialog" aria-modal="true" aria-labelledby="system-dialog-title">
         <p id="system-dialog-title" class="system-dialog-title">{{ t.title }}</p>
         <p class="system-dialog-text">{{ t.text }}</p>
         <div class="fw_wizard system-dialog-options">
           <div class="firmware_option_row">
             <label v-for="s in SYSTEMS" :key="s.key" class="firmware_option">
-              <input type="radio" class="reset_default" name="system_dialog" :value="s.key" @change="selectSystem(s.key)">
+              <input type="radio" class="reset_default" name="system_dialog" :value="s.key" v-model="selected">
               <span class="checkmark">
                 <span v-if="s.experimental" class="fw_experimental_corner" :title="t.experimental"><icon-ph-flask-bold /></span>
                 <div class="fw_overline">{{ s.brand }}</div>
@@ -77,7 +79,7 @@ onBeforeUnmount(() => {
         </div>
         <div class="system-dialog-footer">
           <span class="system-dialog-hint">{{ t.hint }}</span>
-          <button type="button" class="system-dialog-skip" @click="skip">{{ t.skip }}</button>
+          <span class="custom-layout"><button type="button" class="btn" @click="confirm">{{ t.confirm }}</button></span>
         </div>
       </div>
     </div>
@@ -108,7 +110,7 @@ html.system-dialog-open {
   padding: 24px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 16px;
-  background-color: var(--vp-c-bg-elv);
+  background-color: var(--vp-c-bg);
   box-shadow: var(--vp-shadow-5);
 }
 
@@ -131,6 +133,42 @@ html.system-dialog-open {
   margin-top: 20px;
 }
 
+/* Two cards in the first row, the three Siedle systems in the second */
+.system-dialog-options .firmware_option_row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.system-dialog-options .firmware_option_row .firmware_option {
+  grid-column: span 2;
+  min-width: 0;
+  max-width: none;
+}
+
+.system-dialog-options .firmware_option_row .firmware_option:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.system-dialog-options .firmware_option_row .firmware_option .checkmark {
+  min-width: 0;
+  padding: 18px;
+}
+
+.system-dialog-options .firmware_option_row .firmware_option .checkmark .details {
+  padding-top: 4px;
+  line-height: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .system-dialog-options .firmware_option_row .firmware_option,
+  .system-dialog-options .firmware_option_row .firmware_option:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+}
+
 .system-dialog-footer {
   display: flex;
   align-items: center;
@@ -143,19 +181,6 @@ html.system-dialog-open {
   line-height: 18px;
   font-size: 12px;
   color: var(--vp-c-text-3);
-}
-
-.system-dialog-skip {
-  flex-shrink: 0;
-  line-height: 20px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--vp-c-text-2);
-  transition: color 0.25s;
-}
-
-.system-dialog-skip:hover {
-  color: var(--vp-c-text-1);
 }
 
 .system-dialog-enter-active,
