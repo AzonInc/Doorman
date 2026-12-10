@@ -45,8 +45,8 @@ jobs:
           # Update 3D printing guide
           sed -i "s/master/${{ github.ref_name }}/g" */guide/enclosure/3d-printing.md
           
-          # Update schematics references
-          sed -i "s/master/${{ github.ref_name }}/g" */reference/schematics.md
+          # Update schematics references of the hardware pages
+          sed -i "s#/master/#/${{ github.ref_name }}/#g" */reference/core-board.md */reference/audio-extension.md */reference/smart-slot.md
 
           # Update example references
           sed -i "s/master\.yaml/dev.yaml/g" */guide/firmware/customization.md
