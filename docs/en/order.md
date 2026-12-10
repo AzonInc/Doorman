@@ -135,7 +135,7 @@ export default {
                     name: 'Core Board',
                     image: '/base-board.png',
                     details: 'Core Board only. For mounting inside a wall box or indoor station enclosure.',
-                    info: '<p>The Core Board is the Doorman S3 itself: an ESP32-S3 based intercom gateway with bus circuits, power supply and a relay.</p><p>You wire it to the screw terminals of your indoor station. It works with <b>TC:BUS</b> systems (TCS, Koch, rebranded Niko, Scantron and older Jung models) and, depending on the revision, with further systems like the Siedle In-Home bus.</p><p>Choose it if your indoor station has no Smart Slot, or if you need the relay, the screw terminals or the Audio Extension.</p><p>See the <a href="/reference/core-board">Core Board reference</a> for the supported systems of each revision.</p>',
+                    info: '<p>The Core Board is the Doorman S3 itself: an ESP32-S3 based intercom gateway with bus circuits, power supply and a relay.</p><p>You wire it to the screw terminals of your indoor station. It works with <b>TC:BUS</b> systems (TCS, Koch, rebranded Niko, Scantron and older Jung models) and, depending on the revision, with further systems like the Siedle In-Home bus.</p><p>Choose it if your indoor station has no Smart Slot, or if you need the relay, the screw terminals or the Audio Extension.</p><p>See the <a href="/reference/core-board#revisions">Core Board reference</a> for the supported systems of each revision.</p>',
                     price: 0,
                     available: false,
                     available_units: 0,

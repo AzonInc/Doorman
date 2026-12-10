@@ -137,7 +137,7 @@ export default {
                     name: 'Core Board',
                     image: '/base-board.png',
                     details: 'Core Board only. For mounting inside a wall box or indoor station enclosure.',
-                    info: '<p>Das Core Board ist der Doorman S3 selbst: ein Gateway für deine Gegensprechanlage auf Basis des ESP32-S3, mit Bus-Schaltung, Spannungsversorgung und Relais.</p><p>Du schließt es an die Schraubklemmen deiner Innenstation an. Es funktioniert mit <b>TC:BUS</b> Anlagen (TCS, Koch, umgelabelte Niko, Scantron und ältere Jung Modelle) und je nach Revision mit weiteren Systemen wie dem Siedle In-Home-Bus.</p><p>Wähle es, wenn deine Innenstation keinen Smart Slot hat oder du das Relais, die Schraubklemmen oder die Audio Extension brauchst.</p><p>Welche Revision welche Systeme unterstützt, steht in der <a href="/de/reference/core-board">Core Board Referenz</a>.</p>',
+                    info: '<p>Das Core Board ist der Doorman S3 selbst: ein Gateway für deine Gegensprechanlage auf Basis des ESP32-S3, mit Bus-Schaltung, Spannungsversorgung und Relais.</p><p>Du schließt es an die Schraubklemmen deiner Innenstation an. Es funktioniert mit <b>TC:BUS</b> Anlagen (TCS, Koch, umgelabelte Niko, Scantron und ältere Jung Modelle) und je nach Revision mit weiteren Systemen wie dem Siedle In-Home-Bus.</p><p>Wähle es, wenn deine Innenstation keinen Smart Slot hat oder du das Relais, die Schraubklemmen oder die Audio Extension brauchst.</p><p>Welche Revision welche Systeme unterstützt, steht in der <a href="/de/reference/core-board#revisionen">Core Board Referenz</a>.</p>',
                     price: 0,
                     available: false,
                     available_units: 0,
