@@ -9,18 +9,22 @@ const EXCLUDED_PAGES = ['order.md', 'order-management.md']
 
 const { frontmatter, lang, page } = useData()
 
-const t = computed(() => lang.value.startsWith('de')
+const de = computed(() => lang.value.startsWith('de'))
+
+const t = computed(() => de.value
   ? {
       title: 'Welche Sprechanlage hast du?',
       text: 'Die Dokumentation zeigt dann nur, was zu deinem System passt.',
       hint: 'Du kannst das System jederzeit in der Seitenleiste ändern.',
-      skip: 'Später wählen'
+      skip: 'Später wählen',
+      experimental: 'Experimentell'
     }
   : {
       title: 'Which intercom do you have?',
       text: 'The documentation then only shows what applies to your system.',
       hint: 'You can change the system in the sidebar at any time.',
-      skip: 'Choose later'
+      skip: 'Choose later',
+      experimental: 'Experimental'
     })
 
 const open = computed(() =>
@@ -58,14 +62,19 @@ onBeforeUnmount(() => {
       <div class="system-dialog" role="dialog" aria-modal="true" aria-labelledby="system-dialog-title">
         <p id="system-dialog-title" class="system-dialog-title">{{ t.title }}</p>
         <p class="system-dialog-text">{{ t.text }}</p>
-        <ul class="system-dialog-list">
-          <li v-for="s in SYSTEMS" :key="s.key">
-            <button type="button" class="system-dialog-option" @click="selectSystem(s.key)">
-              <span class="system-dialog-brand">{{ s.brand }}</span>
-              <span class="system-dialog-name">{{ s.short }}</span>
-            </button>
-          </li>
-        </ul>
+        <div class="fw_wizard system-dialog-options">
+          <div class="firmware_option_row">
+            <label v-for="s in SYSTEMS" :key="s.key" class="firmware_option">
+              <input type="radio" class="reset_default" name="system_dialog" :value="s.key" @change="selectSystem(s.key)">
+              <span class="checkmark">
+                <span v-if="s.experimental" class="fw_experimental_corner" :title="t.experimental"><icon-ph-flask-bold /></span>
+                <div class="fw_overline">{{ s.brand }}</div>
+                <div class="title">{{ s.short }}</div>
+                <div class="details">{{ de ? s.details.de : s.details.en }}</div>
+              </span>
+            </label>
+          </div>
+        </div>
         <div class="system-dialog-footer">
           <span class="system-dialog-hint">{{ t.hint }}</span>
           <button type="button" class="system-dialog-skip" @click="skip">{{ t.skip }}</button>
@@ -93,7 +102,7 @@ html.system-dialog-open {
 
 .system-dialog {
   width: 100%;
-  max-width: 520px;
+  max-width: 760px;
   max-height: 100%;
   overflow-y: auto;
   padding: 24px;
@@ -118,53 +127,8 @@ html.system-dialog-open {
   color: var(--vp-c-text-2);
 }
 
-.system-dialog-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* TC:BUS is the most common system and gets the full width */
-.system-dialog-list li:first-child {
-  grid-column: 1 / -1;
-}
-
-.system-dialog-option {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  background-color: var(--vp-c-bg-soft);
-  text-align: left;
-  transition: border-color 0.25s, background-color 0.25s;
-}
-
-.system-dialog-option:hover,
-.system-dialog-option:focus-visible {
-  border-color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
-}
-
-.system-dialog-brand {
-  line-height: 16px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--vp-c-text-3);
-}
-
-.system-dialog-name {
-  line-height: 24px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
+.system-dialog-options {
+  margin-top: 20px;
 }
 
 .system-dialog-footer {
@@ -202,11 +166,5 @@ html.system-dialog-open {
 .system-dialog-enter-from,
 .system-dialog-leave-to {
   opacity: 0;
-}
-
-@media (max-width: 480px) {
-  .system-dialog-list {
-    grid-template-columns: 1fr;
-  }
 }
 </style>
