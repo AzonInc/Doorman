@@ -17,8 +17,7 @@ interface PaymentOption { key: string, name: string, enabled: boolean }
 interface StockItem { key: string, name: string, stock: number, reserved: number, available_units: number, add: number | null, date: string }
 
 const TABS = [
-  { key: 'products', label: 'Products' },
-  { key: 'stock', label: 'Stock' },
+  { key: 'products', label: 'Products & Stock' },
   { key: 'shipping', label: 'Shipping' },
   { key: 'payment', label: 'Payment' },
   { key: 'announcement', label: 'Announcement' }
@@ -223,7 +222,39 @@ onMounted(load)
 
     <!-- Products -->
     <template v-else-if="tab === 'products'">
-      <p class="shop-hint">Name and price appear in the mails and on the order page. The components decide which stock a product uses. Texts and pictures of a product are part of the order page.</p>
+      <div class="shop-card">
+        <div class="shop-card-header">
+          <div class="shop-title">
+            <div class="shop-name">Stock</div>
+            <div class="shop-meta"><span>Counted per component. Reserved units belong to open orders, the restock date is shown while a component is sold out.</span></div>
+          </div>
+        </div>
+        <div class="shop-stock">
+          <div v-for="item in stock" :key="item.key" class="shop-stock-row">
+            <div class="shop-stock-name">
+              <b>{{ item.name }}</b>
+              <span>{{ item.stock }} in stock · {{ item.reserved }} reserved</span>
+            </div>
+            <Badge :type="item.available_units > 0 ? 'tip' : 'danger'" :text="item.available_units + ' available'" />
+            <form class="shop-field" @submit.prevent="addStock(item)">
+              <span>Add stock</span>
+              <div class="shop-inline">
+                <input v-model.number="item.add" type="number" min="1" step="1" placeholder="0" :aria-label="'Units of ' + item.name + ' to add'">
+                <VPButton text="Add" :disabled="!!saving || !(Number(item.add) > 0)" />
+              </div>
+            </form>
+            <form class="shop-field" @submit.prevent="saveRestockDate(item)">
+              <span>Restock date</span>
+              <div class="shop-inline">
+                <input v-model="item.date" type="date" :aria-label="'Restock date of ' + item.name">
+                <VPButton theme="alt" text="Save" :disabled="!!saving || !item.date || !isDirty('date:' + item.key, item.date)" />
+              </div>
+            </form>
+            <span v-if="message.id === 'stock:' + item.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+          </div>
+        </div>
+      </div>
+      <p class="shop-hint">Name and price of a product appear in the mails and on the order page. The components decide which stock it uses. Texts and pictures are part of the order page.</p>
       <div v-for="product in products" :key="product.key" class="shop-card">
         <div class="shop-card-header">
           <div class="shop-title">
@@ -265,41 +296,6 @@ onMounted(load)
               </label>
             </div>
           </div>
-        </div>
-      </div>
-    </template>
-
-    <!-- Stock -->
-    <template v-else-if="tab === 'stock'">
-      <p class="shop-hint">Stock is counted per component. Reserved units belong to open orders. The restock date is shown on the order page while a component is sold out.</p>
-      <div v-for="item in stock" :key="item.key" class="shop-card">
-        <div class="shop-card-header">
-          <div class="shop-title">
-            <div class="shop-name">{{ item.name }} <Badge :type="item.available_units > 0 ? 'tip' : 'danger'" :text="item.available_units + ' available'" /></div>
-            <div class="shop-meta">
-              <span>{{ item.stock }} in stock</span>
-              <span>{{ item.reserved }} reserved</span>
-            </div>
-          </div>
-          <div class="shop-actions">
-            <span v-if="message.id === 'stock:' + item.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
-          </div>
-        </div>
-        <div class="shop-details">
-          <form class="shop-section" @submit.prevent="addStock(item)">
-            <b>Add stock</b>
-            <div class="shop-inline">
-              <input v-model.number="item.add" type="number" min="1" step="1" placeholder="0" :aria-label="'Units of ' + item.name + ' to add'">
-              <VPButton text="Add" :disabled="!!saving || !(Number(item.add) > 0)" />
-            </div>
-          </form>
-          <form class="shop-section" @submit.prevent="saveRestockDate(item)">
-            <b>Restock date</b>
-            <div class="shop-inline">
-              <input v-model="item.date" type="date" :aria-label="'Restock date of ' + item.name">
-              <VPButton theme="alt" text="Save" :disabled="!!saving || !item.date || !isDirty('date:' + item.key, item.date)" />
-            </div>
-          </form>
         </div>
       </div>
     </template>
@@ -544,6 +540,50 @@ onMounted(load)
   color: var(--vp-c-text-1);
 }
 
+.shop-stock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* One component per line: name, availability, add stock, restock date */
+.shop-stock-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.4fr) 110px minmax(180px, 1fr) minmax(220px, 1fr);
+  align-items: end;
+  gap: 8px 16px;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: var(--vp-custom-block-info-bg);
+}
+
+.shop-stock-row > :deep(.VPBadge) {
+  justify-self: start;
+  margin: 0 0 9px;
+}
+
+.shop-stock-row > .shop-message {
+  grid-column: 1 / -1;
+}
+
+.shop-stock-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-self: center;
+  min-width: 0;
+}
+
+.shop-stock-name b {
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+}
+
+.shop-stock-name span {
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+}
+
 .shop-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -760,6 +800,16 @@ onMounted(load)
 .shop-switch input:disabled + .shop-slider {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .shop-stock-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .shop-stock-row > form {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 560px) {
