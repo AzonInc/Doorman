@@ -9,25 +9,6 @@ Doorman FFI ist ein kompaktes Steck-Gateway mit ESP32. Es wird direkt in den Sma
 Doorman FFI bekommt eine eigene Firmware ohne Audio- und Relais-Unterstützung. Diese Firmware ist noch nicht verfügbar.
 :::
 
-## Revisionen
-| Revision | Stand |
-| :----- | :----- |
-| 1.0.0 <Badge type="warning" text="Nächste" /> | Erste Version |
-
-Alle Änderungen zwischen den Revisionen stehen im [Doorman FFI Changelog](/changelog/smart-slot).
-
-## Spezifikationen
-| | |
-| :----- | :----- |
-| ESP32-Modul | ESP32-PICO-MINI-02 |
-| Stromversorgung | 5 V aus der Innenstation über den Smart Slot, 3,3-V-Regler auf dem Board |
-| Kompatible Innenstationen | TCS TASTA und SENSO Serie, Koch 60 und 70 Serie |
-| Relais | Nicht vorhanden |
-| Schraubklemmen | Nicht vorhanden |
-| Audio Erweiterung | Nicht unterstützt |
-
-Für alle anderen Innenstationen nimm das [Core Board](core-board).
-
 ## GPIO
 | GPIO | Verwendungszweck |
 | :----- | :----- |
@@ -55,3 +36,22 @@ Die Hardware ist vollständig Open Source. Die KiCad-Dateien liegen im [GitHub-R
 
 ### Interactive BOM
 Klicke [hier](../../smart_slot_ibom.html){target="_self"} um den interaktiven BOM-Viewer zu öffnen.
+
+## Spezifikationen
+| | |
+| :----- | :----- |
+| ESP32-Modul | ESP32-PICO-MINI-02 |
+| Stromversorgung | 5 V aus der Innenstation über den Smart Slot, 3,3-V-Regler auf dem Board |
+| Kompatible Innenstationen | TCS TASTA und SENSO Serie, Koch 60 und 70 Serie |
+| Relais | Nicht vorhanden |
+| Schraubklemmen | Nicht vorhanden |
+| Audio Erweiterung | Nicht unterstützt |
+
+Für alle anderen Innenstationen nimm das [Core Board](core-board).
+
+## Revisionen
+| Revision | Stand |
+| :----- | :----- |
+| 1.0.0 | Erste Version |
+
+Alle Änderungen zwischen den Revisionen stehen im [Doorman FFI Changelog](/changelog/smart-slot).

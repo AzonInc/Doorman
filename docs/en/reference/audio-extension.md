@@ -9,26 +9,6 @@ The audio extension board plugs onto the extension board connector of the Doorma
 The audio extension is not finished yet. See the revisions below for the state of each one.
 :::
 
-## Revisions
-| Revision | Audio Codec | State |
-| :----- | :----- | :----- |
-| 2.3.0 <Badge type="warning" text="Next" /> | ES8311 | Redesigned bus audio circuit, not verified yet |
-| 2.2.0 <Badge type="danger" text="Fail" /> | ES8311 | Op-amp output buffer adds noise without improving the output |
-| 2.1.0 <Badge type="danger" text="Fail" /> | ES8311 | Audio output is limited, only about 50% reach the bus |
-| 2.0.0 | ES8311 | Audio output is limited, only about 50% reach the bus |
-| 1.0.0 <Badge type="danger" text="Fail" /> | ES8388 | Audio input and output do not work |
-
-See the [Audio Extension Changelog](../changelog/extension-audio) for all changes between the revisions.
-
-## Specifications
-| | |
-| :----- | :----- |
-| Audio codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, connected with I²S and I²C |
-| IO expander | TCA9536 (I²C address `0x41`), switches the bus audio circuit on and off, from revision 2.3.0 |
-| Power supply | The audio circuit is powered from the bus, limited by a 6.2 V zener diode, from revision 2.3.0 |
-| Connection | 2x7-pin extension board connector |
-| Required core board | Doorman S3 revision 2.x.x |
-
 ## GPIO
 The extension uses these pins of the extension board connector. They are not available for other purposes while the board is plugged in.
 
@@ -55,3 +35,23 @@ The hardware is fully open source. The KiCad source files are in the [GitHub rep
 
 ### Interactive BOM
 Click [here](../extension_audio_ibom.html){target="_self"} to open the interactive BOM viewer.
+
+## Specifications
+| | |
+| :----- | :----- |
+| Audio codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, connected with I²S and I²C |
+| IO expander | TCA9536 (I²C address `0x41`), switches the bus audio circuit on and off, from revision 2.3.0 |
+| Power supply | The audio circuit is powered from the bus, limited by a 6.2 V zener diode, from revision 2.3.0 |
+| Connection | 2x7-pin extension board connector |
+| Required core board | Doorman S3 revision 2.x.x |
+
+## Revisions
+| Revision | Audio Codec | State |
+| :----- | :----- | :----- |
+| 2.3.0 | ES8311 | Redesigned bus audio circuit, not verified yet |
+| 2.2.0 | ES8311 | Op-amp output buffer adds noise without improving the output |
+| 2.1.0 | ES8311 | Audio output is limited, only about 50% reach the bus |
+| 2.0.0 | ES8311 | Audio output is limited, only about 50% reach the bus |
+| 1.0.0 | ES8388 | Audio input and output do not work |
+
+See the [Audio Extension Changelog](../changelog/extension-audio) for all changes between the revisions.

@@ -9,25 +9,6 @@ Doorman FFI is a compact plug-in gateway with an ESP32. It plugs directly into t
 Doorman FFI gets its own firmware without audio and relay support. This firmware is not available yet.
 :::
 
-## Revisions
-| Revision | State |
-| :----- | :----- |
-| 1.0.0 <Badge type="warning" text="Next" /> | Initial release |
-
-See the [Doorman FFI Changelog](../changelog/smart-slot) for all changes between the revisions.
-
-## Specifications
-| | |
-| :----- | :----- |
-| ESP32 module | ESP32-PICO-MINI-02 |
-| Power supply | 5 V from the indoor station through the Smart Slot, 3.3 V regulator on board |
-| Compatible indoor stations | TCS TASTA and SENSO series, Koch 60 and 70 series |
-| Relay | Not available |
-| Screw terminals | Not available |
-| Audio Extension | Not supported |
-
-For all other indoor stations use the [Core Board](core-board).
-
 ## GPIO
 | GPIO | Purpose |
 | :----- | :----- |
@@ -55,3 +36,22 @@ The hardware is fully open source. The KiCad source files are in the [GitHub rep
 
 ### Interactive BOM
 Click [here](../smart_slot_ibom.html){target="_self"} to open the interactive BOM viewer.
+
+## Specifications
+| | |
+| :----- | :----- |
+| ESP32 module | ESP32-PICO-MINI-02 |
+| Power supply | 5 V from the indoor station through the Smart Slot, 3.3 V regulator on board |
+| Compatible indoor stations | TCS TASTA and SENSO series, Koch 60 and 70 series |
+| Relay | Not available |
+| Screw terminals | Not available |
+| Audio Extension | Not supported |
+
+For all other indoor stations use the [Core Board](core-board).
+
+## Revisions
+| Revision | State |
+| :----- | :----- |
+| 1.0.0 | Initial release |
+
+See the [Doorman FFI Changelog](../changelog/smart-slot) for all changes between the revisions.

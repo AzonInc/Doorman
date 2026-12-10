@@ -9,26 +9,6 @@ Das Audio Erweiterungsboard wird auf den Steckverbinder für Erweiterungen des D
 Die Audio Erweiterung ist noch nicht fertig. Den Stand der einzelnen Revisionen findest du unten.
 :::
 
-## Revisionen
-| Revision | Audio-Codec | Stand |
-| :----- | :----- | :----- |
-| 2.3.0 <Badge type="warning" text="Nächste" /> | ES8311 | Überarbeitete Bus-Audio-Schaltung, noch nicht verifiziert |
-| 2.2.0 <Badge type="danger" text="Fail" /> | ES8311 | Der Op-Amp als Ausgangspuffer rauscht, ohne den Ausgang zu verbessern |
-| 2.1.0 <Badge type="danger" text="Fail" /> | ES8311 | Audio-Ausgang zu schwach, nur etwa 50% erreichen den Bus |
-| 2.0.0 | ES8311 | Audio-Ausgang zu schwach, nur etwa 50% erreichen den Bus |
-| 1.0.0 <Badge type="danger" text="Fail" /> | ES8388 | Audio-Eingang und -Ausgang funktionieren nicht |
-
-Alle Änderungen zwischen den Revisionen stehen im [Changelog der Audio Erweiterung](/changelog/extension-audio).
-
-## Spezifikationen
-| | |
-| :----- | :----- |
-| Audio-Codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, angebunden über I²S und I²C |
-| IO-Expander | TCA9536 (I²C-Adresse `0x41`), schaltet die Bus-Audio-Schaltung ein und aus, ab Revision 2.3.0 |
-| Stromversorgung | Die Audio-Schaltung wird aus dem Bus versorgt, begrenzt durch eine 6,2-V-Zenerdiode, ab Revision 2.3.0 |
-| Anschluss | 2x7-poliger Steckverbinder für Erweiterungen |
-| Benötigtes Core Board | Doorman S3 Revision 2.x.x |
-
 ## GPIO
 Die Erweiterung nutzt diese Pins des Steckverbinders für Erweiterungen. Solange das Board gesteckt ist, stehen sie nicht für andere Zwecke zur Verfügung.
 
@@ -55,3 +35,23 @@ Die Hardware ist vollständig Open Source. Die KiCad-Dateien liegen im [GitHub-R
 
 ### Interactive BOM
 Klicke [hier](../../extension_audio_ibom.html){target="_self"} um den interaktiven BOM-Viewer zu öffnen.
+
+## Spezifikationen
+| | |
+| :----- | :----- |
+| Audio-Codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, angebunden über I²S und I²C |
+| IO-Expander | TCA9536 (I²C-Adresse `0x41`), schaltet die Bus-Audio-Schaltung ein und aus, ab Revision 2.3.0 |
+| Stromversorgung | Die Audio-Schaltung wird aus dem Bus versorgt, begrenzt durch eine 6,2-V-Zenerdiode, ab Revision 2.3.0 |
+| Anschluss | 2x7-poliger Steckverbinder für Erweiterungen |
+| Benötigtes Core Board | Doorman S3 Revision 2.x.x |
+
+## Revisionen
+| Revision | Audio-Codec | Stand |
+| :----- | :----- | :----- |
+| 2.3.0 | ES8311 | Überarbeitete Bus-Audio-Schaltung, noch nicht verifiziert |
+| 2.2.0 | ES8311 | Der Op-Amp als Ausgangspuffer rauscht, ohne den Ausgang zu verbessern |
+| 2.1.0 | ES8311 | Audio-Ausgang zu schwach, nur etwa 50% erreichen den Bus |
+| 2.0.0 | ES8311 | Audio-Ausgang zu schwach, nur etwa 50% erreichen den Bus |
+| 1.0.0 | ES8388 | Audio-Eingang und -Ausgang funktionieren nicht |
+
+Alle Änderungen zwischen den Revisionen stehen im [Changelog der Audio Erweiterung](/changelog/extension-audio).
