@@ -2,7 +2,7 @@
 description: Doorman S3 Core Board Referenz, welche Sprechanlagen-Systeme und Hardware-Funktionen jede Revision unterstützt, Stromversorgung, Stromverbrauch und Relais-Spezifikationen.
 ---
 
-# Core Board
+# Doorman S3 <Badge type="tip" text="Core Board" />
 Das Doorman S3 Core Board ist die Hauptplatine mit dem ESP32-S3, den Bus-Schaltungen, der Stromversorgung und dem Relais. Diese Seite zeigt, welche Sprechanlagen-Systeme und Hardware-Funktionen die einzelnen Revisionen des Doorman S3 Core Boards unterstützen. Die Firmware liest die Revision aus dem EFuse, du findest sie im Sensor `Hardware Revision` oder auf dem Aufdruck der Platine.
 
 ## GPIO

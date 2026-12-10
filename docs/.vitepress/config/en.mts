@@ -150,9 +150,9 @@ function sidebarReference(): DefaultTheme.SidebarItem[] {
     {
       text: 'Hardware',
       items: [
-        { text: 'Core Board', link: 'core-board' },
+        { text: 'Doorman S3', link: 'core-board' },
         { text: 'Audio Extension', link: 'audio-extension' },
-        { text: 'Smart Slot', link: 'smart-slot' },
+        { text: 'Doorman FFI', link: 'smart-slot' },
       ]
     },
     {

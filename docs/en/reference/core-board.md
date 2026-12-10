@@ -2,7 +2,7 @@
 description: Doorman S3 core board reference, which intercom systems and hardware features each revision supports, power supply, power consumption and relay specifications.
 ---
 
-# Core Board
+# Doorman S3 <Badge type="tip" text="Core Board" />
 The Doorman S3 core board is the main PCB with the ESP32-S3, the bus circuits, the power supply and the relay. This page shows which intercom systems and hardware features each revision of the Doorman S3 core board supports. The firmware reads the revision from the EFuse, you can check it with the `Hardware Revision` sensor or the label on the board.
 
 ## GPIO

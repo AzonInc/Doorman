@@ -2,7 +2,7 @@
 description: Doorman FFI reference, the plug-in gateway for the Smart Slot, with revisions, specifications, GPIO assignment and schematics.
 ---
 
-# Smart Slot <Badge type="tip" text="Doorman FFI" />
+# Doorman FFI <Badge type="tip" text="Smart Slot" />
 Doorman FFI is a compact plug-in gateway with an ESP32. It plugs directly into the Smart Slot of the indoor station and is powered by it, so no wiring to the bus terminals is needed.
 
 ::: warning IN DEVELOPMENT
