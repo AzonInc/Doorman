@@ -233,39 +233,27 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
   overflow-wrap: anywhere;
 }
 
-/* Flat: looks like the request card of the order page. Plain headings, no tinted boxes,
-   the lines set off by a rule on the left. */
+/* Flat: inside the request card of the order page. Customer as heading, the details in
+   boxes that stand out from the card. */
 .flat .header {
   gap: 12px 20px;
   margin-bottom: 20px;
 }
 
 .flat .name {
-  font-size: 16px;
+  font-size: 18px;
   color: var(--vp-c-text-1);
 }
 
 .flat .meta {
-  gap: 2px 20px;
-  font-size: 13px;
-}
-
-.flat .details {
-  gap: 20px 40px;
+  gap: 0 16px;
+  font-size: 14px;
 }
 
 .flat .section {
-  padding: 0;
-  border-radius: 0;
-  background-color: transparent;
-}
-
-.flat .lines,
-.flat .summary {
-  gap: 6px;
-  margin-top: 8px;
-  padding-left: 14px;
-  border-left: 2px solid var(--vp-c-divider);
+  flex-basis: 240px;
+  padding: 14px 16px;
+  background-color: var(--vp-c-bg);
 }
 
 .flat .lines span,

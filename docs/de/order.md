@@ -1483,7 +1483,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
     <ol v-if="tracker_index >= 0" class="order_stepper">
         <li v-for="(step, index) in tracker_steps" :key="step" :class="{ done: index < tracker_index, active: index === tracker_index }" :aria-current="index === tracker_index ? 'step' : undefined"><span class="dot">{{ index < tracker_index ? '✓' : index + 1 }}</span><span class="label">{{ step }}</span></li>
     </ol>
-    <div v-if="!(user && status.id > 0)" class="request_content">
+    <div class="request_content">
         <div class="request_package">
             <b>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</b>
         </div>
