@@ -621,21 +621,76 @@ esphome run <yamlfile.yaml>
 ## Board Konfigurationsdateien
 
 ### Standard GPIO Belegung
-| Component      | Doorman 2.x.x | Doorman 1.x.x | ESP32-S3 | ESP32    |
-| -------------- | :-----------: | :-----------: | :------: | :------: |
-| Status LED     | GPIO 1        | GPIO 1        | GPIO 1   | GPIO 2   |
-| RGB Status LED | GPIO 2        | GPIO 2        | GPIO 2   | GPIO 4   |
-| SIEDLE ERT     | GPIO 4        | /             | /        | /        |
-| SIEDLE:IHB TX Carrier | GPIO 5        | /             | /        | /        |
-| SIEDLE:IHB TX Data    | GPIO 6        | /             | /        | /        |
-| TC:BUS TX      | GPIO 8        | GPIO 8        | GPIO 8   | GPIO 23  |
-| TC:BUS RX      | GPIO 9        | GPIO 9        | GPIO 9   | GPIO 22  |
-| ADC Input      | GPIO 10       | GPIO 10       | GPIO 10  | GPIO 36  |
-| SIEDLE:IHB RX Data | GPIO 11        | /             | /        | /        |
-| SCS:BUS RX (2.3.x+) | GPIO 12     | /             | /        | /        |
-| SCS:BUS TX (2.3.x+) | GPIO 38     | /             | /        | /        |
-| Relay          | GPIO 42       | GPIO 42       | GPIO 42  | GPIO 21  |
-| External Button| GPIO 40       | GPIO 41       | GPIO 41  | GPIO 20  |
+Die Pins gelten für <b>{{ selectedSystemName }}</b>, das in der Seitenleiste gewählte System.
+
+<div v-if="selectedSystem === 'tc-bus'">
+
+| Component | Doorman 2.x.x | Doorman 1.x.x | ESP32-S3 | ESP32 |
+| :-- | :-: | :-: | :-: | :-: |
+| Status LED | GPIO 1 | GPIO 1 | GPIO 1 | GPIO 2 |
+| RGB Status LED | GPIO 2 | GPIO 2 | GPIO 2 | GPIO 4 |
+| TC:BUS TX | GPIO 8 | GPIO 8 | GPIO 8 | GPIO 23 |
+| TC:BUS RX | GPIO 9 | GPIO 9 | GPIO 9 | GPIO 22 |
+| ADC Input (Bus Voltage) | GPIO 10 | GPIO 10 | GPIO 10 | GPIO 36 |
+| `ET` Input | GPIO 4 | / | / | / |
+| Relay | GPIO 42 | GPIO 42 | GPIO 42 | GPIO 21 |
+| External Button | GPIO 41 | GPIO 41 | GPIO 41 | GPIO 20 |
+
+</div>
+<div v-if="selectedSystem === 'scs-bus'">
+
+| Component | Doorman 2.x.x |
+| :-- | :-: |
+| Status LED | GPIO 1 |
+| RGB Status LED | GPIO 2 |
+| SCS:BUS RX | GPIO 12 |
+| SCS:BUS TX | GPIO 38 |
+| ADC Input (Bus Voltage) | GPIO 10 |
+| `ET` Input | GPIO 4 |
+| Relay | GPIO 42 |
+| External Button | GPIO 41 |
+
+</div>
+<div v-if="selectedSystem === 'siedle-in-home-bus'">
+
+| Component | Doorman 2.x.x |
+| :-- | :-: |
+| Status LED | GPIO 1 |
+| RGB Status LED | GPIO 2 |
+| SIEDLE:IN-HOME-BUS TX Carrier | GPIO 5 |
+| SIEDLE:IN-HOME-BUS TX Data | GPIO 6 |
+| SIEDLE:IN-HOME-BUS RX Carrier | GPIO 9 |
+| SIEDLE:IN-HOME-BUS RX Data | GPIO 11 |
+| ADC Input (Bus Voltage) | GPIO 10 |
+| `ET` Input | GPIO 4 |
+| Relay | GPIO 42 |
+| External Button | GPIO 41 |
+
+</div>
+<div v-if="selectedSystem === 'siedle-1n'">
+
+| Component | Doorman 2.x.x |
+| :-- | :-: |
+| Status LED | GPIO 1 |
+| RGB Status LED | GPIO 2 |
+| Call Wire (Bus Voltage ADC) | GPIO 10 |
+| Storey Call (`ET` Input) | GPIO 4 |
+| Relay | GPIO 42 |
+| External Button | GPIO 41 |
+
+</div>
+<div v-if="selectedSystem === 'siedle-6n'">
+
+| Component | Doorman 2.x.x |
+| :-- | :-: |
+| Status LED | GPIO 1 |
+| RGB Status LED | GPIO 2 |
+| Call Wire (Bus Voltage ADC) | GPIO 10 |
+| Storey Call (`ET` Input, ADC) | GPIO 4 |
+| Relay | GPIO 42 |
+| External Button | GPIO 41 |
+
+</div>
 
 ### Standard Firmware
 Die Konfigurationen gelten für <b>{{ selectedSystemName }}</b>, das in der Seitenleiste gewählte System.
