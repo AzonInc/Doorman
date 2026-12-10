@@ -120,7 +120,7 @@ export default {
             // Unterstützte Systeme. Auswahl und Modell werden als ein Text gesendet.
             intercom_systems: [
                 { key: 'tc_bus', name: 'TC:BUS', details: 'TCS, Koch, Niko, Scantron und ältere Jung Modelle', placeholder: 'z.B. TCS ISH3030' },
-                { key: 'scs_bus', name: 'SCS:BUS', details: 'BTicino und Legrand 2-Draht Systeme', placeholder: 'z.B. BTicino Classe 100' },
+                { key: 'scs_bus', name: 'SCS:BUS', details: 'BTicino, Legrand und Tegui 2-Draht Systeme', placeholder: 'z.B. BTicino Classe 100' },
                 { key: 'siedle_in_home', name: 'Siedle In-Home', details: 'Siedle In-Home Bus', placeholder: 'z.B. Siedle BTS 850-02' },
                 { key: 'siedle_1n', name: 'Siedle 1+n', details: 'Siedle 1+n Systeme', placeholder: 'z.B. Siedle HTS 811-0' },
                 { key: 'siedle_6n', name: 'Siedle 6+n', details: 'Siedle 6+n Systeme', placeholder: 'z.B. Siedle HT 611-01' },

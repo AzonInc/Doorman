@@ -41,7 +41,7 @@ export default {
                 },
                 {
                     key: 'scs-bus',
-                    brand: 'BTicino / Legrand',
+                    brand: 'BTicino / Legrand / Tegui',
                     title: 'SCS:BUS',
                     experimental: true,
                     name: 'SCS:BUS',
