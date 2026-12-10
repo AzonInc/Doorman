@@ -1041,7 +1041,91 @@ export default {
     color: var(--vp-c-text-3);
 }
 
-/* The help starts level with the tabs of the form */
+/* Steps of the form: numbered dots joined by a line that fills up as you go */
+.order_stepper {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 4px 0 0;
+    list-style: none;
+}
+
+.order_stepper li {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--vp-c-text-3);
+}
+
+.order_stepper li:last-child {
+    flex: none;
+}
+
+.order_stepper li:not(:last-child)::after {
+    flex: 1 1 auto;
+    min-width: 12px;
+    height: 2px;
+    margin: 0 10px 0 2px;
+    border-radius: 2px;
+    background-color: var(--vp-c-divider);
+    content: '';
+    transition: background-color .25s;
+}
+
+.order_stepper .dot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--vp-c-default-soft);
+    font-size: 13px;
+    font-weight: 600;
+    transition: color .25s, background-color .25s;
+}
+
+.order_stepper li.reachable {
+    cursor: pointer;
+    color: var(--vp-c-text-2);
+}
+
+.order_stepper li.reachable:hover .label {
+    color: var(--vp-c-text-1);
+}
+
+.order_stepper li.done .dot {
+    background-color: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+}
+
+.order_stepper li.done::after {
+    background-color: var(--vp-c-brand-1);
+}
+
+.order_stepper li.active {
+    color: var(--vp-c-text-1);
+}
+
+.order_stepper li.active .dot {
+    background-color: var(--vp-button-brand-bg);
+    color: var(--vp-button-brand-text);
+}
+
+/* Narrow: only the current step keeps its name */
+@media (max-width: 760px) {
+    .order_stepper li:not(.active) .label {
+        display: none;
+    }
+}
+
+/* The help starts level with the steps of the form */
 .order_main .fw_wizard {
     margin-top: 0;
 }
@@ -1297,9 +1381,9 @@ Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentli
 </div>
 <form v-else-if="status.status == 'none'" @submit.prevent="submit">
     <div class="fw_wizard">
-        <div class="fw_wizard_tabs">
-            <a v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)"><icon-mdi-package-variant-closed v-if="s === 'product'" class="fw_inline_icon" /><icon-mdi-truck-outline v-else-if="s === 'shipping'" class="fw_inline_icon" /><icon-mdi-home-outline v-else-if="s === 'address'" class="fw_inline_icon" /><icon-mdi-account-outline v-else-if="s === 'contact'" class="fw_inline_icon" /><icon-mdi-credit-card-outline v-else-if="s === 'payment'" class="fw_inline_icon" /><icon-mdi-clipboard-check-outline v-else class="fw_inline_icon" /> {{ step_labels[s] }}</a>
-        </div>
+        <ol class="order_stepper">
+            <li v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" :aria-current="index === step_index ? 'step' : undefined" @click="go_to(index)"><span class="dot">{{ index < step_index ? '✓' : index + 1 }}</span><span class="label">{{ step_labels[s] }}</span></li>
+        </ol>
         <div class="wizard_intro">
             <b>{{ step_titles[current_step] }}</b>
             <span>{{ step_descriptions[current_step] }}</span>
