@@ -6,7 +6,7 @@ import { ref } from 'vue'
 export const SYSTEMS = [
     { key: 'tc-bus', name: 'TC:BUS', short: 'TC:BUS', brand: 'TCS / Koch',
       experimental: false,
-      details: { en: 'TCS and Koch, as well as rebranded Niko, Scantron and older Jung models.', de: 'TCS und Koch sowie umgelabelte Modelle von Niko, Scantron und ältere von Jung.' } },
+      details: { en: 'TCS and Koch, as well as rebranded Niko, Scantron and older Jung models.', de: 'TCS und Koch sowie baugleiche Modelle von Niko, Scantron und ältere von Jung.' } },
     { key: 'scs-bus', name: 'SCS:BUS', short: 'SCS:BUS', brand: 'BTicino / Legrand / Tegui',
       experimental: true,
       details: { en: 'BTicino, Legrand and Tegui 2-wire systems.', de: '2-Draht-Anlagen von BTicino, Legrand und Tegui.' } },
