@@ -52,8 +52,6 @@ export default {
 
             processing: false,
 
-            stock_inputs: {},
-            announcement_input: null,
 
             product_data: null,
 
@@ -69,8 +67,8 @@ export default {
             result_title: '',
             result_text: '',
 
-            settingsOpen: false,
-            settingsTab: 'general',
+            view: 'orders',
+            printerOpen: false,
             notifyOpen: false,
 
             printerClient: null,
@@ -260,6 +258,16 @@ export default {
         },
     },
     watch: {
+        // After the login the label printer is needed first, so offer to connect it
+        user(user, before) {
+            if (user && !before && !this.printerClientIsConnected) {
+                this.printerOpen = true;
+            }
+            if (!user) {
+                this.printerOpen = false;
+                this.view = 'orders';
+            }
+        },
         orderFilter() {
             this.currentPage = 1;
         },
@@ -279,10 +287,6 @@ export default {
             })
             .then(response => {
                 this.user = response.data;
-
-                if(this.user != null && login) {
-                    this.showModal("Welcome!", "Welcome " + this.user.username + ".");
-                }
             });
         },
         async updateAvailability() {
@@ -291,21 +295,6 @@ export default {
             })
             .then(response => {
                 this.product_data = response.data;
-
-                for (const component of response.data.components || []) {
-                    if (!this.stock_inputs[component.key]) {
-                        this.stock_inputs[component.key] = {
-                            amount: 0,
-                            date: component.available_timestamp
-                                ? dayjs.unix(component.available_timestamp).format('YYYY-MM-DD')
-                                : dayjs().format('YYYY-MM-DD')
-                        };
-                    }
-                }
-
-                if (this.announcement_input === null) {
-                    this.announcement_input = response.data.availability_extra_text || '';
-                }
             });
         },
         async loadOrders() {
@@ -362,70 +351,6 @@ export default {
                 this.processing = false;
             });
         },
-        async addStock(componentKey) {
-            this.processing = true;
-            const amount = this.stock_inputs[componentKey].amount;
-
-            api.post(`/product/${componentKey}/increase`, { amount }, { 
-                withCredentials: true 
-            })
-            .then(response => {
-                this.stock_inputs[componentKey].amount = 0;
-                this.updateAvailability();
-                this.showModal("Updated!", "Stock updated successfully!");
-                this.processing = false;
-            })
-            .catch(error => {
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to update stock!'));
-                this.processing = false;
-            });
-        },
-        async updateComponentAvailabilityDate(componentKey) {
-            this.processing = true;
-            const ts = dayjs(this.stock_inputs[componentKey].date).unix();
-
-            api.post(`/product/${componentKey}/availability`, { timestamp: ts }, { 
-                withCredentials: true 
-            })
-            .then(response => {
-                this.showModal("Updated!", "Availability date updated successfully!");
-                this.processing = false;
-            })
-            .catch(error => {
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to update availability date!'));
-                this.processing = false;
-            });
-        },
-        async toggleProductAvailable(product) {
-            this.processing = true;
-
-            api.post(`/product/${product.key}/toggle-available`, { available: !product.manual_available }, { 
-                withCredentials: true 
-            })
-            .then(response => {
-                this.updateAvailability();
-                this.processing = false;
-            })
-            .catch(error => {
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to update product!'));
-                this.processing = false;
-            });
-        },
-        async updateAnnouncement() {
-            this.processing = true;
-
-            api.post('/settings/announcement', { value: this.announcement_input }, { 
-                withCredentials: true 
-            })
-            .then(response => {
-                this.showModal("Updated!", "Announcement updated successfully!");
-                this.processing = false;
-            })
-            .catch(error => {
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to update announcement!'));
-                this.processing = false;
-            });
-        },
         async updateOrderStatus(order) {
             if (!confirm('Are you sure you want update the order status?')) return;
 
@@ -433,7 +358,7 @@ export default {
 
             if(order.status == 'pending_payment') {
                 if (!this.printerClientIsConnected) {
-                    this.showModal('Warning!', 'Please connect the label printer first!');
+                    this.printerOpen = true;
                     this.processing = false;
                     return;
                 }
@@ -566,7 +491,7 @@ export default {
         },
         async print() {
             if(!this.printerClientIsConnected) {
-                this.showModal('Warning!', 'Please connect the label printer first!');
+                this.printerOpen = true;
                 return;
             }
             
@@ -636,17 +561,17 @@ export default {
 
             this.printerClient.on("packetreceived", (res) => {
                 if(!this.printerClientIsConnected) {
-                    this.showModal('Connected!', 'Connection to label printer established!');
                     this.printerClientIsConnecting = false;
                     this.printerClientIsConnected = true;
+                    this.printerOpen = false;
                 }
             });
 
             this.printerClient.on("heartbeat", (res) => {
                 if(!this.printerClientIsConnected) {
-                    this.showModal('Connected!', 'Connection to label printer established!');
                     this.printerClientIsConnecting = false;
                     this.printerClientIsConnected = true;
+                    this.printerOpen = false;
                 }
             });
 
@@ -654,6 +579,10 @@ export default {
                 console.log("disconnected");
                 this.printerClientIsConnecting = false;
                 this.printerClientIsConnected = false;
+                // Lost connection: offer to connect again
+                if (this.user) {
+                    this.printerOpen = true;
+                }
             });
 
             this.printerClient.on("printprogress", (e) => {
@@ -840,57 +769,81 @@ textarea {
     height: 100px
 }
 
-.settings-section {
+.printer-dialog {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-}
-
-.settings-section-header h5 {
-    margin-bottom: 5px;
-    margin-top: 0;
-}
-
-.settings-section-description {
-    color: var(--vp-c-text-2);
-    font-size: 14px;
-}
-
-.settings-divider {
-    margin: 25px 0;
-}
-
-.settings-body {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 640px;
+    gap: 16px;
+    width: 420px;
     max-width: 100%;
 }
 
-.settings-tabs {
-    display: flex;
-    gap: 6px;
-    border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.settings-tabs button {
-    padding: 6px 14px;
-    margin-bottom: -1px;
-    border-bottom: 2px solid transparent;
-    font-size: 14px;
-    font-weight: 500;
+.printer-dialog p {
+    margin: 0;
     color: var(--vp-c-text-2);
-    transition: color .25s, border-color .25s;
+    font-size: 14px;
 }
 
-.settings-tabs button:hover {
-    color: var(--vp-c-text-1);
+.printer-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+    font-weight: 500;
 }
 
-.settings-tabs button.active {
-    border-bottom-color: var(--vp-c-brand-1);
-    color: var(--vp-c-brand-1);
+.printer-status .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--vp-c-danger-1);
+}
+
+.printer-status .dot.connecting {
+    background-color: var(--vp-c-warning-1);
+}
+
+.printer-status .dot.connected {
+    background-color: var(--vp-c-success-1);
+}
+
+.printer-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.page-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.settings-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 760px;
+    margin: 25px auto 0;
+}
+
+.settings-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.settings-page-header h5 {
+    margin: 0 0 5px;
+}
+
+.settings-page-header div div {
+    color: var(--vp-c-text-2);
+    font-size: 14px;
 }
 
 .order_list {
@@ -1093,91 +1046,27 @@ canvas {
 }
 </style>
 
-<ContactModal :show="settingsOpen" @close="settingsOpen = false">
+<ContactModal :show="printerOpen" @close="printerOpen = false">
     <template #header>
-        <h3>Settings</h3>
+        <h3>Label Printer</h3>
     </template>
     <template #footer>
-        <VPButton theme="alt" type="button" @click="settingsOpen = false" text="Close Settings" />
+        <VPButton theme="alt" type="button" @click="printerOpen = false" :text="printerClientIsConnected ? 'Close' : 'Not now'" />
     </template>
     <template #body>
-      <div class="settings-body">
-        <div class="settings-tabs" role="tablist">
-            <button type="button" role="tab" :aria-selected="settingsTab === 'general'" :class="{ active: settingsTab === 'general' }" @click="settingsTab = 'general'">General</button>
-            <button type="button" role="tab" :aria-selected="settingsTab === 'shop'" :class="{ active: settingsTab === 'shop' }" @click="settingsTab = 'shop'">Shop</button>
+      <div class="printer-dialog">
+        <div class="printer-status">
+            <span class="dot" :class="{ connecting: printerClientIsConnecting, connected: printerClientIsConnected }"></span>
+            <span v-if="printerClientIsConnected">Connected</span>
+            <span v-else-if="printerClientIsConnecting">Connecting…</span>
+            <span v-else>Not connected</span>
         </div>
-        <ShopSettings v-if="settingsTab === 'shop'" @changed="updateAvailability" />
-        <div v-show="settingsTab === 'general'">
-        <div class="settings-section">
-            <div class="settings-section-header">
-                <h5 class="firmware_title_row" @click="printerDebug = !printerDebug">
-                    Printer
-                    <Badge v-if="printerClientIsConnected" type="tip" text="Connected" />
-                    <Badge v-if="printerClientIsConnecting" type="warning" text="Connecting…" />
-                </h5>
-                <div class="settings-section-description">Manage the Label Printer connection.</div>
-            </div>
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <VPButton type="button" @click="connectBLE" v-if="!printerClientIsConnected && !printerClientIsConnecting" text="Connect via BLE" />
-                <VPButton type="button" @click="connectSerial" v-if="!printerClientIsConnected && !printerClientIsConnecting" text="Connect via Serial" />
-                <VPButton theme="alt" type="button" @click="disconnect" v-if="printerClientIsConnected" text="Disconnect" />
-            </div>
-        </div>
-        <hr class="settings-divider" />
-        <div class="settings-section">
-            <div class="settings-section-header">
-                <h5 class="firmware_title_row">Components Stock</h5>
-                <div class="settings-section-description">Add stock and set availability dates per component.</div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-                <div v-for="component in product_data?.components || []" :key="component.key">
-                    <div v-if="stock_inputs[component.key]" style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 12px; background-color: var(--vp-c-bg-soft);">
-                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-                            <div>
-                                <b>{{ component.name }}</b>
-                                <span style="font-size: 12px; color: var(--vp-c-text-3); margin-left: 6px;">{{ component.stock }} in stock<template v-if="component.reserved > 0">, {{ component.reserved }} reserved</template></span>
-                            </div>
-                            <Badge :type="component.available_units > 0 ? 'tip' : 'danger'" :text="component.available_units + ' available'" />
-                        </div>
-                        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                            <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px;">
-                                <label style="font-size: 12px; color: var(--vp-c-text-3);">Add stock</label>
-                                <div style="display: flex; gap: 8px;">
-                                    <input type="number" v-model.number="stock_inputs[component.key].amount" min="1" style="width: 100%;">
-                                    <VPButton type="button" text="Add" :disabled="!stock_inputs[component.key].amount || processing" @click="addStock(component.key)" />
-                                </div>
-                            </div>
-                            <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px;">
-                                <label style="font-size: 12px; color: var(--vp-c-text-3);">Restock date</label>
-                                <div style="display: flex; gap: 8px;">
-                                    <input type="date" v-model="stock_inputs[component.key].date" style="width: 100%;">
-                                    <VPButton type="button" text="Update" :disabled="processing" @click="updateComponentAvailabilityDate(component.key)" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <hr class="settings-divider" />
-        <div class="settings-section">
-            <div class="settings-section-header">
-                <h5 class="firmware_title_row">Announcement</h5>
-                <div class="settings-section-description">Shown to customers when nothing is currently available to order.</div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <textarea v-model="announcement_input" rows="3" placeholder="e.g. The first batch of revision 2.x.x is currently in production."></textarea>
-                <VPButton type="button" text="Save Announcement" :disabled="processing" @click="updateAnnouncement" style="align-self: flex-start;" />
-            </div>
-        </div>
-        <hr class="settings-divider" />
-        <div class="settings-section">
-            <div class="settings-section-header">
-                <h5 class="firmware_title_row">Notifications</h5>
-                <div class="settings-section-description">Send notifications to customers.</div>
-            </div>
-            <VPButton type="button" @click="notifyOpen = true" text="Send Notification" style="align-self: flex-start;" />
-        </div>
+        <p v-if="!printerClientIsConnected">The label printer is needed to confirm a payment, because the labels of the order are printed in that step. Switch the printer on and connect it.</p>
+        <div class="printer-actions">
+            <VPButton type="button" @click="connectBLE" v-if="!printerClientIsConnected" :disabled="printerClientIsConnecting" text="Connect via Bluetooth" />
+            <VPButton theme="alt" type="button" @click="connectSerial" v-if="!printerClientIsConnected" :disabled="printerClientIsConnecting" text="Connect via USB" />
+            <VPButton theme="alt" type="button" @click="disconnect" v-if="printerClientIsConnected" text="Disconnect" />
+            <VPButton theme="alt" type="button" @click="printerDebug = !printerDebug; printerOpen = false" v-if="printerClientIsConnected" :text="printerDebug ? 'Hide test print' : 'Test print'" />
         </div>
       </div>
     </template>
@@ -1240,9 +1129,10 @@ canvas {
 </ContactModal>
 
 <div style="display: flex;justify-content: space-between;align-items:center;">
-    <h1 class="firmware_title_row" style="margin-bottom: 10px;margin-top: 10px;">Order Management <Badge v-if="printerClientIsConnected" type="tip" text="Connected" /></h1>
-    <div v-if="user" style="display: flex; gap: 15px;">
-        <VPButton theme="alt" type="button" text="⚙️" @click="settingsOpen = !settingsOpen" />
+    <h1 class="firmware_title_row" style="margin-bottom: 10px;margin-top: 10px;">Order Management</h1>
+    <div v-if="user" class="page-actions">
+        <VPButton :theme="printerClientIsConnected ? 'alt' : 'brand'" type="button" :text="printerClientIsConnected ? '🖨️ Connected' : (printerClientIsConnecting ? '🖨️ Connecting…' : '🖨️ Connect printer')" @click="printerOpen = true" />
+        <VPButton theme="alt" type="button" :text="view === 'settings' ? '‹ Orders' : '⚙️ Settings'" @click="view = view === 'settings' ? 'orders' : 'settings'" />
         <VPButton theme="alt" type="button" text="Logout" @click="logout" />
     </div>
 </div>
@@ -1266,6 +1156,17 @@ canvas {
     </div>
 </div>
 <div v-else>
+<div v-if="view === 'settings'" class="settings-page">
+    <div class="settings-page-header">
+        <div>
+            <h5 class="firmware_title_row">Settings</h5>
+            <div>Products, stock, shipping, payment and the announcement of the shop.</div>
+        </div>
+        <VPButton theme="alt" type="button" @click="notifyOpen = true" text="Send Notification" />
+    </div>
+    <ShopSettings @changed="updateAvailability" />
+</div>
+<div v-show="view === 'orders'">
     <div v-show="printerDebug" >
         <h5 class="firmware_title_row" style="margin-bottom: 5px;margin-top: 0px;">Print Debugging</h5>
         <canvas ref="labelCanvas" width="384" height="240"></canvas>
@@ -1393,4 +1294,5 @@ canvas {
         <p class="custom-block-title">SORRY</p>
         <p>No order available!</p>
     </div>
+</div>
 </div>

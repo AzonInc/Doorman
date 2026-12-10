@@ -3,7 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import axios from 'axios'
 import { VPButton } from 'vitepress/theme'
 
-// Shop settings of the order management: products, shipping and payment.
+// Shop settings of the order management: products, stock, shipping, payment and the announcement.
 // Every card is saved on its own, so a mistake in one does not block the others.
 const emit = defineEmits<{ (e: 'changed'): void }>()
 
@@ -14,11 +14,14 @@ interface ShippingOption { key: string, name: string, price: number, max_items: 
 interface Country { key: string, name: string }
 interface Region { key: string, options: ShippingOption[], countries: Country[] }
 interface PaymentOption { key: string, name: string, enabled: boolean }
+interface StockItem { key: string, name: string, stock: number, reserved: number, available_units: number, add: number | null, date: string }
 
 const TABS = [
   { key: 'products', label: 'Products' },
+  { key: 'stock', label: 'Stock' },
   { key: 'shipping', label: 'Shipping' },
-  { key: 'payment', label: 'Payment' }
+  { key: 'payment', label: 'Payment' },
+  { key: 'announcement', label: 'Announcement' }
 ] as const
 const REGION_NAMES: Record<string, string> = { DE: 'Germany', CH: 'Switzerland', EU: 'Europe', INT: 'International' }
 
@@ -33,6 +36,8 @@ const baseComponents = ref<{ key: string, name: string }[]>([])
 const products = ref<Product[]>([])
 const regions = ref<Region[]>([])
 const paymentOptions = ref<PaymentOption[]>([])
+const stock = ref<StockItem[]>([])
+const announcement = ref('')
 // State on the server, to see what was changed
 const saved = reactive<Record<string, string>>({})
 
@@ -47,6 +52,32 @@ const regionState = (r: Region) => snapshot({
   countries: r.countries
 })
 const isDirty = (id: string, state: string) => saved[id] !== state
+
+/** Local date as YYYY-MM-DD, the format of a date field */
+function dateValue(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
+
+/** Stock and announcement come from the public product list, which also has the reserved units */
+async function loadStock(keepInputs = false) {
+  const { data } = await api.get('/products')
+  const before = new Map(stock.value.map((item) => [item.key, item]))
+  stock.value = (data.components || []).map((c: any) => ({
+    key: c.key,
+    name: c.name,
+    stock: c.stock,
+    reserved: c.reserved,
+    available_units: c.available_units,
+    add: keepInputs ? before.get(c.key)?.add ?? null : null,
+    date: dateValue(c.available_timestamp ? new Date(c.available_timestamp * 1000) : new Date())
+  }))
+  for (const item of stock.value) saved['date:' + item.key] = item.date
+  if (!keepInputs) {
+    announcement.value = data.availability_extra_text || ''
+    saved.announcement = announcement.value
+  }
+}
 
 /** Components with a quantity, an empty or zero field means the product does not contain it */
 function cleanComponents(product: Product) {
@@ -74,6 +105,7 @@ async function load() {
     for (const product of products.value) saved['product:' + product.key] = productState(product)
     for (const r of regions.value) saved['region:' + r.key] = regionState(r)
     if (!regions.value.some((r) => r.key === regionKey.value)) regionKey.value = regions.value[0]?.key || ''
+    await loadStock()
   } catch (error) {
     loadError.value = errorText(error)
   } finally {
@@ -151,6 +183,29 @@ function togglePayment(option: PaymentOption) {
   }, enabled ? 'Enabled' : 'Disabled')
 }
 
+function addStock(item: StockItem) {
+  const amount = Number(item.add)
+  return save('stock:' + item.key, async () => {
+    await api.post(`/product/${item.key}/increase`, { amount })
+    item.add = null
+    await loadStock(true)
+  }, `Added ${amount}`)
+}
+
+function saveRestockDate(item: StockItem) {
+  return save('stock:' + item.key, async () => {
+    await api.post(`/product/${item.key}/availability`, { timestamp: Math.floor(new Date(item.date + 'T00:00:00').getTime() / 1000) })
+    saved['date:' + item.key] = item.date
+  }, 'Date saved')
+}
+
+function saveAnnouncement() {
+  return save('announcement', async () => {
+    await api.post('/settings/announcement', { value: announcement.value })
+    saved.announcement = announcement.value
+  }, 'Saved')
+}
+
 onMounted(load)
 </script>
 
@@ -202,6 +257,49 @@ onMounted(load)
         <div class="shop-card-footer">
           <span v-if="message.id === 'product:' + product.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
           <VPButton type="button" text="Save" :disabled="!!saving || !isDirty('product:' + product.key, productState(product))" @click="saveProduct(product)" />
+        </div>
+      </div>
+    </template>
+
+    <!-- Stock -->
+    <template v-else-if="tab === 'stock'">
+      <p class="shop-hint">Stock is counted per component. Reserved units belong to open orders. The restock date is shown on the order page while a component is sold out.</p>
+      <div v-for="item in stock" :key="item.key" class="shop-card">
+        <div class="shop-card-header">
+          <div>
+            <b>{{ item.name }}</b>
+            <span class="shop-key">{{ item.stock }} in stock<template v-if="item.reserved > 0">, {{ item.reserved }} reserved</template></span>
+          </div>
+          <Badge :type="item.available_units > 0 ? 'tip' : 'danger'" :text="item.available_units + ' available'" />
+        </div>
+        <div class="shop-grid shop-grid-even">
+          <form class="shop-field" @submit.prevent="addStock(item)">
+            <span>Add stock</span>
+            <div class="shop-inline">
+              <input v-model.number="item.add" type="number" min="1" step="1" placeholder="0" :aria-label="'Units of ' + item.name + ' to add'">
+              <VPButton text="Add" :disabled="!!saving || !(Number(item.add) > 0)" />
+            </div>
+          </form>
+          <form class="shop-field" @submit.prevent="saveRestockDate(item)">
+            <span>Restock date</span>
+            <div class="shop-inline">
+              <input v-model="item.date" type="date" :aria-label="'Restock date of ' + item.name">
+              <VPButton theme="alt" text="Save" :disabled="!!saving || !item.date || !isDirty('date:' + item.key, item.date)" />
+            </div>
+          </form>
+        </div>
+        <span v-if="message.id === 'stock:' + item.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+      </div>
+    </template>
+
+    <!-- Announcement -->
+    <template v-else-if="tab === 'announcement'">
+      <p class="shop-hint">Shown to customers on the order page when nothing is available to order.</p>
+      <div class="shop-card">
+        <textarea v-model="announcement" rows="4" placeholder="e.g. The first batch of revision 2.x.x is currently in production."></textarea>
+        <div class="shop-card-footer">
+          <span v-if="message.id === 'announcement'" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+          <VPButton type="button" text="Save" :disabled="!!saving || !isDirty('announcement', announcement)" @click="saveAnnouncement" />
         </div>
       </div>
     </template>
@@ -374,6 +472,21 @@ onMounted(load)
   gap: 12px;
 }
 
+.shop-grid.shop-grid-even {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.shop-inline {
+  display: flex;
+  gap: 8px;
+}
+
+.shop-settings textarea {
+  height: auto;
+  min-height: 100px;
+  resize: vertical;
+}
+
 .shop-field {
   display: flex;
   flex-direction: column;
@@ -387,6 +500,8 @@ onMounted(load)
 }
 
 .shop-settings input[type='text'],
+.shop-settings input[type='date'],
+.shop-settings textarea,
 .shop-settings input[type='number'] {
   width: 100%;
   height: 40px;
@@ -400,6 +515,10 @@ onMounted(load)
 }
 
 .shop-settings input[type='text']:hover,
+.shop-settings input[type='date']:hover,
+.shop-settings input[type='date']:focus,
+.shop-settings textarea:hover,
+.shop-settings textarea:focus,
 .shop-settings input[type='number']:hover,
 .shop-settings input[type='text']:focus,
 .shop-settings input[type='number']:focus {
