@@ -966,12 +966,11 @@ export default {
     color: var(--vp-c-text-2);
 }
 
-/* Middle part: what was requested, one line per component with its state */
+/* Middle part: the requested package and below it its components, each with its state */
 .request_content {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 12px 48px;
+    flex-direction: column;
+    gap: 10px;
     margin: 0 -24px;
     padding: 20px 24px 0;
     border-top: 1px solid var(--vp-c-divider);
@@ -979,7 +978,6 @@ export default {
 
 .request_package {
     display: flex;
-    flex: 0 1 220px;
     flex-direction: column;
     gap: 2px;
 }
@@ -996,26 +994,22 @@ export default {
 
 .request_items {
     display: flex;
-    flex: 1 1 280px;
     flex-direction: column;
     gap: 6px;
-    max-width: 460px;
     margin: 0;
-    padding: 0;
+    padding: 0 0 0 14px;
+    border-left: 2px solid var(--vp-c-divider);
     list-style: none;
 }
 
 .request_items li {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     margin: 0;
-    padding: 8px 12px;
-    border-radius: 8px;
-    background-color: var(--vp-c-bg);
+    line-height: 24px;
     font-size: 14px;
-    color: var(--vp-c-text-1);
+    color: var(--vp-c-text-2);
 }
 
 .request_items .VPBadge {
