@@ -45,7 +45,7 @@ Klicke [hier](../../extension_audio_ibom.html){target="_self"} um den interaktiv
 | Anschluss | 2x7-poliger Steckverbinder für Erweiterungen |
 | Benötigtes Core Board | Doorman S3 Revision 2.x.x |
 
-Die Firmware für die Audio Erweiterung steuert den IO-Expander über den Schalter `Bus Audio`. Sie schaltet die Bus-Audio-Schaltung ein, solange etwas abgespielt wird, und wieder aus, wenn der Media Player im Leerlauf ist. Das Board zieht also nur während der Wiedergabe Strom aus dem Bus. Die Status-LED des Boards leuchtet, solange die Schaltung eingeschaltet ist.
+Die Firmware für die Audio Erweiterung steuert den IO-Expander über den Schalter `Bus Audio`. Sie schaltet die Bus-Audio-Schaltung ein, solange etwas abgespielt wird oder das Mikrofon aufnimmt, und wieder aus, wenn beides ruht. Das Board zieht also nur Strom aus dem Bus, solange Audio läuft. Die Status-LED des Boards leuchtet, solange die Schaltung eingeschaltet ist.
 
 Lautsprecher und Mikrofon teilen sich einen I²S Bus im Vollduplex-Betrieb, beide mit 48 kHz. Die Firmware richtet das Mikrofon ein, nutzt es aber noch nicht.
 

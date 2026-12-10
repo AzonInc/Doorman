@@ -121,10 +121,30 @@ media_player:
     announcement_pipeline:
         speaker: announcement_spk_resampling_input
         num_channels: 1
-    # The bus audio circuit is only switched on while something is played
+    # The bus audio circuit is only switched on while something is played or recorded
     on_play:
       - switch.turn_on: bus_audio
     on_announcement:
       - switch.turn_on: bus_audio
     on_idle:
-      - switch.turn_off: bus_audio
+      - if:
+          condition:
+            not:
+              microphone.is_capturing: microphone_id
+          then:
+            - switch.turn_off: bus_audio
+
+binary_sensor:
+  # Follows the microphone, which has no triggers of its own for start and stop
+  - platform: template
+    id: microphone_capturing
+    internal: true
+    lambda: 'return id(microphone_id).is_running();'
+    on_press:
+      - switch.turn_on: bus_audio
+    on_release:
+      - if:
+          condition:
+            media_player.is_idle: speaker_media_player_id
+          then:
+            - switch.turn_off: bus_audio
