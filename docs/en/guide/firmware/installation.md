@@ -43,7 +43,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Intercoms by BTicino, Legrand and Tegui that use the SCS bus.',
-                    requirement: 'Requires Core Board revision 2.3.0 or newer.',
+                    requirement: 'Requires Core Board revision 2.3.x or newer.',
                 },
                 {
                     key: 'siedle-in-home-bus',
@@ -65,7 +65,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. The door is opened with the relay.',
-                    requirement: 'Requires Core Board revision 2.3.0 or newer.',
+                    requirement: 'Requires Core Board revision 2.3.x or newer.',
                 },
                 {
                     key: 'siedle-6n',
@@ -76,7 +76,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Older intercoms by Siedle that use the 6+n technology, e.g. HT 511 or HT 611. The door is opened with the relay.',
-                    requirement: 'Requires Core Board revision 2.3.0 or newer.',
+                    requirement: 'Requires Core Board revision 2.3.x or newer.',
                 },
             ],
             variant: '',
@@ -552,8 +552,8 @@ esphome run <yamlfile.yaml>
 | TC:BUS RX      | GPIO 9        | GPIO 9        | GPIO 9   | GPIO 22  |
 | ADC Input      | GPIO 10       | GPIO 10       | GPIO 10  | GPIO 36  |
 | SIEDLE:IHB RX Data | GPIO 11        | /             | /        | /        |
-| SCS:BUS RX (2.3.0+) | GPIO 12     | /             | /        | /        |
-| SCS:BUS TX (2.3.0+) | GPIO 38     | /             | /        | /        |
+| SCS:BUS RX (2.3.x+) | GPIO 12     | /             | /        | /        |
+| SCS:BUS TX (2.3.x+) | GPIO 38     | /             | /        | /        |
 | Relay          | GPIO 42       | GPIO 42       | GPIO 42  | GPIO 21  |
 | External Button| GPIO 40       | GPIO 41       | GPIO 41  | GPIO 20  |
 

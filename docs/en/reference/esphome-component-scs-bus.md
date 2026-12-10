@@ -14,7 +14,7 @@ The named telegram types come from a single Tegui installation and the component
 ::: tip NOTE
 This is the only component required for communication on the bus. It can be extended with the [SCS:BUS Device](./esphome-component-scs-bus-device) component, which holds the address of your indoor station.
 
-**Note:** This component requires the Doorman S3 core board 2.3.0 or newer.
+**Note:** This component requires the Doorman S3 core board 2.3.x or newer.
 :::
 
 ## Configuration

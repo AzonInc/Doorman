@@ -22,7 +22,7 @@ Das Doorman S3 Core Board ist die Hauptplatine mit dem ESP32-S3, den Bus-Schaltu
 
 - **TC:BUS** (TCS, Koch, umgelabelte Niko, Scantron und ältere Jung Modelle) funktioniert mit jeder Revision.
 - **SIEDLE:IN-HOME-BUS** benötigt die überarbeiteten RX- und TX-Schaltungen der Revision 2.2.x. Revision 2.0.0 hat eine erste Version der Schaltung, die für einen zuverlässigen Betrieb nicht stabil genug ist.
-- **SIEDLE:1+n**, **SIEDLE:6+n** und **SCS:BUS** (BTicino, Legrand, Tegui) benötigen Revision 2.3.0 oder neuer.
+- **SIEDLE:1+n**, **SIEDLE:6+n** und **SCS:BUS** (BTicino, Legrand, Tegui) benötigen Revision 2.3.x oder neuer.
 - **Bus-Spannungssensor** misst die aktuelle Busspannung an GPIO10, verfügbar ab Revision 2.1.0.
 - **Erweiterungs-Steckverbinder** ist der 2x7-Pin Steckverbinder für Erweiterungsplatinen wie die [Audio Erweiterung](../guide/hardware/audio-extension), verfügbar ab Revision 2.0.0.
 - **`BUS PWR` Jumper** versorgt den Doorman in 2-Draht-Installationen direkt aus dem TC:BUS, verfügbar ab Revision 1.5.0.

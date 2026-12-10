@@ -152,7 +152,7 @@ Doorman wird **parallel** an den Bus angeschlossen, wie jedes andere Gerät. Ver
 Entferne die Jumper-Kappe auf `BUS PWR` und versorge deinen Doorman über den USB-C-Anschluss oder über die Schraubklemmen `P` (+5V bis +30V) und `G` (Ground). Die Versorgung aus dem SCS-Bus ist nicht getestet.
 
 ::: warning EXPERIMENTELL
-Die SCS:BUS Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.3.0 oder neuer.
+Die SCS:BUS Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.3.x oder neuer.
 :::
 
 </div>
@@ -200,7 +200,7 @@ Die SIEDLE:IN-HOME-BUS Firmware ist noch nicht an allen Anlagen verifiziert und 
 Entferne die Jumper-Kappe auf `BUS PWR` und versorge deinen Doorman über den USB-C-Anschluss oder über die Schraubklemmen `P` (+5V bis +30V) und `G` (Ground).
 
 ::: warning EXPERIMENTELL
-Die SIEDLE:1+n Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.3.0 oder neuer. Die Spannungen stehen bei der [SIEDLE:1+n Komponente](../reference/esphome-component-siedle-1n).
+Die SIEDLE:1+n Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.3.x oder neuer. Die Spannungen stehen bei der [SIEDLE:1+n Komponente](../reference/esphome-component-siedle-1n).
 :::
 
 </div>
@@ -227,7 +227,7 @@ Die SIEDLE:1+n Firmware ist noch nicht auf echter Hardware verifiziert und benö
 Entferne die Jumper-Kappe auf `BUS PWR` und versorge deinen Doorman über den USB-C-Anschluss oder über die Schraubklemmen `P` (+5V bis +30V) und `G` (Ground).
 
 ::: warning EXPERIMENTELL
-Die SIEDLE:6+n Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.3.0 oder neuer. Die Spannungen stehen bei der [SIEDLE:1+n Komponente](../reference/esphome-component-siedle-1n#siedle-6-n).
+Die SIEDLE:6+n Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.3.x oder neuer. Die Spannungen stehen bei der [SIEDLE:1+n Komponente](../reference/esphome-component-siedle-1n#siedle-6-n).
 :::
 
 </div>

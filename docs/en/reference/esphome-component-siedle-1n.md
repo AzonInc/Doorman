@@ -140,7 +140,7 @@ A diode at the `ET` input of the core board (D9, from revision 2.3.0) blocks the
 :::
 
 ## Doorman Firmware
-The `SIEDLE:1+n` and `SIEDLE:6+n` firmware need the Doorman S3 core board revision 2.3.0 or newer. The `SIEDLE:1+n` firmware uses the component like this:
+The `SIEDLE:1+n` and `SIEDLE:6+n` firmware need the Doorman S3 core board revision 2.3.x or newer. The `SIEDLE:1+n` firmware uses the component like this:
 
 - **Entrance Doorbell**: detected with the bus voltage measurement of the core board. Connect terminal 7 and terminal 1 to the bus terminals `A` and `B` of Doorman. The thresholds are 19.5 V (idle) and 21.5 V (door call).
 - **Apartment Doorbell**: the storey call, connect the ERT terminal to `ET` (0 V idle, around 24 V while pressed).

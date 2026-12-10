@@ -39,7 +39,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Gegensprechanlagen von BTicino, Legrand und Tegui, die den SCS Bus nutzen.',
-                    requirement: 'Benötigt Core Board Revision 2.3.0 oder neuer.',
+                    requirement: 'Benötigt Core Board Revision 2.3.x oder neuer.',
                 },
                 {
                     key: 'siedle-in-home-bus',
@@ -61,7 +61,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Gegensprechanlagen von Siedle mit 1+n-Technik, z.B. HTS 711 oder HTS 811. Die Tür wird über das Relais geöffnet.',
-                    requirement: 'Benötigt Core Board Revision 2.3.0 oder neuer.',
+                    requirement: 'Benötigt Core Board Revision 2.3.x oder neuer.',
                 },
                 {
                     key: 'siedle-6n',
@@ -72,7 +72,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Ältere Gegensprechanlagen von Siedle mit 6+n-Technik, z.B. HT 511 oder HT 611. Die Tür wird über das Relais geöffnet.',
-                    requirement: 'Benötigt Core Board Revision 2.3.0 oder neuer.',
+                    requirement: 'Benötigt Core Board Revision 2.3.x oder neuer.',
                 },
             ],
             variant: '',
@@ -548,8 +548,8 @@ esphome run <yamlfile.yaml>
 | TC:BUS RX      | GPIO 9        | GPIO 9        | GPIO 9   | GPIO 22  |
 | ADC Input      | GPIO 10       | GPIO 10       | GPIO 10  | GPIO 36  |
 | SIEDLE:IHB RX Data | GPIO 11        | /             | /        | /        |
-| SCS:BUS RX (2.3.0+) | GPIO 12     | /             | /        | /        |
-| SCS:BUS TX (2.3.0+) | GPIO 38     | /             | /        | /        |
+| SCS:BUS RX (2.3.x+) | GPIO 12     | /             | /        | /        |
+| SCS:BUS TX (2.3.x+) | GPIO 38     | /             | /        | /        |
 | Relay          | GPIO 42       | GPIO 42       | GPIO 42  | GPIO 21  |
 | External Button| GPIO 40       | GPIO 41       | GPIO 41  | GPIO 20  |
 
