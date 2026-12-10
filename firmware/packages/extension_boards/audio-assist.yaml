@@ -1,0 +1,181 @@
+# Audio Addon with the Assist pipeline of Home Assistant
+#
+# Alternative to audio.yaml: the audio of the bus is the microphone and the
+# speaker of a voice assistant. Needs the Home Assistant API.
+
+network:
+  enable_high_performance: true
+
+script:
+  - id: !extend boot_component_init
+    then:
+      - if:
+          condition:
+            lambda: 'return !id(es8311_dac).is_failed();'
+          then:
+            - text_sensor.template.publish:
+                id: doorman_extension_board
+                state: "Audio Extension Board"
+
+# IO expander (TCA9536, register compatible with the PCA9536), from revision 2.3.0.
+# Older revisions do not have it, the component then fails to set up and the
+# bus audio circuit of these boards is always on.
+pca9554:
+  - id: audio_io_expander
+    i2c_id: i2c_bus
+    pin_count: 4
+    address: 0x41
+
+output:
+  # Status LED D3, lights up while P2 is low
+  - platform: gpio
+    id: audio_status_led
+    pin:
+      pca9554: audio_io_expander
+      number: 2
+      mode:
+        output: true
+      inverted: true
+
+switch:
+  # P0 switches the bus audio circuit. It only draws bus current while it is on.
+  - platform: gpio
+    id: bus_audio
+    name: "Bus Audio"
+    icon: "mdi:volume-source"
+    entity_category: CONFIG
+    restore_mode: ALWAYS_OFF
+    pin:
+      pca9554: audio_io_expander
+      number: 0
+      mode:
+        output: true
+    on_turn_on:
+      - output.turn_on: audio_status_led
+    on_turn_off:
+      - output.turn_off: audio_status_led
+
+  # Starts and stops the pipeline. There is no wake word, because the
+  # microphone would then keep the bus audio circuit switched on all the time.
+  - platform: template
+    id: assist_switch
+    name: "Assist"
+    icon: "mdi:account-voice"
+    turn_on_action:
+      - voice_assistant.start:
+      - switch.template.publish:
+          id: assist_switch
+          state: ON
+    turn_off_action:
+      - voice_assistant.stop:
+      - switch.template.publish:
+          id: assist_switch
+          state: OFF
+
+# Setup ES8311
+audio_dac:
+  - platform: es8311
+    id: es8311_dac
+    i2c_id: i2c_bus
+    bits_per_sample: 16bit
+    sample_rate: 16000
+    use_microphone: false # analog mic input (MIC1P/MIC1N)
+    mic_gain: 24DB # Default 42DB is too hot. Try 24DB first.
+    address: 0x19
+    # L = DAC playback (AEC reference), R = ADC (mic); replaces the former raw write of register 0x44
+    adc_data_select: dac_left_adc
+
+# Speaker and microphone share one I2S bus and its clocks
+i2s_audio:
+  id: i2s_bus
+  i2s_mclk_pin: GPIO7 #10
+  i2s_lrclk_pin: GPIO18 #8
+  i2s_bclk_pin: GPIO17 #7
+  full_duplex: true
+
+microphone:
+  - platform: i2s_audio
+    id: microphone_id
+    i2s_audio_id: i2s_bus
+    adc_type: external
+    i2s_din_pin: GPIO15 #12
+    # The codec sends the microphone signal in the right slot (see adc_data_select)
+    channel: right
+    # The voice assistant needs 16 kHz. Must match the speaker, both directions run from the same clocks
+    sample_rate: 16000
+    bits_per_sample: 16bit
+
+speaker:
+  - platform: i2s_audio
+    id: speaker_id
+    i2s_audio_id: i2s_bus
+    dac_type: external
+    i2s_dout_pin: GPIO16 #5
+    sample_rate: 16000
+    bits_per_sample: 16bit
+
+  - platform: mixer
+    id: mixer_speaker_id
+    output_speaker: speaker_id
+    source_speakers:
+      - id: announcement_spk_mixer_input
+      - id: media_spk_mixer_input
+
+  - platform: resampler
+    id: media_spk_resampling_input
+    output_speaker: media_spk_mixer_input
+
+  - platform: resampler
+    id: announcement_spk_resampling_input
+    output_speaker: announcement_spk_mixer_input
+
+media_player:
+  - platform: speaker
+    name: "Speaker Media Player"
+    id: speaker_media_player_id
+    task_stack_in_psram: true
+    buffer_size: 10000
+    media_pipeline:
+        speaker: media_spk_resampling_input
+        num_channels: 1
+    announcement_pipeline:
+        speaker: announcement_spk_resampling_input
+        num_channels: 1
+    # The bus audio circuit is only switched on while something is played or recorded
+    on_play:
+      - switch.turn_on: bus_audio
+    on_announcement:
+      - switch.turn_on: bus_audio
+    on_idle:
+      - if:
+          condition:
+            not:
+              microphone.is_capturing: microphone_id
+          then:
+            - switch.turn_off: bus_audio
+
+binary_sensor:
+  # Follows the microphone, which has no triggers of its own for start and stop
+  - platform: template
+    id: microphone_capturing
+    internal: true
+    lambda: 'return id(microphone_id).is_running();'
+    on_press:
+      - switch.turn_on: bus_audio
+    on_release:
+      - if:
+          condition:
+            media_player.is_idle: speaker_media_player_id
+          then:
+            - switch.turn_off: bus_audio
+
+voice_assistant:
+  id: assist
+  microphone: microphone_id
+  media_player: speaker_media_player_id
+  noise_suppression_level: 2
+  auto_gain: 31dBFS
+  on_end:
+    - switch.template.publish:
+        id: assist_switch
+        state: OFF

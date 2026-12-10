@@ -49,6 +49,8 @@ The firmware for the audio extension controls the IO expander with the `Bus Audi
 
 Speaker and microphone share one I²S bus in full duplex mode, both at 48 kHz. The firmware sets up the microphone, but nothing uses it yet.
 
+Two alternative packages are in the repository but not part of the released firmware: `audio-intercom.yaml` for two way audio and `audio-assist.yaml`, which uses the bus audio as microphone and speaker of the Home Assistant Assist pipeline (16 kHz, started with the `Assist` switch, no wake word).
+
 ## Revisions
 | Revision | Audio Codec | State |
 | :----- | :----- | :----- |

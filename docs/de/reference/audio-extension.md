@@ -49,6 +49,8 @@ Die Firmware für die Audio Erweiterung steuert den IO-Expander über den Schalt
 
 Lautsprecher und Mikrofon teilen sich einen I²S Bus im Vollduplex-Betrieb, beide mit 48 kHz. Die Firmware richtet das Mikrofon ein, nutzt es aber noch nicht.
 
+Zwei alternative Pakete liegen im Repository, sind aber nicht Teil der veröffentlichten Firmware: `audio-intercom.yaml` für Gegensprechen und `audio-assist.yaml`, das das Bus-Audio als Mikrofon und Lautsprecher der Assist-Pipeline von Home Assistant nutzt (16 kHz, Start über den Schalter `Assist`, kein Wake Word).
+
 ## Revisionen
 | Revision | Audio-Codec | Stand |
 | :----- | :----- | :----- |

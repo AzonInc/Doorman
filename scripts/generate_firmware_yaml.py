@@ -176,7 +176,9 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
         ('extension_board', 'extension_boards/common.yaml', is_doorman_s3_rev_2),
         ### Audio Extension Board
         ('extension_board_audio', 'extension_boards/audio.yaml', host == 'doorman-s3-rev2-audio'),
+        ### Alternatives: intercom (two way audio) or the Assist pipeline of Home Assistant
         #('extension_board_audio', 'extension_boards/audio-intercom.yaml', host == 'doorman-s3-rev2-audio'),
+        #('extension_board_audio', 'extension_boards/audio-assist.yaml', host == 'doorman-s3-rev2-audio' and api_variant == 'ha'),
 
 
         # Setup Software
