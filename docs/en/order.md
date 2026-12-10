@@ -964,7 +964,7 @@ export default {
     color: var(--vp-c-text-2);
 }
 
-/* Middle part: the requested package and below it its components, each with its state */
+/* Middle part: the requested package and below it its components */
 .request_content {
     display: flex;
     flex-direction: column;
@@ -1010,11 +1010,6 @@ export default {
     color: var(--vp-c-text-2);
 }
 
-.request_items .VPBadge {
-    flex: none;
-    margin: 0;
-    transform: none;
-}
 
 .request_meta {
     display: flex;
@@ -1373,9 +1368,6 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
         <ul class="request_items">
             <li v-for="item in status_components" :key="item.key">
                 <span>{{ item.amount }} &times; {{ item.name }}</span>
-                <Badge v-if="tracker_index >= 4" type="tip" text="Shipped" />
-                <Badge v-else-if="tracker_index >= 1" type="tip" text="Reserved" />
-                <Badge v-else type="info" text="Requested" />
             </li>
         </ul>
     </div>
