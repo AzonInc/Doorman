@@ -471,6 +471,12 @@ export default {
         tracker_index() {
             return ['pending_review', 'reserved', 'pending_payment', 'pending_shipment', 'shipped', 'closed'].indexOf(this.status.status);
         },
+        // Shipping of the looked up request as text, e.g. "DHL Paket · Germany"
+        status_shipping() {
+            const region = this.shipping_regions.find(r => r.key === this.status.shipping_region);
+            const option = region?.options.find(o => o.key === this.status.shipping_method);
+            return option ? option.name + ' · ' + region.name : '';
+        },
         tracker_steps() {
             return ['Review', 'Reserved', 'Payment', 'Preparing', 'Shipped', 'Completed'];
         },
@@ -960,8 +966,36 @@ export default {
     color: var(--vp-c-text-2);
 }
 
+.request_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    margin-top: -14px;
+    font-size: 13px;
+    color: var(--vp-c-text-3);
+}
+
+/* The titles are written in capitals for the coloured boxes, here they read as a normal heading */
 .request_tracker + .custom-block .custom-block-title {
-    margin-top: 16px;
+    margin: 16px 0 4px;
+    font-size: 18px;
+    text-transform: lowercase;
+    color: var(--vp-c-text-1);
+}
+
+.request_tracker + .custom-block .custom-block-title::first-letter {
+    text-transform: uppercase;
+}
+
+.request_tracker + .custom-block p {
+    max-width: 760px;
+}
+
+.request_next {
+    font-size: 14px;
+}
+
+.request_next b {
     color: var(--vp-c-text-1);
 }
 
@@ -1274,6 +1308,11 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
         <span>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</span>
         <a @click="resetOrder">Look up another request</a>
     </div>
+    <div class="request_meta">
+        <span>Requested on {{ dayjs.unix(status.timestamp).format('DD.MM.YYYY') }}</span>
+        <span v-if="status_shipping">{{ status_shipping }}</span>
+        <span>Last update {{ last_update }}</span>
+    </div>
     <ol class="order_stepper">
         <li v-for="(step, index) in tracker_steps" :key="step" :class="{ done: index < tracker_index, active: index === tracker_index }" :aria-current="index === tracker_index ? 'step' : undefined"><span class="dot">{{ index < tracker_index ? '✓' : index + 1 }}</span><span class="label">{{ step }}</span></li>
     </ol>
@@ -1285,20 +1324,22 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
 <div v-else-if="status.status == 'pending_review'" class="warning custom-block">
     <p class="custom-block-title">REVIEW PENDING</p>
     <p>I will now review your inquiry to confirm compatibility. You'll be notified as soon as the review is complete.</p>
+    <p class="request_next"><b>Next:</b> As soon as a unit is available it is reserved for you.</p>
     <p>
-        <VPButton text="Cancel Inquiry" @click="cancelOrder" />
+        <VPButton theme="alt" text="Cancel Inquiry" @click="cancelOrder" />
     </p>
 </div>
 <div v-else-if="status.status == 'reserved'" class="warning custom-block">
     <p class="custom-block-title">RESERVED</p>
     <p>I've reserved <b>{{ reservedComponentsText }}</b> for you! You'll receive payment instructions as soon as everything is prepared.</p>
     <p>
-        <VPButton text="Cancel Order" @click="cancelOrder" />
+        <VPButton theme="alt" text="Cancel Order" @click="cancelOrder" />
     </p>
 </div>
 <div v-else-if="status.status == 'pending_payment'" class="warning custom-block">
     <p class="custom-block-title">PAYMENT PENDING</p>
     <p>Your order is ready for the next step. Please complete the payment using the instructions provided so I can proceed with processing your shipment.</p>
+    <p class="request_next"><b>Next:</b> Once your payment has arrived, the shipment is prepared.</p>
 </div>
 <div v-else-if="status.status == 'pending_shipment'" class="tip custom-block">
     <p class="custom-block-title">PREPARING SHIPMENT</p>

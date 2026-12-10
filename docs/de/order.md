@@ -473,6 +473,12 @@ export default {
         tracker_index() {
             return ['pending_review', 'reserved', 'pending_payment', 'pending_shipment', 'shipped', 'closed'].indexOf(this.status.status);
         },
+        // Shipping of the looked up request as text, e.g. "DHL Paket · Germany"
+        status_shipping() {
+            const region = this.shipping_regions.find(r => r.key === this.status.shipping_region);
+            const option = region?.options.find(o => o.key === this.status.shipping_method);
+            return option ? option.name + ' · ' + region.name : '';
+        },
         tracker_steps() {
             return ['Prüfung', 'Reserviert', 'Zahlung', 'Vorbereitung', 'Verschickt', 'Abgeschlossen'];
         },
@@ -962,8 +968,36 @@ export default {
     color: var(--vp-c-text-2);
 }
 
+.request_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    margin-top: -14px;
+    font-size: 13px;
+    color: var(--vp-c-text-3);
+}
+
+/* The titles are written in capitals for the coloured boxes, here they read as a normal heading */
 .request_tracker + .custom-block .custom-block-title {
-    margin-top: 16px;
+    margin: 16px 0 4px;
+    font-size: 18px;
+    text-transform: lowercase;
+    color: var(--vp-c-text-1);
+}
+
+.request_tracker + .custom-block .custom-block-title::first-letter {
+    text-transform: uppercase;
+}
+
+.request_tracker + .custom-block p {
+    max-width: 760px;
+}
+
+.request_next {
+    font-size: 14px;
+}
+
+.request_next b {
     color: var(--vp-c-text-1);
 }
 
@@ -1277,6 +1311,11 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
         <span>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</span>
         <a @click="resetOrder">Andere Anfrage abrufen</a>
     </div>
+    <div class="request_meta">
+        <span>Angefragt am {{ dayjs.unix(status.timestamp).format('DD.MM.YYYY') }}</span>
+        <span v-if="status_shipping">{{ status_shipping }}</span>
+        <span>Letzte Änderung {{ last_update }}</span>
+    </div>
     <ol class="order_stepper">
         <li v-for="(step, index) in tracker_steps" :key="step" :class="{ done: index < tracker_index, active: index === tracker_index }" :aria-current="index === tracker_index ? 'step' : undefined"><span class="dot">{{ index < tracker_index ? '✓' : index + 1 }}</span><span class="label">{{ step }}</span></li>
     </ol>
@@ -1288,20 +1327,22 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
 <div v-else-if="status.status == 'pending_review'" class="warning custom-block">
     <p class="custom-block-title">ÜBERPRÜFUNG AUSSTEHEND</p>
     <p>Ich habe deine Anfrage erhalten und werde diese mit dir prüfen, um die Kompatibilität abzuklären. Du wirst benachrichtigt, sobald die Überprüfung abgeschlossen ist.</p>
+    <p class="request_next"><b>Als Nächstes:</b> Sobald ein Gerät verfügbar ist, wird es für dich reserviert.</p>
     <p>
-        <VPButton text="Anfrage stornieren" @click="cancelOrder" />
+        <VPButton theme="alt" text="Anfrage stornieren" @click="cancelOrder" />
     </p>
 </div>
 <div v-else-if="status.status == 'reserved'" class="warning custom-block">
     <p class="custom-block-title">RESERVIERT</p>
     <p>Ich habe dir <b>{{ reservedComponentsText }}</b> reserviert! Du bekommst die Zahlungsinformationen, sobald alles vorbereitet ist.</p>
     <p>
-        <VPButton text="Bestellung stornieren" @click="cancelOrder" />
+        <VPButton theme="alt" text="Bestellung stornieren" @click="cancelOrder" />
     </p>
 </div>
 <div v-else-if="status.status == 'pending_payment'" class="warning custom-block">
     <p class="custom-block-title">ZAHLUNG AUSSTEHEND</p>
     <p>Deine Bestellung ist bereit für den nächsten Schritt. Bitte führe die Zahlung gemäß den bereitgestellten Anweisungen durch, damit ich mit der Bearbeitung des Versands fortfahren kann.</p>
+    <p class="request_next"><b>Als Nächstes:</b> Sobald deine Zahlung eingegangen ist, wird der Versand vorbereitet.</p>
 </div>
 <div v-else-if="status.status == 'pending_shipment'" class="tip custom-block">
     <p class="custom-block-title">VERSAND WIRD VORBEREITET</p>
