@@ -84,7 +84,7 @@ export default {
                 {
                     key: 'doorman-s3-rev2',
                     brand: 'Doorman',
-                    title: 'Core Board S3 (2.x.x)',
+                    title: 'Core Board S3 <span class="VPBadge tip">2.x.x</span>',
                     name: 'Doorman Core Board S3 (2.x.x)',
                     icon: '',
                     iconColor: '',
@@ -110,7 +110,7 @@ export default {
                 {
                     key: 'doorman-s3',
                     brand: 'Doorman',
-                    title: 'Core Board S3 (1.x.x)',
+                    title: 'Core Board S3 <span class="VPBadge tip">1.x.x</span>',
                     name: 'Doorman Core Board S3 (1.x.x)',
                     icon: '',
                     iconColor: '',
@@ -120,7 +120,7 @@ export default {
                 {
                     key: 'doorman-s3-quad',
                     brand: 'Doorman',
-                    title: 'Core Board S3 (1.4.0)',
+                    title: 'Core Board S3 <span class="VPBadge tip">1.4.0</span>',
                     name: 'Doorman Core Board S3 (1.4.0)',
                     icon: '',
                     iconColor: '',
@@ -128,9 +128,22 @@ export default {
                     extensions: null
                 },
                 {
+                    // Gets its own firmware without audio and relay, not available yet
+                    key: 'doorman-smart-slot',
+                    brand: 'Doorman',
+                    title: 'Smart Slot',
+                    name: 'Doorman Smart Slot',
+                    icon: '',
+                    iconColor: '',
+                    details: 'Plug-in gateway for the Smart Slot of TCS TASTA and SENSO, Koch 60 and 70 indoor stations.',
+                    requirement: 'Firmware not available yet',
+                    disabled: true,
+                    extensions: null
+                },
+                {
                     key: 'esp32-s3',
                     brand: 'Generic',
-                    title: 'ESP32-S3 (Octal)',
+                    title: 'ESP32-S3 <span class="VPBadge tip">Octal</span>',
                     name: 'ESP32-S3 (Octal)',
                     icon: '',
                     iconColor: '',
@@ -140,7 +153,7 @@ export default {
                 {
                     key: 'esp32-s3-quad',
                     brand: 'Generic',
-                    title: 'ESP32-S3 (Quad)',
+                    title: 'ESP32-S3 <span class="VPBadge tip">Quad</span>',
                     name: 'ESP32-S3 (Quad)',
                     icon: '',
                     iconColor: '',
@@ -383,7 +396,7 @@ export default {
             return this.step_options(step).find(o => o.key === this.selection(step));
         },
         is_option_disabled(step, option) {
-            return step === 'variant' && !this.is_variant_allowed(option.key);
+            return !!option.disabled || (step === 'variant' && !this.is_variant_allowed(option.key));
         },
         next_step() {
             if (!this.can_continue) return;
@@ -464,7 +477,7 @@ This guided process ensures seamless integration with the Home Assistant API and
                 <div class="icon" :style="{ 'background-color': option.iconColor }" v-if="option.icon" v-html="option.icon"></div>
                 <div v-if="option.brand" class="fw_overline">{{ option.brand }}</div>
                 <div class="title" v-html="option.title || option.name"></div>
-                <div class="details" v-html="is_option_disabled(current_step, option) ? variant_incompatibility_message(option.key) : option.details"></div>
+                <div class="details" v-html="is_option_disabled(current_step, option) && !option.disabled ? variant_incompatibility_message(option.key) : option.details"></div>
                 <div v-if="option.requirement" class="fw_requirement">{{ option.requirement }}</div>
             </span>
         </label>
