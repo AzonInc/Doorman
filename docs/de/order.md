@@ -1114,6 +1114,11 @@ textarea {
 
 # Hol dir deinen Doorman
 
+<div v-if="availability_extra_text" class="info custom-block">
+    <p class="custom-block-title">ANKÜNDIGUNG</p>
+    <p v-html="availability_extra_text"></p>
+</div>
+
 Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentlich vollständig gelötete Doorman-S3** mit vorinstallierter [Doorman-Firmware](guide/firmware/installation) zur Verfügung. Den kannst du direkt in dein Home Assistant Setup einbinden – ganz ohne Stress.
 
 :::tip BITTE BEACHTEN
@@ -1134,11 +1139,6 @@ Das Ausfüllen des untenstehenden Formulars ist lediglich eine **unverbindliche 
 </ol>
 
 Die Verfügbarkeit ist begrenzt und hat **keinen festen Zeitplan**. Benachrichtigungen werden automatisch versendet, **prüfe daher bitte auch deinen Spam-Ordner**, falls du innerhalb eines Monats nichts hörst.
-
-<div v-if="availability_extra_text" class="info custom-block">
-    <p class="custom-block-title">ANKÜNDIGUNG</p>
-    <p v-html="availability_extra_text"></p>
-</div>
 
 <hr />
 

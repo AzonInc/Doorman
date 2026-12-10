@@ -1111,6 +1111,11 @@ textarea {
 
 # Get your own Doorman
 
+<div v-if="availability_extra_text" class="info custom-block">
+    <p class="custom-block-title">ANNOUNCEMENT</p>
+    <p v-html="availability_extra_text"></p>
+</div>
+
 As part of this open-source, community-driven project, I occasionally make fully assembled Doorman S3 hardware available with the [Doorman Firmware](guide/firmware/installation) pre-installed — ready for seamless integration with Home Assistant.
 
 :::tip PLEASE NOTE
@@ -1131,11 +1136,6 @@ Completing the form below simply registers your **non-binding interest** to help
 </ol>
 
 Availability is limited and has **no fixed schedule**. Notifications are automated, so **please check your spam folder** if you don't hear back within a month.
-
-<div v-if="availability_extra_text" class="info custom-block">
-    <p class="custom-block-title">ANNOUNCEMENT</p>
-    <p v-html="availability_extra_text"></p>
-</div>
 
 <hr />
 
