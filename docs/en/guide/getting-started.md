@@ -28,6 +28,18 @@ Some tools and materials aren't usually found in every household. To set up Door
 
 Got everything? Great! Now [RTFM](https://wikipedia.org/wiki/RTFM)!!
 
+## Choose Your System
+Doorman supports several intercom systems, each with its own firmware. Wiring and setup differ between them, so the sections **Connect the Wires** and **Interactive Setup** have a tab for every system. Choose yours once, the other section follows.
+
+If you don't choose anything, the guide shows **TC:BUS**, the system of TCS and Koch intercoms and the firmware of all pre-flashed units.
+
+| System | Intercoms | Firmware |
+| :----- | :----- | :----- |
+| TC:BUS | TCS, Koch, and rebranded Niko, Scantron and older Jung models | Default |
+| SCS:BUS | BTicino, Legrand | Experimental, Core Board 2.3.0 or newer |
+| SIEDLE:IN-HOME-BUS | Siedle In-Home bus | Experimental, Core Board 2.2.x or newer |
+| SIEDLE:1+n | Siedle 1+n technology, for example HTS 711 and HTS 811 | Experimental, Core Board 2.2.x or newer |
+
 ## Flashing the Firmware
 If you bought a **pre-flashed Doorman PCB**, you're good to go — skip this step! 🎉
 
@@ -36,7 +48,13 @@ Otherwise, you'll be staring at a very quiet device while wondering why nothing 
 
 <div class="custom-layout"><a class="btn" target="_blank" href="./firmware/installation">Install or Update Firmware</a></div>
 
+::: tip
+Pre-flashed units come with the **TC:BUS** firmware. For another system, choose it in the **System** step of the installer.
+:::
+
 ## Connect the Wires
+::::tabs key:system
+== TC:BUS
 Start by opening your indoor station's enclosure. On most models, you'll find screw terminals labeled `a`, `b`, `E`, and `P`.
 
 The Doorman connects **in parallel** to the bus — just like any other device.
@@ -124,6 +142,67 @@ Example:
 ![2-wire external via usb](./images/2wire_power_usb_c.png){width=300px}
 :::
 
+== SCS:BUS
+Start by opening your indoor station's enclosure. BTicino and Legrand 2-wire stations have two screw terminals labeled `BUS`.
+
+Doorman connects **in parallel** to the bus, like any other device. Connect the two `BUS` wires to the two bus terminals labeled `B` on your Doorman. The polarity does not matter.
+
+::: danger CAUTION
+**NEVER connect ANY POWER SOURCE to the BUS terminals of Doorman.**
+
+Always **double-check every connection** before plugging anything in.
+:::
+
+### Power supply
+Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or with the `P` (+5V to +30V) and `G` (Ground) screw terminals. Powering Doorman from the SCS bus is not tested.
+
+::: warning EXPERIMENTAL
+The SCS:BUS firmware is not yet verified on real hardware and requires Core Board revision 2.3.0 or newer.
+:::
+
+== SIEDLE:IN-HOME-BUS
+Start by opening your indoor station's enclosure. Siedle In-Home bus stations have two bus terminals labeled `Ta` and `Tb`.
+
+Doorman connects **in parallel** to the bus, like any other device. Connect `Ta` and `Tb` to the two bus terminals labeled `B` on your Doorman. The polarity does not matter.
+
+::: danger CAUTION
+**NEVER connect ANY POWER SOURCE to the BUS terminals of Doorman.**
+
+Always **double-check every connection** before plugging anything in.
+:::
+
+### Power supply
+Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or with the `P` (+5V to +30V) and `G` (Ground) screw terminals. Powering Doorman from the In-Home bus is not tested.
+
+::: warning EXPERIMENTAL
+The SIEDLE:IN-HOME-BUS firmware is not yet verified on all installations and requires Core Board revision 2.2.x or newer.
+:::
+
+== SIEDLE:1+n
+Start by opening your in-house telephone's enclosure. Siedle 1+n telephones have the terminals `1`, `7`, `ERT`, and for the door release `c` and `Tö`.
+
+1+n is not a bus. Doorman reads the voltage of the call wire and opens the door with its relay:
+
+| Telephone | Doorman | Purpose |
+| :----- | :----- | :----- |
+| `7` and `1` | the two bus terminals labeled `B` | Door call. The polarity does not matter. |
+| `ERT` | `ET` | Storey call (apartment doorbell), optional. |
+| `c` and `Tö` | the two relay terminals | Door release. The relay closes this contact. |
+
+::: danger CAUTION
+**NEVER connect ANY POWER SOURCE to the BUS terminals of Doorman.**
+
+Always **double-check every connection** before plugging anything in.
+:::
+
+### Power supply
+Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or with the `P` (+5V to +30V) and `G` (Ground) screw terminals.
+
+::: warning EXPERIMENTAL
+The SIEDLE:1+n firmware is not yet verified on real hardware and requires Core Board revision 2.2.x or newer. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n) for the voltages and for older 6+n systems.
+:::
+
+::::
 
 ## Connect to Wi-Fi
 When you power on your **Doorman S3** for the first time, the LED will **blink rapidly in yellow/orange**, indicating that it's ready to connect to Wi-Fi.
@@ -214,6 +293,8 @@ You can skip this step if you haven't flashed the `HomeKit` Smart Home integrati
 <!--@include: ./firmware/instructions/homekit.md-->
 
 ## Interactive Setup
+::::tabs key:system
+== TC:BUS
 ::: tip
 When you first connect your Doorman to Home Assistant, it will be in `Setup Mode` for interactive setup already.
 
@@ -281,6 +362,69 @@ The LED will remain solid green-turquoise for 3 seconds, then turn off, and Setu
 :::info PLEASE NOTE
 The entrance door entities require address configuration before they appear. Indoor station settings require the model to be set first. If entities are still missing after configuration, restart Doorman or reload the ESPHome integration in Home Assistant.
 :::
+
+== SCS:BUS
+::: tip
+The `Setup Mode` turns on automatically at each boot as long as the addresses are not set.
+:::
+
+::: warning BEFORE YOU PROCEED
+The indoor station **must be connected**, to complete the setup process.
+:::
+
+### 1. Access the Settings
+Open the settings either through your Doorman's web interface or visit the [ESPHome Integration page](https://my.home-assistant.io/redirect/integration/?domain=esphome) and select the Doorman S3 device.
+
+### 2. Activate Setup Mode
+Go to the `Configuration` (Home Assistant) or `Setup` (Doorman web interface) section and enable `Setup Mode`. This clears the saved addresses.
+
+### 3. Ring the Doorbell
+Press your doorbell button at the entrance. The door call sets the `Entrance Station Address`.
+
+### 4. Indoor Station Answers
+The indoor station that is called answers the door call. This sets the `Indoor Station Address` and completes the setup.
+
+::: warning NO ANSWER
+If no indoor station answers within 10 seconds, the setup mode ends. Enter the `Indoor Station Address` manually in this case.
+:::
+
+A second entrance is not part of the setup mode, set the `Second Entrance Station Address` manually.
+
+== SIEDLE:IN-HOME-BUS
+::: tip
+The `Setup Mode` turns on automatically at each boot as long as the addresses are not set.
+:::
+
+::: warning BEFORE YOU PROCEED
+The indoor station **must be connected**, to complete the setup process.
+:::
+
+### 1. Access the Settings
+Open the settings either through your Doorman's web interface or visit the [ESPHome Integration page](https://my.home-assistant.io/redirect/integration/?domain=esphome) and select the Doorman S3 device.
+
+### 2. Activate Setup Mode
+Go to the `Configuration` (Home Assistant) or `Setup` (Doorman web interface) section and enable `Setup Mode`. This clears the saved addresses.
+
+### 3. Ring the Doorbell
+Press your doorbell button at the entrance. The door call is sent by the door station to your indoor station, so it sets both the `Entrance Station Address` and the `Indoor Station Address` and completes the setup.
+
+A second entrance is not part of the setup mode, set the `Second Entrance Station Address` manually.
+
+== SIEDLE:1+n
+1+n has no addresses, so there is no setup mode. Check the installation instead:
+
+### 1. Ring the Doorbell
+Press your doorbell button at the entrance. The `Entrance Doorbell` entity turns on while the button is pressed.
+
+If nothing happens, watch the `Bus Voltage` sensor while idle and while the button is pressed. The firmware expects less than 19.5 V idle and more than 21.5 V during a door call.
+
+### 2. Open the Door
+Unlock the `Entrance Door` lock. The relay closes the door release contact for the `Door Release Duration`, 3 seconds by default.
+
+### 3. Storey Call
+If you connected `ERT`, press the doorbell button at your apartment door. The `Apartment Doorbell` entity turns on.
+
+::::
 
 ## Next Steps
 You're probably looking to configure your Doorman. To get started, open the Doorman web interface or the Home Assistant [device dashboard](https://my.home-assistant.io/redirect/integration/?domain=esphome).

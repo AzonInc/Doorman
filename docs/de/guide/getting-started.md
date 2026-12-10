@@ -26,6 +26,18 @@ Einige Werkzeuge und Materialien sind nicht in jedem Haushalt vorhanden. Um Door
 
 Hast du alles? Super! Dann [RTFM](https://de.wikipedia.org/wiki/RTFM)!!
 
+## Wähle dein System
+Doorman unterstützt mehrere Sprechanlagen-Systeme, jedes mit eigener Firmware. Verkabelung und Einrichtung unterscheiden sich, deshalb haben die Abschnitte **Kabel anschließen** und **Interaktive Einrichtung** einen Tab für jedes System. Wähle deins einmal aus, der andere Abschnitt folgt.
+
+Wenn du nichts auswählst, zeigt die Anleitung **TC:BUS**, das System der Sprechanlagen von TCS und Koch und die Firmware aller vorgeflashten Geräte.
+
+| System | Sprechanlagen | Firmware |
+| :----- | :----- | :----- |
+| TC:BUS | TCS, Koch sowie umgelabelte Modelle von Niko, Scantron und ältere von Jung | Standard |
+| SCS:BUS | BTicino, Legrand | Experimentell, Core Board 2.3.0 oder neuer |
+| SIEDLE:IN-HOME-BUS | Siedle In-Home-Bus | Experimentell, Core Board 2.2.x oder neuer |
+| SIEDLE:1+n | Siedle 1+n-Technik, zum Beispiel HTS 711 und HTS 811 | Experimentell, Core Board 2.2.x oder neuer |
+
 ## Firmware flashen
 Wenn du ein **vorgeflashtes Doorman-Board** gekauft hast, kannst du diesen Schritt einfach überspringen — du bist startklar! 🎉
 
@@ -34,7 +46,13 @@ Sonst sitzt du da und wunderst dich, warum nichts passiert. 😄
 
 <div class="custom-layout"><a class="btn" target="_blank" href="./firmware/installation">Firmware installieren oder updaten</a></div>
 
+::: tip
+Vorgeflashte Geräte haben die **TC:BUS** Firmware. Für ein anderes System wählst du es im Schritt **System** des Installers.
+:::
+
 ## Kabel anschließen
+::::tabs key:system
+== TC:BUS
 Öffne als Erstes das Gehäuse deiner Innenstation. Bei den meisten Modellen findest du Schraubklemmen mit der Beschriftung `a`, `b`, `E` und `P`.
 
 Der Doorman wird — wie jedes andere Gerät — **parallel zum Bus** angeschlossen.
@@ -116,6 +134,67 @@ Beispiel:
 ![2-wire external via usb](./images/2wire_power_usb_c.png){width=300px}
 :::
 
+== SCS:BUS
+Öffne zuerst das Gehäuse deiner Innenstation. 2-Draht-Stationen von BTicino und Legrand haben zwei Schraubklemmen mit der Beschriftung `BUS`.
+
+Doorman wird **parallel** an den Bus angeschlossen, wie jedes andere Gerät. Verbinde die beiden `BUS`-Adern mit den beiden Bus-Klemmen `B` deines Doorman. Die Polung spielt keine Rolle.
+
+::: danger VORSICHT
+**Schließe NIEMALS eine STROMQUELLE an die BUS-Klemmen des Doorman an.**
+
+**Prüfe jede Verbindung doppelt**, bevor du etwas einsteckst.
+:::
+
+### Stromversorgung
+Entferne die Jumper-Kappe auf `BUS PWR` und versorge deinen Doorman über den USB-C-Anschluss oder über die Schraubklemmen `P` (+5V bis +30V) und `G` (Ground). Die Versorgung aus dem SCS-Bus ist nicht getestet.
+
+::: warning EXPERIMENTELL
+Die SCS:BUS Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.3.0 oder neuer.
+:::
+
+== SIEDLE:IN-HOME-BUS
+Öffne zuerst das Gehäuse deiner Innenstation. Stationen am Siedle In-Home-Bus haben zwei Bus-Klemmen mit der Beschriftung `Ta` und `Tb`.
+
+Doorman wird **parallel** an den Bus angeschlossen, wie jedes andere Gerät. Verbinde `Ta` und `Tb` mit den beiden Bus-Klemmen `B` deines Doorman. Die Polung spielt keine Rolle.
+
+::: danger VORSICHT
+**Schließe NIEMALS eine STROMQUELLE an die BUS-Klemmen des Doorman an.**
+
+**Prüfe jede Verbindung doppelt**, bevor du etwas einsteckst.
+:::
+
+### Stromversorgung
+Entferne die Jumper-Kappe auf `BUS PWR` und versorge deinen Doorman über den USB-C-Anschluss oder über die Schraubklemmen `P` (+5V bis +30V) und `G` (Ground). Die Versorgung aus dem In-Home-Bus ist nicht getestet.
+
+::: warning EXPERIMENTELL
+Die SIEDLE:IN-HOME-BUS Firmware ist noch nicht an allen Anlagen verifiziert und benötigt Core Board Revision 2.2.x oder neuer.
+:::
+
+== SIEDLE:1+n
+Öffne zuerst das Gehäuse deines Haustelefons. Siedle 1+n-Telefone haben die Klemmen `1`, `7`, `ERT` und für den Türöffner `c` und `Tö`.
+
+1+n ist kein Bus. Doorman liest die Spannung der Rufader und öffnet die Tür mit seinem Relais:
+
+| Haustelefon | Doorman | Zweck |
+| :----- | :----- | :----- |
+| `7` und `1` | die beiden Bus-Klemmen `B` | Türruf. Die Polung spielt keine Rolle. |
+| `ERT` | `ET` | Etagenruf (Wohnungsklingel), optional. |
+| `c` und `Tö` | die beiden Relais-Klemmen | Türöffner. Das Relais schließt diesen Kontakt. |
+
+::: danger VORSICHT
+**Schließe NIEMALS eine STROMQUELLE an die BUS-Klemmen des Doorman an.**
+
+**Prüfe jede Verbindung doppelt**, bevor du etwas einsteckst.
+:::
+
+### Stromversorgung
+Entferne die Jumper-Kappe auf `BUS PWR` und versorge deinen Doorman über den USB-C-Anschluss oder über die Schraubklemmen `P` (+5V bis +30V) und `G` (Ground).
+
+::: warning EXPERIMENTELL
+Die SIEDLE:1+n Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.2.x oder neuer. Die Spannungen und Hinweise zu älteren 6+n-Anlagen stehen bei der [SIEDLE:1+n Komponente](../reference/esphome-component-siedle-1n).
+:::
+
+::::
 
 ## Mit WLAN verbinden
 Wenn du deinen **Doorman S3** zum ersten Mal einschaltest, beginnt die LED **schnell gelb/orange zu blinken** — das bedeutet, er ist bereit für die WLAN-Einrichtung!
@@ -204,6 +283,8 @@ Diesen Schritt kannst du überspringen, wenn du nicht die Firmware mit `HomeKit`
 <!--@include: ./firmware/instructions/homekit.md-->
 
 ## Interaktive Einrichtung
+::::tabs key:system
+== TC:BUS
 ::: tip
 Wenn du deinen Doorman zum ersten Mal mit Home Assistant verbindest,\
 befindet er sich bereits im `Setup Mode` für die interaktive Einrichtung.
@@ -272,6 +353,69 @@ Die LED leuchtet 3 Sekunden lang dauerhaft grün-türkis, erlischt dann und der 
 :::info BITTE BEACHTE
 Die Eingangstür-Entitäten werden erst angezeigt, wenn die Adresse konfiguriert ist. Die Einstellungen der Innenstation erfordern zunächst eine Modellauswahl. Falls Entitäten nach der Konfiguration noch fehlen, starte Doorman neu oder lade die ESPHome-Integration in Home Assistant neu.
 :::
+
+== SCS:BUS
+::: tip
+Der `Setup Mode` startet bei jedem Neustart automatisch, solange die Adressen nicht gesetzt sind.
+:::
+
+::: warning BEVOR DU FORTFÄHRST
+Die Innenstation **muss angeschlossen sein**, um die Einrichtung abzuschließen.
+:::
+
+### 1. Zugriff auf die Einstellungen
+Öffne die Einstellungen über die Weboberfläche deines Doorman oder über die [ESPHome Integrationsseite](https://my.home-assistant.io/redirect/integration/?domain=esphome) und wähle das Doorman S3 Gerät.
+
+### 2. Aktiviere den Setup-Modus
+Gehe zum Bereich `Konfiguration` (Home Assistant) oder `Setup` (Doorman Weboberfläche) und aktiviere den `Setup Mode`. Dabei werden die gespeicherten Adressen gelöscht.
+
+### 3. Klingel betätigen
+Drücke deine Klingel am Hauseingang. Der Türruf setzt die `Entrance Station Address`.
+
+### 4. Innenstation antwortet
+Die gerufene Innenstation beantwortet den Türruf. Das setzt die `Indoor Station Address` und schließt die Einrichtung ab.
+
+::: warning KEINE ANTWORT
+Antwortet innerhalb von 10 Sekunden keine Innenstation, endet der Setup-Modus. Trage die `Indoor Station Address` dann von Hand ein.
+:::
+
+Ein zweiter Eingang gehört nicht zum Setup-Modus, trage die `Second Entrance Station Address` von Hand ein.
+
+== SIEDLE:IN-HOME-BUS
+::: tip
+Der `Setup Mode` startet bei jedem Neustart automatisch, solange die Adressen nicht gesetzt sind.
+:::
+
+::: warning BEVOR DU FORTFÄHRST
+Die Innenstation **muss angeschlossen sein**, um die Einrichtung abzuschließen.
+:::
+
+### 1. Zugriff auf die Einstellungen
+Öffne die Einstellungen über die Weboberfläche deines Doorman oder über die [ESPHome Integrationsseite](https://my.home-assistant.io/redirect/integration/?domain=esphome) und wähle das Doorman S3 Gerät.
+
+### 2. Aktiviere den Setup-Modus
+Gehe zum Bereich `Konfiguration` (Home Assistant) oder `Setup` (Doorman Weboberfläche) und aktiviere den `Setup Mode`. Dabei werden die gespeicherten Adressen gelöscht.
+
+### 3. Klingel betätigen
+Drücke deine Klingel am Hauseingang. Der Türruf wird von der Türstation an deine Innenstation gesendet, er setzt deshalb sowohl die `Entrance Station Address` als auch die `Indoor Station Address` und schließt die Einrichtung ab.
+
+Ein zweiter Eingang gehört nicht zum Setup-Modus, trage die `Second Entrance Station Address` von Hand ein.
+
+== SIEDLE:1+n
+1+n kennt keine Adressen, deshalb gibt es keinen Setup-Modus. Prüfe stattdessen die Installation:
+
+### 1. Klingel betätigen
+Drücke deine Klingel am Hauseingang. Die Entität `Entrance Doorbell` ist an, solange die Taste gedrückt ist.
+
+Passiert nichts, beobachte den Sensor `Bus Voltage` in Ruhe und bei gedrückter Taste. Die Firmware erwartet weniger als 19,5 V in Ruhe und mehr als 21,5 V beim Türruf.
+
+### 2. Tür öffnen
+Entsperre das Schloss `Entrance Door`. Das Relais schließt den Türöffner-Kontakt für die `Door Release Duration`, standardmäßig 3 Sekunden.
+
+### 3. Etagenruf
+Wenn du `ERT` angeschlossen hast, drücke die Klingel an deiner Wohnungstür. Die Entität `Apartment Doorbell` geht an.
+
+::::
 
 ## Nächste Schritte
 Du möchtest deinen Doorman konfigurieren? Öffne dafür die Weboberfläche von Doorman oder das [Geräte-Dashboard](https://my.home-assistant.io/redirect/integration/?domain=esphome) in Home Assistant.
