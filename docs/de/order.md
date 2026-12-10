@@ -836,7 +836,7 @@ export default {
 .how_steps {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -848,19 +848,11 @@ export default {
     margin: 0;
 }
 
-.how_steps li div {
-    display: flex;
-    flex-direction: column;
-    line-height: 20px;
-    font-size: 13px;
-    color: var(--vp-c-text-2);
-}
-
 .how_steps li b {
     line-height: 22px;
     font-size: 13px;
-    font-weight: 600;
-    color: var(--vp-c-text-1);
+    font-weight: 500;
+    color: var(--vp-c-text-2);
 }
 
 .how_steps li .number {
@@ -1505,12 +1497,12 @@ Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentli
     <div class="aside_card">
         <b>So läuft es ab</b>
         <ol class="how_steps">
-            <li><span class="number">1</span><div><b>Anfrage senden</b><span>Wähle deine Sprechanlage und was du brauchst. Die Anfrage ist kostenlos und unverbindlich.</span></div></li>
-            <li><span class="number">2</span><div><b>Prüfung</b><span>Ich prüfe, ob es zu deiner Innenstation passt. Du hörst nur von mir, wenn etwas unklar ist.</span></div></li>
-            <li><span class="number">3</span><div><b>Reservierung und Zahlung</b><span>Sobald ein Gerät verfügbar ist, wird es für dich reserviert und du bekommst die Zahlungsinformationen per Mail.</span></div></li>
-            <li><span class="number">4</span><div><b>Versand</b><span>Dein Doorman kommt mit vorinstallierter Firmware. Jedes Gerät unterstützt die Weiterentwicklung des Projekts.</span></div></li>
+            <li title="Wähle deine Sprechanlage und was du brauchst. Die Anfrage ist kostenlos und unverbindlich."><span class="number">1</span><b>Anfrage senden</b></li>
+            <li title="Ich prüfe, ob es zu deiner Innenstation passt. Du hörst nur von mir, wenn etwas unklar ist."><span class="number">2</span><b>Prüfung</b></li>
+            <li title="Sobald ein Gerät verfügbar ist, wird es für dich reserviert und du bekommst die Zahlungsinformationen per Mail."><span class="number">3</span><b>Reservierung und Zahlung</b></li>
+            <li title="Dein Doorman kommt mit vorinstallierter Firmware. Jedes Gerät unterstützt die Weiterentwicklung des Projekts."><span class="number">4</span><b>Versand</b></li>
         </ol>
-        <p class="how_note">Die Verfügbarkeit ist begrenzt und hat <b>keinen festen Zeitplan</b>. Benachrichtigungen werden automatisch versendet, <b>prüfe daher bitte auch deinen Spam-Ordner</b>, falls du innerhalb eines Monats nichts hörst.</p>
+        <p class="how_note">Kein fester Zeitplan. Benachrichtigungen kommen automatisch, prüfe auch deinen Spam-Ordner.</p>
         <details class="aside_note">
             <summary>Kein Shop, deine Anfrage ist unverbindlich</summary>
             <p>Dies ist <b>kein offizielles, kommerzielles oder zertifiziertes Produkt</b>.<br>Hardware und Firmware sind das Ergebnis von Reverse-Engineering und werden ohne jegliche <b>Garantie hinsichtlich Sicherheit, Zuverlässigkeit oder Kompatibilität</b> bereitgestellt.</p>

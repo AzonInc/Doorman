@@ -834,7 +834,7 @@ export default {
 .how_steps {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -846,19 +846,11 @@ export default {
     margin: 0;
 }
 
-.how_steps li div {
-    display: flex;
-    flex-direction: column;
-    line-height: 20px;
-    font-size: 13px;
-    color: var(--vp-c-text-2);
-}
-
 .how_steps li b {
     line-height: 22px;
     font-size: 13px;
-    font-weight: 600;
-    color: var(--vp-c-text-1);
+    font-weight: 500;
+    color: var(--vp-c-text-2);
 }
 
 .how_steps li .number {
@@ -1502,12 +1494,12 @@ As part of this open-source, community-driven project, I occasionally make fully
     <div class="aside_card">
         <b>How it works</b>
         <ol class="how_steps">
-            <li><span class="number">1</span><div><b>Send a request</b><span>Choose your intercom system and what you need. The request is free and non-binding.</span></div></li>
-            <li><span class="number">2</span><div><b>Review</b><span>I check that it fits your indoor station. You only hear from me if something is unclear.</span></div></li>
-            <li><span class="number">3</span><div><b>Reservation and payment</b><span>As soon as a unit is available it is reserved for you and you get the payment instructions by mail.</span></div></li>
-            <li><span class="number">4</span><div><b>Shipping</b><span>Your Doorman arrives with the firmware pre-installed. Every device supports the development of the project.</span></div></li>
+            <li title="Choose your intercom system and what you need. The request is free and non-binding."><span class="number">1</span><b>Send a request</b></li>
+            <li title="I check that it fits your indoor station. You only hear from me if something is unclear."><span class="number">2</span><b>Review</b></li>
+            <li title="As soon as a unit is available it is reserved for you and you get the payment instructions by mail."><span class="number">3</span><b>Reservation and payment</b></li>
+            <li title="Your Doorman arrives with the firmware pre-installed. Every device supports the development of the project."><span class="number">4</span><b>Shipping</b></li>
         </ol>
-        <p class="how_note">Availability is limited and has <b>no fixed schedule</b>. Notifications are automated, so <b>please check your spam folder</b> if you don't hear back within a month.</p>
+        <p class="how_note">No fixed schedule. Notifications are automated, so check your spam folder.</p>
         <details class="aside_note">
             <summary>Not a shop, your request is non-binding</summary>
             <p>This is <b>not an official, commercial or certified product</b>.<br>Both the hardware and firmware are outcomes of reverse-engineering work and are offered without any <b>warranties concerning safety, reliability, or compatibility</b>.</p>
