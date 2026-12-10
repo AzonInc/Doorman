@@ -229,26 +229,28 @@ onMounted(load)
             <div class="shop-meta"><span>Counted per component. Reserved units belong to open orders, the restock date is shown while a component is sold out.</span></div>
           </div>
         </div>
-        <div class="shop-scroll">
-          <div class="shop-table shop-table-stock">
-            <div class="shop-row shop-row-head">
-              <span>Component</span><span>In stock</span><span>Reserved</span><span>Available</span><span>Add stock</span><span>Restock date</span>
-            </div>
-            <div v-for="item in stock" :key="item.key" class="shop-row">
-              <b>{{ item.name }}</b>
-              <span>{{ item.stock }}</span>
-              <span>{{ item.reserved }}</span>
-              <span><Badge :type="item.available_units > 0 ? 'tip' : 'danger'" :text="String(item.available_units)" /></span>
-              <form class="shop-inline" @submit.prevent="addStock(item)">
+        <div class="shop-table shop-table-stock">
+          <div class="shop-row shop-row-head">
+            <span>Component</span><span>In stock</span><span>Reserved</span><span>Available</span><span>Add stock</span><span>Restock date</span>
+          </div>
+          <div v-for="item in stock" :key="item.key" class="shop-row">
+            <div class="shop-cell shop-cell-title"><b>{{ item.name }}</b></div>
+            <div class="shop-cell" data-label="In stock">{{ item.stock }}</div>
+            <div class="shop-cell" data-label="Reserved">{{ item.reserved }}</div>
+            <div class="shop-cell" data-label="Available"><Badge :type="item.available_units > 0 ? 'tip' : 'danger'" :text="String(item.available_units)" /></div>
+            <form class="shop-cell shop-cell-wide" data-label="Add stock" @submit.prevent="addStock(item)">
+              <div class="shop-inline">
                 <input v-model.number="item.add" type="number" min="1" step="1" placeholder="0" :aria-label="'Units of ' + item.name + ' to add'">
-                <VPButton size="small" text="Add" :disabled="!!saving || !(Number(item.add) > 0)" />
-              </form>
-              <form class="shop-inline" @submit.prevent="saveRestockDate(item)">
+                <VPButton text="Add" :disabled="!!saving || !(Number(item.add) > 0)" />
+              </div>
+            </form>
+            <form class="shop-cell shop-cell-wide" data-label="Restock date" @submit.prevent="saveRestockDate(item)">
+              <div class="shop-inline">
                 <input v-model="item.date" type="date" :aria-label="'Restock date of ' + item.name">
-                <VPButton size="small" theme="alt" text="Save" :disabled="!!saving || !item.date || !isDirty('date:' + item.key, item.date)" />
-              </form>
-              <span v-if="message.id === 'stock:' + item.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
-            </div>
+                <VPButton theme="alt" text="Save" :disabled="!!saving || !item.date || !isDirty('date:' + item.key, item.date)" />
+              </div>
+            </form>
+            <span v-if="message.id === 'stock:' + item.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
           </div>
         </div>
       </div>
@@ -260,24 +262,32 @@ onMounted(load)
             <div class="shop-meta"><span>Name and price appear in the mails and on the order page. The numbers say how many of each component a product contains. Texts and pictures are part of the order page.</span></div>
           </div>
         </div>
-        <div class="shop-scroll">
-          <div class="shop-table" :style="{ '--shop-columns': `minmax(180px, 1fr) 110px repeat(${baseComponents.length}, 96px) 64px 84px` }">
-            <div class="shop-row shop-row-head">
-              <span>Name</span><span>Price (€)</span>
-              <span v-for="component in baseComponents" :key="component.key">{{ component.name }}</span>
-              <span>Offered</span><span></span>
-            </div>
-            <div v-for="product in products" :key="product.key" class="shop-row">
+        <div class="shop-table" :style="{ '--shop-columns': `minmax(180px, 1fr) 110px repeat(${baseComponents.length}, 84px) 64px 90px` }">
+          <div class="shop-row shop-row-head">
+            <span>Name</span><span>Price (€)</span>
+            <span v-for="component in baseComponents" :key="component.key">{{ component.name }}</span>
+            <span>Offered</span><span></span>
+          </div>
+          <div v-for="product in products" :key="product.key" class="shop-row">
+            <div class="shop-cell shop-cell-title" data-label="Name">
               <input v-model="product.name" type="text" maxlength="100" :title="product.key" :aria-label="'Name of ' + product.key">
+            </div>
+            <div class="shop-cell" data-label="Price (€)">
               <input v-model.number="product.price" type="number" min="0" step="0.01" :aria-label="'Price of ' + product.name">
-              <input v-for="component in baseComponents" :key="component.key" v-model.number="product.components[component.key]" type="number" min="0" max="100" placeholder="–" :class="{ unused: !(Number(product.components[component.key]) > 0) }" :aria-label="component.name + ' in ' + product.name">
+            </div>
+            <div v-for="component in baseComponents" :key="component.key" class="shop-cell" :data-label="component.name">
+              <input v-model.number="product.components[component.key]" type="number" min="0" max="100" placeholder="–" :class="{ unused: !(Number(product.components[component.key]) > 0) }" :aria-label="component.name + ' in ' + product.name">
+            </div>
+            <div class="shop-cell" data-label="Offered">
               <label class="shop-switch" :title="product.available ? 'Offered on the order page' : 'Not offered'">
                 <input type="checkbox" :checked="product.available" :disabled="!!saving" @change="toggleProduct(product)">
                 <span class="shop-slider"></span>
               </label>
-              <VPButton size="small" type="button" text="Save" :disabled="!!saving || !isDirty('product:' + product.key, productState(product))" @click="saveProduct(product)" />
-              <span v-if="message.id === 'product:' + product.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
             </div>
+            <div class="shop-cell shop-cell-action">
+              <VPButton type="button" text="Save" :disabled="!!saving || !isDirty('product:' + product.key, productState(product))" @click="saveProduct(product)" />
+            </div>
+            <span v-if="message.id === 'product:' + product.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
           </div>
         </div>
       </div>
@@ -380,6 +390,7 @@ onMounted(load)
 
 <style scoped>
 .shop-settings {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -523,20 +534,34 @@ onMounted(load)
   color: var(--vp-c-text-1);
 }
 
-/* Tables: one head line, one tinted line per entry */
-.shop-scroll {
-  overflow-x: auto;
-}
-
+/* Tables: one head line, one tinted line per entry. In a narrow container every entry becomes a small card with its own labels. */
 .shop-table {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-width: 760px;
+}
+
+.shop-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.shop-cell::before {
+  display: none;
+  line-height: 16px;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  content: attr(data-label);
+}
+
+.shop-cell b {
+  color: var(--vp-c-text-1);
 }
 
 .shop-table-stock {
-  --shop-columns: minmax(180px, 1fr) 80px 80px 80px 210px 250px;
+  --shop-columns: minmax(180px, 1fr) 80px 80px 80px 200px 260px;
 }
 
 .shop-row {
@@ -551,16 +576,13 @@ onMounted(load)
 }
 
 .shop-row-head {
+  align-items: end;
   padding-top: 0;
-  padding-bottom: 0;
+  padding-bottom: 2px;
   background-color: transparent;
   line-height: 16px;
   font-size: 12px;
   color: var(--vp-c-text-3);
-}
-
-.shop-row > b {
-  color: var(--vp-c-text-1);
 }
 
 .shop-row > .shop-message {
@@ -572,9 +594,9 @@ onMounted(load)
   transform: none;
 }
 
-.shop-settings .shop-row input {
-  height: 36px;
-  padding: 6px 10px;
+.shop-settings .shop-row input:not([type='checkbox']) {
+  height: 40px;
+  padding: 8px 10px;
 }
 
 .shop-settings .shop-row input.unused {
@@ -761,6 +783,42 @@ onMounted(load)
 .shop-switch input:disabled + .shop-slider {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@container (max-width: 1000px) {
+  .shop-row-head {
+    display: none;
+  }
+
+  .shop-row {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    align-items: start;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .shop-cell[data-label]::before {
+    display: block;
+  }
+
+  .shop-cell-title,
+  .shop-cell-action {
+    grid-column: 1 / -1;
+  }
+
+  .shop-cell-wide {
+    grid-column: span 2;
+  }
+
+  .shop-cell-action {
+    align-items: flex-end;
+  }
+}
+
+@container (max-width: 420px) {
+  .shop-cell-wide {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 560px) {
