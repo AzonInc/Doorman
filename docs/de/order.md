@@ -897,8 +897,7 @@ export default {
     color: var(--vp-c-text-1);
 }
 
-.how_steps .number,
-.request_steps .dot {
+.how_steps .number {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -911,14 +910,18 @@ export default {
     color: var(--vp-c-text-1);
 }
 
-/* A request that was looked up: number, content and where it stands */
+/* A request that was looked up: one card with number, content, progress and below it what happens now */
+.order_layout.single {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 880px;
+}
+
 .request_tracker {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin-bottom: 16px;
-    padding: 16px 20px;
-    border-radius: 12px;
+    gap: 20px;
+    padding: 20px 24px;
+    border-radius: 12px 12px 0 0;
     background-color: var(--vp-c-bg-soft);
 }
 
@@ -932,51 +935,37 @@ export default {
 }
 
 .request_head b {
-    font-size: 16px;
+    font-size: 18px;
     color: var(--vp-c-text-1);
 }
 
 .request_head a {
     margin-left: auto;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
     cursor: pointer;
-}
-
-.request_steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.request_steps li {
-    display: flex;
-    flex: 1 1 120px;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    font-size: 14px;
-    color: var(--vp-c-text-3);
-}
-
-.request_steps li.done {
     color: var(--vp-c-text-2);
 }
 
-.request_steps li.done .dot {
-    background-color: var(--vp-c-brand-soft);
+.request_head a:hover {
     color: var(--vp-c-brand-1);
 }
 
-.request_steps li.active {
-    font-weight: 600;
-    color: var(--vp-c-text-1);
+/* The status text continues the card instead of being a coloured box of its own */
+.request_tracker + .custom-block {
+    margin: 0;
+    padding: 4px 24px 20px;
+    border: 0;
+    border-top: 1px solid var(--vp-c-divider);
+    border-radius: 0 0 12px 12px;
+    background-color: var(--vp-c-bg-soft);
+    color: var(--vp-c-text-2);
 }
 
-.request_steps li.active .dot {
-    background-color: var(--vp-button-brand-bg);
-    color: var(--vp-button-brand-text);
+.request_tracker + .custom-block .custom-block-title {
+    margin-top: 16px;
+    color: var(--vp-c-text-1);
 }
 
 .wizard_total {
@@ -1281,7 +1270,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
     </template>
 </ContactModal>
 
-<div class="order_layout">
+<div class="order_layout" :class="{ single: status.status != 'none' }">
 <div class="order_main">
 <div v-if="tracker_index >= 0" class="request_tracker">
     <div class="request_head">
@@ -1289,8 +1278,8 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
         <span>{{ status.amount }} &times; {{ products.find(p => p.key === status.product)?.name || status.product }}</span>
         <a @click="resetOrder">Andere Anfrage abrufen</a>
     </div>
-    <ol class="request_steps">
-        <li v-for="(step, index) in tracker_steps" :key="step" :class="{ done: index < tracker_index, active: index === tracker_index }"><span class="dot">{{ index < tracker_index ? '✓' : index + 1 }}</span>{{ step }}</li>
+    <ol class="order_stepper">
+        <li v-for="(step, index) in tracker_steps" :key="step" :class="{ done: index < tracker_index, active: index === tracker_index }" :aria-current="index === tracker_index ? 'step' : undefined"><span class="dot">{{ index < tracker_index ? '✓' : index + 1 }}</span><span class="label">{{ step }}</span></li>
     </ol>
 </div>
 <div v-if="status.status == 'error'" class="danger custom-block">
@@ -1566,8 +1555,8 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
     </p>
 </div>
 </div>
-<aside class="order_aside">
-    <div v-if="status.status == 'none'" class="aside_card">
+<aside v-if="status.status == 'none'" class="order_aside">
+    <div class="aside_card">
         <b>Schon eine Anfrage gesendet?</b>
         <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Anfragenummer #A1B2C3D4" aria-label="Anfragenummer #A1B2C3D4" />
         <VPButton theme="alt" type="button" text="Status prüfen" :disabled="orderHash.length != 8" @click="checkOrder" />
