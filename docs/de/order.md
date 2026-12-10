@@ -812,6 +812,19 @@ export default {
                 this.processing = false;
             }
         },
+        // Logged in: delete the cancelled order, then the page is free for the next lookup
+        async adminDelete() {
+            if (!confirm('Are you sure you want to delete the order?')) return;
+            this.processing = true;
+            try {
+                await api.post('/order/' + this.status.id + '/delete', {}, { withCredentials: true });
+                await this.resetOrder();
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to delete order!'));
+            } finally {
+                this.processing = false;
+            }
+        },
         async resetOrder() {
             api.post('/order/reset', {}, { 
                 withCredentials: true 
@@ -1536,7 +1549,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
     </div>
 </div>
 <div v-if="user && status.id > 0" class="info custom-block admin_panel">
-    <OrderCard flat :order="admin_order" :component-names="admin_component_names" :processing="processing" @next="adminNext" @cancel="adminCancel">
+    <OrderCard flat :order="admin_order" :component-names="admin_component_names" :processing="processing" @next="adminNext" @cancel="adminCancel" @delete="adminDelete">
         <template #actions>
             <VPButton theme="alt" text="All orders" href="/order-management" />
         </template>
