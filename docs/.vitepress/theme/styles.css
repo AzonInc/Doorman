@@ -467,3 +467,16 @@ video
 {
     margin: 20px 0 8px 0;
 }
+
+/* The sidebar only lists the pages of the selected intercom system (theme/system.ts) */
+html[data-system]:not([data-system="tc-bus"]) .VPSidebarItem:has(> .item > a[href$="/esphome-component"]),
+html[data-system]:not([data-system="tc-bus"]) .VPSidebarItem:has(> .item > a[href$="/esphome-component.html"]),
+html[data-system]:not([data-system="tc-bus"]) .VPSidebarItem:has(> .item > a[href*="/esphome-component-device"]),
+html[data-system]:not([data-system="tc-bus"]) .VPSidebarItem:has(> .item > a[href*="/esphome-component-serial"]),
+html[data-system]:not([data-system="tc-bus"]) .VPSidebarItem:has(> .item > a[href*="/entities-tc-bus"]),
+html[data-system]:not([data-system="scs-bus"]) .VPSidebarItem:has(> .item > a[href*="/esphome-component-scs-bus"]),
+html[data-system]:not([data-system="siedle-in-home-bus"]) .VPSidebarItem:has(> .item > a[href*="/esphome-component-siedle-in-home-bus"]),
+html[data-system]:not([data-system="siedle-1n"]):not([data-system="siedle-6n"]) .VPSidebarItem:has(> .item > a[href*="/esphome-component-siedle-1n"])
+{
+    display: none;
+}

@@ -1,16 +1,6 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue'
-
-// Selected intercom system, TC:BUS is the default
-const system = ref('tc-bus')
-const systems = ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n', 'siedle-6n']
-
-onMounted(() => {
-    const saved = localStorage.getItem('doorman-guide-system')
-    if (systems.includes(saved)) system.value = saved
-})
-
-watch(system, (value) => localStorage.setItem('doorman-guide-system', value))
+// Selected intercom system, shared with the switch in the sidebar. TC:BUS is the default.
+import { system, selectSystem } from '../../.vitepress/theme/system'
 </script>
 
 # Erste Schritte
@@ -49,23 +39,23 @@ Wenn du nichts auswählst, zeigt die Anleitung **TC:BUS**, das System der Sprech
 <div class="fw_wizard guide_system_select">
 <div class="firmware_option_row">
     <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="tc-bus" v-model="system">
+        <input type="radio" class="reset_default" name="guide_system" value="tc-bus" :checked="system === 'tc-bus'" @change="selectSystem('tc-bus')">
         <span class="checkmark"><div class="fw_overline">TCS / Koch</div><div class="title">TC:BUS</div><div class="details">TCS und Koch sowie umgelabelte Modelle von Niko, Scantron und ältere von Jung.</div></span>
     </label>
     <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="scs-bus" v-model="system">
+        <input type="radio" class="reset_default" name="guide_system" value="scs-bus" :checked="system === 'scs-bus'" @change="selectSystem('scs-bus')">
         <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">BTicino / Legrand</div><div class="title">SCS:BUS</div><div class="details">2-Draht-Anlagen von BTicino und Legrand.</div></span>
     </label>
     <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="siedle-in-home-bus" v-model="system">
+        <input type="radio" class="reset_default" name="guide_system" value="siedle-in-home-bus" :checked="system === 'siedle-in-home-bus'" @change="selectSystem('siedle-in-home-bus')">
         <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">IN-HOME-BUS</div><div class="details">Siedle-Anlagen mit In-Home-Bus.</div></span>
     </label>
     <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="siedle-1n" v-model="system">
+        <input type="radio" class="reset_default" name="guide_system" value="siedle-1n" :checked="system === 'siedle-1n'" @change="selectSystem('siedle-1n')">
         <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">1+n</div><div class="details">1+n-Technik, z.B. HTS 711 oder HTS 811.</div></span>
     </label>
     <label class="firmware_option">
-        <input type="radio" class="reset_default" name="guide_system" value="siedle-6n" v-model="system">
+        <input type="radio" class="reset_default" name="guide_system" value="siedle-6n" :checked="system === 'siedle-6n'" @change="selectSystem('siedle-6n')">
         <span class="checkmark"><span class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span><div class="fw_overline">Siedle</div><div class="title">6+n</div><div class="details">Ältere 6+n-Technik, z.B. HT 511 oder HT 611.</div></span>
     </label>
 </div>

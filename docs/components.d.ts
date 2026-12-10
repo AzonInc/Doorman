@@ -28,5 +28,6 @@ declare module 'vue' {
     LEDBadge: typeof import('./.vitepress/theme/components/LEDBadge.vue')['default']
     ModelViewer: typeof import('./.vitepress/theme/components/ModelViewer.vue')['default']
     STLLoader: typeof import('./.vitepress/theme/components/STLLoader.vue')['default']
+    SystemSwitch: typeof import('./.vitepress/theme/components/SystemSwitch.vue')['default']
   }
 }

@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import { nextTick, provide } from 'vue'
+import { nextTick, onMounted, provide } from 'vue'
 import AudioCampaign from './components/AudioCampaign.vue'
 import AudioCampaignPopup from './components/AudioCampaignPopup.vue'
+import SystemSwitch from './components/SystemSwitch.vue'
+import { restoreSystem } from './system'
 
 const { isDark } = useData()
+
+// Intercom system the documentation is shown for
+onMounted(restoreSystem)
 
 const enableTransitions = () =>
   'startViewTransition' in document &&
@@ -47,6 +52,9 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }: MouseEvent) => {
       <div class="home-campaign">
         <AudioCampaign class="home-campaign-card" more />
       </div>
+    </template>
+    <template #sidebar-nav-before>
+      <SystemSwitch />
     </template>
     <template #layout-bottom>
       <AudioCampaignPopup />
