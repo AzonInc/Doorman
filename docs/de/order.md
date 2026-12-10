@@ -119,12 +119,12 @@ export default {
             max_items: 4,
             // Unterstützte Systeme. Auswahl und Modell werden als ein Text gesendet.
             intercom_systems: [
-                { key: 'tc_bus', name: 'TC:BUS', details: 'TCS, Koch, Niko, Scantron und ältere Jung Modelle', examples: 'TCS ISH3030, TCS ISW3030, Koch TTS25' },
-                { key: 'scs_bus', name: 'SCS:BUS', details: 'BTicino, Legrand und Tegui 2-Draht Systeme', examples: 'BTicino Classe 100, BTicino Sprint L2' },
-                { key: 'siedle_in_home', name: 'Siedle In-Home', details: 'Siedle In-Home Bus', examples: 'BTS 850-02, AIB 150-01' },
-                { key: 'siedle_1n', name: 'Siedle 1+n', details: 'Siedle 1+n Systeme', examples: 'HTS 711-01, HTS 811-0' },
-                { key: 'siedle_6n', name: 'Siedle 6+n', details: 'Siedle 6+n Systeme', examples: 'HT 611-01, HT 411-02' },
-                { key: 'other', name: 'Anderes / unsicher', details: 'Schreib mir was du hast, ich prüfe es', examples: '' },
+                { key: 'tc_bus', name: 'TC:BUS', details: 'TCS, Koch, Niko, Scantron, ältere Jung', examples: 'TCS ISH3030, TCS ISW3030, Koch TTS25' },
+                { key: 'scs_bus', name: 'SCS:BUS', details: 'BTicino, Legrand, Tegui', examples: 'BTicino Classe 100, BTicino Sprint L2' },
+                { key: 'siedle_in_home', name: 'Siedle In-Home', details: 'z.B. BTS 850-02, AIB 150-01', examples: 'BTS 850-02, AIB 150-01' },
+                { key: 'siedle_1n', name: 'Siedle 1+n', details: 'z.B. HTS 711-01, HTS 811-0', examples: 'HTS 711-01, HTS 811-0' },
+                { key: 'siedle_6n', name: 'Siedle 6+n', details: 'z.B. HT 611-01, HT 411-02', examples: 'HT 611-01, HT 411-02' },
+                { key: 'other', name: 'Anderes / unsicher', details: 'Andere Marke oder unsicher', examples: '' },
             ],
             model_system: 'tc_bus',
             model_name: '',
@@ -994,9 +994,9 @@ export default {
     }
 }
 
-/* Systems are compact cards. Each ends with the same field: editable in the chosen one, an example in the others. */
+/* Systems are compact cards with one line below the name, the model is asked once below them */
 .system_row .firmware_option .checkmark {
-    padding: 16px;
+    padding: 14px 16px;
 }
 
 .system_row .firmware_option .checkmark .details {
@@ -1004,31 +1004,12 @@ export default {
     line-height: 20px;
     font-size: 13px;
     font-weight: 400;
-}
-
-.firmware_option_row .firmware_option input.model_input,
-.model_examples {
-    height: 40px;
-    margin-top: 12px;
-    padding: 0 12px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 400;
-}
-
-.firmware_option_row .firmware_option input.model_input {
-    position: static;
-    opacity: 1;
-    cursor: text;
-}
-
-.model_examples {
-    overflow: hidden;
-    border: 1px dashed var(--vp-c-divider);
-    line-height: 38px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
     color: var(--vp-c-text-3);
+}
+
+.model_field {
+    margin-top: 16px;
+    max-width: 420px;
 }
 
 /* Product name at the left, price fixed at the right, so a long name wraps without pushing the price down */
@@ -1397,14 +1378,16 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
         <div v-if="current_step === 'product'">
             <div class="firmware_option_row system_row">
                 <label class="firmware_option" v-for="system in intercom_systems" :key="system.key">
-                    <input type="radio" class="reset_default" v-model="model_system" :value="system.key" @change="$nextTick(() => $refs.modelInput?.[0]?.focus())">
+                    <input type="radio" class="reset_default" v-model="model_system" :value="system.key">
                     <span class="checkmark">
                         <div class="title">{{ system.name }}</div>
                         <div class="details">{{ system.details }}</div>
-                        <input v-if="model_system === system.key" type="text" name="model" id="model" ref="modelInput" class="model_input" aria-label="Modell der Innenstation" :placeholder="system.examples ? 'z.B. ' + system.examples.split(', ')[0] : 'Hersteller und Modell'" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
-                        <div v-else class="model_examples">{{ system.examples ? 'z.B. ' + system.examples : 'Hersteller und Modell' }}</div>
                     </span>
                 </label>
+            </div>
+            <div class="form-element model_field">
+                <label for="model">Modell deiner Innenstation</label>
+                <input type="text" name="model" id="model" :placeholder="intercom_systems.find(s => s.key === model_system)?.examples ? 'z.B. ' + intercom_systems.find(s => s.key === model_system).examples.split(', ')[0] : 'Hersteller und Modell'" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
             </div>
             <h5 class="firmware_title_row">Was brauchst du?</h5>
             <div class="firmware_option_row" :class="{ half: compatible_products.length <= 2 }">
