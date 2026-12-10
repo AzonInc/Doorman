@@ -8,6 +8,9 @@ import { inBrowser } from 'vitepress'
 import pkg from '../../../package.json';
 </script>
 <script>
+// Intercom system selected in the navigation, shared by all pages
+import { system, selectSystem } from '../../../.vitepress/theme/system'
+
 export default {
     data() {
         return {
@@ -218,13 +221,18 @@ export default {
             localStorage.setItem("fw_variant", newVariant);
         },
         bus(newBus, oldBus) {
-            localStorage.setItem("fw_bus", newBus);
+            // A fallback for hardware without this system must not change the documentation
+            if (this.available_buses.includes(system.value) || newBus !== 'tc-bus') {
+                selectSystem(newBus);
+            }
             if (!this.is_variant_allowed(this.variant)) {
                 this.variant = 'standard';
             }
         },
         available_buses(newBuses, oldBuses) {
-            if (!newBuses.includes(this.bus)) {
+            if (newBuses.includes(system.value)) {
+                this.bus = system.value;
+            } else if (!newBuses.includes(this.bus)) {
                 this.bus = 'tc-bus';
             }
         },
@@ -398,9 +406,13 @@ export default {
         if (!this.integration && localStorage.getItem("fw_integration") != null) {
             this.integration = localStorage.getItem("fw_integration");
         }
-        if (localStorage.getItem("fw_bus") != null && this.bus_options.find(b => b.key === localStorage.getItem("fw_bus"))) {
-            this.bus = localStorage.getItem("fw_bus");
-        }
+        // Follows the system switch of the navigation. The layout restores the saved
+        // system after this page is mounted, so the value is watched.
+        this.$watch(() => system.value, (value) => {
+            if (this.available_buses.includes(value)) {
+                this.bus = value;
+            }
+        }, { immediate: true });
         if (!this.variant && localStorage.getItem("fw_variant") != null) {
             this.variant = localStorage.getItem("fw_variant");
         }
