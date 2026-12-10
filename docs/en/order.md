@@ -34,6 +34,7 @@ import MingcuteTimeFill from '~icons/mingcute/time-fill';
 import IonMail from '~icons/ion/mail';
 import IcBaselineDiscord from '~icons/ic/baseline-discord';
 import PhCpuBold from '~icons/ph/cpu-bold';
+import PepiconsPopHash from '~icons/pepicons-pop/hash';
 import IconMdiUpdate from '~icons/mdi/update';
 </script>
 
@@ -1500,10 +1501,12 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
 <div class="order_main">
 <div v-if="tracker_index >= 0 || status.status == 'cancelled'" class="request_tracker">
     <div class="request_head">
-        <b>Request #{{ status.hash }} <Badge v-if="status.status == 'cancelled'" type="danger" text="Cancelled" /></b>
+        <b v-if="user && status.id > 0">Order from {{ status.fullname }} <Badge v-if="status.status == 'cancelled'" type="danger" text="Cancelled" /></b>
+        <b v-else>Request #{{ status.hash }} <Badge v-if="status.status == 'cancelled'" type="danger" text="Cancelled" /></b>
         <a @click="resetOrder">Look up another request</a>
     </div>
     <div v-if="user && status.id > 0" class="request_meta admin">
+        <span><PepiconsPopHash /> {{ status.hash }}</span>
         <span><MingcuteTimeFill /> {{ dayjs.unix(status.timestamp).format('DD.MM.YYYY') }}</span>
         <span v-if="status.email"><IonMail /> <a :href="'mailto:' + status.email">{{ status.email }}</a></span>
         <span v-if="status.discord"><IcBaselineDiscord /> {{ status.discord }}</span>

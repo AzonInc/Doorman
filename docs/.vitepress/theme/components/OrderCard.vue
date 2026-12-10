@@ -54,10 +54,9 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
 <template>
   <div class="order-card" :class="{ flat }">
     <div class="header">
-      <div class="title">
-        <!-- Inside another card the number, date, contact and status are already shown there -->
-        <div v-if="flat" class="name">{{ order.fullname }}</div>
-        <div v-else class="name">ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge></div>
+      <!-- Inside another card the customer, number, contact and status are already shown there -->
+      <div v-if="!flat" class="title">
+        <div class="name">ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge></div>
         <div v-if="!flat" class="meta">
           <span><MingcuteTimeFill /> {{ dayjs.unix(order.timestamp).format('DD.MM.YYYY') }}</span>
           <span v-if="order.email"><IonMail /> <a :href="'mailto:' + order.email">{{ order.email }}</a></span>
@@ -228,16 +227,15 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
   overflow-wrap: anywhere;
 }
 
-/* Flat: inside the request card of the order page. Customer as heading, the details in
-   boxes that stand out from the card. */
+/* Flat: inside the request card of the order page. The details in boxes that stand out
+   from the card, the actions below them as the end of the card. */
 .flat .header {
-  gap: 12px 20px;
-  margin-bottom: 20px;
+  order: 2;
+  margin: 20px 0 0;
 }
 
-.flat .name {
-  font-size: 18px;
-  color: var(--vp-c-text-1);
+.flat .actions {
+  justify-content: flex-start;
 }
 
 .flat .section {
