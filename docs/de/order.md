@@ -32,6 +32,10 @@ import IconMdiCreditCardOutline from '~icons/mdi/credit-card-outline';
 import IconMdiClipboardCheckOutline from '~icons/mdi/clipboard-check-outline';
 import IconMdiChevronLeft from '~icons/mdi/chevron-left';
 import IconMdiChevronRight from '~icons/mdi/chevron-right';
+import MingcuteTimeFill from '~icons/mingcute/time-fill';
+import IonMail from '~icons/ion/mail';
+import IcBaselineDiscord from '~icons/ic/baseline-discord';
+import PhCpuBold from '~icons/ph/cpu-bold';
 </script>
 
 <script lang="ts">
@@ -1090,6 +1094,32 @@ export default {
     color: var(--vp-c-text-3);
 }
 
+/* Logged in: the customer's details as in the order list */
+.request_meta.admin {
+    gap: 2px 14px;
+}
+
+.request_meta.admin span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-wrap: anywhere;
+}
+
+.request_meta.admin svg {
+    flex: none;
+}
+
+.request_meta.admin a {
+    font-weight: inherit;
+    text-decoration: none;
+    color: inherit;
+}
+
+.request_meta.admin a:hover {
+    color: var(--vp-c-brand-1);
+}
+
 /* The titles are written in capitals for the coloured boxes, here they read as a normal heading */
 .request_tracker + .custom-block .custom-block-title {
     margin: 16px 0 4px;
@@ -1475,7 +1505,14 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
         <b>Anfrage #{{ status.hash }} <Badge v-if="status.status == 'cancelled'" type="danger" text="Storniert" /></b>
         <a @click="resetOrder">Andere Anfrage abrufen</a>
     </div>
-    <div class="request_meta">
+    <div v-if="user && status.id > 0" class="request_meta admin">
+        <span><MingcuteTimeFill /> {{ dayjs.unix(status.timestamp).format('DD.MM.YYYY') }}</span>
+        <span v-if="status.email"><IonMail /> <a :href="'mailto:' + status.email">{{ status.email }}</a></span>
+        <span v-if="status.discord"><IcBaselineDiscord /> {{ status.discord }}</span>
+        <span v-if="status.model"><PhCpuBold /> {{ status.model }}</span>
+        <span>Letzte Änderung {{ last_update }}</span>
+    </div>
+    <div v-else class="request_meta">
         <span>Angefragt am {{ dayjs.unix(status.timestamp).format('DD.MM.YYYY') }}</span>
         <span v-if="status_shipping">{{ status_shipping }}</span>
         <span>Letzte Änderung {{ last_update }}</span>

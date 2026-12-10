@@ -55,15 +55,10 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
   <div class="order-card" :class="{ flat }">
     <div class="header">
       <div class="title">
-        <!-- Inside another card the number, date and status are already shown there -->
+        <!-- Inside another card the number, date, contact and status are already shown there -->
         <div v-if="flat" class="name">{{ order.fullname }}</div>
         <div v-else class="name">ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge></div>
-        <div v-if="flat" class="meta">
-          <span v-if="order.email"><a :href="'mailto:' + order.email">{{ order.email }}</a></span>
-          <span v-if="order.discord">Discord: {{ order.discord }}</span>
-          <span v-if="order.model">{{ order.model }}</span>
-        </div>
-        <div v-else class="meta">
+        <div v-if="!flat" class="meta">
           <span><MingcuteTimeFill /> {{ dayjs.unix(order.timestamp).format('DD.MM.YYYY') }}</span>
           <span v-if="order.email"><IonMail /> <a :href="'mailto:' + order.email">{{ order.email }}</a></span>
           <span v-if="order.discord"><IcBaselineDiscord /> {{ order.discord }}</span>
@@ -243,11 +238,6 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
 .flat .name {
   font-size: 18px;
   color: var(--vp-c-text-1);
-}
-
-.flat .meta {
-  gap: 0 16px;
-  font-size: 14px;
 }
 
 .flat .section {
