@@ -112,7 +112,8 @@ export default {
                     name: 'Doorman S3 (1.x.x)',
                     icon: '',
                     iconColor: '',
-                    details: 'Ältere Boards ohne Steckverbinder für Erweiterungen, nur für TC:BUS. Nicht für Revision <code>1.4.0</code>.',
+                    details: 'Ältere Boards ohne Steckverbinder für Erweiterungen, nur für TC:BUS.',
+                    requirement: 'Nicht für Revision 1.4.0',
                     extensions: null
                 },
                 {

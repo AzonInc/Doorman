@@ -116,7 +116,8 @@ export default {
                     name: 'Doorman S3 (1.x.x)',
                     icon: '',
                     iconColor: '',
-                    details: 'Older boards without the extension board connector, for TC:BUS only. Not for revision <code>1.4.0</code>.',
+                    details: 'Older boards without the extension board connector, for TC:BUS only.',
+                    requirement: 'Not for revision 1.4.0',
                     extensions: null
                 },
                 {
