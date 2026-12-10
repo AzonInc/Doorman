@@ -1,0 +1,473 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useData } from 'vitepress'
+import { SYSTEMS, system } from '../system'
+
+// Test page for the firmware build service (scripts/firmware_build_server.py).
+// The server decides which combinations exist, this page only shows them.
+const API = (import.meta as any).env?.VITE_FIRMWARE_BUILD_API || 'http://localhost:30003'
+const STORAGE_KEY = 'doorman-firmware-build'
+const STEPS = ['bus', 'host', 'api_variant', 'firmware', 'audio_package'] as const
+type Step = typeof STEPS[number]
+
+const { lang } = useData()
+const de = computed(() => lang.value.startsWith('de'))
+
+const t = computed(() => de.value
+  ? {
+      steps: { bus: 'System', host: 'Hardware', api_variant: 'Smart Home', firmware: 'Firmware', audio_package: 'Audio-Paket' },
+      unreachable: 'Der Build-Service ist gerade nicht erreichbar.',
+      retry: 'Erneut versuchen',
+      email: 'E-Mail-Adresse (optional)',
+      emailHint: 'Du bekommst eine Nachricht, sobald die Firmware fertig ist. Die Adresse wird danach gelöscht.',
+      build: 'Firmware bauen',
+      sending: 'Wird gesendet …',
+      queued: 'Dein Build wartet in der Warteschlange.',
+      position: (n: number) => n === 1 ? 'Ein Build ist vor dir.' : `${n} Builds sind vor dir.`,
+      building: 'Deine Firmware wird gebaut. Das dauert einige Minuten.',
+      keepOpen: 'Du kannst die Seite schließen und später über denselben Link zurückkommen.',
+      done: 'Deine Firmware ist fertig.',
+      failed: 'Der Build ist fehlgeschlagen.',
+      expires: (time: string) => `Download verfügbar bis ${time}.`,
+      install: 'Jetzt per USB installieren',
+      installText: 'Verbinde den Doorman per USB und installiere die Firmware direkt aus dem Browser.',
+      noSerial: 'Dein Browser unterstützt kein Web Serial. Nutze einen Chromium-basierten Browser oder lade die Firmware herunter.',
+      noHttps: 'Web Serial funktioniert nur über HTTPS.',
+      downloads: 'Oder herunterladen:',
+      factory: 'Firmware für die Erstinstallation (USB)',
+      ota: 'Firmware für Updates (OTA)',
+      yamlTitle: 'YAML-Konfiguration',
+      yamlText: 'Mit dieser Konfiguration kannst du dieselbe Firmware selbst mit ESPHome bauen und anpassen.',
+      yamlDownload: 'YAML herunterladen',
+      copy: 'Kopieren',
+      copied: 'Kopiert',
+      again: 'Neue Firmware zusammenstellen',
+      gone: 'Dieser Build existiert nicht mehr oder ist abgelaufen.',
+      link: 'Link zu diesem Build',
+      log: 'Ende des Build-Protokolls'
+    }
+  : {
+      steps: { bus: 'System', host: 'Hardware', api_variant: 'Smart Home', firmware: 'Firmware', audio_package: 'Audio package' },
+      unreachable: 'The build service is not reachable right now.',
+      retry: 'Try again',
+      email: 'Mail address (optional)',
+      emailHint: 'You get a message as soon as the firmware is ready. The address is deleted afterwards.',
+      build: 'Build firmware',
+      sending: 'Sending …',
+      queued: 'Your build is waiting in the queue.',
+      position: (n: number) => n === 1 ? 'One build is ahead of you.' : `${n} builds are ahead of you.`,
+      building: 'Your firmware is being built. This takes a few minutes.',
+      keepOpen: 'You can close this page and come back later with the same link.',
+      done: 'Your firmware is ready.',
+      failed: 'The build failed.',
+      expires: (time: string) => `Download available until ${time}.`,
+      install: 'Install now with USB',
+      installText: 'Connect your Doorman with USB and install the firmware straight from the browser.',
+      noSerial: 'Your browser does not support Web Serial. Use a Chromium based browser or download the firmware.',
+      noHttps: 'Web Serial only works with HTTPS.',
+      downloads: 'Or download it:',
+      factory: 'Firmware for the first installation (USB)',
+      ota: 'Firmware for updates (OTA)',
+      yamlTitle: 'YAML configuration',
+      yamlText: 'With this configuration you can build and customize the same firmware yourself with ESPHome.',
+      yamlDownload: 'Download YAML',
+      copy: 'Copy',
+      copied: 'Copied',
+      again: 'Configure another firmware',
+      gone: 'This build does not exist any more or has expired.',
+      link: 'Link to this build',
+      log: 'End of the build log'
+    })
+
+// Names and short descriptions of the options. An option the server offers
+// but which is missing here is shown with its key.
+const LABELS: Record<Step, Record<string, { title: string, overline?: string, en?: string, de?: string }>> = {
+  bus: Object.fromEntries(SYSTEMS.map((s) => [s.key, { title: s.short, overline: s.brand, en: s.details.en, de: s.details.de }])),
+  host: {
+    'doorman-s3-rev2': { title: 'Doorman S3 2.x.x', overline: 'Core Board' },
+    'doorman-s3-rev2-audio': { title: 'Doorman S3 2.x.x + Audio', overline: 'Core Board', en: 'With the audio extension board.', de: 'Mit der Audio Erweiterung.' },
+    'doorman-s3': { title: 'Doorman S3 1.x.x', overline: 'Core Board', en: 'Not for revision 1.4.0.', de: 'Nicht für Revision 1.4.0.' },
+    'doorman-s3-quad': { title: 'Doorman S3 1.4.0', overline: 'Core Board' },
+    'esp32-s3': { title: 'ESP32-S3 (Octal)', overline: 'Generic' },
+    'esp32-s3-quad': { title: 'ESP32-S3 (Quad)', overline: 'Generic' },
+    'esp32': { title: 'ESP32', overline: 'Generic' }
+  },
+  api_variant: {
+    ha: { title: 'Home Assistant' },
+    mqtt: { title: 'MQTT' },
+    homekit: { title: 'HomeKit' },
+    custom: { title: 'Custom', en: 'Without a smart home integration.', de: 'Ohne Smart-Home-Integration.' }
+  },
+  firmware: {
+    standard: { title: 'Standard' },
+    'nuki-bridge': { title: 'Nuki Bridge', en: 'Controls a Nuki smart lock with Bluetooth.', de: 'Steuert ein Nuki Smart Lock über Bluetooth.' }
+  },
+  audio_package: {
+    audio: { title: 'Audio', en: 'Media player on the bus audio, for tests.', de: 'Media Player auf dem Bus-Audio, zum Testen.' },
+    intercom: { title: 'Intercom', en: 'Two way audio with Home Assistant.', de: 'Gegensprechen mit Home Assistant.' },
+    assist: { title: 'Assist', en: 'Bus audio as microphone and speaker of the Assist pipeline.', de: 'Bus-Audio als Mikrofon und Lautsprecher der Assist-Pipeline.' }
+  }
+}
+
+const options = ref<any>(null)
+const unreachable = ref(false)
+const selected = ref<Record<Step, string>>({ bus: '', host: '', api_variant: '', firmware: '', audio_package: '' })
+const email = ref('')
+const sending = ref(false)
+const error = ref('')
+const build = ref<any>(null)
+const copied = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
+
+// Options of a step that fit the selection of the steps before it
+function choices(step: Step): string[] {
+  if (!options.value) return []
+  const index = STEPS.indexOf(step)
+  const result: string[] = []
+  for (const combination of options.value.combinations as string[][]) {
+    if (STEPS.slice(0, index).every((s, i) => combination[i] === selected.value[s]) && !result.includes(combination[index])) {
+      result.push(combination[index])
+    }
+  }
+  return result
+}
+
+const visibleSteps = computed(() => STEPS.filter((step) => step !== 'audio_package' || choices(step).length > 1))
+
+// A selection that does not fit any more falls back to the first option
+function fixSelection() {
+  for (const step of STEPS) {
+    const available = choices(step)
+    if (!available.includes(selected.value[step])) selected.value[step] = available[0] || ''
+  }
+}
+
+watch(selected, fixSelection, { deep: true })
+
+function label(step: Step, key: string) {
+  const entry = LABELS[step][key] || { title: key }
+  return { title: entry.title, overline: entry.overline, details: de.value ? entry.de : entry.en }
+}
+
+async function loadOptions() {
+  unreachable.value = false
+  try {
+    const response = await fetch(`${API}/options`)
+    if (!response.ok) throw new Error()
+    options.value = await response.json()
+    if (!selected.value.bus) selected.value.bus = system.value
+    fixSelection()
+  } catch {
+    unreachable.value = true
+  }
+}
+
+function setBuildInUrl(id: string | null) {
+  const url = new URL(window.location.href)
+  if (id) url.searchParams.set('build', id)
+  else url.searchParams.delete('build')
+  window.history.replaceState(null, '', url)
+  try {
+    if (id) localStorage.setItem(STORAGE_KEY, id)
+    else localStorage.removeItem(STORAGE_KEY)
+  } catch {}
+}
+
+async function loadBuild(id: string) {
+  clearTimeout(timer)
+  try {
+    const response = await fetch(`${API}/builds/${encodeURIComponent(id)}`)
+    if (response.status === 404) {
+      build.value = null
+      error.value = t.value.gone
+      setBuildInUrl(null)
+      return
+    }
+    if (!response.ok) throw new Error()
+    build.value = await response.json()
+    error.value = ''
+  } catch {
+    // Keep what is shown and try again, the service may just restart
+  }
+  if (!build.value || build.value.status === 'queued' || build.value.status === 'building') {
+    timer = setTimeout(() => loadBuild(id), 5000)
+  }
+}
+
+async function startBuild() {
+  sending.value = true
+  error.value = ''
+  try {
+    const response = await fetch(`${API}/builds`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...selected.value, email: email.value.trim() || undefined, lang: de.value ? 'de' : 'en' })
+    })
+    const data = await response.json()
+    if (!response.ok) {
+      error.value = data.error || t.value.unreachable
+      return
+    }
+    build.value = data
+    email.value = ''
+    setBuildInUrl(data.id)
+    if (data.status === 'queued' || data.status === 'building') timer = setTimeout(() => loadBuild(data.id), 5000)
+  } catch {
+    error.value = t.value.unreachable
+  } finally {
+    sending.value = false
+  }
+}
+
+function reset() {
+  clearTimeout(timer)
+  build.value = null
+  error.value = ''
+  setBuildInUrl(null)
+}
+
+function fileUrl(name: string) {
+  return `${API}/builds/${encodeURIComponent(build.value.id)}/${name}`
+}
+
+const buildLink = computed(() => build.value && typeof window !== 'undefined' ? window.location.href : '')
+
+const expires = computed(() => build.value?.expires
+  ? new Date(build.value.expires * 1000).toLocaleString(de.value ? 'de-DE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+  : '')
+
+const summary = computed(() => build.value
+  ? STEPS.filter((step) => step !== 'audio_package' || build.value.options.host === options.value?.audio_host)
+      .map((step) => label(step, build.value.options[step]).title).join(' · ')
+  : '')
+
+async function copyYaml() {
+  try {
+    await navigator.clipboard.writeText(build.value.yaml)
+    copied.value = true
+    setTimeout(() => { copied.value = false }, 2000)
+  } catch {}
+}
+
+onMounted(() => {
+  loadOptions()
+  let id = new URL(window.location.href).searchParams.get('build')
+  if (!id) {
+    try { id = localStorage.getItem(STORAGE_KEY) } catch {}
+  }
+  if (id) {
+    setBuildInUrl(id)
+    loadBuild(id)
+  }
+})
+
+onBeforeUnmount(() => clearTimeout(timer))
+</script>
+
+<template>
+  <div class="firmware-builder">
+    <!-- Status of a requested build -->
+    <div v-if="build" class="firmware-builder-status">
+      <p class="firmware-builder-summary">{{ summary }}</p>
+
+      <div v-if="build.status === 'queued'" class="tip custom-block">
+        <p>{{ t.queued }} <span v-if="build.position">{{ t.position(build.position) }}</span></p>
+        <p>{{ t.keepOpen }}</p>
+      </div>
+      <div v-else-if="build.status === 'building'" class="tip custom-block">
+        <p><span class="firmware-builder-spinner" /> {{ t.building }}</p>
+        <p>{{ t.keepOpen }}</p>
+      </div>
+      <div v-else-if="build.status === 'done'" class="tip custom-block">
+        <p>{{ t.done }} <span v-if="expires">{{ t.expires(expires) }}</span></p>
+        <p>{{ t.installText }}</p>
+        <esp-web-install-button :manifest="fileUrl('manifest.json')">
+          <button slot="activate">
+            <div class="custom-layout">
+              <a class="btn">{{ t.install }}</a>
+            </div>
+          </button>
+          <div slot="unsupported">{{ t.noSerial }}</div>
+          <div slot="not-allowed">{{ t.noHttps }}</div>
+        </esp-web-install-button>
+        <p>{{ t.downloads }}</p>
+        <p class="firmware-builder-downloads custom-layout">
+          <a class="btn alt" :href="fileUrl('firmware.factory.bin')">{{ t.factory }}</a>
+          <a class="btn alt" :href="fileUrl('firmware.ota.bin')">{{ t.ota }}</a>
+        </p>
+      </div>
+      <div v-else class="danger custom-block">
+        <p>{{ t.failed }}</p>
+        <details v-if="build.log">
+          <summary>{{ t.log }}</summary>
+          <pre class="firmware-builder-code">{{ build.log }}</pre>
+        </details>
+      </div>
+
+      <p v-if="build.status === 'queued' || build.status === 'building'" class="firmware-builder-link">
+        {{ t.link }}: <a :href="buildLink">{{ buildLink }}</a>
+      </p>
+
+      <h2>{{ t.yamlTitle }}</h2>
+      <p>{{ t.yamlText }}</p>
+      <p class="custom-layout firmware-builder-downloads">
+        <a class="btn" :href="fileUrl('config.yaml')">{{ t.yamlDownload }}</a>
+        <button type="button" class="btn" @click="copyYaml">{{ copied ? t.copied : t.copy }}</button>
+      </p>
+      <pre class="firmware-builder-code">{{ build.yaml }}</pre>
+
+      <p class="custom-layout"><button type="button" class="btn" @click="reset">{{ t.again }}</button></p>
+    </div>
+
+    <!-- Service not reachable -->
+    <div v-else-if="unreachable" class="warning custom-block">
+      <p>{{ t.unreachable }}</p>
+      <p class="custom-layout"><button type="button" class="btn" @click="loadOptions">{{ t.retry }}</button></p>
+    </div>
+
+    <!-- Selection -->
+    <form v-else-if="options" class="fw_wizard firmware-builder-form" @submit.prevent="startBuild">
+      <div v-if="error" class="danger custom-block"><p>{{ error }}</p></div>
+
+      <template v-for="step in visibleSteps" :key="step">
+        <h2>{{ t.steps[step] }}</h2>
+        <div class="firmware_option_row">
+          <label v-for="key in choices(step)" :key="key" class="firmware_option">
+            <input type="radio" class="reset_default" :name="'firmware_builder_' + step" :value="key" v-model="selected[step]">
+            <span class="checkmark">
+              <div v-if="label(step, key).overline" class="fw_overline">{{ label(step, key).overline }}</div>
+              <div class="title">{{ label(step, key).title }}</div>
+              <div v-if="label(step, key).details" class="details">{{ label(step, key).details }}</div>
+            </span>
+          </label>
+        </div>
+      </template>
+
+      <template v-if="options.mail">
+        <h2>{{ t.email }}</h2>
+        <input v-model="email" type="email" class="firmware-builder-email" maxlength="254" autocomplete="email" placeholder="name@example.com">
+        <p class="firmware-builder-hint">{{ t.emailHint }}</p>
+      </template>
+
+      <p class="custom-layout firmware-builder-submit">
+        <button type="submit" class="btn" :disabled="sending">{{ sending ? t.sending : t.build }}</button>
+      </p>
+    </form>
+  </div>
+</template>
+
+<style>
+.firmware-builder h2 {
+  margin: 32px 0 16px;
+  padding-top: 0;
+  border-top: none;
+  font-size: 18px;
+}
+
+.firmware-builder .firmware_option_row .firmware_option .checkmark {
+  min-width: 0;
+  padding: 18px;
+}
+
+.firmware-builder .firmware_option_row .firmware_option .checkmark .details {
+  padding-top: 4px;
+  line-height: 20px;
+  font-size: 13px;
+}
+
+.firmware-builder-summary {
+  font-weight: 600;
+}
+
+.firmware-builder-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.firmware-builder-downloads .btn {
+  text-decoration: none;
+}
+
+.firmware-builder .custom-layout .btn.alt {
+  border-color: var(--vp-button-alt-border);
+  color: var(--vp-button-alt-text);
+  background-color: var(--vp-button-alt-bg);
+}
+
+.firmware-builder .custom-layout .btn.alt:hover {
+  border-color: var(--vp-button-alt-hover-border);
+  color: var(--vp-button-alt-hover-text);
+  background-color: var(--vp-button-alt-hover-bg);
+}
+
+.firmware-builder esp-web-install-button button[slot='activate'] {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.firmware-builder-link {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  word-break: break-all;
+}
+
+.firmware-builder-code {
+  max-height: 420px;
+  overflow: auto;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--vp-code-block-bg);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.firmware-builder-email {
+  width: 100%;
+  max-width: 360px;
+  padding: 8px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg-soft);
+  font-size: 14px;
+}
+
+.firmware-builder-email:focus {
+  border-color: var(--vp-c-brand-1);
+  outline: none;
+}
+
+.firmware-builder-hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.firmware-builder-submit {
+  margin-top: 32px;
+}
+
+.firmware-builder-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  border: 2px solid var(--vp-c-divider);
+  border-top-color: var(--vp-c-brand-1);
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: firmware-builder-spin 0.8s linear infinite;
+}
+
+@keyframes firmware-builder-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .firmware-builder-spinner {
+    animation: none;
+  }
+}
+</style>

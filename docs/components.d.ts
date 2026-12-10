@@ -10,6 +10,7 @@ declare module 'vue' {
     AudioCampaign: typeof import('./.vitepress/theme/components/AudioCampaign.vue')['default']
     AudioCampaignPopup: typeof import('./.vitepress/theme/components/AudioCampaignPopup.vue')['default']
     ContactModal: typeof import('./.vitepress/theme/components/ContactModal.vue')['default']
+    FirmwareBuilder: typeof import('./.vitepress/theme/components/FirmwareBuilder.vue')['default']
     IconIcRoundOtherHouses: typeof import('~icons/ic/round-other-houses')['default']
     IconLineMdUploadingLoop: typeof import('~icons/line-md/uploading-loop')['default']
     IconMdiAccountOutline: typeof import('~icons/mdi/account-outline')['default']

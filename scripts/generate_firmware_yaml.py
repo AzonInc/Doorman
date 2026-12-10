@@ -114,13 +114,48 @@ API_PACKAGES = {
     'custom': 'api/custom.yaml',
 }
 
+# Packages for the audio extension board (host doorman-s3-rev2-audio).
+# The generated configurations use DEFAULT_AUDIO_PACKAGE, the others can be
+# selected with the firmware build service (scripts/firmware_build_server.py).
+#   path:         Package file
+#   api_variants: Supported API variants (None = all)
+#   buses:        Supported bus package sets (None = all)
+#   available:    Optional, False keeps a package out of the build service
+AUDIO_HOST = 'doorman-s3-rev2-audio'
+AUDIO_PACKAGES = {
+    'audio': {
+        'name': 'Audio',
+        'path': 'extension_boards/audio.yaml',
+        'api_variants': None,
+        'buses': None,
+    },
+    'intercom': {
+        'name': 'Intercom',
+        'path': 'extension_boards/audio-intercom.yaml',
+        # Uses the intercom API of Home Assistant and TC:BUS telegrams
+        'api_variants': ['ha'],
+        'buses': ['tc-bus'],
+        # Does not build at the moment, its external components are no longer
+        # where the package expects them
+        'available': False,
+    },
+    'assist': {
+        'name': 'Assist',
+        'path': 'extension_boards/audio-assist.yaml',
+        # The voice assistant needs the Home Assistant API
+        'api_variants': ['ha'],
+        'buses': None,
+    },
+}
+DEFAULT_AUDIO_PACKAGE = 'audio'
+
 def get_bus_api_package(api_variant, bus):
     """Bus specific part of an API package, e.g. api/homeassistant.scs-bus.yaml (None if there is none)"""
     base, ext = os.path.splitext(API_PACKAGES[api_variant])
     path = f'{base}.{bus}{ext}'
     return path if os.path.exists(os.path.join(FIRMWARE_DIR, 'packages', path)) else None
 
-def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT_BUS):
+def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT_BUS, audio_package=DEFAULT_AUDIO_PACKAGE):
     # Define packages in exact order with their conditions
     has_psram = host in [
         'esp32-s2',
@@ -175,10 +210,8 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
         ### Basic configuration
         ('extension_board', 'extension_boards/common.yaml', is_doorman_s3_rev_2),
         ### Audio Extension Board
-        ('extension_board_audio', 'extension_boards/audio.yaml', host == 'doorman-s3-rev2-audio'),
-        ### Alternatives: intercom (two way audio) or the Assist pipeline of Home Assistant
-        #('extension_board_audio', 'extension_boards/audio-intercom.yaml', host == 'doorman-s3-rev2-audio'),
-        #('extension_board_audio', 'extension_boards/audio-assist.yaml', host == 'doorman-s3-rev2-audio' and api_variant == 'ha'),
+        ### See AUDIO_PACKAGES for the alternatives
+        ('extension_board_audio', AUDIO_PACKAGES[audio_package]['path'], host == AUDIO_HOST),
 
 
         # Setup Software
@@ -202,7 +235,8 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
         ### ESPHome
         ('ota_esphome', 'ota/esphome.yaml', True),
         ### HTTP OTA for factory config
-        ('ota_http', 'ota/http.yaml', factory),
+        ### Not with another audio package, the update would replace it with the released firmware
+        ('ota_http', 'ota/http.yaml', factory and audio_package == DEFAULT_AUDIO_PACKAGE),
 
         ## API integration
         ### Bus independent part
@@ -256,7 +290,7 @@ def get_config_name(host, api_variant, firmware, branch, factory=False, bus=DEFA
     factory_suffix = '.factory' if factory else ''
     return f'{host}{bus_part}.{api_variant}.{firmware}.{branch}{factory_suffix}'
 
-def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bus=DEFAULT_BUS):
+def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bus=DEFAULT_BUS, audio_package=DEFAULT_AUDIO_PACKAGE):
     bus_config = BUSES[bus]
 
     api_variant_desc = {
@@ -311,7 +345,8 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bu
     if factory:
         # Only Home Assistant variant supports dashboard import
         # The others dont use the API
-        if api_variant == "ha":
+        # The imported configuration always uses the default audio package
+        if api_variant == "ha" and audio_package == DEFAULT_AUDIO_PACKAGE:
             content += [
                 '',
                 'dashboard_import:',
@@ -326,7 +361,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bu
             '  password: !secret wifi_password',
         ]
 
-    packages = get_packages(host, api_variant, firmware, branch, factory, bus)
+    packages = get_packages(host, api_variant, firmware, branch, factory, bus, audio_package)
     
     content += [
         '',
@@ -352,6 +387,25 @@ FIRMWARES = ['standard', 'nuki-bridge']
 BRANCHES = ['master', 'dev', 'local']
 FACTORY_BUILDS = [False, True]
 
+def is_valid_combination(bus, host, api_variant, firmware, audio_package=DEFAULT_AUDIO_PACKAGE):
+    """True if a firmware can be built from these options"""
+    bus_config = BUSES.get(bus)
+    audio_config = AUDIO_PACKAGES.get(audio_package)
+    if bus_config is None or audio_config is None or not audio_config.get('available', True):
+        return False
+    if host != AUDIO_HOST and audio_package != DEFAULT_AUDIO_PACKAGE:
+        return False
+    return (
+        host in HOST_ARCHITECTURES
+        and (bus_config['hosts'] is None or host in bus_config['hosts'])
+        and api_variant in bus_config['api_variants']
+        and firmware in bus_config['firmwares']
+        and not (firmware == 'nuki-bridge' and 'mqtt' in api_variant)
+        and not (firmware == 'nuki-bridge' and host == AUDIO_HOST)  # Not enough flash for audio + Nuki
+        and (audio_config['api_variants'] is None or api_variant in audio_config['api_variants'])
+        and (audio_config['buses'] is None or bus_config.get('packages', bus) in audio_config['buses'])
+    )
+
 def main():
     os.makedirs(os.path.join(FIRMWARE_DIR, 'configurations'), exist_ok=True)
     
@@ -360,12 +414,8 @@ def main():
         (bus, host, api_variant, firmware, branch, factory)
         for bus, bus_config in BUSES.items()
         for host, api_variant, firmware, branch, factory in product(HOST_ARCHITECTURES, API_VARIANTS, FIRMWARES, BRANCHES, FACTORY_BUILDS)
-        if (bus_config['hosts'] is None or host in bus_config['hosts'])
-        and api_variant in bus_config['api_variants']
-        and firmware in bus_config['firmwares']
+        if is_valid_combination(bus, host, api_variant, firmware)
         and not (factory and not bus_config['factory'])
-        and not (firmware == 'nuki-bridge' and 'mqtt' in api_variant)
-        and not (firmware == 'nuki-bridge' and host == 'doorman-s3-rev2-audio')  # Not enough flash for audio + Nuki
         and not (factory and branch == 'local')  # CI builds make no sense for local
     ]
 

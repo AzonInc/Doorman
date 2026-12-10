@@ -26,3 +26,6 @@ __pycache__
 secrets.yaml
 firmware/configurations/.gitignore
 .history/
+
+# Firmware build service (scripts/firmware_build_server.py)
+firmware/.build_service/
