@@ -6,6 +6,11 @@ description: Step-by-step guide for installing or updating the Doorman firmware,
 import { ref, watch, nextTick } from 'vue';
 import { inBrowser } from 'vitepress'
 import pkg from '../../../package.json';
+// Intercom system selected in the navigation, the configurations below follow it
+import { computed } from 'vue';
+import { SYSTEMS, system as selectedSystem } from '../../../.vitepress/theme/system'
+
+const selectedSystemName = computed(() => SYSTEMS.find((s) => s.key === selectedSystem.value)?.name)
 </script>
 <script>
 // Intercom system selected in the navigation, shared by all pages
@@ -572,9 +577,41 @@ The Dashboard import does only work if you have flashed the `Home Assistant` Sma
 :::
 
 The adopted configuration could look like this:
+<div v-if="selectedSystem === 'tc-bus'">
+
 ```yaml
 <!--@include: ../../../../firmware/configurations/doorman-s3-rev2.ha.standard.master.yaml-->
 ```
+
+</div>
+<div v-if="selectedSystem === 'scs-bus'">
+
+```yaml
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.scs-bus.ha.standard.master.yaml-->
+```
+
+</div>
+<div v-if="selectedSystem === 'siedle-in-home-bus'">
+
+```yaml
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.ha.standard.master.yaml-->
+```
+
+</div>
+<div v-if="selectedSystem === 'siedle-1n'">
+
+```yaml
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-1n.ha.standard.master.yaml-->
+```
+
+</div>
+<div v-if="selectedSystem === 'siedle-6n'">
+
+```yaml
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-6n.ha.standard.master.yaml-->
+```
+
+</div>
 
 ### ESPHome CLI
 If you choose this option, you likely know what you're doing — just run the following command with your YAML configuration file.
@@ -606,6 +643,10 @@ esphome run <yamlfile.yaml>
 
 
 ### Standard Firmware
+The configurations are shown for <b>{{ selectedSystemName }}</b>, the intercom system selected in the sidebar.
+
+<div v-if="selectedSystem === 'tc-bus'">
+
 ::: details Doorman S3 (2.0+)
 ::: code-group
 ```yaml [Home Assistant]
@@ -718,7 +759,153 @@ esphome run <yamlfile.yaml>
 ```
 :::
 
+</div>
+<div v-if="selectedSystem === 'scs-bus'">
+
+::: details Doorman S3 (2.0+)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.scs-bus.ha.standard.master.yaml-->
+```
+```yaml [MQTT]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.scs-bus.mqtt.standard.master.yaml-->
+```
+```yaml [HomeKit]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.scs-bus.homekit.standard.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.scs-bus.custom.standard.master.yaml-->
+```
+:::
+
+::: details Doorman S3 (2.0+) + Audio Extension Board
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.scs-bus.ha.standard.master.yaml-->
+```
+```yaml [MQTT]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.scs-bus.mqtt.standard.master.yaml-->
+```
+```yaml [HomeKit]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.scs-bus.homekit.standard.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.scs-bus.custom.standard.master.yaml-->
+```
+:::
+
+</div>
+<div v-if="selectedSystem === 'siedle-in-home-bus'">
+
+::: details Doorman S3 (2.0+)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.ha.standard.master.yaml-->
+```
+```yaml [MQTT]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.mqtt.standard.master.yaml-->
+```
+```yaml [HomeKit]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.homekit.standard.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.custom.standard.master.yaml-->
+```
+:::
+
+::: details Doorman S3 (2.0+) + Audio Extension Board
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-in-home-bus.ha.standard.master.yaml-->
+```
+```yaml [MQTT]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-in-home-bus.mqtt.standard.master.yaml-->
+```
+```yaml [HomeKit]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-in-home-bus.homekit.standard.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-in-home-bus.custom.standard.master.yaml-->
+```
+:::
+
+</div>
+<div v-if="selectedSystem === 'siedle-1n'">
+
+::: details Doorman S3 (2.0+)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-1n.ha.standard.master.yaml-->
+```
+```yaml [MQTT]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-1n.mqtt.standard.master.yaml-->
+```
+```yaml [HomeKit]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-1n.homekit.standard.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-1n.custom.standard.master.yaml-->
+```
+:::
+
+::: details Doorman S3 (2.0+) + Audio Extension Board
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-1n.ha.standard.master.yaml-->
+```
+```yaml [MQTT]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-1n.mqtt.standard.master.yaml-->
+```
+```yaml [HomeKit]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-1n.homekit.standard.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-1n.custom.standard.master.yaml-->
+```
+:::
+
+</div>
+<div v-if="selectedSystem === 'siedle-6n'">
+
+::: details Doorman S3 (2.0+)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-6n.ha.standard.master.yaml-->
+```
+```yaml [MQTT]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-6n.mqtt.standard.master.yaml-->
+```
+```yaml [HomeKit]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-6n.homekit.standard.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-6n.custom.standard.master.yaml-->
+```
+:::
+
+::: details Doorman S3 (2.0+) + Audio Extension Board
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-6n.ha.standard.master.yaml-->
+```
+```yaml [MQTT]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-6n.mqtt.standard.master.yaml-->
+```
+```yaml [HomeKit]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-6n.homekit.standard.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2-audio.siedle-6n.custom.standard.master.yaml-->
+```
+:::
+
+</div>
+
 ### Nuki Bridge Firmware
+The configurations are shown for <b>{{ selectedSystemName }}</b>, the intercom system selected in the sidebar.
+
+<div v-if="selectedSystem === 'tc-bus'">
+
 ::: details Doorman S3 (2.0+)
 ::: code-group
 ```yaml [Home Assistant]
@@ -778,6 +965,60 @@ esphome run <yamlfile.yaml>
 <!--@include: ../../../../firmware/configurations/esp32.custom.nuki-bridge.master.yaml-->
 ```
 :::
+
+</div>
+<div v-if="selectedSystem === 'scs-bus'">
+
+::: details Doorman S3 (2.0+)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.scs-bus.ha.nuki-bridge.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.scs-bus.custom.nuki-bridge.master.yaml-->
+```
+:::
+
+</div>
+<div v-if="selectedSystem === 'siedle-in-home-bus'">
+
+::: details Doorman S3 (2.0+)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.ha.nuki-bridge.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-in-home-bus.custom.nuki-bridge.master.yaml-->
+```
+:::
+
+</div>
+<div v-if="selectedSystem === 'siedle-1n'">
+
+::: details Doorman S3 (2.0+)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-1n.ha.nuki-bridge.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-1n.custom.nuki-bridge.master.yaml-->
+```
+:::
+
+</div>
+<div v-if="selectedSystem === 'siedle-6n'">
+
+::: details Doorman S3 (2.0+)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-6n.ha.nuki-bridge.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-s3-rev2.siedle-6n.custom.nuki-bridge.master.yaml-->
+```
+:::
+
+</div>
 
 ## Experimental Firmware
 
