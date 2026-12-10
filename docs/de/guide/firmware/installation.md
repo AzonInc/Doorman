@@ -391,6 +391,18 @@ export default {
         selected_option(step) {
             return this.step_options(step).find(o => o.key === this.selection(step));
         },
+        // The hardware step shows the Doorman boards and the generic boards as two groups
+        option_groups(step) {
+            const options = this.step_options(step);
+            if (step !== 'platform') return [options];
+            const groups = [];
+            for (const option of options) {
+                const last = groups[groups.length - 1];
+                if (last && last[0].brand === option.brand) last.push(option);
+                else groups.push([option]);
+            }
+            return groups;
+        },
         is_option_disabled(step, option) {
             return !!option.disabled || (step === 'variant' && !this.is_variant_allowed(option.key));
         },
@@ -465,8 +477,9 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
         <p class="custom-block-title">{{ step_titles[current_step] }}</p>
         <p v-html="step_descriptions[current_step]"></p>
     </div>
-    <div v-if="current_step !== 'summary'" class="firmware_option_row">
-        <label class="firmware_option" v-for="option in step_options(current_step)" :key="current_step + option.key">
+    <template v-if="current_step !== 'summary'">
+    <div v-for="(group, group_index) in option_groups(current_step)" :key="current_step + group_index" class="firmware_option_row" :class="{ fw_option_group: group_index > 0 }">
+        <label class="firmware_option" v-for="option in group" :key="current_step + option.key">
             <input type="radio" class="reset_default" :name="'fw_' + current_step" :disabled="is_option_disabled(current_step, option)" :checked="selection(current_step) === option.key" @change="select(current_step, option.key)">
             <span class="checkmark">
                 <span v-if="option.experimental" class="fw_experimental_corner" title="Experimentell"><icon-ph-flask-bold /></span>
@@ -478,6 +491,7 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
             </span>
         </label>
     </div>
+    </template>
     <div v-else>
         <table class="fw_wizard_summary">
             <tbody>

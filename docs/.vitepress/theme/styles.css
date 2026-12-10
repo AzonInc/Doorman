@@ -444,6 +444,14 @@ video
     cursor: not-allowed;
 }
 
+/* Following group of options, e.g. the generic boards after the Doorman boards */
+.fw_wizard .firmware_option_row.fw_option_group
+{
+    margin-top: 20px;
+    padding-top: 28px;
+    border-top: 1px solid var(--vp-c-divider);
+}
+
 .fw_wizard .firmware_option .fw_overline
 {
     line-height: 20px;
