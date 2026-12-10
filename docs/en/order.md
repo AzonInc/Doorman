@@ -786,9 +786,9 @@ export default {
 /* Form on the left, help on the right. Below 1100px the help moves under the form. */
 .order_layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 256px;
     align-items: start;
-    gap: 32px;
+    gap: 48px;
     margin-top: 24px;
 }
 
@@ -796,30 +796,34 @@ export default {
     min-width: 0;
 }
 
+/* Looks like the "On this page" outline of the other pages: a line at the left, small text, no boxes */
 .order_aside {
     position: sticky;
-    top: calc(var(--vp-nav-height) + 24px);
+    top: calc(var(--vp-nav-height) + 32px);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 24px;
+    border-left: 1px solid var(--vp-c-divider);
+    padding-left: 16px;
+    font-size: 13px;
 }
 
 .aside_card {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 20px;
-    border-radius: 12px;
-    background-color: var(--vp-c-bg-soft);
+    gap: 8px;
 }
 
 .aside_card > b {
-    font-size: 16px;
+    line-height: 32px;
+    font-size: 14px;
+    font-weight: 600;
     color: var(--vp-c-text-1);
 }
 
 .aside_card input[type=text] {
     margin: 0;
+    font-size: 13px;
     text-transform: uppercase;
 }
 
@@ -838,7 +842,7 @@ export default {
 
 .how_steps li {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     margin: 0;
 }
 
@@ -851,18 +855,22 @@ export default {
 }
 
 .how_steps li b {
-    line-height: 26px;
-    font-size: 14px;
+    line-height: 22px;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--vp-c-text-1);
 }
 
-.how_steps .number {
+.how_steps li .number {
     flex: none;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
 }
 
 .how_note,
 .aside_note {
-    margin: 0;
+    margin: 8px 0 0;
     line-height: 20px;
     font-size: 13px;
     color: var(--vp-c-text-3);
@@ -917,11 +925,6 @@ export default {
     font-size: 13px;
     font-weight: 600;
     color: var(--vp-c-text-1);
-}
-
-.how_steps .number {
-    background-color: var(--vp-c-brand-soft);
-    color: var(--vp-c-brand-1);
 }
 
 /* A request that was looked up: number, content and where it stands */
@@ -1494,7 +1497,7 @@ As part of this open-source, community-driven project, I occasionally make fully
     <div v-if="status.status == 'none'" class="aside_card">
         <b>Already sent a request?</b>
         <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Request Number #A1B2C3D4" aria-label="Request Number #A1B2C3D4" />
-        <VPButton type="button" text="Check Status" :disabled="orderHash.length != 8" @click="checkOrder" />
+        <VPButton theme="alt" type="button" text="Check Status" :disabled="orderHash.length != 8" @click="checkOrder" />
     </div>
     <div class="aside_card">
         <b>How it works</b>
