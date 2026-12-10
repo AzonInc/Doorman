@@ -134,37 +134,37 @@ html.system-dialog-open {
 }
 
 /* Two cards in the first row, the three Siedle systems in the second */
-.system-dialog-options .firmware_option_row {
+.system-dialog .system-dialog-options .firmware_option_row {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 12px;
   margin-bottom: 0;
 }
 
-.system-dialog-options .firmware_option_row .firmware_option {
+.system-dialog .system-dialog-options .firmware_option_row .firmware_option {
   grid-column: span 2;
   min-width: 0;
   max-width: none;
 }
 
-.system-dialog-options .firmware_option_row .firmware_option:nth-child(-n + 2) {
+.system-dialog .system-dialog-options .firmware_option_row .firmware_option:nth-child(-n + 2) {
   grid-column: span 3;
 }
 
-.system-dialog-options .firmware_option_row .firmware_option .checkmark {
+.system-dialog .system-dialog-options .firmware_option_row .firmware_option .checkmark {
   min-width: 0;
   padding: 18px;
 }
 
-.system-dialog-options .firmware_option_row .firmware_option .checkmark .details {
+.system-dialog .system-dialog-options .firmware_option_row .firmware_option .checkmark .details {
   padding-top: 4px;
   line-height: 20px;
   font-size: 13px;
 }
 
 @media (max-width: 720px) {
-  .system-dialog-options .firmware_option_row .firmware_option,
-  .system-dialog-options .firmware_option_row .firmware_option:nth-child(-n + 2) {
+  .system-dialog .system-dialog-options .firmware_option_row .firmware_option,
+  .system-dialog .system-dialog-options .firmware_option_row .firmware_option:nth-child(-n + 2) {
     grid-column: 1 / -1;
   }
 }

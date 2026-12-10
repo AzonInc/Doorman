@@ -444,12 +444,42 @@ video
     cursor: not-allowed;
 }
 
-/* Four options are shown as two rows of two */
-@media (min-width: 601px) {
-    .fw_wizard .firmware_option_row.half .firmware_option
+/* The wizard lays the options out on a grid: three per row, four as two rows of two */
+.fw_wizard .firmware_option_row
+{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fw_wizard .firmware_option_row.half
+{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fw_wizard .firmware_option_row .firmware_option,
+.fw_wizard .firmware_option_row.half .firmware_option
+{
+    min-width: 0;
+    max-width: none;
+}
+
+.fw_wizard .firmware_option_row .firmware_option .checkmark
+{
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .fw_wizard .firmware_option_row
     {
-        flex: 1 1 calc(50% - 10px);
-        max-width: calc(50% - 10px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .fw_wizard .firmware_option_row,
+    .fw_wizard .firmware_option_row.half
+    {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
