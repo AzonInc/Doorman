@@ -14,6 +14,44 @@ script:
                 id: doorman_extension_board
                 state: "Audio Extension Board"
 
+# IO expander (TCA9536, register compatible with the PCA9536), from revision 2.3.0.
+# Older revisions do not have it, the component then fails to set up and the
+# bus audio circuit of these boards is always on.
+pca9554:
+  - id: audio_io_expander
+    i2c_id: i2c_bus
+    pin_count: 4
+    address: 0x41
+
+output:
+  # Status LED D3, lights up while P2 is low
+  - platform: gpio
+    id: audio_status_led
+    pin:
+      pca9554: audio_io_expander
+      number: 2
+      mode:
+        output: true
+      inverted: true
+
+switch:
+  # P0 switches the bus audio circuit. It only draws bus current while it is on.
+  - platform: gpio
+    id: bus_audio
+    name: "Bus Audio"
+    icon: "mdi:volume-source"
+    entity_category: CONFIG
+    restore_mode: ALWAYS_OFF
+    pin:
+      pca9554: audio_io_expander
+      number: 0
+      mode:
+        output: true
+    on_turn_on:
+      - output.turn_on: audio_status_led
+    on_turn_off:
+      - output.turn_off: audio_status_led
+
 # Setup ES8311
 audio_dac:
   - platform: es8311
@@ -66,3 +104,10 @@ media_player:
     announcement_pipeline:
         speaker: announcement_spk_resampling_input
         num_channels: 1
+    # The bus audio circuit is only switched on while something is played
+    on_play:
+      - switch.turn_on: bus_audio
+    on_announcement:
+      - switch.turn_on: bus_audio
+    on_idle:
+      - switch.turn_off: bus_audio
