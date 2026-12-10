@@ -40,8 +40,6 @@ const announcement = ref('')
 // State on the server, to see what was changed
 const saved = reactive<Record<string, string>>({})
 
-const regionKey = ref('DE')
-const region = computed(() => regions.value.find((r) => r.key === regionKey.value))
 const newCountry = reactive({ key: '', name: '' })
 
 const snapshot = (value: unknown) => JSON.stringify(value)
@@ -98,8 +96,6 @@ async function load() {
     products.value = data.products
     regions.value = data.shipping_regions
     paymentOptions.value = data.payment_options
-    for (const r of regions.value) saved['region:' + r.key] = regionState(r)
-    if (!regions.value.some((r) => r.key === regionKey.value)) regionKey.value = regions.value[0]?.key || ''
     await loadStock()
   } catch (error) {
     loadError.value = errorText(error)
@@ -123,6 +119,7 @@ async function save(id: string, action: () => Promise<void>, done: string) {
 
 // Dialogs
 const productDraft = ref<Product | null>(null)
+const regionDraft = ref<Region | null>(null)
 const stockDraft = ref<{ key: string, name: string, add: number | null, date: string, savedDate: string } | null>(null)
 const dialogError = ref('')
 
@@ -150,6 +147,7 @@ async function saveDialog(id: string, action: () => Promise<void>) {
     await action()
     productDraft.value = null
     stockDraft.value = null
+    regionDraft.value = null
     show(id, 'Saved')
     emit('changed')
   } catch (error) {
@@ -196,18 +194,29 @@ function toggleProduct(product: Product) {
   }, available ? 'Enabled' : 'Disabled')
 }
 
-function saveRegion(r: Region) {
-  const id = 'region:' + r.key
-  return save(id, async () => {
-    const { data } = await api.put(`/admin/shipping-regions/${r.key}`, {
-      options: r.options.map(({ key, name, price, max_items }) => ({ key, name, price, max_items })),
-      countries: r.countries
-    })
-    r.options = data.options
-    r.countries = data.countries
-    saved[id] = regionState(r)
-  }, 'Saved')
+function editRegion(r: Region) {
+  dialogError.value = ''
+  Object.assign(newCountry, { key: '', name: '' })
+  regionDraft.value = JSON.parse(JSON.stringify(r))
 }
+
+function saveRegion() {
+  const draft = regionDraft.value
+  if (!draft) return
+  return saveDialog('region:' + draft.key, async () => {
+    const { data } = await api.put(`/admin/shipping-regions/${draft.key}`, {
+      options: draft.options.map(({ key, name, price, max_items }) => ({ key, name, price, max_items })),
+      countries: draft.countries
+    })
+    Object.assign(regions.value.find((r) => r.key === draft.key) || {}, { options: data.options, countries: data.countries })
+  })
+}
+
+const regionChanged = computed(() => {
+  const draft = regionDraft.value
+  const current = draft && regions.value.find((r) => r.key === draft.key)
+  return !!draft && !!current && regionState(draft) !== regionState(current)
+})
 
 function addOption(r: Region) {
   r.options.push({ key: '', name: '', price: 0, max_items: 0, isNew: true })
@@ -221,12 +230,13 @@ function nameOption(option: ShippingOption) {
 function addCountry(r: Region) {
   const key = newCountry.key.trim().toUpperCase()
   const name = newCountry.name.trim()
-  if (!/^[A-Z]{2}$/.test(key) || !name) return show('region:' + r.key, 'A country needs a two letter code and a name.', true)
-  if (regions.value.some((other) => other.countries.some((c) => c.key === key))) return show('region:' + r.key, `${key} is in a region already.`, true)
+  dialogError.value = ''
+  if (!/^[A-Z]{2}$/.test(key) || !name) return void (dialogError.value = 'A country needs a two letter code and a name.')
+  const taken = r.countries.some((c) => c.key === key) || regions.value.some((other) => other.key !== r.key && other.countries.some((c) => c.key === key))
+  if (taken) return void (dialogError.value = `${key} is in a region already.`)
   r.countries.push({ key, name })
   r.countries.sort((a, b) => a.name.localeCompare(b.name))
   Object.assign(newCountry, { key: '', name: '' })
-  show('', '')
 }
 
 function togglePayment(option: PaymentOption) {
@@ -330,55 +340,36 @@ onMounted(load)
 
     <!-- Shipping -->
     <template v-else-if="tab === 'shipping'">
-      <div class="shop-pills">
-        <button v-for="r in regions" :key="r.key" type="button" :class="{ active: regionKey === r.key }" @click="regionKey = r.key">
-          {{ REGION_NAMES[r.key] || r.key }}<i v-if="isDirty('region:' + r.key, regionState(r))" title="Not saved yet">•</i>
-        </button>
-      </div>
-      <div v-if="region" class="shop-card">
-        <div class="shop-card-header">
-          <div class="shop-title">
-            <div class="shop-name">{{ REGION_NAMES[region.key] || region.key }} <Badge v-if="isDirty('region:' + region.key, regionState(region))" type="warning" text="Not saved" /></div>
-            <div class="shop-meta">
-              <span>{{ region.options.length }} {{ region.options.length === 1 ? 'option' : 'options' }}</span>
-              <span>{{ region.countries.length }} {{ region.countries.length === 1 ? 'country' : 'countries' }}</span>
-            </div>
-          </div>
-          <div class="shop-actions">
-            <span v-if="message.id === 'region:' + region.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
-            <VPButton type="button" text="Save region" :disabled="!!saving || !isDirty('region:' + region.key, regionState(region))" @click="saveRegion(region)" />
-          </div>
-        </div>
-        <div class="shop-details">
-          <div class="shop-section shop-section-wide">
-            <b>Shipping options</b>
-            <div class="shop-options">
-              <div class="shop-option shop-option-head">
-                <span>Name</span><span>Price (€)</span><span title="0 = no limit">Max. items</span><span></span>
-              </div>
-              <div v-for="(option, index) in region.options" :key="index" class="shop-option">
-                <input v-model="option.name" type="text" maxlength="100" placeholder="e.g. DHL Paket" aria-label="Name" @input="nameOption(option)">
-                <input v-model.number="option.price" type="number" min="0" step="0.01" aria-label="Price">
-                <input v-model.number="option.max_items" type="number" min="0" aria-label="Maximum items, 0 for no limit">
-                <button type="button" class="shop-remove" title="Remove this option" :disabled="region.options.length <= 1" @click="region.options.splice(index, 1)">×</button>
+      <p class="shop-hint">Every region has its own shipping options and countries. The names of the options are used in the order management, the order page has its own texts.</p>
+      <div class="shop-list">
+        <div v-for="r in regions" :key="r.key" class="shop-card">
+          <div class="shop-card-header">
+            <div class="shop-title">
+              <div class="shop-name">{{ REGION_NAMES[r.key] || r.key }}</div>
+              <div class="shop-meta">
+                <span>{{ r.options.length }} {{ r.options.length === 1 ? 'option' : 'options' }}</span>
+                <span>{{ r.countries.length }} {{ r.countries.length === 1 ? 'country' : 'countries' }}</span>
               </div>
             </div>
-            <div><VPButton theme="alt" type="button" text="Add option" @click="addOption(region)" /></div>
-            <span class="shop-hint">Max. items limits how many items fit into this option, 0 means no limit. The names here are used in the order management, the order page has its own texts.</span>
-          </div>
-          <div class="shop-section shop-section-wide">
-            <b>Countries</b>
-            <div class="shop-chips">
-              <span v-for="(country, index) in region.countries" :key="country.key" class="shop-chip">
-                {{ country.name }} <small>{{ country.key }}</small>
-                <button type="button" :title="'Remove ' + country.name" :disabled="region.countries.length <= 1" @click="region.countries.splice(index, 1)">×</button>
-              </span>
+            <div class="shop-actions">
+              <span v-if="message.id === 'region:' + r.key" :class="['shop-message', { error: message.error }]">{{ message.text }}</span>
+              <VPButton theme="alt" type="button" text="Edit" @click="editRegion(r)" />
             </div>
-            <form class="shop-add-country" @submit.prevent="addCountry(region)">
-              <input v-model="newCountry.key" type="text" maxlength="2" placeholder="Code" aria-label="Two letter country code">
-              <input v-model="newCountry.name" type="text" maxlength="100" placeholder="Country name" aria-label="Country name">
-              <VPButton theme="alt" text="Add country" />
-            </form>
+          </div>
+          <div class="shop-details">
+            <div class="shop-section">
+              <b>Shipping options</b>
+              <div class="shop-lines">
+                <div v-for="option in r.options" :key="option.key">
+                  <span>{{ option.name }}<small v-if="option.max_items > 0"> · up to {{ option.max_items }} {{ option.max_items === 1 ? 'item' : 'items' }}</small></span>
+                  <span>{{ Number(option.price || 0).toFixed(2) }} €</span>
+                </div>
+              </div>
+            </div>
+            <div class="shop-section">
+              <b>Countries</b>
+              <div class="shop-text">{{ r.countries.map((c) => c.name).join(', ') }}</div>
+            </div>
           </div>
         </div>
       </div>
@@ -429,6 +420,51 @@ onMounted(load)
       </template>
     </ContactModal>
 
+    <ContactModal :show="!!regionDraft" @close="regionDraft = null">
+      <template #header>
+        <h3>Shipping to {{ regionDraft ? REGION_NAMES[regionDraft.key] || regionDraft.key : '' }}</h3>
+      </template>
+      <template #body>
+        <div v-if="regionDraft" class="shop-dialog shop-dialog-wide">
+          <div class="shop-field">
+            <span>Shipping options</span>
+            <div class="shop-options">
+              <div class="shop-option shop-option-head">
+                <span>Name</span><span>Price (€)</span><span>Max. items</span><span></span>
+              </div>
+              <div v-for="(option, index) in regionDraft.options" :key="index" class="shop-option">
+                <input v-model="option.name" type="text" maxlength="100" placeholder="e.g. DHL Paket" aria-label="Name" @input="nameOption(option)">
+                <input v-model.number="option.price" type="number" min="0" step="0.01" aria-label="Price">
+                <input v-model.number="option.max_items" type="number" min="0" aria-label="Maximum items, 0 for no limit">
+                <button type="button" class="shop-remove" title="Remove this option" :disabled="regionDraft.options.length <= 1" @click="regionDraft.options.splice(index, 1)">×</button>
+              </div>
+            </div>
+            <div><VPButton theme="alt" type="button" text="Add option" @click="addOption(regionDraft)" /></div>
+            <small>Max. items limits how many items fit into an option, 0 means no limit.</small>
+          </div>
+          <div class="shop-field">
+            <span>Countries</span>
+            <div class="shop-chips">
+              <span v-for="(country, index) in regionDraft.countries" :key="country.key" class="shop-chip">
+                {{ country.name }} <small>{{ country.key }}</small>
+                <button type="button" :title="'Remove ' + country.name" :disabled="regionDraft.countries.length <= 1" @click="regionDraft.countries.splice(index, 1)">×</button>
+              </span>
+            </div>
+            <form class="shop-add-country" @submit.prevent="addCountry(regionDraft)">
+              <input v-model="newCountry.key" type="text" maxlength="2" placeholder="Code" aria-label="Two letter country code">
+              <input v-model="newCountry.name" type="text" maxlength="100" placeholder="Country name" aria-label="Country name">
+              <VPButton theme="alt" text="Add country" />
+            </form>
+          </div>
+          <p v-if="dialogError" class="shop-message error">{{ dialogError }}</p>
+        </div>
+      </template>
+      <template #footer>
+        <VPButton theme="alt" type="button" text="Cancel" @click="regionDraft = null" />
+        <VPButton type="button" text="Save" :disabled="!!saving || !regionChanged" @click="saveRegion" />
+      </template>
+    </ContactModal>
+
     <ContactModal :show="!!productDraft" @close="productDraft = null">
       <template #header>
         <h3>Edit product</h3>
@@ -472,8 +508,7 @@ onMounted(load)
   gap: 14px;
 }
 
-.shop-tabs,
-.shop-pills {
+.shop-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -499,26 +534,6 @@ onMounted(load)
   color: var(--vp-c-text-1);
   background-color: var(--vp-c-bg);
   box-shadow: var(--vp-shadow-1);
-}
-
-.shop-pills button {
-  padding: 4px 14px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 20px;
-  font-size: 14px;
-  color: var(--vp-c-text-2);
-  transition: color .25s, border-color .25s;
-}
-
-.shop-pills button.active {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-}
-
-.shop-pills button i {
-  margin-left: 4px;
-  font-style: normal;
-  color: var(--vp-c-warning-1);
 }
 
 .shop-hint {
@@ -591,17 +606,13 @@ onMounted(load)
 
 .shop-section {
   display: flex;
-  flex: 1 1 320px;
+  flex: 1 1 180px;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
   padding: 12px;
   border-radius: 10px;
   background-color: var(--vp-custom-block-info-bg);
-}
-
-.shop-section-wide {
-  flex-basis: 440px;
 }
 
 .shop-section > b {
@@ -687,9 +698,43 @@ onMounted(load)
   color: var(--vp-c-text-1);
 }
 
-.shop-settings .shop-part input {
+.shop-settings .shop-part input[type='number'] {
   flex: none;
   width: 72px;
+}
+
+.shop-dialog-wide {
+  width: 600px;
+}
+
+/* Read only lines inside a section */
+.shop-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.shop-lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 20px;
+}
+
+.shop-lines div span:last-child {
+  flex: none;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+
+.shop-lines small {
+  color: var(--vp-c-text-3);
+}
+
+.shop-text {
+  line-height: 20px;
+  font-size: 14px;
 }
 
 .shop-settings textarea {
