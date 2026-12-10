@@ -6,7 +6,7 @@ description: Referenz zum Doorman FFI, dem Steck-Gateway für den Smart Slot, mi
 Doorman FFI ist ein kompaktes Steck-Gateway mit ESP32. Es wird direkt in den Smart Slot der Innenstation gesteckt und von ihr versorgt, eine Verkabelung an den Bus-Klemmen ist nicht nötig.
 
 ::: warning IN ENTWICKLUNG
-Doorman FFI bekommt eine eigene Firmware ohne Audio- und Relais-Unterstützung. Diese Firmware ist noch nicht verfügbar.
+Die Firmware für Doorman FFI ist noch in Arbeit und nicht verfügbar.
 :::
 
 ## GPIO
