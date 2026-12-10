@@ -785,41 +785,110 @@ export default {
 </script>
 
 <style scoped>
-/* How the process works: a slim line of numbered steps */
-.how_steps {
+/* Form on the left, help on the right. Below 1100px the help moves under the form. */
+.order_layout {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 16px 24px;
-    margin: 24px 0 12px;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 32px;
+    margin-top: 24px;
+}
+
+.order_main {
+    min-width: 0;
+}
+
+.order_aside {
+    position: sticky;
+    top: calc(var(--vp-nav-height) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.aside_card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+}
+
+.aside_card > b {
+    font-size: 16px;
+    color: var(--vp-c-text-1);
+}
+
+.aside_card input[type=text] {
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.aside_card input[type=text]::placeholder {
+    text-transform: none;
+}
+
+.how_steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .how_steps li {
-    display: grid;
-    grid-template-columns: 26px minmax(0, 1fr);
-    gap: 2px 10px;
+    display: flex;
+    gap: 12px;
     margin: 0;
+}
+
+.how_steps li div {
+    display: flex;
+    flex-direction: column;
     line-height: 20px;
     font-size: 13px;
     color: var(--vp-c-text-2);
 }
 
 .how_steps li b {
-    align-self: center;
-    font-size: 15px;
+    line-height: 26px;
+    font-size: 14px;
     color: var(--vp-c-text-1);
 }
 
 .how_steps .number {
-    grid-row: span 2;
+    flex: none;
 }
 
-.how_note {
-    margin: 0 0 24px;
+.how_note,
+.aside_note {
+    margin: 0;
     line-height: 20px;
     font-size: 13px;
     color: var(--vp-c-text-3);
+}
+
+.aside_note summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--vp-c-text-2);
+}
+
+.aside_note p {
+    margin: 8px 0 0;
+    line-height: 20px;
+}
+
+@media (max-width: 1100px) {
+    .order_layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .order_aside {
+        position: static;
+    }
 }
 
 .wizard_intro {
@@ -855,44 +924,6 @@ export default {
 .how_steps .number {
     background-color: var(--vp-c-brand-soft);
     color: var(--vp-c-brand-1);
-}
-
-/* Look up a request */
-.request_lookup {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-    margin-bottom: 20px;
-    padding: 12px 12px 12px 20px;
-    border-radius: 12px;
-    background-color: var(--vp-c-bg-soft);
-}
-
-.request_lookup .text {
-    display: flex;
-    flex: 1 1 260px;
-    flex-direction: column;
-    line-height: 22px;
-    font-size: 14px;
-    color: var(--vp-c-text-2);
-}
-
-.request_lookup .text b {
-    font-size: 15px;
-    color: var(--vp-c-text-1);
-}
-
-.request_lookup .field {
-    display: flex;
-    flex: 0 1 420px;
-    align-items: center;
-    gap: 10px;
-}
-
-.request_lookup .field input {
-    margin: 0;
-    text-transform: uppercase;
 }
 
 /* A request that was looked up: number, content and where it stands */
@@ -1145,23 +1176,6 @@ textarea {
 
 Im Rahmen dieses **Open-Source- und Community-Projekts** stelle ich **gelegentlich vollständig gelötete Doorman-S3** mit vorinstallierter [Doorman-Firmware](guide/firmware/installation) zur Verfügung. Den kannst du direkt in dein Home Assistant Setup einbinden – ganz ohne Stress.
 
-:::details Bitte beachten: Das ist kein Shop und deine Anfrage ist unverbindlich
-Dies ist **kein offizielles, kommerzielles oder zertifiziertes Produkt**.  
-Hardware und Firmware sind das Ergebnis von Reverse-Engineering und werden ohne jegliche **Garantie hinsichtlich Sicherheit, Zuverlässigkeit oder Kompatibilität** bereitgestellt.
-
-Diese Seite stellt **keinen Shop, Verkauf oder Bestellvorgang** dar.  
-Das Ausfüllen des untenstehenden Formulars ist lediglich eine **unverbindliche Interessensbekundung**, die mir hilft, die Nachfrage einzuschätzen und Anfragen zu organisieren
-:::
-
-<ol class="how_steps">
-    <li><span class="number">1</span><b>Anfrage senden</b>Wähle deine Sprechanlage und was du brauchst. Die Anfrage ist kostenlos und unverbindlich.</li>
-    <li><span class="number">2</span><b>Prüfung</b>Ich prüfe, ob es zu deiner Innenstation passt. Du hörst nur von mir, wenn etwas unklar ist.</li>
-    <li><span class="number">3</span><b>Reservierung und Zahlung</b>Sobald ein Gerät verfügbar ist, wird es für dich reserviert und du bekommst die Zahlungsinformationen per Mail.</li>
-    <li><span class="number">4</span><b>Versand</b>Dein Doorman kommt mit vorinstallierter Firmware. Jedes Gerät unterstützt die Weiterentwicklung des Projekts.</li>
-</ol>
-
-<p class="how_note">Die Verfügbarkeit ist begrenzt und hat <b>keinen festen Zeitplan</b>. Benachrichtigungen werden automatisch versendet, <b>prüfe daher bitte auch deinen Spam-Ordner</b>, falls du innerhalb eines Monats nichts hörst.</p>
-
 <ContactModal :show="modalOpen" @close="modalOpen = false">
     <template #header>
         <h3>{{ result_title }}</h3>
@@ -1180,6 +1194,8 @@ Das Ausfüllen des untenstehenden Formulars ist lediglich eine **unverbindliche 
     </template>
 </ContactModal>
 
+<div class="order_layout">
+<div class="order_main">
 <div v-if="tracker_index >= 0" class="request_tracker">
     <div class="request_head">
         <b>Anfrage #{{ status.hash }}</b>
@@ -1264,15 +1280,6 @@ Das Ausfüllen des untenstehenden Formulars ist lediglich eine **unverbindliche 
     </p>
 </div>
 <form v-else-if="status.status == 'none'" @submit.prevent="submit">
-    <div class="request_lookup">
-        <div class="text">
-            <b>Schon eine Anfrage gesendet?</b>
-        </div>
-        <div class="field">
-            <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Anfragenummer #A1B2C3D4" aria-label="Anfragenummer #A1B2C3D4" />
-            <VPButton type="button" text="Status prüfen" :disabled="orderHash.length != 8" @click="checkOrder" />
-        </div>
-    </div>
     <div class="fw_wizard">
         <div class="fw_wizard_tabs">
             <a v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)"><icon-mdi-package-variant-closed v-if="s === 'product'" class="fw_inline_icon" /><icon-mdi-truck-outline v-else-if="s === 'shipping'" class="fw_inline_icon" /><icon-mdi-home-outline v-else-if="s === 'address'" class="fw_inline_icon" /><icon-mdi-account-outline v-else-if="s === 'contact'" class="fw_inline_icon" /><icon-mdi-credit-card-outline v-else-if="s === 'payment'" class="fw_inline_icon" /><icon-mdi-clipboard-check-outline v-else class="fw_inline_icon" /> {{ step_labels[s] }}</a>
@@ -1464,4 +1471,28 @@ Das Ausfüllen des untenstehenden Formulars ist lediglich eine **unverbindliche 
     <p>
         <VPButton text="Zurücksetzen" @click="resetOrder" />
     </p>
+</div>
+</div>
+<aside class="order_aside">
+    <div v-if="status.status == 'none'" class="aside_card">
+        <b>Schon eine Anfrage gesendet?</b>
+        <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Anfragenummer #A1B2C3D4" aria-label="Anfragenummer #A1B2C3D4" />
+        <VPButton type="button" text="Status prüfen" :disabled="orderHash.length != 8" @click="checkOrder" />
+    </div>
+    <div class="aside_card">
+        <b>So läuft es ab</b>
+        <ol class="how_steps">
+            <li><span class="number">1</span><div><b>Anfrage senden</b><span>Wähle deine Sprechanlage und was du brauchst. Die Anfrage ist kostenlos und unverbindlich.</span></div></li>
+            <li><span class="number">2</span><div><b>Prüfung</b><span>Ich prüfe, ob es zu deiner Innenstation passt. Du hörst nur von mir, wenn etwas unklar ist.</span></div></li>
+            <li><span class="number">3</span><div><b>Reservierung und Zahlung</b><span>Sobald ein Gerät verfügbar ist, wird es für dich reserviert und du bekommst die Zahlungsinformationen per Mail.</span></div></li>
+            <li><span class="number">4</span><div><b>Versand</b><span>Dein Doorman kommt mit vorinstallierter Firmware. Jedes Gerät unterstützt die Weiterentwicklung des Projekts.</span></div></li>
+        </ol>
+        <p class="how_note">Die Verfügbarkeit ist begrenzt und hat <b>keinen festen Zeitplan</b>. Benachrichtigungen werden automatisch versendet, <b>prüfe daher bitte auch deinen Spam-Ordner</b>, falls du innerhalb eines Monats nichts hörst.</p>
+        <details class="aside_note">
+            <summary>Kein Shop, deine Anfrage ist unverbindlich</summary>
+            <p>Dies ist <b>kein offizielles, kommerzielles oder zertifiziertes Produkt</b>.<br>Hardware und Firmware sind das Ergebnis von Reverse-Engineering und werden ohne jegliche <b>Garantie hinsichtlich Sicherheit, Zuverlässigkeit oder Kompatibilität</b> bereitgestellt.</p>
+            <p>Diese Seite stellt <b>keinen Shop, Verkauf oder Bestellvorgang</b> dar.<br>Das Ausfüllen des untenstehenden Formulars ist lediglich eine <b>unverbindliche Interessensbekundung</b>, die mir hilft, die Nachfrage einzuschätzen und Anfragen zu organisieren</p>
+        </details>
+    </div>
+</aside>
 </div>
