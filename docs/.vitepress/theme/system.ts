@@ -4,11 +4,11 @@ import { ref } from 'vue'
 // the sidebar (components/SystemSwitch.vue) or in the getting started guide, and is
 // shared by all pages. Pages show system specific content with v-if="system === '...'".
 export const SYSTEMS = [
-    { key: 'tc-bus', name: 'TC:BUS', brand: 'TCS / Koch' },
-    { key: 'scs-bus', name: 'SCS:BUS', brand: 'BTicino / Legrand' },
-    { key: 'siedle-in-home-bus', name: 'SIEDLE:IN-HOME-BUS', brand: 'Siedle' },
-    { key: 'siedle-1n', name: 'SIEDLE:1+n', brand: 'Siedle' },
-    { key: 'siedle-6n', name: 'SIEDLE:6+n', brand: 'Siedle' },
+    { key: 'tc-bus', name: 'TC:BUS', short: 'TC:BUS', brand: 'TCS / Koch' },
+    { key: 'scs-bus', name: 'SCS:BUS', short: 'SCS:BUS', brand: 'BTicino / Legrand' },
+    { key: 'siedle-in-home-bus', name: 'SIEDLE:IN-HOME-BUS', short: 'IN-HOME-BUS', brand: 'Siedle' },
+    { key: 'siedle-1n', name: 'SIEDLE:1+n', short: '1+n', brand: 'Siedle' },
+    { key: 'siedle-6n', name: 'SIEDLE:6+n', short: '6+n', brand: 'Siedle' },
 ]
 
 export const DEFAULT_SYSTEM = 'tc-bus'
