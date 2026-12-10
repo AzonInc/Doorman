@@ -64,6 +64,17 @@ export default {
                     details: 'Intercoms by Siedle that use the 1+n technology, e.g. HTS 711 or HTS 811. The door is opened with the relay.',
                     requirement: 'Requires Core Board revision 2.2.x or newer.',
                 },
+                {
+                    key: 'siedle-6n',
+                    brand: 'Siedle',
+                    title: '6+n',
+                    experimental: true,
+                    name: 'SIEDLE:6+n',
+                    icon: '',
+                    iconColor: '',
+                    details: 'Older intercoms by Siedle that use the 6+n technology, e.g. HT 511 or HT 611. The door is opened with the relay.',
+                    requirement: 'Requires Core Board revision 2.2.x or newer.',
+                },
             ],
             variant: '',
             platform_options: [
@@ -73,7 +84,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Recommended for the <b>Doorman S3</b> revision <code>2.0.0</code> or later with the extension board connector.',
-                    buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n'],
+                    buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n', 'siedle-6n'],
                     extensions: [
                         {
                             key: 'none',

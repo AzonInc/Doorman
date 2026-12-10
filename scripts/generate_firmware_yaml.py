@@ -27,6 +27,8 @@ def get_host_architectures():
 # To add a bus, create firmware/packages/base/<bus>.yaml (and optionally
 # api/<api>.<bus>.yaml, see API_PACKAGES) and add an entry here.
 #   name:         Display name used in the file header
+#   packages:     Optional, uses the package files of another bus (with other substitutions)
+#   substitutions: Optional, additional substitutions of the generated configurations
 #   prefix:       True adds the bus to the file name: <host>.<bus>.<api>.<firmware>.<branch>.yaml
 #                 TC:BUS has no prefix to keep the existing file names.
 #   hosts:        Supported host platforms (None = all)
@@ -77,6 +79,27 @@ BUSES = {
         # Has an apartment_doorbell binary sensor (needed for Ring To Open with Nuki)
         'apartment_doorbell': True,
     },
+    'siedle-6n': {
+        'name': 'SIEDLE:6+n',
+        'prefix': True,
+        # Uses the packages of 1+n with other defaults: the door call is 12 V AC
+        # on terminal 7 against c, the line is at 0 V while idle
+        'packages': 'siedle-1n',
+        'substitutions': {
+            'siedle_system_name': 'SIEDLE:6+n',
+            'siedle_idle_voltage': '3V',
+            'siedle_call_voltage': '8V',
+            'siedle_hold_time': '100ms',
+            'siedle_update_interval': '3ms',
+        },
+        # Core Board 2.1.0+
+        'hosts': ['doorman-s3-rev2', 'doorman-s3-rev2-audio'],
+        'api_variants': ['ha', 'mqtt', 'homekit', 'custom'],
+        'firmwares': ['standard', 'nuki-bridge'],
+        'factory': True,
+        # Has an apartment_doorbell binary sensor (needed for Ring To Open with Nuki)
+        'apartment_doorbell': True,
+    },
 }
 
 DEFAULT_BUS = 'tc-bus'
@@ -109,6 +132,9 @@ def get_packages(host, api_variant, firmware, branch, factory=False, bus=DEFAULT
 
     is_doorman_s3 = "doorman-s3" in host
     is_doorman_s3_rev_2 = "doorman-s3-rev2" in host
+
+    # A bus can use the package files of another bus
+    bus = BUSES[bus].get('packages', bus)
 
     # Packages that only work with the TC:BUS components
     is_tc_bus = bus == 'tc-bus'
@@ -267,6 +293,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bu
         f'  api_variant: "{api_variant}"',
         f'  host_platform: "{host}"',
         *([f'  bus: "{bus}"', f'  firmware_bus: ".{bus}"'] if bus_config['prefix'] else []),
+        *[f'  {key}: "{value}"' for key, value in bus_config.get('substitutions', {}).items()],
         '',
         'esphome:',
         '  name: "${name}"',

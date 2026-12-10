@@ -37,6 +37,7 @@ Wenn du nichts auswählst, zeigt die Anleitung **TC:BUS**, das System der Sprech
 | SCS:BUS | BTicino, Legrand | Experimentell, Core Board 2.3.0 oder neuer |
 | SIEDLE:IN-HOME-BUS | Siedle In-Home-Bus | Experimentell, Core Board 2.2.x oder neuer |
 | SIEDLE:1+n | Siedle 1+n-Technik, zum Beispiel HTS 711 und HTS 811 | Experimentell, Core Board 2.2.x oder neuer |
+| SIEDLE:6+n | Ältere Siedle 6+n-Technik, zum Beispiel HT 511 und HT 611 | Experimentell, Core Board 2.2.x oder neuer |
 
 ## Firmware flashen
 Wenn du ein **vorgeflashtes Doorman-Board** gekauft hast, kannst du diesen Schritt einfach überspringen — du bist startklar! 🎉
@@ -137,7 +138,7 @@ Beispiel:
 == SCS:BUS
 Öffne zuerst das Gehäuse deiner Innenstation. 2-Draht-Stationen von BTicino und Legrand haben zwei Schraubklemmen mit der Beschriftung `BUS`.
 
-Doorman wird **parallel** an den Bus angeschlossen, wie jedes andere Gerät. Verbinde die beiden `BUS`-Adern mit den beiden Bus-Klemmen `B` deines Doorman. Die Polung spielt keine Rolle.
+Doorman wird **parallel** an den Bus angeschlossen, wie jedes andere Gerät. Verbinde die beiden `BUS`-Adern mit den Bus-Klemmen `A` und `B` deines Doorman. Die Polung spielt keine Rolle.
 
 ::: danger VORSICHT
 **Schließe NIEMALS eine STROMQUELLE an die BUS-Klemmen des Doorman an.**
@@ -155,7 +156,7 @@ Die SCS:BUS Firmware ist noch nicht auf echter Hardware verifiziert und benötig
 == SIEDLE:IN-HOME-BUS
 Öffne zuerst das Gehäuse deiner Innenstation. Stationen am Siedle In-Home-Bus haben zwei Bus-Klemmen mit der Beschriftung `Ta` und `Tb`.
 
-Doorman wird **parallel** an den Bus angeschlossen, wie jedes andere Gerät. Verbinde `Ta` und `Tb` mit den beiden Bus-Klemmen `B` deines Doorman. Die Polung spielt keine Rolle.
+Doorman wird **parallel** an den Bus angeschlossen, wie jedes andere Gerät. Verbinde `Ta` und `Tb` mit den Bus-Klemmen `A` und `B` deines Doorman. Die Polung spielt keine Rolle.
 
 ::: danger VORSICHT
 **Schließe NIEMALS eine STROMQUELLE an die BUS-Klemmen des Doorman an.**
@@ -177,7 +178,7 @@ Die SIEDLE:IN-HOME-BUS Firmware ist noch nicht an allen Anlagen verifiziert und 
 
 | Haustelefon | Doorman | Zweck |
 | :----- | :----- | :----- |
-| `7` und `1` | die beiden Bus-Klemmen `B` | Türruf. Die Polung spielt keine Rolle. |
+| `7` und `1` | die Bus-Klemmen `A` und `B` | Türruf. Die Polung spielt keine Rolle. |
 | `ERT` | `ET` | Etagenruf (Wohnungsklingel), optional. |
 | `c` und `Tö` | die beiden Relais-Klemmen | Türöffner. Das Relais schließt diesen Kontakt. |
 
@@ -191,7 +192,11 @@ Die SIEDLE:IN-HOME-BUS Firmware ist noch nicht an allen Anlagen verifiziert und 
 Entferne die Jumper-Kappe auf `BUS PWR` und versorge deinen Doorman über den USB-C-Anschluss oder über die Schraubklemmen `P` (+5V bis +30V) und `G` (Ground).
 
 ::: warning EXPERIMENTELL
-Die SIEDLE:1+n Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.2.x oder neuer. Die Spannungen und Hinweise zu älteren 6+n-Anlagen stehen bei der [SIEDLE:1+n Komponente](../reference/esphome-component-siedle-1n).
+Die SIEDLE:1+n Firmware ist noch nicht auf echter Hardware verifiziert und benötigt Core Board Revision 2.2.x oder neuer. Die Spannungen stehen bei der [SIEDLE:1+n Komponente](../reference/esphome-component-siedle-1n).
+:::
+
+::: tip SIEDLE:6+n
+Die SIEDLE:6+n Firmware funktioniert genauso mit anderen Klemmen: Verbinde `7` und `c` mit `A` und `B` und das Relais mit `6.1` und `c`. Die Details stehen bei der [SIEDLE:1+n Komponente](../reference/esphome-component-siedle-1n#siedle-6-n).
 :::
 
 ::::

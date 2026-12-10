@@ -112,7 +112,7 @@ The older 6+n technology is not a bus either, so the same component can read it.
 | Storey call | `ERT` terminal | terminal 10 against `c`, 12 V AC from `b` while pressed |
 | Door release | contact `c` / `Tö` | button between `6.1` (`I`) and `c`, 12 V AC |
 
-In a 6+n system the call current flows from `b` of the power supply through the bell button of the door station to terminal 7 of the telephone, through its call device and back to `c`. Connect terminal 7 and `c` to the line terminals of Doorman, and the relay to `6.1` and `c` for the door release.
+In a 6+n system the call current flows from `b` of the power supply through the bell button of the door station to terminal 7 of the telephone, through its call device and back to `c`. Connect terminal 7 and `c` to the bus terminals `A` and `B` of Doorman, and the relay to `6.1` and `c` for the door release.
 
 The line input of the Doorman core board has a bridge rectifier, so the AC call arrives as a positive voltage and the polarity of the two wires does not matter. Lower the thresholds, as the line is at 0 V while idle. If the rectified voltage is not smoothed it still pulsates at twice the mains frequency and the samples alternate between both levels. `hold_time` bridges these gaps, and an `update_interval` that is not a divisor of 10 ms keeps the samples from hitting the gaps for a long time. With a steady voltage both options are not needed, but they do no harm.
 
@@ -128,7 +128,7 @@ siedle_1n:
   update_interval: 3ms
 ```
 
-With the Doorman firmware, set the substitutions `siedle_idle_voltage`, `siedle_call_voltage`, `siedle_hold_time` and `siedle_update_interval` instead.
+The `SIEDLE:6+n` firmware of the [web installer](../guide/firmware/installation) uses the packages of the 1+n firmware with these values. They are the substitutions `siedle_idle_voltage`, `siedle_call_voltage`, `siedle_hold_time` and `siedle_update_interval`, which you can change in your own configuration.
 
 ::: warning
 6+n is untested. The terminals and voltages above are taken from the Siedle service manual (SHB 2000), the thresholds are estimates. Whether the `ET` input reads the AC storey call of terminal 10 is not verified. Measure terminal 7 against `c` with a multimeter first, and check the `Bus Voltage` sensor while the bell button is pressed. Doorman cannot be powered from a 6+n call wire, use USB-C.
@@ -137,7 +137,7 @@ With the Doorman firmware, set the substitutions `siedle_idle_voltage`, `siedle_
 ## Doorman Firmware
 The `SIEDLE:1+n` firmware for the Doorman S3 2.x.x uses the component like this:
 
-- **Entrance Doorbell**: detected with the bus voltage measurement of the core board. Connect terminal 7 and terminal 1 to the line terminals of Doorman. The thresholds are 19.5 V (idle) and 21.5 V (door call).
+- **Entrance Doorbell**: detected with the bus voltage measurement of the core board. Connect terminal 7 and terminal 1 to the bus terminals `A` and `B` of Doorman. The thresholds are 19.5 V (idle) and 21.5 V (door call).
 - **Apartment Doorbell**: the storey call, connect the ERT terminal to `ET` (0 V idle, around 24 V while pressed).
 - **Entrance Door**: a lock that closes the door release contact `c` / `Tö` with the relay.
 - **Door Release Duration**: how long the relay stays closed, 3 seconds by default.

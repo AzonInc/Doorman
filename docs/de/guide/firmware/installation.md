@@ -60,6 +60,17 @@ export default {
                     details: 'Gegensprechanlagen von Siedle mit 1+n-Technik, z.B. HTS 711 oder HTS 811. Die Tür wird über das Relais geöffnet.',
                     requirement: 'Benötigt Core Board Revision 2.2.x oder neuer.',
                 },
+                {
+                    key: 'siedle-6n',
+                    brand: 'Siedle',
+                    title: '6+n',
+                    experimental: true,
+                    name: 'SIEDLE:6+n',
+                    icon: '',
+                    iconColor: '',
+                    details: 'Ältere Gegensprechanlagen von Siedle mit 6+n-Technik, z.B. HT 511 oder HT 611. Die Tür wird über das Relais geöffnet.',
+                    requirement: 'Benötigt Core Board Revision 2.2.x oder neuer.',
+                },
             ],
             variant: '',
             platform_options: [
@@ -69,7 +80,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Empfohlen für den <b>Doorman S3</b> revision <code>2.x.x</code> mit Erweiterungs Board Connector.',
-                    buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n'],
+                    buses: ['tc-bus', 'scs-bus', 'siedle-in-home-bus', 'siedle-1n', 'siedle-6n'],
                     extensions: [
                         {
                             key: 'none',

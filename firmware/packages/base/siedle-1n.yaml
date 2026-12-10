@@ -15,9 +15,12 @@ substitutions:
   # Device of the indoor station entities, used by the bus independent packages
   indoor_station_device_id: siedle_1n_general
 
+  # Name of the device, the 6+n firmware uses the same packages
+  siedle_system_name: "SIEDLE:1+n"
+
   # Call detection. The defaults fit 1+n (around 15 to 18 V idle, around 24 V call).
-  # For 6+n (0 V idle, 12 V AC call on terminal 7) use for example
-  # 3V / 8V / 100ms / 3ms, see the component documentation.
+  # The 6+n firmware (0 V idle, 12 V AC call on terminal 7 against c) sets
+  # 3V / 8V / 100ms / 3ms, see scripts/generate_firmware_yaml.py.
   siedle_idle_voltage: "19.5V"
   siedle_call_voltage: "21.5V"
   siedle_hold_time: "0ms"
@@ -37,7 +40,7 @@ esphome:
 
   devices:
     - id: siedle_1n_general
-      name: "SIEDLE:1+n"
+      name: "${siedle_system_name}"
       relation: child
 
 # 1+n only reads the line voltage with the ADC. Keep the transmitter

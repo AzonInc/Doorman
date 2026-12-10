@@ -39,6 +39,7 @@ If you don't choose anything, the guide shows **TC:BUS**, the system of TCS and 
 | SCS:BUS | BTicino, Legrand | Experimental, Core Board 2.3.0 or newer |
 | SIEDLE:IN-HOME-BUS | Siedle In-Home bus | Experimental, Core Board 2.2.x or newer |
 | SIEDLE:1+n | Siedle 1+n technology, for example HTS 711 and HTS 811 | Experimental, Core Board 2.2.x or newer |
+| SIEDLE:6+n | Older Siedle 6+n technology, for example HT 511 and HT 611 | Experimental, Core Board 2.2.x or newer |
 
 ## Flashing the Firmware
 If you bought a **pre-flashed Doorman PCB**, you're good to go — skip this step! 🎉
@@ -80,7 +81,7 @@ Always **double-check every connection** before plugging anything in.
 > The intercom's power supply must provide **at least 60 mA**, which is usually the case.  
 > However, since the available power is limited, **connecting additional devices like the Doorman S3 directly to the bus may cause instability** in the system.
 
-Connect the `b` wire (ground) to the bus terminal labeled `B` on your Doorman, and the `a` wire (24 V bus) to the terminal labeled `B`.
+Connect the `b` wire (ground) to the bus terminal labeled `B` on your Doorman, and the `a` wire (24 V bus) to the terminal labeled `A`.
 In older revisions, these corresponded to the `TCS:BUS` or `TC:BUS` terminals (spanning two pins).
 
 Then connect the `P` line (+24V) to the `P` terminal on your Doorman.
@@ -99,7 +100,7 @@ Example:
 > The intercom's power supply must provide **at least 60 mA**, which is usually the case.  
 > However, since the available power is limited, **connecting additional devices like the Doorman S3 directly to the bus may cause instability** in the system.
 
-Connect the `b` wire (ground) to the bus terminal labeled `B` on your Doorman, and the `a` wire (24 V bus) to the terminal labeled `B`.
+Connect the `b` wire (ground) to the bus terminal labeled `B` on your Doorman, and the `a` wire (24 V bus) to the terminal labeled `A`.
 In older revisions, these corresponded to the `TCS:BUS` or `TC:BUS` terminals (spanning two pins).
 
 Once connected, place a jumper cap on `BUS PWR` to enable power from the bus.
@@ -116,7 +117,7 @@ Example:
 > You may encounter issues receiving telegrams. If this happens, you'll need an isolated power supply to eliminate ground noise.  
 > The problem occurs because Doorman's power supply is not electrically isolated, which can cause ground loops when two different grounds are connected.
 
-Connect the `b` wire (ground) to the bus terminal labeled `B` on your Doorman, and the `a` wire (24 V bus) to the terminal labeled `B`.
+Connect the `b` wire (ground) to the bus terminal labeled `B` on your Doorman, and the `a` wire (24 V bus) to the terminal labeled `A`.
 In older revisions, these corresponded to the `TCS:BUS` or `TC:BUS` terminals (spanning two pins).
 
 Then connect the external power supply to your Doorman using the `P` (+5V to +30V) and `G` (Ground) screw terminals.
@@ -133,7 +134,7 @@ Example:
 > You may encounter issues receiving telegrams. If this happens, you'll need a USB isolator (or example, [this one](https://amzn.eu/d/fYaZGTp)) to eliminate ground noise.  
 > The problem occurs because Doorman's power supply is not electrically isolated, which can cause ground loops when two different grounds are connected.
 
-Connect the `b` wire (ground) to the bus terminal labeled `B` on your Doorman, and the `a` wire (24 V bus) to the terminal labeled `B`.
+Connect the `b` wire (ground) to the bus terminal labeled `B` on your Doorman, and the `a` wire (24 V bus) to the terminal labeled `A`.
 In older revisions, these corresponded to the `TCS:BUS` or `TC:BUS` terminals (spanning two pins).
 
 Then, power your Doorman using the USB-C port.
@@ -145,7 +146,7 @@ Example:
 == SCS:BUS
 Start by opening your indoor station's enclosure. BTicino and Legrand 2-wire stations have two screw terminals labeled `BUS`.
 
-Doorman connects **in parallel** to the bus, like any other device. Connect the two `BUS` wires to the two bus terminals labeled `B` on your Doorman. The polarity does not matter.
+Doorman connects **in parallel** to the bus, like any other device. Connect the two `BUS` wires to the bus terminals labeled `A` and `B` on your Doorman. The polarity does not matter.
 
 ::: danger CAUTION
 **NEVER connect ANY POWER SOURCE to the BUS terminals of Doorman.**
@@ -163,7 +164,7 @@ The SCS:BUS firmware is not yet verified on real hardware and requires Core Boar
 == SIEDLE:IN-HOME-BUS
 Start by opening your indoor station's enclosure. Siedle In-Home bus stations have two bus terminals labeled `Ta` and `Tb`.
 
-Doorman connects **in parallel** to the bus, like any other device. Connect `Ta` and `Tb` to the two bus terminals labeled `B` on your Doorman. The polarity does not matter.
+Doorman connects **in parallel** to the bus, like any other device. Connect `Ta` and `Tb` to the bus terminals labeled `A` and `B` on your Doorman. The polarity does not matter.
 
 ::: danger CAUTION
 **NEVER connect ANY POWER SOURCE to the BUS terminals of Doorman.**
@@ -185,7 +186,7 @@ Start by opening your in-house telephone's enclosure. Siedle 1+n telephones have
 
 | Telephone | Doorman | Purpose |
 | :----- | :----- | :----- |
-| `7` and `1` | the two bus terminals labeled `B` | Door call. The polarity does not matter. |
+| `7` and `1` | the bus terminals labeled `A` and `B` | Door call. The polarity does not matter. |
 | `ERT` | `ET` | Storey call (apartment doorbell), optional. |
 | `c` and `Tö` | the two relay terminals | Door release. The relay closes this contact. |
 
@@ -199,7 +200,11 @@ Always **double-check every connection** before plugging anything in.
 Remove the jumper cap on `BUS PWR` and power your Doorman with the USB-C port or with the `P` (+5V to +30V) and `G` (Ground) screw terminals.
 
 ::: warning EXPERIMENTAL
-The SIEDLE:1+n firmware is not yet verified on real hardware and requires Core Board revision 2.2.x or newer. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n) for the voltages and for older 6+n systems.
+The SIEDLE:1+n firmware is not yet verified on real hardware and requires Core Board revision 2.2.x or newer. See the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n) for the voltages.
+:::
+
+::: tip SIEDLE:6+n
+The SIEDLE:6+n firmware works the same way with other terminals: connect `7` and `c` to `A` and `B`, and the relay to `6.1` and `c`. The details are described for the [SIEDLE:1+n component](../reference/esphome-component-siedle-1n#siedle-6-n).
 :::
 
 ::::
