@@ -40,7 +40,7 @@ Click [here](../extension_audio_ibom.html){target="_self"} to open the interacti
 | Property | Value |
 | :----- | :----- |
 | Audio codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, connected with I²S and I²C |
-| IO expander | TCA9536 (I²C address `0x41`), switches the bus audio circuit on and off, from revision 2.3.0 |
+| IO expander | PI4IOE5V6408 (I²C address `0x43`), switches the bus audio circuit on and off, from revision 2.3.0 |
 | Power supply | The audio circuit is powered from the bus, limited by a 6.2 V zener diode, from revision 2.3.0 |
 | Connection | 2x7-pin extension board connector |
 | Required core board | Doorman S3 revision 2.x.x |

@@ -10,7 +10,7 @@ This page highlights the new features, improvements, and changes made in each re
 ## 2.3.0 <Badge type="warning" text="Next" />
 - Remove `TLV9002IDSGR` Op-Amp
 - Redesign bus audio: `ES8311` output drives the bus current via a transistor stage (Q3, Q4), bus audio is received via a divider to `MIC1P` with a `BAT54S` clamp
-- Add `TCA9536` IO expander (I2C 0x41) to switch the bus audio circuit on and off, no bus current while off
+- Add `PI4IOE5V6408` IO expander (I2C 0x43) to switch the bus audio circuit on and off, no bus current while off
 - Power the audio circuit from the bus, limited by a 6.2V zener diode (D1)
 - Add status LED (D3)
 - Remove pin headers J1 to J3 and test points TP1 to TP4

@@ -40,7 +40,7 @@ Klicke [hier](../../extension_audio_ibom.html){target="_self"} um den interaktiv
 | Eigenschaft | Wert |
 | :----- | :----- |
 | Audio-Codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, angebunden über I²S und I²C |
-| IO-Expander | TCA9536 (I²C-Adresse `0x41`), schaltet die Bus-Audio-Schaltung ein und aus, ab Revision 2.3.0 |
+| IO-Expander | PI4IOE5V6408 (I²C-Adresse `0x43`), schaltet die Bus-Audio-Schaltung ein und aus, ab Revision 2.3.0 |
 | Stromversorgung | Die Audio-Schaltung wird aus dem Bus versorgt, begrenzt durch eine 6,2-V-Zenerdiode, ab Revision 2.3.0 |
 | Anschluss | 2x7-poliger Steckverbinder für Erweiterungen |
 | Benötigtes Core Board | Doorman S3 Revision 2.x.x |
