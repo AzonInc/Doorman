@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Doorman FFI")
-		(date "2026-12-09")
-		(rev "1.0.0")
+		(date "2026-12-11")
+		(rev "1.0.1")
 		(comment 2 "Koch 60 series, Koch 70 series")
 		(comment 3 "TCS TASTA series, TCS SENSO series")
 		(comment 4 "Intercom Gateway for")
@@ -7640,234 +7640,6 @@
 		)
 	)
 	(symbol
-		(lib_id "70AAJ:70AAJ-4-M0")
-		(at 58.42 144.78 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "542728b8-f0b6-43ce-9b2e-dea62d5d00af")
-		(property "Reference" "J2"
-			(at 48.26 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "70AAJ-4-M0"
-			(at 48.26 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "footprints:70AAJ4M0"
-			(at 41.91 49.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "https://datasheet.datasheetarchive.com/originals/distributors/SFDatasheet-6/sf-000139999.pdf"
-			(at 41.91 -50.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Spring Loaded RoHS"
-			(at 58.42 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "3.81"
-			(at 41.91 -250.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Bourns"
-			(at 41.91 -350.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "70AAJ-4-M0"
-			(at 41.91 -450.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "652-70AAJ-4-M0"
-			(at 41.91 -550.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Bourns/70AAJ-4-M0?qs=LnmZFZ9erVyRpi98cpU35g%3D%3D"
-			(at 41.91 -650.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Arrow Part Number" "70AAJ-4-M0"
-			(at 41.91 -750.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/70aaj-4-m0/bourns?utm_currency=USD&region=nac"
-			(at 41.91 -850.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "LCSC" "C22402501"
-			(at 58.42 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 58.42 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 58.42 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 58.42 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "8"
-			(uuid "7426ad51-9242-427b-9756-501d52b51422")
-		)
-		(pin "3"
-			(uuid "3c953003-4d71-4fbc-b828-aa11dbe7f285")
-		)
-		(pin "2"
-			(uuid "793d338b-6fef-4f8f-8107-40d0e875d4df")
-		)
-		(pin "4"
-			(uuid "e94e1aa4-2e20-4a7e-b96d-e6f18765fb8d")
-		)
-		(pin "5"
-			(uuid "de71cc05-5df3-41ab-9775-5d4f4cb9d0e2")
-		)
-		(pin "1"
-			(uuid "a77d63b9-2406-4b8c-8929-b3c9d93d6906")
-		)
-		(pin "7"
-			(uuid "c070fd1e-6b41-40f3-9083-95bd2bd49a4a")
-		)
-		(pin "6"
-			(uuid "af473659-8686-4ae8-baf7-918589e99fdf")
-		)
-		(instances
-			(project "doorman_smart_slot"
-				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
-					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 160.02 167.64 0)
 		(unit 1)
@@ -9914,6 +9686,233 @@
 		)
 	)
 	(symbol
+		(lib_id "70AAJ:70AAJ-4-M0")
+		(at 38.1 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "94fb2dea-6f94-4e18-951c-6493de5122d4")
+		(property "Reference" "J3"
+			(at 48.26 117.094 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "70AAJ-4-M0"
+			(at 48.26 119.634 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "footprints:70AAJ4M0"
+			(at 54.61 219.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://datasheet.datasheetarchive.com/originals/distributors/SFDatasheet-6/sf-000139999.pdf"
+			(at 54.61 319.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Spring Loaded RoHS"
+			(at 38.1 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "3.81"
+			(at 54.61 519.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Bourns"
+			(at 54.61 619.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "70AAJ-4-M0"
+			(at 54.61 719.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "652-70AAJ-4-M0"
+			(at 54.61 819.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Bourns/70AAJ-4-M0?qs=LnmZFZ9erVyRpi98cpU35g%3D%3D"
+			(at 54.61 919.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Part Number" "70AAJ-4-M0"
+			(at 54.61 1019.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/70aaj-4-m0/bourns?utm_currency=USD&region=nac"
+			(at 54.61 1119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "LCSC" "C22402501"
+			(at 38.1 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 38.1 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 38.1 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 38.1 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "8"
+			(uuid "b2361da3-04de-4a4d-9fce-dc1d1e0d66f6")
+		)
+		(pin "3"
+			(uuid "b60dfc4b-0395-4911-95bc-61bbbb9ed7e8")
+		)
+		(pin "2"
+			(uuid "1f41ffba-60f8-4209-80f3-8fbf30420bb2")
+		)
+		(pin "4"
+			(uuid "116cd98d-778e-49e6-826b-72c6c38605c0")
+		)
+		(pin "5"
+			(uuid "19a7980e-04d4-400b-b0f6-e6180928fe45")
+		)
+		(pin "1"
+			(uuid "821f27d0-c49c-4ba0-ae0e-94ad8f019bce")
+		)
+		(pin "7"
+			(uuid "14196422-0d27-4818-b789-cb03840658e5")
+		)
+		(pin "6"
+			(uuid "f16b970d-f436-4d0f-adc9-98b35d3b8f0b")
+		)
+		(instances
+			(project "doorman_smart_slot"
+				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 152.4 58.42 0)
 		(unit 1)
@@ -10426,6 +10425,233 @@
 			(project "doorman_smart_slot"
 				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
 					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "70AAJ:70AAJ-4-M0")
+		(at 38.1 137.16 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a25ec455-ec80-46fa-a409-832c667a63a4")
+		(property "Reference" "J2"
+			(at 48.26 149.098 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "70AAJ-4-M0"
+			(at 48.26 151.638 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "footprints:70AAJ4M0"
+			(at 54.61 232.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://datasheet.datasheetarchive.com/originals/distributors/SFDatasheet-6/sf-000139999.pdf"
+			(at 54.61 332.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Spring Loaded RoHS"
+			(at 38.1 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "3.81"
+			(at 54.61 532.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Bourns"
+			(at 54.61 632.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "70AAJ-4-M0"
+			(at 54.61 732.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "652-70AAJ-4-M0"
+			(at 54.61 832.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Bourns/70AAJ-4-M0?qs=LnmZFZ9erVyRpi98cpU35g%3D%3D"
+			(at 54.61 932.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Part Number" "70AAJ-4-M0"
+			(at 54.61 1032.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/70aaj-4-m0/bourns?utm_currency=USD&region=nac"
+			(at 54.61 1132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "LCSC" "C22402501"
+			(at 38.1 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 38.1 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 38.1 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 38.1 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "8"
+			(uuid "368b095a-54de-4ff1-8332-d455b9fbc83e")
+		)
+		(pin "3"
+			(uuid "414d969e-cc11-42ce-9236-69d64498fef2")
+		)
+		(pin "2"
+			(uuid "62330bca-48f9-49f8-abf3-fa22be4b59dd")
+		)
+		(pin "4"
+			(uuid "5d3b7234-6507-4e26-a95a-8bd6898c1791")
+		)
+		(pin "5"
+			(uuid "53100587-623a-404e-a7e8-df1b617395de")
+		)
+		(pin "1"
+			(uuid "a81aedd5-c17d-4d72-8618-db39f12080c1")
+		)
+		(pin "7"
+			(uuid "0ef076c8-04df-4f4b-af70-d8e15199184b")
+		)
+		(pin "6"
+			(uuid "d2099e32-d38a-4f8b-b420-f9dcc2863970")
+		)
+		(instances
+			(project "doorman_smart_slot"
+				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
+					(reference "J2")
 					(unit 1)
 				)
 			)
@@ -11956,233 +12182,6 @@
 			(project "doorman_smart_slot"
 				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
 					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "70AAJ:70AAJ-4-M0")
-		(at 58.42 132.08 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e05ecd70-f0b3-4f6e-8234-f27ec2c9cfe4")
-		(property "Reference" "J3"
-			(at 48.006 120.142 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "70AAJ-4-M0"
-			(at 48.006 117.602 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "footprints:70AAJ4M0"
-			(at 41.91 37.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "https://datasheet.datasheetarchive.com/originals/distributors/SFDatasheet-6/sf-000139999.pdf"
-			(at 41.91 -62.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Spring Loaded RoHS"
-			(at 58.42 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "3.81"
-			(at 41.91 -262.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Bourns"
-			(at 41.91 -362.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "70AAJ-4-M0"
-			(at 41.91 -462.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "652-70AAJ-4-M0"
-			(at 41.91 -562.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Bourns/70AAJ-4-M0?qs=LnmZFZ9erVyRpi98cpU35g%3D%3D"
-			(at 41.91 -662.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Arrow Part Number" "70AAJ-4-M0"
-			(at 41.91 -762.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/70aaj-4-m0/bourns?utm_currency=USD&region=nac"
-			(at 41.91 -862.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "LCSC" "C22402501"
-			(at 58.42 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 58.42 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 58.42 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 58.42 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "8"
-			(uuid "8b39bfe0-02f0-4564-b359-787797d1b646")
-		)
-		(pin "3"
-			(uuid "250da930-8197-4cf7-aa06-9c0695510a76")
-		)
-		(pin "2"
-			(uuid "b8cf080c-3a56-43d1-b112-4127bbc48003")
-		)
-		(pin "4"
-			(uuid "e07ca493-2e52-48ab-a9a6-39b12c1c0d12")
-		)
-		(pin "5"
-			(uuid "b3a7343b-6c24-4b65-9df1-1f037b346cbc")
-		)
-		(pin "1"
-			(uuid "cb9fe139-0867-45a8-bb63-e46b61f8779f")
-		)
-		(pin "7"
-			(uuid "dcf5c37b-0a2f-4617-9272-baab9d1a3996")
-		)
-		(pin "6"
-			(uuid "ad1f875f-7652-458f-8939-6b9256bb895d")
-		)
-		(instances
-			(project "doorman_smart_slot"
-				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
-					(reference "J3")
 					(unit 1)
 				)
 			)
