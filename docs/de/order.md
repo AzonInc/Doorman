@@ -370,7 +370,7 @@ export default {
             steps: ['system', 'product', 'shipping', 'address', 'contact', 'payment', 'summary'],
             step_index: 0,
             max_step: 0,
-            step_labels: {"system": "Sprechanlage", "product": "Produkt", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung", "summary": "Absenden"},
+            step_labels: {"system": "System", "product": "Produkt", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung", "summary": "Absenden"},
             step_titles: {"system": "Welche Sprechanlage hast du?", "product": "Was brauchst du?", "shipping": "Wohin soll's geschickt werden?", "address": "Deine Lieferadresse", "contact": "Wie kann ich dich erreichen?", "payment": "Wie willst du bezahlen?", "summary": "Fast geschafft!"},
             step_descriptions: {"system": "Wähle dein System und gib das Modell deiner Innenstation ein.", "product": "Wähle deinen Doorman und was dabei sein soll.", "shipping": "Wähle das Ziel und wie dein Doorman verschickt werden soll.", "address": "Hierhin wird dein Doorman geschickt.", "contact": "Darüber bekommst du Updates zu deiner Anfrage. Benachrichtigungen werden automatisch versendet, schau also auch in deinen Spam-Ordner.", "payment": "Bezahlt wird noch nicht. Sobald deine Anfrage geprüft und dein Doorman verfügbar ist, bekommst du eine E-Mail mit der Zahlungsaufforderung.", "summary": "Prüfe deine Angaben und sende deine unverbindliche Anfrage ab."},
             summary_labels: {"product": "Paket", "model": "Innenstation", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung"},
@@ -1389,16 +1389,8 @@ export default {
     transform: none;
 }
 
-/* Kit builder: the parts to tick at the left, what the kit then consists of at the right */
-.kit_builder {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: 20px;
-    align-items: start;
-}
-
-/* The wizard lays its option rows out as a grid */
-.kit_builder .kit_parts {
+/* Kit builder: the parts of the Doorman S3 to tick one below the other. The wizard lays its option rows out as a grid. */
+.fw_wizard .kit_parts {
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
@@ -1483,7 +1475,7 @@ export default {
     font-weight: 400;
 }
 
-.kit_part .info-button {
+.info-button.inline {
     position: static;
     width: 18px;
     height: 18px;
@@ -1492,53 +1484,58 @@ export default {
     vertical-align: 2px;
 }
 
-.kit_preview {
-    position: sticky;
-    top: calc(var(--vp-nav-height) + 16px);
+.kit_amount {
     display: flex;
-    flex-direction: column;
-    padding: 16px;
-    border-radius: 12px;
-    background-color: var(--vp-c-bg-soft);
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    font-size: 14px;
 }
 
-.kit_label {
-    margin-bottom: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--vp-c-text-3);
+.kit_amount .amount-control {
+    margin: 0;
+    padding: 0;
+    border: 0;
 }
 
-.kit_image {
+/* What the request consists of, in the sidebar from the product step on */
+.kit_summary .kit_image {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 150px;
-    margin-bottom: 14px;
+    height: 140px;
     padding: 10px;
-    border-radius: 6px;
-    background-color: var(--vp-c-default-soft);
+    border-radius: 8px;
+    background-color: var(--vp-c-bg-soft);
 }
 
-.kit_image img {
+.kit_summary .kit_image img {
     max-width: 100%;
-    max-height: 130px;
+    max-height: 120px;
     filter: drop-shadow(-2px 4px 6px rgba(0, 0, 0, 0.2));
 }
 
-.kit_preview .title {
-    line-height: 24px;
-    font-size: 16px;
+.kit_name {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
     font-weight: 600;
+    color: var(--vp-c-text-1);
+}
+
+.kit_name .VPBadge {
+    flex: none;
+    margin: 1px 0 0;
+    white-space: nowrap;
+    transform: none;
 }
 
 .kit_contents {
-    margin: 10px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 14px;
 }
 
 .kit_contents li {
@@ -1546,7 +1543,8 @@ export default {
     align-items: center;
     gap: 8px;
     margin: 0;
-    line-height: 26px;
+    line-height: 24px;
+    color: var(--vp-c-text-2);
 }
 
 .kit_contents li.missing {
@@ -1557,7 +1555,6 @@ export default {
     width: 14px;
     font-weight: 700;
     text-align: center;
-    text-decoration: none;
     color: var(--vp-c-brand-1);
 }
 
@@ -1566,74 +1563,17 @@ export default {
 }
 
 .kit_saving {
-    margin-top: 8px;
-    font-size: 13px;
     font-weight: 500;
     color: var(--vp-c-brand-1);
 }
 
-.kit_body {
-    display: flex;
-    flex-direction: column;
+.kit_summary .stock-hint {
+    padding-top: 0;
 }
 
-/* A product that is no kit: one wide card, the picture at the left and what it is next to it */
-.kit_builder.single {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 20px;
-}
-
-.kit_builder.single .kit_preview {
-    position: static;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 20px;
-}
-
-.kit_builder.single .kit_image {
-    flex: none;
-    width: 240px;
-    height: 180px;
-    margin-bottom: 0;
-}
-
-.kit_builder.single .kit_body {
-    flex: 1;
-    min-width: 0;
-}
-
-.kit_info {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 22px;
-    color: var(--vp-c-text-2);
-}
-
-.kit_info :deep(p) {
-    margin: 0 0 8px;
-    line-height: 22px;
-}
-
-.kit_builder.single .amount-control {
-    justify-content: flex-start;
-}
-
-@media (max-width: 760px) {
-    .kit_builder.single .kit_preview {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .kit_builder.single .kit_image {
-        width: auto;
-    }
-
-    .kit_builder {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .kit_preview {
-        position: static;
+@media (max-width: 1100px) {
+    .kit_summary .kit_image {
+        display: none;
     }
 }
 
@@ -1664,9 +1604,9 @@ export default {
 
 .order_stepper li:not(:last-child)::after {
     flex: 1 1 auto;
-    min-width: 12px;
+    min-width: 8px;
     height: 2px;
-    margin: 0 10px 0 2px;
+    margin: 0 8px 0 2px;
     border-radius: 2px;
     background-color: var(--vp-c-divider);
     content: '';
@@ -2053,50 +1993,36 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
                 <label class="firmware_option" v-for="product in standalone_products" :key="product.key">
                     <input type="radio" name="device" class="reset_default" v-model="form.product" :value="product.key" :disabled="!product.available">
                     <span class="checkmark">
-                        <div class="title product_title"><span>{{ product.name }}</span><Badge v-if="product.price > 0" type="tip">{{ product.price.toFixed(2) }} €</Badge></div>
+                        <div class="title product_title"><span>{{ product.name }} <button v-if="product.info" type="button" class="info-button inline" title="Wofür ist das?" aria-label="Wofür ist das?" @click.prevent.stop="showInfo(product)">i</button></span><Badge v-if="product.price > 0" type="tip">{{ product.price.toFixed(2) }} €</Badge></div>
                         <div class="details" v-html="product.details"></div>
                         <div class="stock-hint" v-if="productAvailabilityText(product)">{{ productAvailabilityText(product) }}</div>
                     </span>
                 </label>
             </div>
             <h5 class="firmware_title_row" v-if="kit_selected && standalone_products.length">Stell dir dein Kit zusammen</h5>
-            <div class="kit_builder" :class="{ single: !kit_selected }" v-if="current_product">
-                <div class="firmware_option_row kit_parts" v-if="kit_selected">
-                    <label class="firmware_option kit_part" v-for="part in visible_parts" :key="part.key">
-                        <input type="checkbox" class="reset_default" :checked="part.selected" :disabled="part.disabled" @change="togglePart(part)">
-                        <span class="checkmark">
-                            <span class="kit_check" aria-hidden="true"></span>
-                            <span class="kit_thumb" v-if="part.image"><img :src="part.image" alt="" /></span>
-                            <span class="kit_text">
-                                <span class="title product_title">
-                                    <span>{{ part.name }} <button v-if="part.info" type="button" class="info-button" title="Wofür ist das?" aria-label="Wofür ist das?" @click.prevent.stop="showInfo(part)">i</button></span>
-                                    <Badge v-if="part.price" type="tip">{{ part.price }}</Badge>
-                                </span>
-                                <span class="details">{{ part.details }}</span>
-                                <span class="stock-hint" v-if="part.hint">{{ part.hint }}</span>
+            <div class="firmware_option_row kit_parts" v-if="kit_selected">
+                <label class="firmware_option kit_part" v-for="part in visible_parts" :key="part.key">
+                    <input type="checkbox" class="reset_default" :checked="part.selected" :disabled="part.disabled" @change="togglePart(part)">
+                    <span class="checkmark">
+                        <span class="kit_check" aria-hidden="true"></span>
+                        <span class="kit_thumb" v-if="part.image"><img :src="part.image" alt="" /></span>
+                        <span class="kit_text">
+                            <span class="title product_title">
+                                <span>{{ part.name }} <button v-if="part.info" type="button" class="info-button inline" title="Wofür ist das?" aria-label="Wofür ist das?" @click.prevent.stop="showInfo(part)">i</button></span>
+                                <Badge v-if="part.price" type="tip">{{ part.price }}</Badge>
                             </span>
+                            <span class="details">{{ part.details }}</span>
+                            <span class="stock-hint" v-if="part.hint">{{ part.hint }}</span>
                         </span>
-                    </label>
-                </div>
-                <div class="kit_preview">
-                    <div class="kit_label" v-if="kit_selected">Dein Kit</div>
-                    <div class="kit_image" v-if="current_product.image"><img :src="current_product.image" :alt="current_product.name" /></div>
-                    <div class="kit_body">
-                    <div class="title product_title"><span>{{ current_product.name }}</span><Badge v-if="current_product.price > 0" type="tip">{{ current_product.price.toFixed(2) }} €</Badge></div>
-                    <div class="kit_info info-content" v-if="!kit_selected && (current_product.info || current_product.details)" v-html="current_product.info || current_product.details"></div>
-                    <ul class="kit_contents" v-if="kit_selected">
-                        <li v-for="part in visible_parts" :key="part.key" :class="{ missing: !part.selected }" :title="part.selected ? 'Enthalten' : 'Nicht enthalten'">
-                            <span class="kit_mark" aria-hidden="true">{{ part.selected ? '✓' : '–' }}</span>{{ part.name }}
-                        </li>
-                    </ul>
-                    <div class="kit_saving" v-if="kit_saving > 0">Du sparst {{ kit_saving.toFixed(2) }} € gegenüber den Einzelteilen.</div>
-                    <div class="stock-hint" v-if="productAvailabilityText(current_product)">{{ productAvailabilityText(current_product) }}</div>
-                    <div class="amount-control">
-                        <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
-                        <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Stück' : 'Stück' }}</span>
-                        <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
-                    </div>
-                    </div>
+                    </span>
+                </label>
+            </div>
+            <div class="kit_amount" v-if="current_product">
+                <b>Anzahl</b>
+                <div class="amount-control">
+                    <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
+                    <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Stück' : 'Stück' }}</span>
+                    <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
                 </div>
             </div>
         </div>
@@ -2257,7 +2183,19 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
 </div>
 </div>
 <aside v-if="status.status == 'none'" class="order_aside">
-    <div class="aside_card">
+    <div class="aside_card kit_summary" v-if="step_index > 0 && current_product">
+        <b>Dein Doorman</b>
+        <div class="kit_image" v-if="current_product.image"><img :src="current_product.image" :alt="current_product.name" /></div>
+        <div class="kit_name"><span>{{ form.amount }} &times; {{ current_product.name }}</span><Badge v-if="current_product.price > 0" type="tip">{{ (current_product.price * form.amount).toFixed(2) }} €</Badge></div>
+        <ul class="kit_contents" v-if="kit_selected">
+            <li v-for="part in visible_parts" :key="part.key" :class="{ missing: !part.selected }">
+                <span class="kit_mark" aria-hidden="true">{{ part.selected ? '✓' : '–' }}</span>{{ part.name }}
+            </li>
+        </ul>
+        <div class="kit_saving" v-if="kit_saving > 0">Du sparst {{ kit_saving.toFixed(2) }} € gegenüber den Einzelteilen.</div>
+        <div class="stock-hint" v-if="productAvailabilityText(current_product)">{{ productAvailabilityText(current_product) }}</div>
+    </div>
+    <div class="aside_card" v-else>
         <b>Schon eine Anfrage gesendet?</b>
         <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Anfragenummer #A1B2C3D4" aria-label="Anfragenummer #A1B2C3D4" />
         <VPButton theme="alt" type="button" text="Status prüfen" :disabled="orderHash.length != 8" @click="checkOrder" />
