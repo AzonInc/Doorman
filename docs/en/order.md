@@ -1085,9 +1085,7 @@ export default {
     .order_aside {
         position: static;
         order: -1;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 24px 48px;
+        gap: 24px;
         border-left: 0;
         padding: 0 0 24px;
         border-bottom: 1px solid var(--vp-c-divider);
@@ -1095,8 +1093,13 @@ export default {
     }
 
     .aside_card {
-        flex: 1 1 280px;
         min-width: 0;
+    }
+
+    /* The request number does not need the whole width of the page */
+    .aside_card > input[type=text],
+    .aside_card > .VPButton {
+        max-width: 420px;
     }
 
     .aside_card > b {
