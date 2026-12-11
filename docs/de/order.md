@@ -2227,11 +2227,6 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
         <div class="kit_saving" v-if="kit_saving > 0">Du sparst {{ kit_saving.toFixed(2) }} € gegenüber den Einzelteilen.</div>
         <div class="stock-hint" v-if="productAvailabilityText(current_product)">{{ productAvailabilityText(current_product) }}</div>
     </div>
-    <div class="aside_card" v-else>
-        <b>Schon eine Anfrage gesendet?</b>
-        <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Anfragenummer #A1B2C3D4" aria-label="Anfragenummer #A1B2C3D4" />
-        <VPButton theme="alt" type="button" text="Status prüfen" :disabled="orderHash.length != 8" @click="checkOrder" />
-    </div>
     <div class="aside_card" v-if="step_index === 0">
         <b>So läuft es ab</b>
         <ol class="how_steps">
@@ -2241,6 +2236,11 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
             <li title="Dein Doorman kommt mit vorinstallierter Firmware. Jedes Gerät unterstützt die Weiterentwicklung des Projekts."><span class="number">4</span><b>Versand</b></li>
         </ol>
         <p class="how_note">Kein fester Zeitplan. Benachrichtigungen kommen automatisch, prüfe auch deinen Spam-Ordner.</p>
+    </div>
+    <div class="aside_card" v-if="step_index === 0">
+        <b>Schon eine Anfrage gesendet?</b>
+        <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Anfragenummer #A1B2C3D4" aria-label="Anfragenummer #A1B2C3D4" />
+        <VPButton theme="alt" type="button" text="Status prüfen" :disabled="orderHash.length != 8" @click="checkOrder" />
     </div>
 </aside>
 </div>
