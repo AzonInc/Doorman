@@ -1572,7 +1572,62 @@ export default {
     color: var(--vp-c-brand-1);
 }
 
+.kit_body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* A product that is no kit: one wide card, the picture at the left and what it is next to it */
+.kit_builder.single {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+}
+
+.kit_builder.single .kit_preview {
+    position: static;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.kit_builder.single .kit_image {
+    flex: none;
+    width: 240px;
+    height: 180px;
+    margin-bottom: 0;
+}
+
+.kit_builder.single .kit_body {
+    flex: 1;
+    min-width: 0;
+}
+
+.kit_info {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--vp-c-text-2);
+}
+
+.kit_info :deep(p) {
+    margin: 0 0 8px;
+    line-height: 22px;
+}
+
+.kit_builder.single .amount-control {
+    justify-content: flex-start;
+}
+
 @media (max-width: 760px) {
+    .kit_builder.single .kit_preview {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .kit_builder.single .kit_image {
+        width: auto;
+    }
+
     .kit_builder {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -2004,9 +2059,9 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
                     </span>
                 </label>
             </div>
-            <h5 class="firmware_title_row" v-if="current_product && standalone_products.length && kit_products.length"><template v-if="kit_selected">Stell dir dein Kit zusammen</template><template v-else>Das ist dabei</template></h5>
-            <div class="kit_builder" v-if="current_product">
-                <div class="firmware_option_row kit_parts">
+            <h5 class="firmware_title_row" v-if="kit_selected && standalone_products.length">Stell dir dein Kit zusammen</h5>
+            <div class="kit_builder" :class="{ single: !kit_selected }" v-if="current_product">
+                <div class="firmware_option_row kit_parts" v-if="kit_selected">
                     <label class="firmware_option kit_part" v-for="part in visible_parts" :key="part.key">
                         <input type="checkbox" class="reset_default" :checked="part.selected" :disabled="part.disabled" @change="togglePart(part)">
                         <span class="checkmark">
@@ -2024,10 +2079,12 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
                     </label>
                 </div>
                 <div class="kit_preview">
-                    <div class="kit_label">Dein Kit</div>
+                    <div class="kit_label" v-if="kit_selected">Dein Kit</div>
                     <div class="kit_image" v-if="current_product.image"><img :src="current_product.image" :alt="current_product.name" /></div>
+                    <div class="kit_body">
                     <div class="title product_title"><span>{{ current_product.name }}</span><Badge v-if="current_product.price > 0" type="tip">{{ current_product.price.toFixed(2) }} €</Badge></div>
-                    <ul class="kit_contents">
+                    <div class="kit_info info-content" v-if="!kit_selected && (current_product.info || current_product.details)" v-html="current_product.info || current_product.details"></div>
+                    <ul class="kit_contents" v-if="kit_selected">
                         <li v-for="part in visible_parts" :key="part.key" :class="{ missing: !part.selected }" :title="part.selected ? 'Enthalten' : 'Nicht enthalten'">
                             <span class="kit_mark" aria-hidden="true">{{ part.selected ? '✓' : '–' }}</span>{{ part.name }}
                         </li>
@@ -2038,6 +2095,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
                         <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
                         <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Stück' : 'Stück' }}</span>
                         <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
+                    </div>
                     </div>
                 </div>
             </div>
