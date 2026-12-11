@@ -129,6 +129,13 @@ export default {
                 model: ''
             },
             max_items: 4,
+            // Parts of the Doorman S3 that can be put together to a kit, every combination is one of the products
+            kit_parts: [
+                { key: 'core_board', details: 'Der Doorman S3 selbst: das Gateway zwischen deiner Sprechanlage und deinem Smart Home.' },
+                { key: 'audio_extension', details: 'Zusatzplatine für die Audio-Funktionen. Benötigt Core Board Revision 2.0.0 oder neuer.' },
+                { key: 'enclosure', details: 'Schützt die Platinen - für sichtbare Montage und Aufputz.' },
+            ],
+            last_kit: '',
             // Unterstützte Systeme. Auswahl und Modell werden als ein Text gesendet.
             intercom_systems: [
                 { key: 'tc_bus', name: 'TC:BUS', details: 'TCS, Koch, Niko, Scantron, ältere Jung', examples: 'TCS ISH3030, TCS ISW3030, Koch TTS25' },
@@ -159,6 +166,7 @@ export default {
             products: [
                 {
                     key: 'core_board',
+                    components: { core_board: 1 },
                     name: 'Core Board',
                     image: '/base-board.png',
                     details: 'Core Board only. For mounting inside a wall box or indoor station enclosure.',
@@ -170,6 +178,7 @@ export default {
                 },
                 {
                     key: 'audio_extension',
+                    components: { audio_extension: 1 },
                     name: 'Audio Extension',
                     image: '/audio-extension.png',
                     details: 'Audio Extension only - upgrade your Doorman.<br><i>*Requires Core Board revision 2.0.0 or newer.</i>',
@@ -180,6 +189,7 @@ export default {
                 },
                 {
                     key: 'enclosure',
+                    components: { enclosure: 1 },
                     name: 'Protective Enclosure',
                     image: '/enclosure-only.png',
                     details: 'The Enclosure for everything - perfect for visible installations. Replacement or spare.',
@@ -190,6 +200,7 @@ export default {
                 },
                 {
                     key: 'core_board_enclosure',
+                    components: { core_board: 1, enclosure: 1 },
                     name: 'Starter Pack',
                     image: '/enclosure-base-board.png',
                     details: 'Core Board and Enclosure. Ideal for visible and surface-mounted installations in your home.',
@@ -200,6 +211,7 @@ export default {
                 },
                 {
                     key: 'core_board_audio_extension',
+                    components: { core_board: 1, audio_extension: 1 },
                     name: 'Audio Essentials Pack',
                     image: '/base-board-audio-extension.png',
                     details: 'Core Board and Audio Extension. For mounting inside a wall box or indoor station enclosure.',
@@ -210,6 +222,7 @@ export default {
                 },
                 {
                     key: 'core_board_audio_extension_enclosure',
+                    components: { core_board: 1, audio_extension: 1, enclosure: 1 },
                     name: 'All inclusive Pack',
                     image: '/enclosure-audio-extension.png',
                     details: 'Core Board, Audio Extension, and Enclosure. This is everything you will ever need.',
@@ -220,6 +233,7 @@ export default {
                 },
                 {
                     key: 'doorman_ffi',
+                    components: { doorman_ffi: 1 },
                     systems: ['tc_bus', 'other'],
                     name: 'Doorman FFI',
                     image: '/doorman-ffi.png',
@@ -455,6 +469,62 @@ export default {
         compatible_products() {
             return this.products.filter(p => !p.systems || p.systems.includes(this.model_system));
         },
+        // Products that consist of kit parts only, and the ones that stand for themselves
+        kit_products() {
+            const parts = this.kit_parts.map(p => p.key);
+            return this.compatible_products.filter(p => {
+                const keys = Object.keys(p.components || {});
+                return keys.length > 0 && keys.every(k => parts.includes(k));
+            });
+        },
+        standalone_products() {
+            return this.compatible_products.filter(p => !this.kit_products.includes(p));
+        },
+        kit_selected() {
+            return this.kit_products.some(p => p.key === this.form.product);
+        },
+        current_product() {
+            return this.products.find(p => p.key === this.form.product);
+        },
+        // The parts to choose from, with what a click on each of them leads to
+        visible_parts() {
+            const current = this.current_product;
+            const selected = Object.keys(current?.components || {});
+            const keys = this.kit_selected
+                ? this.kit_parts.map(p => p.key).filter(k => this.kit_products.some(p => p.components[k]))
+                : selected;
+            return keys.map(key => {
+                const meta = this.kit_parts.find(p => p.key === key) || {};
+                const single = this.singleProduct(key) || {};
+                const isSelected = selected.includes(key);
+                const target = this.kit_selected ? this.kitAfterToggle(key) : null;
+                let price = '';
+                if (!isSelected && target && target.price > 0) {
+                    const adds = selected.every(c => target.components[c]);
+                    price = adds ? '+ ' + (target.price - current.price).toFixed(2) + ' €' : target.price.toFixed(2) + ' €';
+                }
+                return {
+                    key,
+                    name: single.name || key,
+                    image: single.image,
+                    info: single.info,
+                    details: meta.details || single.details || '',
+                    selected: isSelected,
+                    disabled: !target || !target.available,
+                    target,
+                    price,
+                    hint: !isSelected && target && !target.available ? (this.productAvailabilityText(target) || 'Aktuell nicht verfügbar.') : ''
+                };
+            });
+        },
+        // What the kit costs less than its parts one by one
+        kit_saving() {
+            const current = this.current_product;
+            const keys = Object.keys(current?.components || {});
+            if (!current || keys.length < 2 || !(current.price > 0)) return 0;
+            const single = keys.reduce((sum, key) => sum + (this.singleProduct(key)?.price || 0) * current.components[key], 0);
+            return Math.max(0, single - current.price);
+        },
         // What the looked up request consists of, component by component
         status_components() {
             const product = this.products.find(p => p.key === this.status.product);
@@ -586,6 +656,33 @@ export default {
             this.modalOpen = true;
             this.result_title = title;
             this.result_text = text;
+        },
+        // The product that is one part only
+        singleProduct(key) {
+            return this.products.find(p => {
+                const keys = Object.keys(p.components || {});
+                return keys.length === 1 && keys[0] === key;
+            });
+        },
+        // The kit a click on a part leads to: the largest one that fits, nothing if the last part would go
+        kitAfterToggle(key) {
+            const selected = Object.keys(this.current_product?.components || {});
+            const size = p => Object.keys(p.components).length;
+            const within = (p, allowed) => Object.keys(p.components).every(c => allowed.includes(c));
+            const removing = selected.includes(key);
+            const allowed = removing ? selected.filter(c => c !== key) : [...selected, key];
+            const fitting = this.kit_products.filter(p => within(p, allowed) && (removing || p.components[key]));
+            return fitting.sort((a, b) => size(b) - size(a))[0] || null;
+        },
+        togglePart(part) {
+            if (part.disabled) return;
+            this.form.product = part.target.key;
+            this.last_kit = part.target.key;
+        },
+        chooseKit() {
+            const kits = this.kit_products;
+            const last = kits.find(p => p.key === this.last_kit && p.available);
+            this.form.product = (last || kits.find(p => p.available) || kits[0]).key;
         },
         showInfo(product) {
             this.info_title = product.name;
@@ -1292,6 +1389,200 @@ export default {
     transform: none;
 }
 
+/* Kit builder: the parts to tick at the left, what the kit then consists of at the right */
+.kit_builder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 20px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+/* The wizard lays its option rows out as a grid */
+.kit_builder .kit_parts {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-bottom: 0;
+}
+
+.kit_parts .kit_part {
+    flex: 0 0 auto;
+    max-width: 100%;
+}
+
+.kit_part .checkmark {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+}
+
+/* A part that cannot be taken out, the last one of a kit, is not greyed out */
+.kit_parts .kit_part input:checked[disabled] ~ .checkmark {
+    opacity: 1;
+    cursor: default;
+}
+
+.kit_check {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--vp-c-divider);
+    background-color: var(--vp-c-bg);
+    transition: background-color 0.25s, border-color 0.25s;
+}
+
+.kit_part input:checked ~ .checkmark .kit_check {
+    border-color: var(--vp-button-brand-bg);
+    background-color: var(--vp-button-brand-bg);
+}
+
+.kit_part input:checked ~ .checkmark .kit_check::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    margin-top: -2px;
+    border-left: 2px solid var(--vp-button-brand-text);
+    border-bottom: 2px solid var(--vp-button-brand-text);
+    transform: rotate(-45deg);
+}
+
+.kit_thumb {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 56px;
+    border-radius: 6px;
+    background-color: var(--vp-c-default-soft);
+}
+
+.kit_thumb img {
+    max-width: 54px;
+    max-height: 46px;
+    filter: drop-shadow(-1px 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+.kit_text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.kit_part .checkmark .details {
+    padding-top: 2px;
+    line-height: 20px;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.kit_part .info-button {
+    position: static;
+    width: 18px;
+    height: 18px;
+    margin-left: 4px;
+    font-size: 11px;
+    vertical-align: 2px;
+}
+
+.kit_preview {
+    position: sticky;
+    top: calc(var(--vp-nav-height) + 16px);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+}
+
+.kit_label {
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--vp-c-text-3);
+}
+
+.kit_image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    margin-bottom: 14px;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: var(--vp-c-default-soft);
+}
+
+.kit_image img {
+    max-width: 100%;
+    max-height: 130px;
+    filter: drop-shadow(-2px 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.kit_preview .title {
+    line-height: 24px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.kit_contents {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+}
+
+.kit_contents li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    line-height: 26px;
+}
+
+.kit_contents li.missing {
+    color: var(--vp-c-text-3);
+}
+
+.kit_mark {
+    width: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    color: var(--vp-c-brand-1);
+}
+
+.kit_contents li.missing .kit_mark {
+    color: var(--vp-c-text-3);
+}
+
+.kit_saving {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 760px) {
+    .kit_builder {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kit_preview {
+        position: static;
+    }
+}
+
 /* Steps of the form: numbered dots joined by a line that fills up as you go */
 .order_stepper {
     display: flex;
@@ -1696,24 +1987,58 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
                 <input type="text" name="model" id="model" :placeholder="intercom_systems.find(s => s.key === model_system)?.examples ? 'z.B. ' + intercom_systems.find(s => s.key === model_system).examples.split(', ')[0] : 'Hersteller und Modell'" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
             </div>
             <h5 class="firmware_title_row">Was brauchst du?</h5>
-            <div class="firmware_option_row" :class="{ half: compatible_products.length <= 2 }">
-                <label class="firmware_option" v-for="product in compatible_products" :key="product.key">
-                    <input type="radio" class="reset_default" v-model="form.product" :value="product.key" :disabled="!product.available">
+            <div class="firmware_option_row system_row half" v-if="standalone_products.length && kit_products.length">
+                <label class="firmware_option">
+                    <input type="radio" name="device" class="reset_default" :checked="kit_selected" @change="chooseKit()" :disabled="!kit_products.some(p => p.available)">
                     <span class="checkmark">
-                        <button v-if="product.info" type="button" class="info-button" title="Wofür ist das?" aria-label="Wofür ist das?" @click.prevent.stop="showInfo(product)">i</button>
-                        <div class="image" v-if="product.image">
-                            <img :src="product.image" />
-                        </div>
+                        <div class="title">Doorman S3</div>
+                        <div class="details">Core Board, Audio Extension und Enclosure - stell dir zusammen, was du brauchst.</div>
+                    </span>
+                </label>
+                <label class="firmware_option" v-for="product in standalone_products" :key="product.key">
+                    <input type="radio" name="device" class="reset_default" v-model="form.product" :value="product.key" :disabled="!product.available">
+                    <span class="checkmark">
                         <div class="title product_title"><span>{{ product.name }}</span><Badge v-if="product.price > 0" type="tip">{{ product.price.toFixed(2) }} €</Badge></div>
                         <div class="details" v-html="product.details"></div>
                         <div class="stock-hint" v-if="productAvailabilityText(product)">{{ productAvailabilityText(product) }}</div>
-                        <div class="amount-control" v-if="form.product == product.key">
-                            <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
-                            <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Stück' : 'Stücke' }}</span>
-                            <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
-                        </div>
                     </span>
                 </label>
+            </div>
+            <div class="kit_builder" v-if="current_product">
+                <div class="firmware_option_row kit_parts">
+                    <label class="firmware_option kit_part" v-for="part in visible_parts" :key="part.key">
+                        <input type="checkbox" class="reset_default" :checked="part.selected" :disabled="part.disabled" @change="togglePart(part)">
+                        <span class="checkmark">
+                            <span class="kit_check" aria-hidden="true"></span>
+                            <span class="kit_thumb" v-if="part.image"><img :src="part.image" alt="" /></span>
+                            <span class="kit_text">
+                                <span class="title product_title">
+                                    <span>{{ part.name }} <button v-if="part.info" type="button" class="info-button" title="Wofür ist das?" aria-label="Wofür ist das?" @click.prevent.stop="showInfo(part)">i</button></span>
+                                    <Badge v-if="part.price" type="tip">{{ part.price }}</Badge>
+                                </span>
+                                <span class="details">{{ part.details }}</span>
+                                <span class="stock-hint" v-if="part.hint">{{ part.hint }}</span>
+                            </span>
+                        </span>
+                    </label>
+                </div>
+                <div class="kit_preview">
+                    <div class="kit_label">Dein Kit</div>
+                    <div class="kit_image" v-if="current_product.image"><img :src="current_product.image" :alt="current_product.name" /></div>
+                    <div class="title product_title"><span>{{ current_product.name }}</span><Badge v-if="current_product.price > 0" type="tip">{{ current_product.price.toFixed(2) }} €</Badge></div>
+                    <ul class="kit_contents">
+                        <li v-for="part in visible_parts" :key="part.key" :class="{ missing: !part.selected }" :title="part.selected ? 'Enthalten' : 'Nicht enthalten'">
+                            <span class="kit_mark" aria-hidden="true">{{ part.selected ? '✓' : '–' }}</span>{{ part.name }}
+                        </li>
+                    </ul>
+                    <div class="kit_saving" v-if="kit_saving > 0">Du sparst {{ kit_saving.toFixed(2) }} € gegenüber den Einzelteilen.</div>
+                    <div class="stock-hint" v-if="productAvailabilityText(current_product)">{{ productAvailabilityText(current_product) }}</div>
+                    <div class="amount-control">
+                        <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
+                        <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Stück' : 'Stück' }}</span>
+                        <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
+                    </div>
+                </div>
             </div>
         </div>
         <div v-else-if="current_step === 'shipping'">
