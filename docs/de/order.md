@@ -598,6 +598,11 @@ export default {
         tracker_steps() {
             return ['Prüfung', 'Reserviert', 'Zahlung', 'Vorbereitung', 'Verschickt', 'Abgeschlossen'];
         },
+        // The total below the form: shipping only counts once it has been chosen
+        running_total() {
+            if (this.current_step !== 'product') return this.total_price;
+            return (this.current_product ? this.current_product.price : 0) * this.form.amount;
+        },
         total_price() {
             const product = this.products.find(p => p.key === this.form.product);
             const destination = this.shipping_regions.find(d => d.key === this.form.shipping_region);
@@ -2165,7 +2170,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
         </div>
         <div class="fw_wizard_nav custom-layout">
             <a class="btn alt" :class="{ hidden: step_index === 0 }" @click="go_to(step_index - 1)"><icon-mdi-chevron-left /> Zurück</a>
-            <span v-if="current_step !== 'system' && current_step !== 'summary'" class="wizard_total"><span>Voraussichtliche Summe: </span><b>{{ total_price.toFixed(2) }} €</b></span>
+            <span v-if="current_step !== 'system' && current_step !== 'summary'" class="wizard_total"><span>Voraussichtliche Summe: </span><b>{{ running_total.toFixed(2) }} €</b></span>
             <a v-if="current_step !== 'summary'" class="btn" @click="next_step()">Weiter <icon-mdi-chevron-right /></a>
             <VPButton v-else type="submit" text="Anfrage absenden" :disabled="processing" />
         </div>
