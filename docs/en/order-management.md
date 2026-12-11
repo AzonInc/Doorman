@@ -22,7 +22,7 @@ import { printerState } from '../.vitepress/theme/labelPrinter'
 
 <script lang="ts">
 import axios from 'axios'
-import { advanceOrder } from '../.vitepress/theme/orderAdmin'
+import { advanceOrder, ORDER_STATUS } from '../.vitepress/theme/orderAdmin'
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -48,7 +48,8 @@ export default {
 
             orders: [],
 
-            showAll: false,
+            // 'ongoing', 'all' or one status
+            statusFilter: 'ongoing',
             orderFilter: '',
 
             currentPage: 1,
@@ -81,22 +82,25 @@ export default {
         });
     },
     computed: {
+        // The orders the search finds, whatever their status
+        searchedOrders() {
+            const text = this.orderFilter.toLowerCase().trim();
+            if (!text) return this.orders;
+            const fields = ['name', 'fullname', 'email', 'hash', 'message', 'discord', 'model', 'city', 'street', 'zip', 'address_extra'];
+            return this.orders.filter(x => fields.some(f => String(x[f] ?? '').toLowerCase().includes(text)));
+        },
+        // The filters to choose from with the number of orders behind each of them. A status nothing is in is left out.
+        statusFilters() {
+            const found = this.searchedOrders;
+            const filters = [
+                { key: 'ongoing', label: 'Ongoing' },
+                ...Object.entries(ORDER_STATUS).map(([key, status]) => ({ key, label: status.label })),
+                { key: 'all', label: 'All' },
+            ].map(f => ({ ...f, count: found.filter(x => this.matchesStatus(x, f.key)).length }));
+            return filters.filter(f => f.count > 0 || f.key === this.statusFilter || f.key === 'ongoing' || f.key === 'all');
+        },
         filteredOrders() {
-            return this.orders.filter(x => {
-                if(!this.orderFilter && this.showAll) return true;
-                if(!this.orderFilter) return x.status != 'closed' && x.status != 'cancelled';
-
-                return x.name.toLowerCase().includes(this.orderFilter.toLowerCase()) || 
-                    x.fullname.toLowerCase().includes(this.orderFilter.toLowerCase()) || 
-                    x.hash.toLowerCase() == this.orderFilter.toLowerCase().trim() || 
-                    x.status.toLowerCase() == this.orderFilter.toLowerCase().trim() || 
-                    x.message.toLowerCase().includes(this.orderFilter.toLowerCase()) ||
-                    x.discord.toLowerCase().includes(this.orderFilter.toLowerCase()) ||
-                    x.model.toLowerCase().includes(this.orderFilter.toLowerCase()) ||
-                    x.city.toLowerCase().includes(this.orderFilter.toLowerCase()) ||
-                    x.street.toLowerCase().includes(this.orderFilter.toLowerCase()) ||
-                    x.address_extra.toLowerCase().includes(this.orderFilter.toLowerCase());
-            }).sort((a, b) => {
+            return this.searchedOrders.filter(x => this.matchesStatus(x, this.statusFilter)).sort((a, b) => {
                 const priorityA = this.statusPriority(a.status);
                 const priorityB = this.statusPriority(b.status);
 
@@ -169,11 +173,16 @@ export default {
         orderFilter() {
             this.currentPage = 1;
         },
-        showAll() {
+        statusFilter() {
             this.currentPage = 1;
         }
     },
     methods: {
+        matchesStatus(order, filter) {
+            if (filter === 'all') return true;
+            if (filter === 'ongoing') return order.status != 'closed' && order.status != 'cancelled';
+            return order.status === filter;
+        },
         showModal(title, text) {
             this.modalOpen = true;
             this.result_title = title;
@@ -325,6 +334,128 @@ export default {
 </style>
 
 <style scoped>
+/* Filter of the order list: the search next to the title, below it one chip per status with its number of orders */
+.order_filter {
+    margin: 25px 0;
+}
+
+.order_filter_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+}
+
+.order_filter_head h5 {
+    margin: 0;
+}
+
+.order_count {
+    padding: 0 8px;
+    border-radius: 10px;
+    background-color: var(--vp-c-default-soft);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    color: var(--vp-c-text-2);
+}
+
+.order_search {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 420px;
+}
+
+.order_search input {
+    margin: 0;
+    padding-right: 36px;
+}
+
+.order_search_clear {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--vp-c-text-2);
+}
+
+.order_search_clear:hover {
+    background-color: var(--vp-c-default-soft);
+    color: var(--vp-c-text-1);
+}
+
+.order_chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.order_chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background-color: var(--vp-c-bg-soft);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 30px;
+    white-space: nowrap;
+    color: var(--vp-c-text-2);
+    transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+}
+
+.order_chip span {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--vp-c-text-3);
+}
+
+.order_chip:hover {
+    border-color: var(--vp-c-brand-1);
+    color: var(--vp-c-text-1);
+}
+
+.order_chip.active {
+    border-color: var(--vp-button-brand-bg);
+    background-color: var(--vp-button-brand-bg);
+    color: var(--vp-button-brand-text);
+}
+
+.order_chip.active span {
+    color: inherit;
+    opacity: 0.8;
+}
+
+/* Phone: the search takes the row, the chips stay in one line that is swiped sideways */
+@media (max-width: 640px) {
+    .order_search {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .order_chips {
+        flex-wrap: nowrap;
+        margin-right: -24px;
+        padding-right: 24px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .order_chips::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 textarea,input,select {
     background-color: var(--vp-c-bg);
     width: 100%;
@@ -527,38 +658,22 @@ textarea {
 </div>
 <div v-show="view === 'orders'">
     <LabelPrinter ref="printer" @error="showModal" />
-    <div style="
-        margin-bottom: 25px;
-        margin-top: 25px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 15px 0;
-    ">
-        <div style="flex: 1 0 60%; min-width: 250px;">
-            <h5 class="firmware_title_row" style="margin-bottom: 5px;margin-top: 0px;">Orders</h5>
-            <div v-if="orderFilter">Filter: Custom (<b>{{ filteredOrders.length }}</b> orders)</div>
-            <div v-else-if="showAll">Filter: All orders  (<b>{{ filteredOrders.length }}</b> orders)</div>
-            <div v-else>Filter: All ongoing orders  (<b>{{ filteredOrders.length }}</b> orders)</div>
+    <div class="order_filter">
+        <div class="order_filter_head">
+            <h5 class="firmware_title_row">Orders <span class="order_count">{{ filteredOrders.length }}</span></h5>
+            <div class="order_search">
+                <input type="text" name="orderFilter" id="orderFilter" placeholder="Search name, mail, request number, city ..." aria-label="Search orders" v-model="orderFilter" />
+                <button v-if="orderFilter" type="button" class="order_search_clear" title="Clear search" aria-label="Clear search" @click="orderFilter = ''">&times;</button>
+            </div>
         </div>
-        <div style="
-            flex: 0 0 40%;
-            min-width: 250px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-grow: 1;
-        ">
-            <input type="text" name="orderFilter" id="orderFilter" placeholder="Search" v-model="orderFilter" />
-            <VPButton :theme="showAll ? 'alt' : 'brand'" type="button" :text="showAll ? 'All' : 'Ongoing'" @click="showAll = !showAll" />
+        <div class="order_chips">
+            <button v-for="filter in statusFilters" :key="filter.key" type="button" class="order_chip" :class="{ active: statusFilter === filter.key }" :aria-pressed="statusFilter === filter.key" @click="statusFilter = filter.key">{{ filter.label }}<span>{{ filter.count }}</span></button>
         </div>
     </div>
     <div v-if="orders.length > 0" class="order_list">
         <div v-if="orders.length > 0 && filteredOrders.length == 0" class="danger custom-block">
             <p class="custom-block-title">SORRY</p>
-            <p>No order matches your filter!</p>
+            <p>No order matches your filter!<template v-if="searchedOrders.length > 0 && statusFilter !== 'all'">{{ ' ' }}<a href="#" @click.prevent="statusFilter = 'all'">Show the {{ searchedOrders.length }} {{ searchedOrders.length === 1 ? 'match' : 'matches' }} in all orders</a></template></p>
         </div>
         <OrderCard v-for="order in paginatedOrders" :key="order.id" :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @cancel="cancelOrder(order.id)" @delete="deleteOrder(order.id)" />
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px;">
