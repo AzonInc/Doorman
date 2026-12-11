@@ -2184,7 +2184,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
         </div>
         <div class="fw_wizard_nav custom-layout">
             <a class="btn alt" :class="{ hidden: step_index === 0 }" @click="go_to(step_index - 1)"><icon-mdi-chevron-left /> Back</a>
-            <span v-if="current_step !== 'summary'" class="wizard_total"><span>Estimated total: </span><b>{{ total_price.toFixed(2) }} €</b></span>
+            <span v-if="current_step !== 'system' && current_step !== 'summary'" class="wizard_total"><span>Estimated total: </span><b>{{ total_price.toFixed(2) }} €</b></span>
             <a v-if="current_step !== 'summary'" class="btn" @click="next_step()">Next <icon-mdi-chevron-right /></a>
             <VPButton v-else type="submit" text="Submit Inquiry" :disabled="processing" />
         </div>
