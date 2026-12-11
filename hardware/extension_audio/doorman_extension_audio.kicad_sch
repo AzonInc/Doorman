@@ -30495,7 +30495,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10nF"
+		(property "Value" "4.7nF"
 			(at 241.554 59.436 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30528,7 +30528,7 @@
 				)
 			)
 		)
-		(property "Description" "10nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "4.7nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 243.84 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -30583,7 +30583,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C57112"
+		(property "LCSC" "C53987"
 			(at 243.84 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -30594,7 +30594,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603B103K500NT"
+		(property "MPN" "0603B472K500NT"
 			(at 243.84 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -32560,7 +32560,7 @@
 		(dnp no)
 		(uuid "f046d8a7-d3ba-44ff-9a03-a76de5c12a51")
 		(property "Reference" "C25"
-			(at 315.98 67.31 0)
+			(at 314.96 67.564 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32571,7 +32571,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 315.98 69.85 0)
+			(at 314.96 70.104 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
