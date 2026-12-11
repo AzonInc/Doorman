@@ -481,6 +481,12 @@ export default {
         kit_selected() {
             return this.kit_products.some(p => p.key === this.form.product);
         },
+        // The kit that is put together, or the one a click on the Doorman S3 leads back to
+        kit_choice() {
+            const kits = this.kit_products;
+            if (this.kit_selected) return this.current_product;
+            return kits.find(p => p.key === this.last_kit && p.available) || kits.find(p => p.available) || kits[0];
+        },
         current_product() {
             return this.products.find(p => p.key === this.form.product);
         },
@@ -678,9 +684,7 @@ export default {
             this.last_kit = part.target.key;
         },
         chooseKit() {
-            const kits = this.kit_products;
-            const last = kits.find(p => p.key === this.last_kit && p.available);
-            this.form.product = (last || kits.find(p => p.available) || kits[0]).key;
+            this.form.product = this.kit_choice.key;
         },
         showInfo(product) {
             this.info_title = product.name;
@@ -1983,7 +1987,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
                 <label class="firmware_option">
                     <input type="radio" name="device" class="reset_default" :checked="kit_selected" @change="chooseKit()" :disabled="!kit_products.some(p => p.available)">
                     <span class="checkmark">
-                        <div class="title">Doorman S3</div>
+                        <div class="title product_title"><span>Doorman S3</span><Badge v-if="kit_choice && kit_choice.price > 0" type="tip">{{ kit_choice.price.toFixed(2) }} €</Badge></div>
                         <div class="details">Core Board, Audio Extension and Enclosure - put together what you need.</div>
                     </span>
                 </label>
