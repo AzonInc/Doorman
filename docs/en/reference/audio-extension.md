@@ -42,10 +42,24 @@ Click [here](../extension_audio_ibom.html){target="_self"} to open the interacti
 | Audio codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, connected with I²S and I²C |
 | IO expander | PI4IOE5V6408 (I²C address `0x43`), switches the bus audio circuit on and off, from revision 2.3.0 |
 | Power supply | The audio circuit is powered from the bus, limited by a 6.2 V zener diode, from revision 2.3.0 |
+| Speaker and handset | Optional 6-pin header J1 (not populated) for an 8 Ω speaker, an earpiece and an electret microphone, from revision 2.3.0 |
 | Connection | 2x7-pin extension board connector |
 | Required core board | Doorman S3 revision 2.x.x |
 
 The firmware for the audio extension controls the IO expander with the `Bus Audio` switch. It turns the bus audio circuit on while something is played or the microphone records, and off again when both are idle, so the board only draws bus current while audio is running. The status LED of the board is lit while the circuit is on.
+
+From revision 2.3.0 a speaker and a handset can be connected to the header J1:
+
+| Pin | Signal |
+| :----- | :----- |
+| 1 | Speaker + |
+| 2 | Speaker − |
+| 3 | Earpiece + |
+| 4 | Earpiece − |
+| 5 | Microphone (electret, powered by the board) |
+| 6 | GND |
+
+The switches `Loudspeaker` and `Earpiece` turn on the two amplifiers. They play what the codec plays and, while `Bus Audio` is on, the audio of the bus. While one of them is on, playback no longer turns on `Bus Audio` by itself, so it stays on the speaker or the earpiece unless you turn on `Bus Audio` as well. The switch `Handset Microphone` powers the microphone preamplifier, the bus hears it while `Bus Audio` is on. `Loudspeaker` and `Handset Microphone` turn each other off, because the microphone would pick up the speaker.
 
 Speaker and microphone share one I²S bus in full duplex mode, both at 48 kHz. The firmware sets up the microphone, but nothing uses it yet.
 

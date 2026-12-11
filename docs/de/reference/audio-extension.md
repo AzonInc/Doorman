@@ -42,10 +42,24 @@ Klicke [hier](../../extension_audio_ibom.html){target="_self"} um den interaktiv
 | Audio-Codec | [ES8311](http://www.everest-semi.com/pdf/ES8311%20PB.pdf), mono, angebunden über I²S und I²C |
 | IO-Expander | PI4IOE5V6408 (I²C-Adresse `0x43`), schaltet die Bus-Audio-Schaltung ein und aus, ab Revision 2.3.0 |
 | Stromversorgung | Die Audio-Schaltung wird aus dem Bus versorgt, begrenzt durch eine 6,2-V-Zenerdiode, ab Revision 2.3.0 |
+| Lautsprecher und Hörer | Optionale 6-polige Stiftleiste J1 (nicht bestückt) für einen 8-Ω-Lautsprecher, eine Hörkapsel und ein Elektretmikrofon, ab Revision 2.3.0 |
 | Anschluss | 2x7-poliger Steckverbinder für Erweiterungen |
 | Benötigtes Core Board | Doorman S3 Revision 2.x.x |
 
 Die Firmware für die Audio Erweiterung steuert den IO-Expander über den Schalter `Bus Audio`. Sie schaltet die Bus-Audio-Schaltung ein, solange etwas abgespielt wird oder das Mikrofon aufnimmt, und wieder aus, wenn beides ruht. Das Board zieht also nur Strom aus dem Bus, solange Audio läuft. Die Status-LED des Boards leuchtet, solange die Schaltung eingeschaltet ist.
+
+Ab Revision 2.3.0 lassen sich an der Stiftleiste J1 ein Lautsprecher und ein Hörer anschließen:
+
+| Pin | Signal |
+| :----- | :----- |
+| 1 | Lautsprecher + |
+| 2 | Lautsprecher − |
+| 3 | Hörkapsel + |
+| 4 | Hörkapsel − |
+| 5 | Mikrofon (Elektret, vom Board versorgt) |
+| 6 | GND |
+
+Die Schalter `Loudspeaker` und `Earpiece` schalten die beiden Verstärker ein. Sie geben wieder, was der Codec abspielt, und zusätzlich das Audio des Busses, solange `Bus Audio` eingeschaltet ist. Solange einer von beiden eingeschaltet ist, schaltet die Wiedergabe `Bus Audio` nicht mehr von selbst ein. Sie bleibt also auf Lautsprecher oder Hörer, außer du schaltest `Bus Audio` zusätzlich ein. Der Schalter `Handset Microphone` versorgt den Mikrofon-Vorverstärker, der Bus hört ihn, solange `Bus Audio` eingeschaltet ist. `Loudspeaker` und `Handset Microphone` schalten sich gegenseitig aus, weil das Mikrofon sonst den Lautsprecher aufnimmt.
 
 Lautsprecher und Mikrofon teilen sich einen I²S Bus im Vollduplex-Betrieb, beide mit 48 kHz. Die Firmware richtet das Mikrofon ein, nutzt es aber noch nicht.
 

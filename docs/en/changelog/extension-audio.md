@@ -13,6 +13,7 @@ This page highlights the new features, improvements, and changes made in each re
 - Add `PI4IOE5V6408` IO expander (I2C 0x43) to switch the bus audio circuit on and off, no bus current while off
 - Power the audio circuit from the bus, limited by a 6.2V zener diode (D1)
 - Add status LED (D3)
+- Add optional speaker and handset connection (J1, not populated): two `LM4871` amplifiers for an 8 Ω speaker and an earpiece, and a microphone preamplifier that feeds the bus send stage
 - Remove pin headers J1 to J3 and test points TP1 to TP4
 
 ## 2.2.0 <Badge type="danger" text="Fail" />
