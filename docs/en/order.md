@@ -1096,7 +1096,7 @@ export default {
 
 
 
-/* Too narrow for a sidebar: its content comes first, as a normal section of the page above the form */
+/* Too narrow for a sidebar: its content follows the form as a normal section of the page */
 @media (max-width: 1100px) {
     .order_layout {
         grid-template-columns: minmax(0, 1fr);
@@ -1105,11 +1105,10 @@ export default {
 
     .order_aside {
         position: static;
-        order: -1;
         gap: 24px;
         border-left: 0;
-        padding: 0 0 24px;
-        border-bottom: 1px solid var(--vp-c-divider);
+        padding: 24px 0 0;
+        border-top: 1px solid var(--vp-c-divider);
         font-size: 14px;
     }
 
@@ -1590,7 +1589,7 @@ export default {
     line-height: 18px;
 }
 
-/* Above the form on narrow screens: the picture at the left, the rest next to it */
+/* Below the form on narrow screens: the picture at the left, the rest next to it */
 @media (max-width: 1100px) {
     .kit_summary {
         display: grid;
