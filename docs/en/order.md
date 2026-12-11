@@ -141,7 +141,7 @@ export default {
                 { key: 'siedle_in_home', name: 'Siedle In-Home', details: 'e.g. BTS 850-02, AIB 150-01', examples: 'BTS 850-02, AIB 150-01' },
                 { key: 'siedle_1n', name: 'Siedle 1+n', details: 'e.g. HTS 711-01, HTS 811-0', examples: 'HTS 711-01, HTS 811-0' },
                 { key: 'siedle_6n', name: 'Siedle 6+n', details: 'e.g. HT 611-01, HT 411-02', examples: 'HT 611-01, HT 411-02' },
-                { key: 'other', name: 'Other / not sure', details: 'Another brand, or not sure', examples: '' },
+                { key: 'other', name: 'Other', details: 'Another brand, or not sure', examples: '' },
             ],
             model_system: 'tc_bus',
             model_name: '',
