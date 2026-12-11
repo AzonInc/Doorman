@@ -596,6 +596,27 @@ export default {
         tracker_steps() {
             return ['Review', 'Reserved', 'Payment', 'Preparing', 'Shipped', 'Completed'];
         },
+        // The request line by line, like a receipt: the parts, what the kit saves, the quantity and later the shipping
+        summary_lines() {
+            const product = this.current_product;
+            if (!product || !(product.price > 0)) return [];
+            const euro = value => value.toFixed(2) + ' €';
+            const lines = [];
+            const parts = this.kit_selected ? this.visible_parts.filter(p => p.selected) : [];
+            if (parts.length > 1) {
+                parts.forEach(p => lines.push({ key: p.key, type: 'part', label: p.name, value: euro(this.singleProduct(p.key)?.price || 0) }));
+                if (this.kit_saving > 0) lines.push({ key: 'saving', type: 'saving', label: 'Kit discount', value: '− ' + euro(this.kit_saving) });
+            }
+            lines.push({ key: 'amount', type: 'sum', label: this.form.amount + ' × ' + euro(product.price), value: euro(product.price * this.form.amount) });
+            if (this.step_index > this.steps.indexOf('product')) {
+                const shipping = this.available_shipping_options.find(o => o.key === this.form.shipping_method);
+                if (shipping) {
+                    lines.push({ key: 'shipping', type: 'part', label: 'Shipping (' + shipping.name + ')', value: euro(shipping.price) });
+                    lines.push({ key: 'total', type: 'total', label: 'Estimated total', value: euro(this.total_price) });
+                }
+            }
+            return lines;
+        },
         // The total below the form: shipping only counts once it has been chosen
         running_total() {
             if (this.current_step !== 'product') return this.total_price;
@@ -1511,60 +1532,62 @@ export default {
     filter: drop-shadow(-2px 4px 6px rgba(0, 0, 0, 0.2));
 }
 
-.kit_name {
+.kit_body {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 8px;
-    font-size: 14px;
+    min-width: 0;
+}
+
+.kit_name {
+    font-size: 15px;
     font-weight: 600;
+    line-height: 22px;
     color: var(--vp-c-text-1);
 }
 
-.kit_name .VPBadge {
-    flex: none;
-    margin: 1px 0 0;
-    white-space: nowrap;
-    transform: none;
-}
-
-.kit_contents {
+.kit_lines {
     margin: 0;
     padding: 0;
     list-style: none;
+    font-variant-numeric: tabular-nums;
 }
 
-.kit_contents li {
+.kit_lines li {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 12px;
     margin: 0;
     line-height: 24px;
     color: var(--vp-c-text-2);
 }
 
-.kit_contents li.missing {
-    color: var(--vp-c-text-3);
+.kit_lines li span:last-child {
+    flex: none;
 }
 
-.kit_mark {
-    width: 14px;
-    font-weight: 700;
-    text-align: center;
+.kit_lines li.saving {
     color: var(--vp-c-brand-1);
 }
 
-.kit_contents li.missing .kit_mark {
-    color: var(--vp-c-text-3);
+.kit_lines li.sum,
+.kit_lines li.total {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--vp-c-divider);
+    font-weight: 600;
+    color: var(--vp-c-text-1);
 }
 
-.kit_saving {
-    font-weight: 500;
-    color: var(--vp-c-brand-1);
+.kit_lines li.sum:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
 }
 
 .kit_summary .stock-hint {
     padding-top: 0;
+    line-height: 18px;
 }
 
 /* Above the form on narrow screens: the picture at the left, the rest next to it */
@@ -1576,17 +1599,12 @@ export default {
         align-content: start;
     }
 
-    .kit_summary > * {
-        grid-column: 2;
-    }
-
     .kit_summary > b {
         grid-column: 1 / -1;
     }
 
     .kit_summary .kit_image {
         grid-column: 1;
-        grid-row: 2 / span 5;
         height: 110px;
     }
 
@@ -2218,14 +2236,13 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
     <div class="aside_card kit_summary" v-if="step_index > 0 && current_product">
         <b>Your Doorman</b>
         <div class="kit_image" v-if="current_product.image"><img :src="current_product.image" :alt="current_product.name" /></div>
-        <div class="kit_name"><span>{{ form.amount }} &times; {{ current_product.name }}</span><Badge v-if="current_product.price > 0" type="tip">{{ (current_product.price * form.amount).toFixed(2) }} €</Badge></div>
-        <ul class="kit_contents" v-if="kit_selected">
-            <li v-for="part in visible_parts" :key="part.key" :class="{ missing: !part.selected }">
-                <span class="kit_mark" aria-hidden="true">{{ part.selected ? '✓' : '–' }}</span>{{ part.name }}
-            </li>
-        </ul>
-        <div class="kit_saving" v-if="kit_saving > 0">You save {{ kit_saving.toFixed(2) }} € compared to the single parts.</div>
-        <div class="stock-hint" v-if="productAvailabilityText(current_product)">{{ productAvailabilityText(current_product) }}</div>
+        <div class="kit_body">
+            <div class="kit_name">{{ current_product.name }}</div>
+            <ul class="kit_lines" v-if="summary_lines.length">
+                <li v-for="line in summary_lines" :key="line.key" :class="line.type"><span>{{ line.label }}</span><span>{{ line.value }}</span></li>
+            </ul>
+            <div class="stock-hint" v-if="productAvailabilityText(current_product)">{{ productAvailabilityText(current_product) }}</div>
+        </div>
     </div>
     <div class="aside_card" v-if="step_index === 0">
         <b>How it works</b>
