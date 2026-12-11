@@ -367,12 +367,12 @@ export default {
                     defaultCountry: 'RS'
                 }
             ],
-            steps: ['product', 'shipping', 'address', 'contact', 'payment', 'summary'],
+            steps: ['system', 'product', 'shipping', 'address', 'contact', 'payment', 'summary'],
             step_index: 0,
             max_step: 0,
-            step_labels: {"product": "Paket", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung", "summary": "Absenden"},
-            step_titles: {"product": "Welche Sprechanlage hast du?", "shipping": "Wohin soll's geschickt werden?", "address": "Deine Lieferadresse", "contact": "Wie kann ich dich erreichen?", "payment": "Wie willst du bezahlen?", "summary": "Fast geschafft!"},
-            step_descriptions: {"product": "Wähle dein System und gib das Modell deiner Innenstation ein.", "shipping": "Wähle das Ziel und wie dein Doorman verschickt werden soll.", "address": "Hierhin wird dein Doorman geschickt.", "contact": "Darüber bekommst du Updates zu deiner Anfrage. Benachrichtigungen werden automatisch versendet, schau also auch in deinen Spam-Ordner.", "payment": "Bezahlt wird noch nicht. Sobald deine Anfrage geprüft und dein Doorman verfügbar ist, bekommst du eine E-Mail mit der Zahlungsaufforderung.", "summary": "Prüfe deine Angaben und sende deine unverbindliche Anfrage ab."},
+            step_labels: {"system": "Sprechanlage", "product": "Produkt", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung", "summary": "Absenden"},
+            step_titles: {"system": "Welche Sprechanlage hast du?", "product": "Was brauchst du?", "shipping": "Wohin soll's geschickt werden?", "address": "Deine Lieferadresse", "contact": "Wie kann ich dich erreichen?", "payment": "Wie willst du bezahlen?", "summary": "Fast geschafft!"},
+            step_descriptions: {"system": "Wähle dein System und gib das Modell deiner Innenstation ein.", "product": "Stell dir deinen Doorman Teil für Teil zusammen.", "shipping": "Wähle das Ziel und wie dein Doorman verschickt werden soll.", "address": "Hierhin wird dein Doorman geschickt.", "contact": "Darüber bekommst du Updates zu deiner Anfrage. Benachrichtigungen werden automatisch versendet, schau also auch in deinen Spam-Ordner.", "payment": "Bezahlt wird noch nicht. Sobald deine Anfrage geprüft und dein Doorman verfügbar ist, bekommst du eine E-Mail mit der Zahlungsaufforderung.", "summary": "Prüfe deine Angaben und sende deine unverbindliche Anfrage ab."},
             summary_labels: {"product": "Paket", "model": "Innenstation", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung"},
             modalOpen: false,
             result_title: '',
@@ -617,7 +617,7 @@ export default {
 
             return [
                 { key: 'product', step: 'product', label: labels.product, value: f.amount + ' × ' + (product ? product.name : '—') },
-                { key: 'model', step: 'product', label: labels.model, value: f.model },
+                { key: 'model', step: 'system', label: labels.model, value: f.model },
                 { key: 'shipping', step: 'shipping', label: labels.shipping, value: (method ? method.name : '—') + ' (' + (region ? region.name : '—') + ')' },
                 { key: 'address', step: 'address', label: labels.address, value: [f.name, f.address_extra, f.street, f.zip + ' ' + f.city, country ? country.label : f.country].filter(Boolean).join(', ') },
                 { key: 'contact', step: 'contact', label: labels.contact, value: [f.fullname, f.email, f.discord].filter(Boolean).join(', ') },
@@ -699,7 +699,7 @@ export default {
             const f = this.form;
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             const checks = {
-                product: { model: !!f.model },
+                system: { model: !!f.model },
                 address: {
                     name: !!f.name,
                     street: !!f.street && f.street.split(' ').length >= 2 && /\d/.test(f.street),
@@ -1395,7 +1395,10 @@ export default {
     grid-template-columns: minmax(0, 1fr) 280px;
     gap: 20px;
     align-items: start;
-    margin-top: 20px;
+}
+
+.system_row + .kit_builder {
+    margin-top: 12px;
 }
 
 /* The wizard lays its option rows out as a grid */
@@ -1972,7 +1975,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
             <b>{{ step_titles[current_step] }}</b>
             <span>{{ step_descriptions[current_step] }}</span>
         </div>
-        <div v-if="current_step === 'product'">
+        <div v-if="current_step === 'system'">
             <div class="firmware_option_row system_row">
                 <label class="firmware_option" v-for="system in intercom_systems" :key="system.key">
                     <input type="radio" class="reset_default" v-model="model_system" :value="system.key">
@@ -1986,7 +1989,8 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
                 <label for="model">Modell deiner Innenstation</label>
                 <input type="text" name="model" id="model" :placeholder="intercom_systems.find(s => s.key === model_system)?.examples ? 'z.B. ' + intercom_systems.find(s => s.key === model_system).examples.split(', ')[0] : 'Hersteller und Modell'" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
             </div>
-            <h5 class="firmware_title_row">Was brauchst du?</h5>
+        </div>
+        <div v-else-if="current_step === 'product'">
             <div class="firmware_option_row system_row half" v-if="standalone_products.length && kit_products.length">
                 <label class="firmware_option">
                     <input type="radio" name="device" class="reset_default" :checked="kit_selected" @change="chooseKit()" :disabled="!kit_products.some(p => p.available)">

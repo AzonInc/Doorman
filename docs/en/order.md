@@ -365,12 +365,12 @@ export default {
                     defaultCountry: 'RS'
                 }
             ],
-            steps: ['product', 'shipping', 'address', 'contact', 'payment', 'summary'],
+            steps: ['system', 'product', 'shipping', 'address', 'contact', 'payment', 'summary'],
             step_index: 0,
             max_step: 0,
-            step_labels: {"product": "Package", "shipping": "Shipping", "address": "Address", "contact": "Contact", "payment": "Payment", "summary": "Submit"},
-            step_titles: {"product": "Which intercom system do you have?", "shipping": "Where should it be shipped?", "address": "Your shipping address", "contact": "How can I reach you?", "payment": "How would you like to pay?", "summary": "Almost done!"},
-            step_descriptions: {"product": "Choose your system and enter the model of your indoor station.", "shipping": "Choose the destination and how your Doorman should be shipped.", "address": "This is where your Doorman will be sent.", "contact": "I use this to send you updates about your inquiry. Notifications are automated, so please check your spam folder.", "payment": "You don't pay yet. Once your inquiry is reviewed and your Doorman is available, you will receive an email with the payment request.", "summary": "Check your details and submit your non-binding inquiry."},
+            step_labels: {"system": "Intercom", "product": "Product", "shipping": "Shipping", "address": "Address", "contact": "Contact", "payment": "Payment", "summary": "Submit"},
+            step_titles: {"system": "Which intercom system do you have?", "product": "What do you need?", "shipping": "Where should it be shipped?", "address": "Your shipping address", "contact": "How can I reach you?", "payment": "How would you like to pay?", "summary": "Almost done!"},
+            step_descriptions: {"system": "Choose your system and enter the model of your indoor station.", "product": "Put your Doorman together part by part.", "shipping": "Choose the destination and how your Doorman should be shipped.", "address": "This is where your Doorman will be sent.", "contact": "I use this to send you updates about your inquiry. Notifications are automated, so please check your spam folder.", "payment": "You don't pay yet. Once your inquiry is reviewed and your Doorman is available, you will receive an email with the payment request.", "summary": "Check your details and submit your non-binding inquiry."},
             summary_labels: {"product": "Package", "model": "Indoor Station", "shipping": "Shipping", "address": "Address", "contact": "Contact", "payment": "Payment"},
             modalOpen: false,
             result_title: '',
@@ -615,7 +615,7 @@ export default {
 
             return [
                 { key: 'product', step: 'product', label: labels.product, value: f.amount + ' × ' + (product ? product.name : '—') },
-                { key: 'model', step: 'product', label: labels.model, value: f.model },
+                { key: 'model', step: 'system', label: labels.model, value: f.model },
                 { key: 'shipping', step: 'shipping', label: labels.shipping, value: (method ? method.name : '—') + ' (' + (region ? region.name : '—') + ')' },
                 { key: 'address', step: 'address', label: labels.address, value: [f.name, f.address_extra, f.street, f.zip + ' ' + f.city, country ? country.label : f.country].filter(Boolean).join(', ') },
                 { key: 'contact', step: 'contact', label: labels.contact, value: [f.fullname, f.email, f.discord].filter(Boolean).join(', ') },
@@ -697,7 +697,7 @@ export default {
             const f = this.form;
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             const checks = {
-                product: { model: !!f.model },
+                system: { model: !!f.model },
                 address: {
                     name: !!f.name,
                     street: !!f.street && f.street.split(' ').length >= 2 && /\d/.test(f.street),
@@ -1393,7 +1393,10 @@ export default {
     grid-template-columns: minmax(0, 1fr) 280px;
     gap: 20px;
     align-items: start;
-    margin-top: 20px;
+}
+
+.system_row + .kit_builder {
+    margin-top: 12px;
 }
 
 /* The wizard lays its option rows out as a grid */
@@ -1969,7 +1972,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
             <b>{{ step_titles[current_step] }}</b>
             <span>{{ step_descriptions[current_step] }}</span>
         </div>
-        <div v-if="current_step === 'product'">
+        <div v-if="current_step === 'system'">
             <div class="firmware_option_row system_row">
                 <label class="firmware_option" v-for="system in intercom_systems" :key="system.key">
                     <input type="radio" class="reset_default" v-model="model_system" :value="system.key">
@@ -1983,7 +1986,8 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
                 <label for="model">Model of your indoor station</label>
                 <input type="text" name="model" id="model" :placeholder="intercom_systems.find(s => s.key === model_system)?.examples ? 'e.g. ' + intercom_systems.find(s => s.key === model_system).examples.split(', ')[0] : 'Brand and model'" maxlength="60" v-model="model_name" :class="{ 'invalid': errors.model }" required />
             </div>
-            <h5 class="firmware_title_row">What do you need?</h5>
+        </div>
+        <div v-else-if="current_step === 'product'">
             <div class="firmware_option_row system_row half" v-if="standalone_products.length && kit_products.length">
                 <label class="firmware_option">
                     <input type="radio" name="device" class="reset_default" :checked="kit_selected" @change="chooseKit()" :disabled="!kit_products.some(p => p.available)">
