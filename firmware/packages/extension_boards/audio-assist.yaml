@@ -54,6 +54,53 @@ switch:
     on_turn_off:
       - output.turn_off: audio_status_led
 
+  # Optional speaker and handset connection J1.
+  # The loudspeaker and the earpiece play what the codec plays and, while the
+  # bus audio circuit is on, the audio of the bus. Their amplifiers are off
+  # while P7 (pin 3) and P0 (pin 12) are high.
+  - platform: gpio
+    id: audio_loudspeaker
+    name: "Loudspeaker"
+    icon: "mdi:speaker"
+    entity_category: CONFIG
+    restore_mode: ALWAYS_OFF
+    # The handset microphone would pick up the loudspeaker and howl
+    interlock: [audio_handset_microphone]
+    pin:
+      pi4ioe5v6408: audio_io_expander
+      number: 7
+      mode:
+        output: true
+      inverted: true
+
+  - platform: gpio
+    id: audio_earpiece
+    name: "Earpiece"
+    icon: "mdi:phone-in-talk"
+    entity_category: CONFIG
+    restore_mode: ALWAYS_OFF
+    pin:
+      pi4ioe5v6408: audio_io_expander
+      number: 0
+      mode:
+        output: true
+      inverted: true
+
+  # P5 (pin 5) powers the microphone preamplifier. It feeds the send stage of
+  # the bus audio circuit, so the bus only hears it while Bus Audio is on.
+  - platform: gpio
+    id: audio_handset_microphone
+    name: "Handset Microphone"
+    icon: "mdi:microphone"
+    entity_category: CONFIG
+    restore_mode: ALWAYS_OFF
+    interlock: [audio_loudspeaker]
+    pin:
+      pi4ioe5v6408: audio_io_expander
+      number: 5
+      mode:
+        output: true
+
   # Starts and stops the pipeline. There is no wake word, because the
   # microphone would then keep the bus audio circuit switched on all the time.
   - platform: template
@@ -140,11 +187,25 @@ media_player:
     announcement_pipeline:
         speaker: announcement_spk_resampling_input
         num_channels: 1
-    # The bus audio circuit is only switched on while something is played or recorded
+    # The bus audio circuit is only switched on while something is played or recorded.
+    # While the loudspeaker or the earpiece is on, playback goes there and reaches
+    # the bus only if Bus Audio was switched on by hand.
     on_play:
-      - switch.turn_on: bus_audio
+      - if:
+          condition:
+            and:
+              - switch.is_off: audio_loudspeaker
+              - switch.is_off: audio_earpiece
+          then:
+            - switch.turn_on: bus_audio
     on_announcement:
-      - switch.turn_on: bus_audio
+      - if:
+          condition:
+            and:
+              - switch.is_off: audio_loudspeaker
+              - switch.is_off: audio_earpiece
+          then:
+            - switch.turn_on: bus_audio
     on_idle:
       - if:
           condition:
