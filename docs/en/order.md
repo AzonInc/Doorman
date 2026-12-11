@@ -1486,18 +1486,9 @@ export default {
     vertical-align: 2px;
 }
 
-.kit_amount {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 20px;
-    font-size: 14px;
-}
-
-.kit_amount .amount-control {
-    margin: 0;
-    padding: 0;
-    border: 0;
+/* A single product to choose takes the whole row */
+.fw_wizard .firmware_option_row.alone {
+    grid-template-columns: minmax(0, 1fr);
 }
 
 /* What the request consists of, in the sidebar from the product step on */
@@ -1983,12 +1974,17 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
             </div>
         </div>
         <div v-else-if="current_step === 'product'">
-            <div class="firmware_option_row system_row half" v-if="standalone_products.length && kit_products.length">
-                <label class="firmware_option">
+            <div class="firmware_option_row system_row half" :class="{ alone: compatible_products.length === kit_products.length || !kit_products.length && standalone_products.length === 1 }" v-if="compatible_products.length">
+                <label class="firmware_option" v-if="kit_products.length">
                     <input type="radio" name="device" class="reset_default" :checked="kit_selected" @change="chooseKit()" :disabled="!kit_products.some(p => p.available)">
                     <span class="checkmark">
                         <div class="title product_title"><span>Doorman S3</span><Badge v-if="kit_choice && kit_choice.price > 0" type="tip">{{ kit_choice.price.toFixed(2) }} €</Badge></div>
                         <div class="details">Core Board, Audio Extension and Enclosure - put together what you need.</div>
+                        <div class="amount-control" v-if="kit_selected">
+                            <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
+                            <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Unit' : 'Units' }}</span>
+                            <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
+                        </div>
                     </span>
                 </label>
                 <label class="firmware_option" v-for="product in standalone_products" :key="product.key">
@@ -1997,10 +1993,15 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
                         <div class="title product_title"><span>{{ product.name }} <button v-if="product.info" type="button" class="info-button inline" title="What is this for?" aria-label="What is this for?" @click.prevent.stop="showInfo(product)">i</button></span><Badge v-if="product.price > 0" type="tip">{{ product.price.toFixed(2) }} €</Badge></div>
                         <div class="details" v-html="product.details"></div>
                         <div class="stock-hint" v-if="productAvailabilityText(product)">{{ productAvailabilityText(product) }}</div>
+                        <div class="amount-control" v-if="form.product == product.key">
+                            <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
+                            <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Unit' : 'Units' }}</span>
+                            <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
+                        </div>
                     </span>
                 </label>
             </div>
-            <h5 class="firmware_title_row" v-if="kit_selected && standalone_products.length">Put your kit together</h5>
+            <h5 class="firmware_title_row" v-if="kit_selected">Put your kit together</h5>
             <div class="firmware_option_row kit_parts" v-if="kit_selected">
                 <label class="firmware_option kit_part" v-for="part in visible_parts" :key="part.key">
                     <input type="checkbox" class="reset_default" :checked="part.selected" :disabled="part.disabled" @change="togglePart(part)">
@@ -2017,14 +2018,6 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
                         </span>
                     </span>
                 </label>
-            </div>
-            <div class="kit_amount" v-if="current_product">
-                <b>Quantity</b>
-                <div class="amount-control">
-                    <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
-                    <span class="font-semibold w-8 text-center">{{ form.amount }} {{ form.amount === 1 ? 'Unit' : 'Units' }}</span>
-                    <VPButton theme="alt" type="button" text="+" @click="form.amount = Math.min(max_items, form.amount + 1)" />
-                </div>
             </div>
         </div>
         <div v-else-if="current_step === 'shipping'">
