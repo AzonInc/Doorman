@@ -370,7 +370,7 @@ export default {
             max_step: 0,
             step_labels: {"system": "Intercom", "product": "Product", "shipping": "Shipping", "address": "Address", "contact": "Contact", "payment": "Payment", "summary": "Submit"},
             step_titles: {"system": "Which intercom system do you have?", "product": "What do you need?", "shipping": "Where should it be shipped?", "address": "Your shipping address", "contact": "How can I reach you?", "payment": "How would you like to pay?", "summary": "Almost done!"},
-            step_descriptions: {"system": "Choose your system and enter the model of your indoor station.", "product": "Put your Doorman together part by part.", "shipping": "Choose the destination and how your Doorman should be shipped.", "address": "This is where your Doorman will be sent.", "contact": "I use this to send you updates about your inquiry. Notifications are automated, so please check your spam folder.", "payment": "You don't pay yet. Once your inquiry is reviewed and your Doorman is available, you will receive an email with the payment request.", "summary": "Check your details and submit your non-binding inquiry."},
+            step_descriptions: {"system": "Choose your system and enter the model of your indoor station.", "product": "Choose your Doorman and what should come with it.", "shipping": "Choose the destination and how your Doorman should be shipped.", "address": "This is where your Doorman will be sent.", "contact": "I use this to send you updates about your inquiry. Notifications are automated, so please check your spam folder.", "payment": "You don't pay yet. Once your inquiry is reviewed and your Doorman is available, you will receive an email with the payment request.", "summary": "Check your details and submit your non-binding inquiry."},
             summary_labels: {"product": "Package", "model": "Indoor Station", "shipping": "Shipping", "address": "Address", "contact": "Contact", "payment": "Payment"},
             modalOpen: false,
             result_title: '',
@@ -1395,10 +1395,6 @@ export default {
     align-items: start;
 }
 
-.system_row + .kit_builder {
-    margin-top: 12px;
-}
-
 /* The wizard lays its option rows out as a grid */
 .kit_builder .kit_parts {
     display: flex;
@@ -2005,6 +2001,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
                     </span>
                 </label>
             </div>
+            <h5 class="firmware_title_row" v-if="current_product && standalone_products.length && kit_products.length"><template v-if="kit_selected">Put your kit together</template><template v-else>What's included</template></h5>
             <div class="kit_builder" v-if="current_product">
                 <div class="firmware_option_row kit_parts">
                     <label class="firmware_option kit_part" v-for="part in visible_parts" :key="part.key">

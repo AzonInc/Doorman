@@ -372,7 +372,7 @@ export default {
             max_step: 0,
             step_labels: {"system": "Sprechanlage", "product": "Produkt", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung", "summary": "Absenden"},
             step_titles: {"system": "Welche Sprechanlage hast du?", "product": "Was brauchst du?", "shipping": "Wohin soll's geschickt werden?", "address": "Deine Lieferadresse", "contact": "Wie kann ich dich erreichen?", "payment": "Wie willst du bezahlen?", "summary": "Fast geschafft!"},
-            step_descriptions: {"system": "Wähle dein System und gib das Modell deiner Innenstation ein.", "product": "Stell dir deinen Doorman Teil für Teil zusammen.", "shipping": "Wähle das Ziel und wie dein Doorman verschickt werden soll.", "address": "Hierhin wird dein Doorman geschickt.", "contact": "Darüber bekommst du Updates zu deiner Anfrage. Benachrichtigungen werden automatisch versendet, schau also auch in deinen Spam-Ordner.", "payment": "Bezahlt wird noch nicht. Sobald deine Anfrage geprüft und dein Doorman verfügbar ist, bekommst du eine E-Mail mit der Zahlungsaufforderung.", "summary": "Prüfe deine Angaben und sende deine unverbindliche Anfrage ab."},
+            step_descriptions: {"system": "Wähle dein System und gib das Modell deiner Innenstation ein.", "product": "Wähle deinen Doorman und was dabei sein soll.", "shipping": "Wähle das Ziel und wie dein Doorman verschickt werden soll.", "address": "Hierhin wird dein Doorman geschickt.", "contact": "Darüber bekommst du Updates zu deiner Anfrage. Benachrichtigungen werden automatisch versendet, schau also auch in deinen Spam-Ordner.", "payment": "Bezahlt wird noch nicht. Sobald deine Anfrage geprüft und dein Doorman verfügbar ist, bekommst du eine E-Mail mit der Zahlungsaufforderung.", "summary": "Prüfe deine Angaben und sende deine unverbindliche Anfrage ab."},
             summary_labels: {"product": "Paket", "model": "Innenstation", "shipping": "Versand", "address": "Adresse", "contact": "Kontakt", "payment": "Zahlung"},
             modalOpen: false,
             result_title: '',
@@ -1397,10 +1397,6 @@ export default {
     align-items: start;
 }
 
-.system_row + .kit_builder {
-    margin-top: 12px;
-}
-
 /* The wizard lays its option rows out as a grid */
 .kit_builder .kit_parts {
     display: flex;
@@ -2008,6 +2004,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
                     </span>
                 </label>
             </div>
+            <h5 class="firmware_title_row" v-if="current_product && standalone_products.length && kit_products.length"><template v-if="kit_selected">Stell dir dein Kit zusammen</template><template v-else>Das ist dabei</template></h5>
             <div class="kit_builder" v-if="current_product">
                 <div class="firmware_option_row kit_parts">
                     <label class="firmware_option kit_part" v-for="part in visible_parts" :key="part.key">
