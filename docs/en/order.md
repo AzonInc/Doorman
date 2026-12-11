@@ -607,11 +607,11 @@ export default {
                 parts.forEach(p => lines.push({ key: p.key, type: 'part', label: p.name, value: euro(this.singleProduct(p.key)?.price || 0) }));
                 if (this.kit_saving > 0) lines.push({ key: 'saving', type: 'saving', label: 'Kit discount', value: '− ' + euro(this.kit_saving) });
             }
-            lines.push({ key: 'amount', type: 'sum', label: this.form.amount + ' × ' + euro(product.price), value: euro(product.price * this.form.amount) });
+            lines.push({ key: 'amount', type: 'sum', label: 'Quantity: ' + this.form.amount, value: euro(product.price * this.form.amount) });
             if (this.step_index > this.steps.indexOf('product')) {
                 const shipping = this.available_shipping_options.find(o => o.key === this.form.shipping_method);
                 if (shipping) {
-                    lines.push({ key: 'shipping', type: 'part', label: 'Shipping (' + shipping.name + ')', value: euro(shipping.price) });
+                    lines.push({ key: 'shipping', type: 'shipping', label: 'Shipping (' + shipping.name + ')', value: euro(shipping.price) });
                     lines.push({ key: 'total', type: 'total', label: 'Estimated total', value: euro(this.total_price) });
                 }
             }
@@ -1570,10 +1570,15 @@ export default {
 }
 
 .kit_lines li.sum,
+.kit_lines li.shipping,
 .kit_lines li.total {
     margin-top: 6px;
     padding-top: 6px;
     border-top: 1px solid var(--vp-c-divider);
+}
+
+.kit_lines li.sum,
+.kit_lines li.total {
     font-weight: 600;
     color: var(--vp-c-text-1);
 }
