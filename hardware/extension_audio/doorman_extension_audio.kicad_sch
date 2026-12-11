@@ -5907,7 +5907,7 @@
 	)
 	(text "Handset microphone: bias from MIC_EN, preamplifier Q5 feeds the send stage (TX_IN)."
 		(exclude_from_sim no)
-		(at 296.926 142.748 0)
+		(at 296.926 152.908 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5949,12 +5949,12 @@
 		)
 		(uuid "2b070eea-9f25-4f2e-ba9c-c1f5a4a2e097")
 	)
-	(text "J1: 1 SPK+  2 SPK-  3 EAR+  4 EAR-  5 MIC  6 GND"
+	(text "1 SPK+ / 2 SPK-: speaker 8 Ohm"
 		(exclude_from_sim no)
-		(at 310.134 195.834 0)
+		(at 52.07 171.45 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.1 1.1)
 			)
 			(justify left bottom)
 		)
@@ -5971,9 +5971,9 @@
 		)
 		(uuid "2e6a83ac-a228-4993-bfe5-e0ec665d5e66")
 	)
-	(text "ES8311 OUTN and bus receive are summed into two amplifiers (U4 speaker, U5 earpiece)."
+	(text "ES8311 OUTN (SPK_DAC) and bus receive (SPK_BUS) feed both amplifiers: U4 speaker, U5 earpiece."
 		(exclude_from_sim no)
-		(at 297.18 24.13 0)
+		(at 287.02 25.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6003,6 +6003,17 @@
 			(justify left bottom)
 		)
 		(uuid "4e91af42-674f-401b-97b7-3b01ac6768b1")
+	)
+	(text "Handset (optional)"
+		(exclude_from_sim no)
+		(at 287.02 98.044 0)
+		(effects
+			(font
+				(size 3 3)
+			)
+			(justify left bottom)
+		)
+		(uuid "5eb5750a-84f9-40bf-b4b9-f8fd98c30076")
 	)
 	(text "Bus current only when AUD_EN = High: approx. 15 mA. Off: 0 mA."
 		(exclude_from_sim no)
@@ -6037,12 +6048,12 @@
 		)
 		(uuid "6f86ce3b-4d42-4a99-b3c4-ae24b4efa99d")
 	)
-	(text "Speaker 8 Ohm between 1 and 2, earpiece between 3 and 4,"
+	(text "3 EAR+ / 4 EAR-: earpiece"
 		(exclude_from_sim no)
-		(at 310.134 198.374 0)
+		(at 52.07 173.99 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.1 1.1)
 			)
 			(justify left bottom)
 		)
@@ -6070,9 +6081,9 @@
 		)
 		(uuid "ad578d1b-7d54-4aca-9eb4-a67234d0c087")
 	)
-	(text "Speaker / Handset (optional)"
+	(text "Speaker (optional)"
 		(exclude_from_sim no)
-		(at 297.18 21.59 0)
+		(at 287.02 21.844 0)
 		(effects
 			(font
 				(size 3 3)
@@ -6081,12 +6092,12 @@
 		)
 		(uuid "aef9f5c3-8060-4f08-b254-664853039662")
 	)
-	(text "electret microphone between 5 and 6."
+	(text "5 MIC / 6 GND: electret microphone"
 		(exclude_from_sim no)
-		(at 310.134 200.914 0)
+		(at 52.07 176.53 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.1 1.1)
 			)
 			(justify left bottom)
 		)
@@ -6161,7 +6172,7 @@
 		(uuid "09b6df89-6205-4e47-af6a-4e8064a18180")
 	)
 	(junction
-		(at 345.44 165.1)
+		(at 345.44 175.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0f3883f9-1a97-47af-b12c-c28dcd754d81")
@@ -6173,7 +6184,7 @@
 		(uuid "0fd08b2e-ca2d-468e-b012-554f3423a92f")
 	)
 	(junction
-		(at 335.28 116.84)
+		(at 335.28 127)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1186a48c-e831-4500-a313-a657052fa222")
@@ -6191,7 +6202,7 @@
 		(uuid "156be977-6328-4f60-969c-ab9c4de041cf")
 	)
 	(junction
-		(at 317.5 147.32)
+		(at 317.5 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "192477c2-b394-4ffe-a80e-efa465e47d1a")
@@ -6221,22 +6232,16 @@
 		(uuid "3b74b064-75db-4347-8940-72bea4329f28")
 	)
 	(junction
-		(at 337.82 121.92)
+		(at 337.82 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3bf3187d-7934-48ac-9285-270b4e6fa0a4")
 	)
 	(junction
-		(at 335.28 109.22)
+		(at 335.28 119.38)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "42078792-453f-4529-9612-444af85ba4ea")
-	)
-	(junction
-		(at 255.27 179.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4bb72b4f-6c4f-4617-b23c-1385896adfd5")
 	)
 	(junction
 		(at 33.02 73.66)
@@ -6245,7 +6250,7 @@
 		(uuid "57872ba3-a227-4939-bb43-e7a5d0baf931")
 	)
 	(junction
-		(at 354.33 157.48)
+		(at 354.33 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5930014e-482c-417b-b92b-15b4c8ea231c")
@@ -6275,7 +6280,7 @@
 		(uuid "75f772c8-5a59-450f-828d-6de7045677ad")
 	)
 	(junction
-		(at 335.28 104.14)
+		(at 335.28 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7e7e0dcf-9d87-45db-8fbf-b884e0f54d66")
@@ -6293,7 +6298,7 @@
 		(uuid "8bd91593-3113-4622-80ed-5cc203485ab3")
 	)
 	(junction
-		(at 335.28 165.1)
+		(at 335.28 175.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8ff81dca-4be7-4667-9b1c-bd5264e9fab5")
@@ -6317,7 +6322,7 @@
 		(uuid "b5572894-ee19-4aa6-b2df-d263b4459080")
 	)
 	(junction
-		(at 365.76 109.22)
+		(at 365.76 119.38)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c37febc1-9e45-427b-813e-da38028c13ed")
@@ -6353,13 +6358,13 @@
 		(uuid "e14c04b5-15ea-4eb7-8c35-32ab45da23a2")
 	)
 	(junction
-		(at 255.27 186.69)
+		(at 389.89 46.99)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f0265530-0866-489b-a352-ddea2da47f1d")
 	)
 	(junction
-		(at 246.38 179.07)
+		(at 381 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f20b4059-6c0c-4aa1-8416-4ea6827f3d3e")
@@ -6371,7 +6376,7 @@
 		(uuid "f36a7619-712d-41fe-ad96-6dcb6e650a7a")
 	)
 	(junction
-		(at 335.28 147.32)
+		(at 335.28 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f78453e7-6563-4926-a200-be2960d075f1")
@@ -6400,7 +6405,7 @@
 	)
 	(wire
 		(pts
-			(xy 365.76 93.98) (xy 365.76 109.22)
+			(xy 365.76 104.14) (xy 365.76 119.38)
 		)
 		(stroke
 			(width 0)
@@ -6410,7 +6415,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 93.98) (xy 365.76 93.98)
+			(xy 350.52 104.14) (xy 365.76 104.14)
 		)
 		(stroke
 			(width 0)
@@ -6490,7 +6495,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 156.21) (xy 335.28 165.1)
+			(xy 335.28 166.37) (xy 335.28 175.26)
 		)
 		(stroke
 			(width 0)
@@ -6540,13 +6545,23 @@
 	)
 	(wire
 		(pts
-			(xy 354.33 157.48) (xy 354.33 160.02)
+			(xy 354.33 167.64) (xy 354.33 170.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "0f383137-26f0-4ad0-866c-0364519f6181")
+	)
+	(polyline
+		(pts
+			(xy 403.86 88.9) (xy 284.48 88.9)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "101c3830-f1c4-4e55-b3c7-99bf8e96c175")
 	)
 	(wire
 		(pts
@@ -6570,7 +6585,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 130.81) (xy 337.82 132.08)
+			(xy 337.82 140.97) (xy 337.82 142.24)
 		)
 		(stroke
 			(width 0)
@@ -6580,7 +6595,7 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 157.48) (xy 345.44 165.1)
+			(xy 345.44 167.64) (xy 345.44 175.26)
 		)
 		(stroke
 			(width 0)
@@ -6610,7 +6625,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 147.32) (xy 354.33 147.32)
+			(xy 335.28 157.48) (xy 354.33 157.48)
 		)
 		(stroke
 			(width 0)
@@ -6630,7 +6645,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 186.69) (xy 266.7 185.42)
+			(xy 389.89 135.89) (xy 389.89 134.62)
 		)
 		(stroke
 			(width 0)
@@ -6640,7 +6655,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 179.07) (xy 266.7 180.34)
+			(xy 389.89 128.27) (xy 389.89 129.54)
 		)
 		(stroke
 			(width 0)
@@ -6800,7 +6815,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 50.8) (xy 158.75 50.8)
+			(xy 156.21 50.8) (xy 171.45 50.8)
 		)
 		(stroke
 			(width 0)
@@ -6830,7 +6845,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 101.6) (xy 350.52 100.33)
+			(xy 350.52 111.76) (xy 350.52 110.49)
 		)
 		(stroke
 			(width 0)
@@ -6840,7 +6855,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 116.84) (xy 322.58 116.84)
+			(xy 335.28 127) (xy 322.58 127)
 		)
 		(stroke
 			(width 0)
@@ -6850,7 +6865,7 @@
 	)
 	(wire
 		(pts
-			(xy 340.36 121.92) (xy 337.82 121.92)
+			(xy 340.36 132.08) (xy 337.82 132.08)
 		)
 		(stroke
 			(width 0)
@@ -6880,7 +6895,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 186.69) (xy 255.27 186.69)
+			(xy 381 46.99) (xy 389.89 46.99)
 		)
 		(stroke
 			(width 0)
@@ -7038,9 +7053,19 @@
 		)
 		(uuid "3c41247e-61d0-4154-adbd-78fbd1b40e58")
 	)
+	(polyline
+		(pts
+			(xy 284.48 208.28) (xy 284.48 91.44)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "3cebb964-634a-4b5f-acb4-b221554e384f")
+	)
 	(wire
 		(pts
-			(xy 354.33 180.34) (xy 354.33 179.07)
+			(xy 354.33 190.5) (xy 354.33 189.23)
 		)
 		(stroke
 			(width 0)
@@ -7080,7 +7105,7 @@
 	)
 	(wire
 		(pts
-			(xy 354.33 170.18) (xy 354.33 171.45)
+			(xy 354.33 180.34) (xy 354.33 181.61)
 		)
 		(stroke
 			(width 0)
@@ -7180,7 +7205,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 93.98) (xy 342.9 93.98)
+			(xy 335.28 104.14) (xy 342.9 104.14)
 		)
 		(stroke
 			(width 0)
@@ -7190,7 +7215,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 186.69) (xy 246.38 185.42)
+			(xy 381 46.99) (xy 381 45.72)
 		)
 		(stroke
 			(width 0)
@@ -7200,23 +7225,13 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 157.48) (xy 354.33 157.48)
+			(xy 353.06 167.64) (xy 354.33 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "49a88efa-b5e9-4598-91bc-c68b8e6d23d7")
-	)
-	(wire
-		(pts
-			(xy 255.27 186.69) (xy 266.7 186.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4aff39c6-4490-4be1-b19c-b4c6927f839f")
 	)
 	(polyline
 		(pts
@@ -7240,7 +7255,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 123.19) (xy 337.82 121.92)
+			(xy 337.82 133.35) (xy 337.82 132.08)
 		)
 		(stroke
 			(width 0)
@@ -7310,7 +7325,7 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 165.1) (xy 345.44 165.1)
+			(xy 342.9 175.26) (xy 345.44 175.26)
 		)
 		(stroke
 			(width 0)
@@ -7340,7 +7355,7 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 147.32) (xy 335.28 147.32)
+			(xy 317.5 157.48) (xy 335.28 157.48)
 		)
 		(stroke
 			(width 0)
@@ -7370,7 +7385,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 147.32) (xy 335.28 148.59)
+			(xy 335.28 157.48) (xy 335.28 158.75)
 		)
 		(stroke
 			(width 0)
@@ -7390,7 +7405,7 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 109.22) (xy 365.76 109.22)
+			(xy 360.68 119.38) (xy 365.76 119.38)
 		)
 		(stroke
 			(width 0)
@@ -7480,7 +7495,7 @@
 	)
 	(wire
 		(pts
-			(xy 255.27 179.07) (xy 255.27 180.34)
+			(xy 389.89 39.37) (xy 389.89 40.64)
 		)
 		(stroke
 			(width 0)
@@ -7530,7 +7545,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 121.92) (xy 332.74 121.92)
+			(xy 337.82 132.08) (xy 332.74 132.08)
 		)
 		(stroke
 			(width 0)
@@ -7550,7 +7565,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 104.14) (xy 335.28 93.98)
+			(xy 335.28 114.3) (xy 335.28 104.14)
 		)
 		(stroke
 			(width 0)
@@ -7577,6 +7592,16 @@
 			(type default)
 		)
 		(uuid "6a5eca41-9c64-4583-a0f7-f475e9c33445")
+	)
+	(polyline
+		(pts
+			(xy 403.86 208.28) (xy 284.48 208.28)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "6b11f6d6-c66b-4083-8b0e-56a69ae588e4")
 	)
 	(wire
 		(pts
@@ -7620,7 +7645,7 @@
 	)
 	(wire
 		(pts
-			(xy 354.33 157.48) (xy 360.68 157.48)
+			(xy 354.33 167.64) (xy 360.68 167.64)
 		)
 		(stroke
 			(width 0)
@@ -7710,7 +7735,7 @@
 	)
 	(wire
 		(pts
-			(xy 255.27 185.42) (xy 255.27 186.69)
+			(xy 389.89 45.72) (xy 389.89 46.99)
 		)
 		(stroke
 			(width 0)
@@ -7740,7 +7765,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 177.8) (xy 246.38 180.34)
+			(xy 381 38.1) (xy 381 40.64)
 		)
 		(stroke
 			(width 0)
@@ -7800,7 +7825,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 116.84) (xy 340.36 116.84)
+			(xy 335.28 127) (xy 340.36 127)
 		)
 		(stroke
 			(width 0)
@@ -7810,7 +7835,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 166.37) (xy 335.28 165.1)
+			(xy 335.28 176.53) (xy 335.28 175.26)
 		)
 		(stroke
 			(width 0)
@@ -7880,7 +7905,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 109.22) (xy 335.28 104.14)
+			(xy 335.28 119.38) (xy 335.28 114.3)
 		)
 		(stroke
 			(width 0)
@@ -7920,7 +7945,7 @@
 	)
 	(wire
 		(pts
-			(xy 365.76 157.48) (xy 368.3 157.48)
+			(xy 365.76 167.64) (xy 368.3 167.64)
 		)
 		(stroke
 			(width 0)
@@ -7950,7 +7975,7 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 147.32) (xy 317.5 149.86)
+			(xy 317.5 157.48) (xy 317.5 160.02)
 		)
 		(stroke
 			(width 0)
@@ -7977,6 +8002,16 @@
 			(type default)
 		)
 		(uuid "9fe2dae2-d2d4-4809-b701-766ddde507a6")
+	)
+	(polyline
+		(pts
+			(xy 284.48 88.9) (xy 284.48 15.24)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "a02378f9-8078-45c9-92e0-fa2a295ff2a6")
 	)
 	(wire
 		(pts
@@ -8020,7 +8055,7 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 109.22) (xy 340.36 109.22)
+			(xy 332.74 119.38) (xy 340.36 119.38)
 		)
 		(stroke
 			(width 0)
@@ -8030,7 +8065,7 @@
 	)
 	(wire
 		(pts
-			(xy 314.96 147.32) (xy 317.5 147.32)
+			(xy 314.96 157.48) (xy 317.5 157.48)
 		)
 		(stroke
 			(width 0)
@@ -8060,7 +8095,7 @@
 	)
 	(wire
 		(pts
-			(xy 346.71 165.1) (xy 345.44 165.1)
+			(xy 346.71 175.26) (xy 345.44 175.26)
 		)
 		(stroke
 			(width 0)
@@ -8070,7 +8105,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 127) (xy 350.52 132.08)
+			(xy 350.52 137.16) (xy 350.52 142.24)
 		)
 		(stroke
 			(width 0)
@@ -8110,6 +8145,16 @@
 	)
 	(polyline
 		(pts
+			(xy 284.48 15.24) (xy 403.86 15.24)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "b1d0ba5d-68ae-4615-9ca5-03ea33c73aa6")
+	)
+	(polyline
+		(pts
 			(xy 173.99 281.94) (xy 173.99 252.73)
 		)
 		(stroke
@@ -8140,7 +8185,7 @@
 	)
 	(wire
 		(pts
-			(xy 303.53 147.32) (xy 307.34 147.32)
+			(xy 303.53 157.48) (xy 307.34 157.48)
 		)
 		(stroke
 			(width 0)
@@ -8210,7 +8255,7 @@
 	)
 	(wire
 		(pts
-			(xy 354.33 148.59) (xy 354.33 147.32)
+			(xy 354.33 158.75) (xy 354.33 157.48)
 		)
 		(stroke
 			(width 0)
@@ -8270,7 +8315,7 @@
 	)
 	(wire
 		(pts
-			(xy 375.92 157.48) (xy 378.46 157.48)
+			(xy 375.92 167.64) (xy 378.46 167.64)
 		)
 		(stroke
 			(width 0)
@@ -8280,7 +8325,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 165.1) (xy 330.2 165.1)
+			(xy 335.28 175.26) (xy 330.2 175.26)
 		)
 		(stroke
 			(width 0)
@@ -8300,7 +8345,7 @@
 	)
 	(wire
 		(pts
-			(xy 255.27 186.69) (xy 255.27 187.96)
+			(xy 389.89 46.99) (xy 389.89 48.26)
 		)
 		(stroke
 			(width 0)
@@ -8340,7 +8385,7 @@
 	)
 	(wire
 		(pts
-			(xy 340.36 114.3) (xy 335.28 114.3)
+			(xy 340.36 124.46) (xy 335.28 124.46)
 		)
 		(stroke
 			(width 0)
@@ -8350,7 +8395,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 104.14) (xy 332.74 104.14)
+			(xy 335.28 114.3) (xy 332.74 114.3)
 		)
 		(stroke
 			(width 0)
@@ -8420,7 +8465,7 @@
 	)
 	(wire
 		(pts
-			(xy 354.33 156.21) (xy 354.33 157.48)
+			(xy 354.33 166.37) (xy 354.33 167.64)
 		)
 		(stroke
 			(width 0)
@@ -8528,9 +8573,29 @@
 		)
 		(uuid "dee12bc2-d086-4f8c-8ecd-353307943484")
 	)
+	(polyline
+		(pts
+			(xy 403.86 91.44) (xy 403.86 208.28)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "deec091f-f85d-4b41-a868-b8afda4cf3be")
+	)
+	(polyline
+		(pts
+			(xy 284.48 91.44) (xy 403.86 91.44)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "df8a8d2c-c7e6-4cc5-8ee6-9d7239948b05")
+	)
 	(wire
 		(pts
-			(xy 365.76 109.22) (xy 370.84 109.22)
+			(xy 365.76 119.38) (xy 370.84 119.38)
 		)
 		(stroke
 			(width 0)
@@ -8550,7 +8615,7 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 114.3) (xy 370.84 114.3)
+			(xy 360.68 124.46) (xy 370.84 124.46)
 		)
 		(stroke
 			(width 0)
@@ -8610,7 +8675,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 165.1) (xy 337.82 165.1)
+			(xy 335.28 175.26) (xy 337.82 175.26)
 		)
 		(stroke
 			(width 0)
@@ -8640,7 +8705,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 179.07) (xy 266.7 179.07)
+			(xy 381 39.37) (xy 389.89 39.37)
 		)
 		(stroke
 			(width 0)
@@ -8678,6 +8743,16 @@
 		)
 		(uuid "ef1b324a-29ff-471d-9ddf-a32ed85a6a8e")
 	)
+	(polyline
+		(pts
+			(xy 403.86 15.24) (xy 403.86 88.9)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "ef91552f-7be2-424f-910b-09dea386ce8e")
+	)
 	(wire
 		(pts
 			(xy 92.71 24.13) (xy 92.71 22.86)
@@ -8700,7 +8775,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 114.3) (xy 335.28 116.84)
+			(xy 335.28 124.46) (xy 335.28 127)
 		)
 		(stroke
 			(width 0)
@@ -8800,7 +8875,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 180.34) (xy 335.28 171.45)
+			(xy 335.28 190.5) (xy 335.28 181.61)
 		)
 		(stroke
 			(width 0)
@@ -8838,88 +8913,8 @@
 		)
 		(uuid "fe79a5bd-7244-4a63-8c1a-3a7c0bac2009")
 	)
-	(label "SPK_BUS"
-		(at 325.12 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "03af8bf2-ed73-4c78-bb65-b25ecfded061")
-	)
-	(label "EAR_P"
-		(at 378.46 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "06704c4d-122b-4022-bbd6-b4524e0b7348")
-	)
-	(label "SPK_N"
-		(at 370.84 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "095404de-5f34-4e16-af2e-215a467d59b4")
-	)
-	(label "EAR_N"
-		(at 370.84 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0cf69df5-fe54-45d3-9c4a-bfa4fb74193a")
-	)
-	(label "HS_MIC"
-		(at 34.29 179.07 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1af163b9-f9ce-45a1-b7ed-25292cd8f978")
-	)
-	(label "SPK_SD"
-		(at 125.73 153.67 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1f2a871f-db7e-400d-803a-d9ef28a9499a")
-	)
-	(label "AUD_EN"
-		(at 203.2 36.83 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "23441002-d11a-4bce-ba5f-81dfd6fc1db9")
-	)
-	(label "SPK_DAC"
-		(at 325.12 109.22 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2c663da8-7897-4359-a8e2-9a6be5b84fd0")
-	)
 	(label "TX_IN"
-		(at 378.46 157.48 0)
+		(at 378.46 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8927,16 +8922,6 @@
 			(justify left bottom)
 		)
 		(uuid "409fa23a-49ee-4306-bad1-afc042266459")
-	)
-	(label "SPK_DAC"
-		(at 314.96 30.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "42067137-690f-430d-a43b-124bb4d74146")
 	)
 	(label "AUD_VCC"
 		(at 247.65 53.34 90)
@@ -8948,16 +8933,6 @@
 		)
 		(uuid "54ad631c-6fff-41e7-8f96-b36fd9fee149")
 	)
-	(label "HS_MIC"
-		(at 330.2 165.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "54b69125-b423-43a4-82ac-b1423bf75c2e")
-	)
 	(label "TX_IN"
 		(at 227.33 77.47 0)
 		(effects
@@ -8967,56 +8942,6 @@
 			(justify left bottom)
 		)
 		(uuid "5577dda2-ff4c-4343-860d-fa27d098aadd")
-	)
-	(label "MIC_EN"
-		(at 125.73 148.59 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5d1e40b8-03d3-401a-9b8e-362498607197")
-	)
-	(label "EAR_N"
-		(at 34.29 176.53 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6fe5ab02-a9c0-476d-94b3-8c9702bfad61")
-	)
-	(label "SPK_N"
-		(at 34.29 171.45 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "73c87dee-b856-4187-af7b-70184aac7165")
-	)
-	(label "AUD_OUT_N"
-		(at 304.8 30.48 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ab6e91ac-0d87-473b-b7c8-0834148d8b27")
-	)
-	(label "SPK_SD"
-		(at 332.74 71.12 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "abaaac5f-43b1-4b3e-a6fc-3ff917ed74fd")
 	)
 	(label "VBUS_AUD"
 		(at 265.43 57.15 90)
@@ -9028,16 +8953,6 @@
 		)
 		(uuid "b7c649da-57f8-41fa-be09-2e8622c41296")
 	)
-	(label "SPK_BUS"
-		(at 325.12 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bdf44176-03a9-4294-af85-a1fb8c84d07e")
-	)
 	(label "AUD_RX"
 		(at 345.44 30.48 180)
 		(effects
@@ -9048,36 +8963,6 @@
 		)
 		(uuid "c1d46a11-a923-4e4a-94d0-75cbf8ae7cd8")
 	)
-	(label "SPK_P"
-		(at 34.29 168.91 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c2ab956b-a8c6-412b-9185-7dde6bb3a1dc")
-	)
-	(label "EAR_SD"
-		(at 332.74 121.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c59e1ab1-7ec6-4ca5-9337-fc7bdc79c643")
-	)
-	(label "EAR_P"
-		(at 34.29 173.99 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cbdbd05a-7904-4e30-a763-47ecd2ddea83")
-	)
 	(label "AUD_RX"
 		(at 276.86 86.36 90)
 		(effects
@@ -9087,76 +8972,6 @@
 			(justify left bottom)
 		)
 		(uuid "d3633931-fd72-4cfd-b3f6-049a174f2fa9")
-	)
-	(label "SPK_DAC"
-		(at 325.12 58.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d4cdec68-94a9-45ba-9b0f-841a9f3fa730")
-	)
-	(label "AUD_EN"
-		(at 125.73 151.13 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "da7062a3-0ee0-4b3e-a50f-0544ed7f75be")
-	)
-	(label "SPK_P"
-		(at 370.84 58.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "def5ccbb-37af-4832-9bba-20af9e45806c")
-	)
-	(label "EAR_SD"
-		(at 125.73 135.89 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e8fbf221-3368-4d60-90aa-2dcf2e19656a")
-	)
-	(label "MIC_EN"
-		(at 303.53 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ea1e0638-6c2d-457f-a31f-9e2a5334ed4e")
-	)
-	(label "AUD_OUT_N"
-		(at 158.75 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fb06f415-7b03-49af-8672-af7621c99c75")
-	)
-	(label "SPK_BUS"
-		(at 355.6 30.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fe51449d-518c-4e29-b809-0f5188aef040")
 	)
 	(global_label "AUDIO_IN_P"
 		(shape input)
@@ -9350,6 +9165,30 @@
 			)
 		)
 	)
+	(global_label "AUD_EN"
+		(shape input)
+		(at 203.2 36.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2506a384-e96d-4cbb-9b3e-81c3a3e0cac8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 203.2 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "AUDIO_IN_N"
 		(shape input)
 		(at 171.45 40.64 0)
@@ -9363,6 +9202,30 @@
 		(uuid "25616e7f-400a-4275-b090-9a8be26a9bbb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 186.4096 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "SPK_DAC"
+		(shape input)
+		(at 314.96 30.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "29f3a339-9244-43b8-89cb-154ec0ce4aa6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 314.96 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9398,6 +9261,30 @@
 			)
 		)
 	)
+	(global_label "SPK_BUS"
+		(shape input)
+		(at 325.12 114.3 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "33648103-3ee1-4743-906f-0c2a3169b08d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 325.12 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "I2S_DAT_OUT"
 		(shape input)
 		(at 118.11 273.05 180)
@@ -9419,6 +9306,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "SPK_BUS"
+		(shape input)
+		(at 355.6 30.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3a78d992-948e-43e4-9973-b4e58b3c0511")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 355.6 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -9470,6 +9381,30 @@
 			)
 		)
 	)
+	(global_label "SPK_BUS"
+		(shape input)
+		(at 325.12 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4213b970-4f21-4de6-85d3-79eb0cb35a2e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 325.12 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "CE"
 		(shape input)
 		(at 158.75 33.02 0)
@@ -9494,6 +9429,30 @@
 			)
 		)
 	)
+	(global_label "SPK_SD"
+		(shape input)
+		(at 125.73 153.67 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "47063797-71e2-4b6d-8fc7-ba29f1a74bb3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 125.73 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "I2S_BCLK"
 		(shape input)
 		(at 83.82 261.62 180)
@@ -9507,6 +9466,54 @@
 		(uuid "48709837-638b-486c-b7a7-25793c819755")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 72.0053 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "EAR_N"
+		(shape input)
+		(at 34.29 176.53 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4e74fb8e-6f08-4eb8-ae9a-56ca2b5dcdb9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 34.29 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "AUDIO_OUT_N"
+		(shape input)
+		(at 304.8 30.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4f368e34-986a-47e3-8499-88393fcf9b3f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 304.8 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9614,6 +9621,54 @@
 			)
 		)
 	)
+	(global_label "EAR_SD"
+		(shape input)
+		(at 125.73 135.89 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "584530b3-0237-4e9d-8569-75eb68cb545f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 125.73 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SPK_N"
+		(shape input)
+		(at 370.84 63.5 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "59a892f1-b546-4d5a-ba87-2604922e636a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 370.84 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "I2S_BCLK"
 		(shape input)
 		(at 88.9 45.72 180)
@@ -9638,6 +9693,30 @@
 			)
 		)
 	)
+	(global_label "SPK_P"
+		(shape input)
+		(at 370.84 58.42 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "631d7100-721d-40c9-90de-75df3397727a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 370.84 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "I2C_DAT"
 		(shape input)
 		(at 48.26 142.24 180)
@@ -9651,6 +9730,54 @@
 		(uuid "69849d8a-a33d-4ffe-ab60-c92e3e106190")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 37.8967 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "EAR_P"
+		(shape input)
+		(at 378.46 119.38 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6fd97346-3f1c-4032-a4ac-1bfe23280aaf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 378.46 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "MIC_EN"
+		(shape input)
+		(at 303.53 157.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7266f09f-369f-49a8-aced-46391be2c93a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 303.53 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9707,6 +9834,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "EAR_N"
+		(shape input)
+		(at 370.84 124.46 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "86a82a57-4547-4341-ace8-09236fa2e002")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 370.84 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -9806,6 +9957,54 @@
 			)
 		)
 	)
+	(global_label "SPK_DAC"
+		(shape input)
+		(at 325.12 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9c63953e-6e1c-4ef6-ae44-8d4a6c220c4a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 325.12 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "EAR_P"
+		(shape input)
+		(at 34.29 173.99 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9e3c94cc-7a86-419c-8d7f-7b8f6526baa7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 34.29 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "ADCVREF"
 		(shape input)
 		(at 171.45 45.72 0)
@@ -9867,6 +10066,30 @@
 		(uuid "a915805b-43e1-498f-8b70-f07f4138822e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 75.6943 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SPK_DAC"
+		(shape input)
+		(at 325.12 119.38 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a97bcba6-5580-4973-aba8-adbe91d83e96")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 325.12 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9950,6 +10173,30 @@
 			)
 		)
 	)
+	(global_label "SPK_P"
+		(shape input)
+		(at 34.29 168.91 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bb32d667-33a5-4559-830c-bd75eb7e72a5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 34.29 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "AUDIO_IN_P"
 		(shape output)
 		(at 276.86 102.87 270)
@@ -9998,6 +10245,30 @@
 			)
 		)
 	)
+	(global_label "AUD_EN"
+		(shape input)
+		(at 125.73 151.13 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c42b0ed1-d2f5-45ca-adee-c8115aa5dde9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 125.73 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "BUS_WIRE1"
 		(shape input)
 		(at 48.26 154.94 180)
@@ -10011,6 +10282,54 @@
 		(uuid "c6b614c3-8e9f-4c09-ad84-a4b8d03c80da")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 34.8125 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SPK_SD"
+		(shape input)
+		(at 332.74 71.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cacc3563-026c-496e-95cc-be19c422b2c8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 332.74 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SPK_N"
+		(shape input)
+		(at 34.29 171.45 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d13c6dc8-8cd5-46eb-9dfb-c1d0414e64d4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 34.29 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10059,6 +10378,30 @@
 		(uuid "db348944-146a-401f-b415-75099d5d862c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 78.2948 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "MIC_EN"
+		(shape input)
+		(at 125.73 148.59 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ddbf0bd3-47d3-4827-8022-564565d3a778")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 125.73 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10166,6 +10509,30 @@
 			)
 		)
 	)
+	(global_label "AUDIO_OUT_N"
+		(shape input)
+		(at 171.45 50.8 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "edfbbf80-f9ef-4fac-a30c-79233c7da89a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 186.9539 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "I2S_LRCK"
 		(shape input)
 		(at 83.82 256.54 180)
@@ -10190,6 +10557,30 @@
 			)
 		)
 	)
+	(global_label "EAR_SD"
+		(shape input)
+		(at 332.74 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f221be98-6fdf-4deb-b82e-bee20be87cd4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 332.74 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "AUDIO_OUT_P"
 		(shape input)
 		(at 209.55 77.47 180)
@@ -10203,6 +10594,54 @@
 		(uuid "f46e7a89-e1c1-49c3-b030-8cd7b9a765d9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 209.55 77.47 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "HS_MIC"
+		(shape input)
+		(at 34.29 179.07 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f5608721-31b0-4966-a789-5a53a9bb3902")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 34.29 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "HS_MIC"
+		(shape input)
+		(at 330.2 175.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f7ebd537-6277-4b7d-a891-fbcff8790392")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 330.2 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10672,7 +11111,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 337.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -10684,6 +11123,39 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 337.82 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 337.82 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 337.82 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
 			(at 337.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -10863,6 +11335,17 @@
 				)
 			)
 		)
+		(property "Package" "THT,P=2.54mm"
+			(at 41.91 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "33ab2276-1359-4569-9314-a228ac1b35bf")
 		)
@@ -10943,7 +11426,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "47nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 309.88 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -10956,6 +11439,39 @@
 		)
 		(property "LCSC" "C1622"
 			(at 309.88 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 309.88 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 309.88 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10B473KB8NNNC"
+			(at 309.88 30.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11062,7 +11578,7 @@
 	(symbol
 		(lib_name "GND_7")
 		(lib_id "power:GND")
-		(at 335.28 180.34 0)
+		(at 335.28 190.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11072,7 +11588,7 @@
 		(dnp no)
 		(uuid "0674139c-c11b-4dba-aee8-a86b26650909")
 		(property "Reference" "#PWR0312"
-			(at 335.28 186.69 0)
+			(at 335.28 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11084,7 +11600,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 335.28 185.42 0)
+			(at 335.28 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11094,7 +11610,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 335.28 180.34 0)
+			(at 335.28 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11105,7 +11621,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 335.28 180.34 0)
+			(at 335.28 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11116,7 +11632,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 335.28 180.34 0)
+			(at 335.28 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11272,7 +11788,7 @@
 				)
 			)
 		)
-		(property "Description" "-55℃~+150℃ 1 NPN 100 100V 100nA 130MHz 1A 500mV 500mW 5V NPN SOT-89 Bipolar (BJT) ROHS"
+		(property "Description" "-55℃~+150℃ 1 NPN 100nA 130MHz 1A 40 500mV 500mW 5V 80V NPN SOT-89 Bipolar (BJT) ROHS"
 			(at 262.89 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11360,7 +11876,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TWGMC"
+		(property "Manufacturer" "R+O"
 			(at 262.89 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11479,7 +11995,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 346.71 93.98 90)
+		(at 346.71 104.14 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11489,7 +12005,7 @@
 		(dnp no)
 		(uuid "1003e9be-20a7-4105-b768-41134c5b1a85")
 		(property "Reference" "R28"
-			(at 346.71 91.44 90)
+			(at 346.71 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11499,7 +12015,7 @@
 			)
 		)
 		(property "Value" "47K"
-			(at 346.71 93.98 90)
+			(at 346.71 104.14 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11509,7 +12025,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 346.71 93.98 0)
+			(at 346.71 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11520,7 +12036,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 346.71 93.98 0)
+			(at 346.71 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11530,8 +12046,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 346.71 93.98 0)
+		(property "Description" "-55℃~+155℃ 47kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 346.71 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11542,7 +12058,40 @@
 			)
 		)
 		(property "LCSC" "C25792"
-			(at 346.71 93.98 0)
+			(at 346.71 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 346.71 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 346.71 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF4702TCE"
+			(at 346.71 104.14 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12257,7 +12806,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 354.33 152.4 0)
+		(at 354.33 162.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12267,7 +12816,7 @@
 		(dnp no)
 		(uuid "1cb0300e-6154-4285-bab1-d2265c68158a")
 		(property "Reference" "R34"
-			(at 355.854 152.4 0)
+			(at 355.854 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12278,7 +12827,7 @@
 			)
 		)
 		(property "Value" "4K7"
-			(at 354.33 153.924 90)
+			(at 354.33 164.084 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12289,7 +12838,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 354.33 152.4 0)
+			(at 354.33 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12300,7 +12849,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 354.33 152.4 0)
+			(at 354.33 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12310,8 +12859,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 354.33 152.4 0)
+		(property "Description" "-55℃~+155℃ 4.7kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 354.33 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12322,7 +12871,40 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 354.33 152.4 0)
+			(at 354.33 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 354.33 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 354.33 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF4701TCE"
+			(at 354.33 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12663,7 +13245,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 266.7 182.88 0)
+		(at 389.89 132.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12673,7 +13255,7 @@
 		(dnp no)
 		(uuid "20f69356-3700-4422-8b90-dd8d67998110")
 		(property "Reference" "C29"
-			(at 268.22 181.61 0)
+			(at 391.41 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12684,7 +13266,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 268.22 184.15 0)
+			(at 391.41 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12695,7 +13277,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 266.7 182.88 0)
+			(at 389.89 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12706,7 +13288,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 182.88 0)
+			(at 389.89 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12716,8 +13298,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 266.7 182.88 0)
+		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 389.89 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12728,7 +13310,40 @@
 			)
 		)
 		(property "LCSC" "C1525"
-			(at 266.7 182.88 0)
+			(at 389.89 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 389.89 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 389.89 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 389.89 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12991,7 +13606,7 @@
 	)
 	(symbol
 		(lib_id "easyeda2kicad:LM4871")
-		(at 350.52 114.3 0)
+		(at 350.52 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13001,7 +13616,7 @@
 		(dnp no)
 		(uuid "25eba8c6-4d4d-471f-9223-1349cf572002")
 		(property "Reference" "U5"
-			(at 359.41 123.19 0)
+			(at 359.41 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13012,7 +13627,7 @@
 			)
 		)
 		(property "Value" "LM4871"
-			(at 359.41 125.73 0)
+			(at 359.41 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13023,7 +13638,7 @@
 			)
 		)
 		(property "Footprint" "Package_DFN_QFN:DFN-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm"
-			(at 350.52 114.3 0)
+			(at 350.52 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13034,7 +13649,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 350.52 114.3 0)
+			(at 350.52 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13044,8 +13659,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 350.52 114.3 0)
+		(property "Description" "0.23% 1-Channel 1.8Wx1@8Ω、2.9Wx1@4Ω 2.5V~5.5V 2mA 80dB 98dB Automatic mute/no-noise switch、Enable/shutdown function Class AB DFN-8(2x2) Audio Amplifiers ROHS"
+			(at 350.52 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13056,7 +13671,40 @@
 			)
 		)
 		(property "LCSC" "C49021838"
-			(at 350.52 114.3 0)
+			(at 350.52 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HGSEMI"
+			(at 350.52 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "DFN-8(2x2)"
+			(at 350.52 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM4871DQ2/TR"
+			(at 350.52 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13176,6 +13824,85 @@
 			(project "doorman_extension_audio"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "GND_7")
+		(lib_id "power:GND")
+		(at 389.89 135.89 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "28e0d9c9-5f48-4438-a3c2-bc8c38abebd7")
+		(property "Reference" "#PWR0315"
+			(at 389.89 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 389.89 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 389.89 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 389.89 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 389.89 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "46d80eed-dd4b-4cf4-a61a-0b0e380c1aa9")
+		)
+		(instances
+			(project "doorman_extension_audio"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR0315")
 					(unit 1)
 				)
 			)
@@ -14328,7 +15055,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 349.25 157.48 90)
+		(at 349.25 167.64 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14338,7 +15065,7 @@
 		(dnp no)
 		(uuid "3e816039-d319-42a0-ae47-083614b66a3a")
 		(property "Reference" "R33"
-			(at 349.25 154.94 90)
+			(at 349.25 165.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14348,7 +15075,7 @@
 			)
 		)
 		(property "Value" "1M"
-			(at 349.25 157.48 90)
+			(at 349.25 167.64 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14358,7 +15085,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 349.25 157.48 0)
+			(at 349.25 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14369,7 +15096,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 349.25 157.48 0)
+			(at 349.25 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14379,8 +15106,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 349.25 157.48 0)
+		(property "Description" "-55℃~+155℃ 1MΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 349.25 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14391,7 +15118,40 @@
 			)
 		)
 		(property "LCSC" "C26083"
-			(at 349.25 157.48 0)
+			(at 349.25 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 349.25 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 349.25 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1004TCE"
+			(at 349.25 167.64 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14418,7 +15178,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 354.33 175.26 0)
+		(at 354.33 185.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14428,7 +15188,7 @@
 		(dnp no)
 		(uuid "3ef5cbf0-4364-4b25-85d1-d56ee5926a8b")
 		(property "Reference" "R35"
-			(at 356.108 175.26 0)
+			(at 356.108 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14439,7 +15199,7 @@
 			)
 		)
 		(property "Value" "120R"
-			(at 354.33 177.292 90)
+			(at 354.33 187.452 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14449,8 +15209,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 354.33 175.26 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 354.33 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14461,7 +15221,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 354.33 175.26 0)
+			(at 354.33 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14471,8 +15231,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 354.33 175.26 0)
+		(property "Description" "-55℃~+155℃ 100mW 120Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+			(at 354.33 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14482,8 +15242,41 @@
 				)
 			)
 		)
-		(property "LCSC" "C25079"
-			(at 354.33 175.26 0)
+		(property "LCSC" "C22787"
+			(at 354.33 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 354.33 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 354.33 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1200T5E"
+			(at 354.33 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14511,7 +15304,7 @@
 	(symbol
 		(lib_name "GND_7")
 		(lib_id "power:GND")
-		(at 350.52 132.08 0)
+		(at 350.52 142.24 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14521,7 +15314,7 @@
 		(dnp no)
 		(uuid "3f32d19f-1a05-4e0d-9e0c-1a4e610df7cb")
 		(property "Reference" "#PWR0307"
-			(at 350.52 138.43 0)
+			(at 350.52 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14533,7 +15326,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 350.52 137.16 0)
+			(at 350.52 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14543,7 +15336,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 350.52 132.08 0)
+			(at 350.52 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14554,7 +15347,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 350.52 132.08 0)
+			(at 350.52 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14565,7 +15358,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 350.52 132.08 0)
+			(at 350.52 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14974,7 +15767,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "-55℃~+155℃ 47kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 328.93 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -14987,6 +15780,39 @@
 		)
 		(property "LCSC" "C25792"
 			(at 328.93 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 328.93 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 328.93 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF4702TCE"
+			(at 328.93 53.34 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15623,7 +16449,7 @@
 	(symbol
 		(lib_name "GND_7")
 		(lib_id "power:GND")
-		(at 317.5 154.94 0)
+		(at 317.5 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15633,7 +16459,7 @@
 		(dnp no)
 		(uuid "4cf5da30-5c7b-43c1-b594-8e4f6ef41e86")
 		(property "Reference" "#PWR0311"
-			(at 317.5 161.29 0)
+			(at 317.5 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15645,7 +16471,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 317.5 160.02 0)
+			(at 317.5 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15655,7 +16481,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 317.5 154.94 0)
+			(at 317.5 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15666,7 +16492,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 154.94 0)
+			(at 317.5 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15677,7 +16503,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 317.5 154.94 0)
+			(at 317.5 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15780,7 +16606,7 @@
 	(symbol
 		(lib_name "+3.3V_2")
 		(lib_id "power:+3.3V")
-		(at 350.52 100.33 0)
+		(at 350.52 110.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15790,7 +16616,7 @@
 		(dnp no)
 		(uuid "4fdbe45e-92d0-4ae5-be1f-917484b7a0cb")
 		(property "Reference" "#PWR0306"
-			(at 350.52 104.14 0)
+			(at 350.52 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15802,7 +16628,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 350.52 96.52 0)
+			(at 350.52 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15812,7 +16638,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 350.52 100.33 0)
+			(at 350.52 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15823,7 +16649,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 350.52 100.33 0)
+			(at 350.52 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15834,7 +16660,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 350.52 100.33 0)
+			(at 350.52 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16620,7 +17446,7 @@
 				)
 			)
 		)
-		(property "Description" "10V 10uF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 64.77 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -16642,7 +17468,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188Z71A106KA73D"
+		(property "MPN" "CL10A106KP8NNNC"
 			(at 64.77 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -16806,7 +17632,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 64.77 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -16975,7 +17801,7 @@
 				)
 			)
 		)
-		(property "Description" "1uF 25V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "1uF 50V X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 224.79 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -16997,7 +17823,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KA8NNNC"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 224.79 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -17259,7 +18085,7 @@
 	(symbol
 		(lib_name "GND_7")
 		(lib_id "power:GND")
-		(at 255.27 187.96 0)
+		(at 389.89 48.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17269,7 +18095,7 @@
 		(dnp no)
 		(uuid "56a52b38-c264-4058-ab13-6079f93e163b")
 		(property "Reference" "#PWR0309"
-			(at 255.27 194.31 0)
+			(at 389.89 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17281,7 +18107,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 255.27 193.04 0)
+			(at 389.89 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17291,7 +18117,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 255.27 187.96 0)
+			(at 389.89 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17302,7 +18128,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 255.27 187.96 0)
+			(at 389.89 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17313,7 +18139,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 255.27 187.96 0)
+			(at 389.89 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18845,7 +19671,7 @@
 				)
 			)
 		)
-		(property "Description" "10V 10uF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 33.02 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -18867,7 +19693,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188Z71A106KA73D"
+		(property "MPN" "CL10A106KP8NNNC"
 			(at 33.02 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -19031,7 +19857,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 33.02 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -20612,7 +21438,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "0.23% 1-Channel 1.8Wx1@8Ω、2.9Wx1@4Ω 2.5V~5.5V 2mA 80dB 98dB Automatic mute/no-noise switch、Enable/shutdown function Class AB DFN-8(2x2) Audio Amplifiers ROHS"
 			(at 350.52 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -20624,6 +21450,39 @@
 			)
 		)
 		(property "LCSC" "C49021838"
+			(at 350.52 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HGSEMI"
+			(at 350.52 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "DFN-8(2x2)"
+			(at 350.52 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM4871DQ2/TR"
 			(at 350.52 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -20928,7 +21787,7 @@
 	(symbol
 		(lib_name "GND_7")
 		(lib_id "power:GND")
-		(at 322.58 121.92 0)
+		(at 322.58 132.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20938,7 +21797,7 @@
 		(dnp no)
 		(uuid "7558de18-2846-48ca-abff-994658ea9186")
 		(property "Reference" "#PWR0304"
-			(at 322.58 128.27 0)
+			(at 322.58 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20950,7 +21809,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 322.58 127 0)
+			(at 322.58 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20960,7 +21819,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 322.58 121.92 0)
+			(at 322.58 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20971,7 +21830,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 322.58 121.92 0)
+			(at 322.58 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20982,7 +21841,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 322.58 121.92 0)
+			(at 322.58 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21057,7 +21916,7 @@
 				)
 			)
 		)
-		(property "Description" "1uF 25V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "1uF 50V X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 213.36 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -21079,7 +21938,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KA8NNNC"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 213.36 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -21261,7 +22120,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 335.28 168.91 0)
+		(at 335.28 179.07 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21271,7 +22130,7 @@
 		(dnp no)
 		(uuid "76a8b220-d834-453c-8891-91f03e681042")
 		(property "Reference" "C31"
-			(at 332.74 167.64 0)
+			(at 332.74 177.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21282,7 +22141,7 @@
 			)
 		)
 		(property "Value" "1nF"
-			(at 332.486 169.672 0)
+			(at 332.486 179.832 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21293,7 +22152,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 335.28 168.91 0)
+			(at 335.28 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21304,7 +22163,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 335.28 168.91 0)
+			(at 335.28 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21314,8 +22173,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 335.28 168.91 0)
+		(property "Description" "1nF 50V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 335.28 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21326,7 +22185,40 @@
 			)
 		)
 		(property "LCSC" "C1523"
-			(at 335.28 168.91 0)
+			(at 335.28 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "FH (Guangdong Fenghua Advanced Tech)"
+			(at 335.28 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 335.28 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402B102K500NT"
+			(at 335.28 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21406,7 +22298,7 @@
 				)
 			)
 		)
-		(property "Description" "1uF 25V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "1uF 50V X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 276.86 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -21428,7 +22320,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KA8NNNC"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 276.86 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -22385,7 +23277,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 317.5 152.4 0)
+		(at 317.5 162.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22395,7 +23287,7 @@
 		(dnp no)
 		(uuid "80e37b8c-dd99-433d-8811-7df1d8af56b1")
 		(property "Reference" "C30"
-			(at 319.02 151.13 0)
+			(at 319.02 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22406,7 +23298,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 319.02 153.67 0)
+			(at 319.02 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22417,7 +23309,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 317.5 152.4 0)
+			(at 317.5 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22428,7 +23320,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 152.4 0)
+			(at 317.5 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22438,8 +23330,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 317.5 152.4 0)
+		(property "Description" "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 317.5 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22450,7 +23342,40 @@
 			)
 		)
 		(property "LCSC" "C19702"
-			(at 317.5 152.4 0)
+			(at 317.5 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 317.5 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 317.5 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 317.5 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23122,7 +24047,7 @@
 			)
 		)
 		(property "Value" "100K"
-			(at 346.71 43.434 90)
+			(at 346.71 43.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23153,7 +24078,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 346.71 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -23166,6 +24091,39 @@
 		)
 		(property "LCSC" "C25741"
 			(at 346.71 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 346.71 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 346.71 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 346.71 43.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23245,7 +24203,7 @@
 				)
 			)
 		)
-		(property "Description" "10V 10uF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 33.02 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -23267,7 +24225,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188Z71A106KA73D"
+		(property "MPN" "CL10A106KP8NNNC"
 			(at 33.02 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -23431,7 +24389,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 33.02 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -23624,7 +24582,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 363.22 157.48 90)
+		(at 363.22 167.64 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23634,7 +24592,7 @@
 		(dnp no)
 		(uuid "942d0e33-aa4b-45c3-bded-93d42cea3a15")
 		(property "Reference" "C33"
-			(at 363.22 154.94 90)
+			(at 363.22 165.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23644,7 +24602,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 363.22 160.02 90)
+			(at 363.22 170.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23654,7 +24612,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 363.22 157.48 0)
+			(at 363.22 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23665,7 +24623,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 363.22 157.48 0)
+			(at 363.22 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23675,8 +24633,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 363.22 157.48 0)
+		(property "Description" "1uF 25V X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 363.22 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23687,7 +24645,40 @@
 			)
 		)
 		(property "LCSC" "C52923"
-			(at 363.22 157.48 0)
+			(at 363.22 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 363.22 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 363.22 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05A105KA5NQNC"
+			(at 363.22 167.64 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23925,7 +24916,7 @@
 				)
 			)
 		)
-		(property "Description" "10V 10uF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 41.91 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -23947,7 +24938,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188Z71A106KA73D"
+		(property "MPN" "CL10A106KP8NNNC"
 			(at 41.91 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -24111,7 +25102,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 41.91 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -24658,7 +25649,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 246.38 182.88 0)
+		(at 381 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24668,7 +25659,7 @@
 		(dnp no)
 		(uuid "9e2d5964-fffa-4eed-b47e-902cc1e6377b")
 		(property "Reference" "C26"
-			(at 240.03 181.61 0)
+			(at 374.65 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24679,7 +25670,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 239.014 183.642 0)
+			(at 373.634 43.942 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24690,7 +25681,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 246.38 182.88 0)
+			(at 381 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24701,7 +25692,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 246.38 182.88 0)
+			(at 381 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24711,8 +25702,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 246.38 182.88 0)
+		(property "Description" "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 381 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24723,7 +25714,40 @@
 			)
 		)
 		(property "LCSC" "C19702"
-			(at 246.38 182.88 0)
+			(at 381 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 381 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 381 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 381 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24985,7 +26009,7 @@
 	(symbol
 		(lib_name "GND_7")
 		(lib_id "power:GND")
-		(at 354.33 180.34 0)
+		(at 354.33 190.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24995,7 +26019,7 @@
 		(dnp no)
 		(uuid "a4534918-a448-418e-b27a-6e7501a52671")
 		(property "Reference" "#PWR0313"
-			(at 354.33 186.69 0)
+			(at 354.33 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25007,7 +26031,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 354.33 185.42 0)
+			(at 354.33 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25017,7 +26041,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 354.33 180.34 0)
+			(at 354.33 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25028,7 +26052,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 354.33 180.34 0)
+			(at 354.33 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25039,7 +26063,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 354.33 180.34 0)
+			(at 354.33 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25063,7 +26087,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 328.93 104.14 90)
+		(at 328.93 114.3 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25073,7 +26097,7 @@
 		(dnp no)
 		(uuid "a4dbdb15-a8fe-44d2-9a73-47d8b718b56b")
 		(property "Reference" "R27"
-			(at 328.93 101.6 90)
+			(at 328.93 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25083,7 +26107,7 @@
 			)
 		)
 		(property "Value" "47K"
-			(at 328.93 104.14 90)
+			(at 328.93 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25093,7 +26117,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 328.93 104.14 0)
+			(at 328.93 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25104,7 +26128,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 104.14 0)
+			(at 328.93 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25114,8 +26138,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 328.93 104.14 0)
+		(property "Description" "-55℃~+155℃ 47kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 328.93 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25126,7 +26150,40 @@
 			)
 		)
 		(property "LCSC" "C25792"
-			(at 328.93 104.14 0)
+			(at 328.93 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 328.93 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 328.93 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF4702TCE"
+			(at 328.93 114.3 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25409,7 +26466,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 328.93 109.22 90)
+		(at 328.93 119.38 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25419,7 +26476,7 @@
 		(dnp no)
 		(uuid "a95ca8af-4bd0-4af1-8c98-b52b6beddab1")
 		(property "Reference" "R26"
-			(at 328.93 111.506 90)
+			(at 328.93 121.666 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25429,7 +26486,7 @@
 			)
 		)
 		(property "Value" "100K"
-			(at 328.93 109.22 90)
+			(at 328.93 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25439,7 +26496,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 328.93 109.22 0)
+			(at 328.93 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25450,7 +26507,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 109.22 0)
+			(at 328.93 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25460,8 +26517,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 328.93 109.22 0)
+		(property "Description" "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 328.93 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25472,7 +26529,40 @@
 			)
 		)
 		(property "LCSC" "C25741"
-			(at 328.93 109.22 0)
+			(at 328.93 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 328.93 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 328.93 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 328.93 119.38 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26010,7 +27100,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 374.65 109.22 90)
+		(at 374.65 119.38 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26020,7 +27110,7 @@
 		(dnp no)
 		(uuid "af2f99b6-0c90-4fa5-8579-db274d928158")
 		(property "Reference" "R30"
-			(at 374.65 106.68 90)
+			(at 374.65 116.84 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26030,7 +27120,7 @@
 			)
 		)
 		(property "Value" "270R"
-			(at 374.65 109.22 90)
+			(at 374.65 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26040,7 +27130,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 374.65 109.22 0)
+			(at 374.65 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26051,7 +27141,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 374.65 109.22 0)
+			(at 374.65 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26061,8 +27151,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 374.65 109.22 0)
+		(property "Description" "-55℃~+155℃ 100mW 270Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+			(at 374.65 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26073,7 +27163,40 @@
 			)
 		)
 		(property "LCSC" "C22966"
-			(at 374.65 109.22 0)
+			(at 374.65 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 374.65 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 374.65 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF2700T5E"
+			(at 374.65 119.38 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26310,7 +27433,7 @@
 				)
 			)
 		)
-		(property "Description" "1 Independent 10Ω 150Ω 200mW 3uA@1V 5.8V~6.6V 6.2V SOD-323 Zener Diodes ROHS"
+		(property "Description" "-55℃~+150℃ 1 Independent 10Ω 150Ω 200mW 3uA 5.8V~6.6V 6.2V SOD-323 Zener Diodes ROHS"
 			(at 232.41 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -26398,7 +27521,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "BORN"
+		(property "Manufacturer" "R+O"
 			(at 232.41 44.45 90)
 			(hide yes)
 			(show_name no)
@@ -26774,7 +27897,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 372.11 157.48 90)
+		(at 372.11 167.64 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26784,7 +27907,7 @@
 		(dnp no)
 		(uuid "b577cb9b-7246-4a9a-aedc-2bcdb4c5f028")
 		(property "Reference" "R36"
-			(at 372.11 154.94 90)
+			(at 372.11 165.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26794,7 +27917,7 @@
 			)
 		)
 		(property "Value" "2K2"
-			(at 372.11 157.48 90)
+			(at 372.11 167.64 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26804,7 +27927,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 372.11 157.48 0)
+			(at 372.11 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26815,7 +27938,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 372.11 157.48 0)
+			(at 372.11 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26825,8 +27948,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 372.11 157.48 0)
+		(property "Description" "-55℃~+155℃ 2.2kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 372.11 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26837,7 +27960,40 @@
 			)
 		)
 		(property "LCSC" "C25879"
-			(at 372.11 157.48 0)
+			(at 372.11 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 372.11 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 372.11 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF2201TCE"
+			(at 372.11 167.64 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26864,7 +28020,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 335.28 152.4 0)
+		(at 335.28 162.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26874,7 +28030,7 @@
 		(dnp no)
 		(uuid "b62071a9-11f1-4cd6-9f68-9106720e6244")
 		(property "Reference" "R32"
-			(at 337.058 152.4 0)
+			(at 337.058 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26885,7 +28041,7 @@
 			)
 		)
 		(property "Value" "2K2"
-			(at 335.28 153.924 90)
+			(at 335.28 164.084 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26896,7 +28052,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 335.28 152.4 0)
+			(at 335.28 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26907,7 +28063,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 335.28 152.4 0)
+			(at 335.28 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26917,8 +28073,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 335.28 152.4 0)
+		(property "Description" "-55℃~+155℃ 2.2kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 335.28 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26929,7 +28085,40 @@
 			)
 		)
 		(property "LCSC" "C25879"
-			(at 335.28 152.4 0)
+			(at 335.28 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 335.28 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 335.28 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF2201TCE"
+			(at 335.28 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27009,7 +28198,7 @@
 				)
 			)
 		)
-		(property "Description" "10V 10uF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 41.91 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -27031,7 +28220,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188Z71A106KA73D"
+		(property "MPN" "CL10A106KP8NNNC"
 			(at 41.91 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -27195,7 +28384,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 41.91 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -27611,6 +28800,85 @@
 		)
 	)
 	(symbol
+		(lib_name "+3.3V_2")
+		(lib_id "power:+3.3V")
+		(at 389.89 128.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bf093ea5-8db5-4d57-9cbe-3b7d5a03d2f2")
+		(property "Reference" "#PWR0314"
+			(at 389.89 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 389.89 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 389.89 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 389.89 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 389.89 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3fc958f6-287a-469d-87a2-5146a61b6764")
+		)
+		(instances
+			(project "doorman_extension_audio"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#PWR0314")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 220.98 77.47 90)
 		(unit 1)
@@ -27867,7 +29135,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 311.15 147.32 90)
+		(at 311.15 157.48 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27877,7 +29145,7 @@
 		(dnp no)
 		(uuid "c2f88878-a62d-4c3c-acfe-07f268655bfe")
 		(property "Reference" "R31"
-			(at 311.15 145.034 90)
+			(at 311.15 155.194 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27887,7 +29155,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 311.15 147.32 90)
+			(at 311.15 157.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27896,8 +29164,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 311.15 147.32 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 311.15 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27908,7 +29176,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 311.15 147.32 0)
+			(at 311.15 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27918,8 +29186,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 311.15 147.32 0)
+		(property "Description" "-55℃~+155℃ 100mW 1kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+			(at 311.15 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27929,8 +29197,41 @@
 				)
 			)
 		)
-		(property "LCSC" "C11702"
-			(at 311.15 147.32 0)
+		(property "LCSC" "C21190"
+			(at 311.15 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 311.15 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 311.15 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 311.15 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27957,7 +29258,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 337.82 127 0)
+		(at 337.82 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27967,7 +29268,7 @@
 		(dnp no)
 		(uuid "cd18b77d-a112-444d-9077-8fe3d837baa6")
 		(property "Reference" "R29"
-			(at 339.598 127 0)
+			(at 339.598 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27978,7 +29279,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 337.82 128.524 90)
+			(at 337.82 138.684 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27989,7 +29290,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 337.82 127 0)
+			(at 337.82 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28000,7 +29301,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 337.82 127 0)
+			(at 337.82 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28010,8 +29311,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 337.82 127 0)
+		(property "Description" "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 337.82 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28022,7 +29323,40 @@
 			)
 		)
 		(property "LCSC" "C25744"
-			(at 337.82 127 0)
+			(at 337.82 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 337.82 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 337.82 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 337.82 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28049,7 +29383,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_BJT:BC817")
-		(at 351.79 165.1 0)
+		(at 351.79 175.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28059,7 +29393,7 @@
 		(dnp no)
 		(uuid "cdf42f84-4571-4aad-be37-0e324154479d")
 		(property "Reference" "Q5"
-			(at 356.87 163.83 0)
+			(at 356.87 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28070,7 +29404,7 @@
 			)
 		)
 		(property "Value" "BC817-40"
-			(at 356.87 166.37 0)
+			(at 356.87 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28081,7 +29415,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 351.79 165.1 0)
+			(at 351.79 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28092,7 +29426,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 351.79 165.1 0)
+			(at 351.79 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28102,8 +29436,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 351.79 165.1 0)
+		(property "Description" "-55℃~+150℃ 1 NPN 100 100MHz 100nA 300mW 45V 500mA 5V 700mV NPN SOT-23 Bipolar (BJT) ROHS"
+			(at 351.79 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28114,7 +29448,40 @@
 			)
 		)
 		(property "LCSC" "C20069155"
-			(at 351.79 165.1 0)
+			(at 351.79 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "R+O"
+			(at 351.79 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SOT-23"
+			(at 351.79 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BC817-40"
+			(at 351.79 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28500,7 +29867,7 @@
 	(symbol
 		(lib_name "+3.3V_2")
 		(lib_id "power:+3.3V")
-		(at 246.38 177.8 0)
+		(at 381 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28510,7 +29877,7 @@
 		(dnp no)
 		(uuid "d03f9fa2-6558-43b5-bf53-bcd181330461")
 		(property "Reference" "#PWR0308"
-			(at 246.38 181.61 0)
+			(at 381 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28522,7 +29889,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 246.38 173.99 0)
+			(at 381 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28532,7 +29899,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 246.38 177.8 0)
+			(at 381 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28543,7 +29910,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 246.38 177.8 0)
+			(at 381 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28554,7 +29921,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 246.38 177.8 0)
+			(at 381 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28578,7 +29945,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 255.27 182.88 0)
+		(at 389.89 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28588,7 +29955,7 @@
 		(dnp no)
 		(uuid "d0642dde-64eb-4580-9eed-9bc21576c1c5")
 		(property "Reference" "C27"
-			(at 257.302 181.61 0)
+			(at 391.922 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28599,7 +29966,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 257.302 184.15 0)
+			(at 391.922 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28610,7 +29977,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 255.27 182.88 0)
+			(at 389.89 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28621,7 +29988,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 255.27 182.88 0)
+			(at 389.89 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28631,8 +29998,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 255.27 182.88 0)
+		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 389.89 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28643,7 +30010,40 @@
 			)
 		)
 		(property "LCSC" "C1525"
-			(at 255.27 182.88 0)
+			(at 389.89 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 389.89 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 389.89 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 389.89 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28670,7 +30070,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 340.36 165.1 90)
+		(at 340.36 175.26 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28680,7 +30080,7 @@
 		(dnp no)
 		(uuid "d2e2cbe0-0af4-47ce-a8c1-9782a9d97849")
 		(property "Reference" "C32"
-			(at 340.36 160.528 90)
+			(at 340.36 170.688 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28690,7 +30090,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 340.36 162.56 90)
+			(at 340.36 172.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28700,7 +30100,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 340.36 165.1 0)
+			(at 340.36 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28711,7 +30111,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 165.1 0)
+			(at 340.36 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28721,8 +30121,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 340.36 165.1 0)
+		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 340.36 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28733,7 +30133,40 @@
 			)
 		)
 		(property "LCSC" "C1525"
-			(at 340.36 165.1 0)
+			(at 340.36 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 340.36 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 340.36 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 340.36 175.26 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28760,7 +30193,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 322.58 119.38 0)
+		(at 322.58 129.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28770,7 +30203,7 @@
 		(dnp no)
 		(uuid "d32f743f-72dd-4f44-8ac7-ada4d1d4b78a")
 		(property "Reference" "C28"
-			(at 321.06 118.11 0)
+			(at 321.06 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28781,7 +30214,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 321.06 120.65 0)
+			(at 321.06 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28792,7 +30225,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 322.58 119.38 0)
+			(at 322.58 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28803,7 +30236,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 322.58 119.38 0)
+			(at 322.58 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28813,8 +30246,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 322.58 119.38 0)
+		(property "Description" "1uF 25V X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 322.58 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28825,7 +30258,40 @@
 			)
 		)
 		(property "LCSC" "C52923"
-			(at 322.58 119.38 0)
+			(at 322.58 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 322.58 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 322.58 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05A105KA5NQNC"
+			(at 322.58 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28853,7 +30319,7 @@
 	(symbol
 		(lib_name "+3.3V_2")
 		(lib_id "power:+3.3V")
-		(at 337.82 132.08 180)
+		(at 337.82 142.24 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28863,7 +30329,7 @@
 		(dnp no)
 		(uuid "d4714fcc-5155-4ac3-b7f7-fd6fbc1e9e02")
 		(property "Reference" "#PWR0305"
-			(at 337.82 128.27 0)
+			(at 337.82 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28875,7 +30341,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 337.82 137.16 0)
+			(at 337.82 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28885,7 +30351,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 337.82 132.08 0)
+			(at 337.82 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28896,7 +30362,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 337.82 132.08 0)
+			(at 337.82 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28907,7 +30373,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 337.82 132.08 0)
+			(at 337.82 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30288,7 +31754,7 @@
 				)
 			)
 		)
-		(property "Description" "-65℃~+150℃ 1 NPN 100MHz 100nA 250 345mW 45V 500mA 5V 700mV NPN Standalone SOT-23 Bipolar (BJT) ROHS"
+		(property "Description" "-55℃~+150℃ 1 NPN 100 100MHz 100nA 300mW 45V 500mA 5V 700mV NPN SOT-23 Bipolar (BJT) ROHS"
 			(at 245.11 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -30354,7 +31820,7 @@
 				)
 			)
 		)
-		(property "MPN" "BC817-40,215"
+		(property "MPN" "BC817-40"
 			(at 245.11 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -30376,7 +31842,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "R+O"
 			(at 245.11 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -31137,7 +32603,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1uF 25V X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 317.5 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -31149,6 +32615,39 @@
 			)
 		)
 		(property "LCSC" "C52923"
+			(at 317.5 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 317.5 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 317.5 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 317.5 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -31482,7 +32981,7 @@
 				)
 			)
 		)
-		(property "Description" "1 Pair Series Connection 200mA 2uA@25V 30V 600mA 800mV@100mA SOT-23 Schottky Diodes ROHS"
+		(property "Description" "1 Pair Series Connection 200mA 2uA@30V 30V 400mV@10mA 600mA SOT-23 Schottky Diodes ROHS"
 			(at 127 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -31504,7 +33003,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54S,215"
+		(property "MPN" "BAT54S"
 			(at 127 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -31570,7 +33069,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "R+O"
 			(at 127 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -31740,7 +33239,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
 			(at 328.93 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -31753,6 +33252,39 @@
 		)
 		(property "LCSC" "C25741"
 			(at 328.93 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 328.93 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 328.93 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 328.93 58.42 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32130,7 +33662,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 350.52 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -32143,6 +33675,39 @@
 		)
 		(property "LCSC" "C1525"
 			(at 350.52 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 350.52 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 350.52 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 350.52 30.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
