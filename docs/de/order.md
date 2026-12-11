@@ -2037,7 +2037,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
                 <label class="firmware_option" v-if="kit_products.length">
                     <input type="radio" name="device" class="reset_default" :checked="kit_selected" @change="chooseKit()" :disabled="!kit_products.some(p => p.available)">
                     <span class="checkmark">
-                        <div class="title product_title"><span>Doorman S3</span><Badge v-if="kit_choice && kit_choice.price > 0" type="tip">{{ kit_choice.price.toFixed(2) }} €</Badge></div>
+                        <div class="title product_title"><span>Doorman S3 <button v-if="singleProduct('core_board')?.info" type="button" class="info-button inline" title="Wofür ist das?" aria-label="Wofür ist das?" @click.prevent.stop="showInfo({ name: 'Doorman S3', info: singleProduct('core_board').info })">i</button></span><Badge v-if="kit_choice && kit_choice.price > 0" type="tip">{{ kit_choice.price.toFixed(2) }} €</Badge></div>
                         <div class="details">Core Board, Audio Extension und Enclosure - stell dir zusammen, was du brauchst.</div>
                         <div class="amount-control" v-if="kit_selected">
                             <VPButton theme="alt" type="button" text="-" @click="form.amount = Math.max(1, form.amount - 1)" />
