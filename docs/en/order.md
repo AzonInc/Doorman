@@ -2197,7 +2197,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
         <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Request Number #A1B2C3D4" aria-label="Request Number #A1B2C3D4" />
         <VPButton theme="alt" type="button" text="Check Status" :disabled="orderHash.length != 8" @click="checkOrder" />
     </div>
-    <div class="aside_card">
+    <div class="aside_card" v-if="step_index === 0">
         <b>How it works</b>
         <ol class="how_steps">
             <li title="Choose your intercom system and what you need. The request is free and non-binding."><span class="number">1</span><b>Send a request</b></li>

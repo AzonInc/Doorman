@@ -2200,7 +2200,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
         <input type="text" name="order_hash" id="order_hash" @keydown.enter.prevent="checkOrder" maxlength="8" v-model="orderHash" placeholder="Anfragenummer #A1B2C3D4" aria-label="Anfragenummer #A1B2C3D4" />
         <VPButton theme="alt" type="button" text="Status prüfen" :disabled="orderHash.length != 8" @click="checkOrder" />
     </div>
-    <div class="aside_card">
+    <div class="aside_card" v-if="step_index === 0">
         <b>So läuft es ab</b>
         <ol class="how_steps">
             <li title="Wähle deine Sprechanlage und was du brauchst. Die Anfrage ist kostenlos und unverbindlich."><span class="number">1</span><b>Anfrage senden</b></li>
