@@ -138,7 +138,7 @@ export default {
             intercom_systems: [
                 { key: 'tc_bus', name: 'TC:BUS', details: 'TCS, Koch, Niko, Scantron, older Jung', examples: 'TCS ISH3030, TCS ISW3030, Koch TTS25' },
                 { key: 'scs_bus', name: 'SCS:BUS', details: 'BTicino, Legrand, Tegui', examples: 'BTicino Classe 100, BTicino Sprint L2' },
-                { key: 'siedle_in_home', name: 'Siedle In-Home', details: 'e.g. BTS 850-02, AIB 150-01', examples: 'BTS 850-02, AIB 150-01' },
+                { key: 'siedle_in_home', name: 'Siedle Bus', details: 'e.g. BTS 850-02, AIB 150-01', examples: 'BTS 850-02, AIB 150-01' },
                 { key: 'siedle_1n', name: 'Siedle 1+n', details: 'e.g. HTS 711-01, HTS 811-0', examples: 'HTS 711-01, HTS 811-0' },
                 { key: 'siedle_6n', name: 'Siedle 6+n', details: 'e.g. HT 611-01, HT 411-02', examples: 'HT 611-01, HT 411-02' },
                 { key: 'other', name: 'Other', details: 'Another brand, or not sure', examples: '' },
