@@ -1491,11 +1491,6 @@ export default {
     vertical-align: 2px;
 }
 
-/* A single product to choose takes the whole row */
-.fw_wizard .firmware_option_row.alone {
-    grid-template-columns: minmax(0, 1fr);
-}
-
 /* What the request consists of, in the sidebar from the product step on */
 .kit_summary .kit_image {
     display: flex;
@@ -1569,9 +1564,37 @@ export default {
     padding-top: 0;
 }
 
+/* Above the form on narrow screens: the picture at the left, the rest next to it */
 @media (max-width: 1100px) {
+    .kit_summary {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 6px 16px;
+        align-content: start;
+    }
+
+    .kit_summary > * {
+        grid-column: 2;
+    }
+
+    .kit_summary > b {
+        grid-column: 1 / -1;
+    }
+
     .kit_summary .kit_image {
-        display: none;
+        grid-column: 1;
+        grid-row: 2 / span 5;
+        height: 110px;
+    }
+
+    .kit_summary .kit_image img {
+        max-height: 90px;
+    }
+}
+
+@media (max-width: 480px) {
+    .kit_summary {
+        grid-template-columns: 110px minmax(0, 1fr);
     }
 }
 
@@ -1652,8 +1675,13 @@ export default {
     color: var(--vp-button-brand-text);
 }
 
-/* Narrow: only the current step keeps its name */
-@media (max-width: 760px) {
+/* The steps are measured against their own box, so nothing else in the form is affected */
+.stepper_box {
+    container-type: inline-size;
+}
+
+/* Too narrow for all the names, whether the sidebar is next to the form or not: only the current step keeps its name */
+@container (max-width: 840px) {
     .order_stepper li:not(.active) .label {
         display: none;
     }
@@ -1956,9 +1984,11 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
 </div>
 <form v-else-if="status.status == 'none'" @submit.prevent="submit">
     <div class="fw_wizard">
+        <div class="stepper_box">
         <ol class="order_stepper">
             <li v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" :aria-current="index === step_index ? 'step' : undefined" @click="go_to(index)"><span class="dot">{{ index < step_index ? '✓' : index + 1 }}</span><span class="label">{{ step_labels[s] }}</span></li>
         </ol>
+        </div>
         <div class="wizard_intro">
             <b>{{ step_titles[current_step] }}</b>
             <span>{{ step_descriptions[current_step] }}</span>
@@ -1979,7 +2009,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
             </div>
         </div>
         <div v-else-if="current_step === 'product'">
-            <div class="firmware_option_row system_row half" :class="{ alone: compatible_products.length === kit_products.length || !kit_products.length && standalone_products.length === 1 }" v-if="compatible_products.length">
+            <div class="firmware_option_row system_row half" v-if="compatible_products.length">
                 <label class="firmware_option" v-if="kit_products.length">
                     <input type="radio" name="device" class="reset_default" :checked="kit_selected" @change="chooseKit()" :disabled="!kit_products.some(p => p.available)">
                     <span class="checkmark">
