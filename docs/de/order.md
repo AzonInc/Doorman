@@ -1774,16 +1774,44 @@ textarea {
     gap: 10px;
 }
 
-.estimate-list {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 1.5rem 0;
+/* The request on the last step: the same receipt as in the sidebar, which is not shown there */
+.summary_kit {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px;
+    margin: 16px 0;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+    font-size: 14px;
 }
-.estimate-list li {
+
+.summary_kit .kit_image {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: .5rem;
+    justify-content: center;
+    align-self: start;
+    height: 160px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--vp-c-default-soft);
+}
+
+.summary_kit .kit_image img {
+    max-width: 100%;
+    max-height: 140px;
+    filter: drop-shadow(-2px 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.summary_kit .stock-hint {
+    padding-top: 0;
+    line-height: 18px;
+}
+
+@media (max-width: 600px) {
+    .summary_kit {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .invalid {
@@ -1884,7 +1912,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
     </template>
 </ContactModal>
 
-<div class="order_layout" :class="{ single: status.status != 'none' }">
+<div class="order_layout" :class="{ single: status.status != 'none' || current_step === 'summary' }">
 <div class="order_main">
 <div v-if="tracker_index >= 0 || status.status == 'cancelled'" class="request_tracker">
     <div class="request_head">
@@ -2175,45 +2203,16 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
                     </tr>
                 </tbody>
             </table>
-            <ul class="estimate-list">
-                <li>
-                    <span>
-                        {{ form.amount }} &times; {{
-                            (products.find(p => p.key === form.product)?.name || '—')
-                        }}
-                    </span>
-                    <span>
-                        <Badge type="tip">
-                            {{
-                                ((products.find(p => p.key === form.product)?.price || 0) * form.amount).toFixed(2)
-                            }} €
-                        </Badge>
-                    </span>
-                </li>
-                <li>
-                    <span>
-                        1 &times; {{
-                            (available_shipping_options.find(o => o.key === form.shipping_method)?.name || '—')
-                        }} ({{
-                            (shipping_regions.find(o => o.key === form.shipping_region)?.name || '—')
-                        }})
-                    </span>
-                    <span>
-                        <Badge type="tip">
-                            {{
-                                available_shipping_options.find(o => o.key === form.shipping_method)?.price?.toFixed(2)
-                            }} €
-                        </Badge>
-                    </span>
-                </li>
-                <hr>
-                <li>
-                    <span><strong>Voraussichtlicher Gesamtpreis: </strong></span>
-                    <span>
-                        <Badge type="warning">{{ total_price.toFixed(2) }} €</Badge>
-                    </span>
-                </li>
-            </ul>
+            <div class="summary_kit" v-if="current_product">
+                <div class="kit_image" v-if="current_product.image"><img :src="current_product.image" :alt="current_product.name" /></div>
+                <div class="kit_body">
+                    <div class="kit_name">{{ current_product.name }}</div>
+                    <ul class="kit_lines" v-if="summary_lines.length">
+                        <li v-for="line in summary_lines" :key="line.key" :class="line.type"><span>{{ line.label }}</span><span>{{ line.value }}</span></li>
+                    </ul>
+                    <div class="stock-hint" v-if="productAvailabilityText(current_product)">{{ productAvailabilityText(current_product) }}</div>
+                </div>
+            </div>
             <div class="warning custom-block" style="padding-top: 8px">
                 Das ist nur ein unverbindlicher Kostenvoranschlag für das ausgewählte Produkt und Versand. Nach dem Absenden wird deine Anfrage zuerst geprüft und bei Bedarf für dich reserviert. Sobald dein Doorman verfügbar ist, bekommst du eine E-Mail mit der Zahlungsaufforderung.
             </div>
@@ -2239,7 +2238,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
     </p>
 </div>
 </div>
-<aside v-if="status.status == 'none'" class="order_aside">
+<aside v-if="status.status == 'none' && current_step !== 'summary'" class="order_aside">
     <div class="aside_card kit_summary" v-if="step_index > 0 && current_product">
         <b>Dein Doorman</b>
         <div class="kit_image" v-if="current_product.image"><img :src="current_product.image" :alt="current_product.name" /></div>
