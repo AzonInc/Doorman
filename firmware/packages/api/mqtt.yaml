@@ -1,6 +1,13 @@
 # API: MQTT (bus independent)
 # The bus specific topics are in api/mqtt.<bus>.yaml.
 
+# Defaults of the settings below. A firmware of the build service can bring its own.
+substitutions:
+  mqtt_broker_address: ""
+  mqtt_broker_port: "1883"
+  mqtt_broker_username: ""
+  mqtt_broker_password: ""
+
 globals:
    - id: mqtt_connecting
      type: bool
@@ -23,7 +30,7 @@ text:
     max_length: 30
     mode: text
     restore_value: true
-    initial_value : ""
+    initial_value : "${mqtt_broker_address}"
     entity_category: CONFIG
     web_server:
       sorting_group_id: sorting_group_mqtt
@@ -38,7 +45,7 @@ text:
     max_length: 30
     mode: text
     restore_value: true
-    initial_value : ""
+    initial_value : "${mqtt_broker_username}"
     entity_category: CONFIG
     disabled_by_default: true
     web_server:
@@ -54,7 +61,7 @@ text:
     max_length: 45
     mode: password
     restore_value: true
-    initial_value : ""
+    initial_value : "${mqtt_broker_password}"
     entity_category: CONFIG
     disabled_by_default: true
     web_server:
@@ -72,7 +79,7 @@ number:
     step: 1
     mode: box
     restore_value: true
-    initial_value: 1883
+    initial_value: ${mqtt_broker_port}
     entity_category: CONFIG
     disabled_by_default: true
     web_server:

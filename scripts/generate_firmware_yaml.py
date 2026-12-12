@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import re
 from itertools import product
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -151,6 +152,59 @@ AUDIO_PACKAGES = {
 }
 DEFAULT_AUDIO_PACKAGE = 'audio'
 
+# Own values of a firmware built on request (firmware build service). The generated
+# configurations of the repository never have them.
+#   group:        Where the build service shows the value
+#   secret:       Only written into the configuration the firmware is built from. The
+#                 configuration for the user refers to secrets.yaml instead.
+#   min, max:     Allowed length
+#   pattern:      Optional regular expression the whole value has to match
+#   api_variants: Optional, the value only exists with these API variants
+#   requires:     Optional, another value that has to be set as well
+CUSTOM_VALUES = {
+    'name': {'group': 'device', 'min': 1, 'max': 31, 'pattern': r'[a-z0-9]([a-z0-9-]*[a-z0-9])?'},
+    # The access point is called "<friendly name> Setup" and a network name has 32 characters at most
+    'friendly_name': {'group': 'device', 'min': 1, 'max': 26},
+    'ap_password': {'group': 'device', 'min': 8, 'max': 63, 'secret': True},
+    'wifi_ssid': {'group': 'wifi', 'min': 1, 'max': 32},
+    'wifi_password': {'group': 'wifi', 'min': 8, 'max': 63, 'secret': True, 'requires': 'wifi_ssid'},
+    'mqtt_broker_address': {'group': 'mqtt', 'min': 1, 'max': 30, 'api_variants': ['mqtt']},
+    'mqtt_broker_port': {'group': 'mqtt', 'min': 1, 'max': 5, 'pattern': r'[1-9][0-9]{0,4}', 'api_variants': ['mqtt'], 'requires': 'mqtt_broker_address'},
+    'mqtt_broker_username': {'group': 'mqtt', 'min': 1, 'max': 30, 'api_variants': ['mqtt'], 'requires': 'mqtt_broker_address'},
+    'mqtt_broker_password': {'group': 'mqtt', 'min': 1, 'max': 45, 'secret': True, 'api_variants': ['mqtt'], 'requires': 'mqtt_broker_username'},
+}
+
+def validate_values(values, api_variant):
+    """Checks the own values of a firmware. Empty ones are dropped, a problem raises a ValueError."""
+    result = {}
+    for key, value in (values or {}).items():
+        spec = CUSTOM_VALUES.get(key)
+        if spec is None or ('api_variants' in spec and api_variant not in spec['api_variants']):
+            raise ValueError(f'{key}: this value is not available')
+        if not isinstance(value, str):
+            raise ValueError(f'{key}: has to be a text')
+        if value == '':
+            continue
+        # ESPHome reads $ as the start of a substitution, and a value is a single line
+        if '$' in value or any(ord(char) < 32 or ord(char) == 127 for char in value) or value != value.strip():
+            raise ValueError(f'{key}: must not contain $, line breaks or spaces at the ends')
+        if not spec['min'] <= len(value) <= spec['max']:
+            raise ValueError(f'{key}: has to have {spec["min"]} to {spec["max"]} characters')
+        if 'pattern' in spec and not re.fullmatch(spec['pattern'], value):
+            raise ValueError(f'{key}: has an invalid format')
+        result[key] = value
+    for key in result:
+        required = CUSTOM_VALUES[key].get('requires')
+        if required and required not in result:
+            raise ValueError(f'{key}: needs {required} as well')
+    if 'mqtt_broker_port' in result and int(result['mqtt_broker_port']) > 65535:
+        raise ValueError('mqtt_broker_port: has to be 65535 at most')
+    return result
+
+def yaml_text(value):
+    """A text as a YAML scalar in double quotes, with everything escaped"""
+    return json.dumps(value, ensure_ascii=False)
+
 def get_bus_api_package(api_variant, bus):
     """Bus specific part of an API package, e.g. api/homeassistant.scs-bus.yaml (None if there is none)"""
     base, ext = os.path.splitext(API_PACKAGES[api_variant])
@@ -292,8 +346,15 @@ def get_config_name(host, api_variant, firmware, branch, factory=False, bus=DEFA
     factory_suffix = '.factory' if factory else ''
     return f'{host}{bus_part}.{api_variant}.{firmware}.{branch}{factory_suffix}'
 
-def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bus=DEFAULT_BUS, audio_package=DEFAULT_AUDIO_PACKAGE):
+def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bus=DEFAULT_BUS, audio_package=DEFAULT_AUDIO_PACKAGE, values=None):
     bus_config = BUSES[bus]
+    values = validate_values(values, api_variant)
+
+    def custom(key, secret_name=None):
+        """An own value for the configuration. Secrets are only written out in the configuration that is built."""
+        if CUSTOM_VALUES[key].get('secret') and not factory:
+            return f'!secret {secret_name or key}'
+        return yaml_text(values[key])
 
     api_variant_desc = {
         "ha": "Home Assistant",
@@ -328,9 +389,11 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bu
         '',
         '# You can change a few options here.',
         'substitutions:',
-        f'  name: "{device_name}"',
-        f'  friendly_name: "{device_friendly_name}"',
-        f'  ap_password: "Op3n-Sesame!"',
+        f'  name: {yaml_text(values.get("name", device_name))}',
+        f'  friendly_name: {yaml_text(values.get("friendly_name", device_friendly_name))}',
+        f'  ap_password: {custom("ap_password") if "ap_password" in values else yaml_text("Op3n-Sesame!")}',
+        # Defaults of the MQTT settings, they can still be changed on the device
+        *[f'  {key}: {custom(key, "mqtt_password")}' for key in values if CUSTOM_VALUES[key]['group'] == 'mqtt'],
         '  # DO NOT CHANGE - INTERNALLY USED',
         f'  branch: "{branch}"',
         f'  firmware_type: "{firmware}"',
@@ -345,10 +408,20 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bu
     ]
 
     if factory:
+        # With an own network the firmware connects right away, without the setup access point
+        if 'wifi_ssid' in values:
+            content += [
+                '',
+                'wifi:',
+                f'  ssid: {yaml_text(values["wifi_ssid"])}',
+                *([f'  password: {yaml_text(values["wifi_password"])}'] if 'wifi_password' in values else []),
+            ]
+
         # Only Home Assistant variant supports dashboard import
         # The others dont use the API
         # The imported configuration always uses the default audio package
-        if api_variant == "ha" and audio_package == DEFAULT_AUDIO_PACKAGE:
+        # and none of the own values
+        if api_variant == "ha" and audio_package == DEFAULT_AUDIO_PACKAGE and not values:
             content += [
                 '',
                 'dashboard_import:',
@@ -433,6 +506,8 @@ def main():
 
         print(f'Generated: {filename}')
 
+VALUES_ENV = 'DOORMAN_FIRMWARE_VALUES'
+
 def cli():
     """
     Without arguments all configuration files are generated.
@@ -453,6 +528,7 @@ def cli():
     config.add_argument('--audio-package', default=DEFAULT_AUDIO_PACKAGE)
     config.add_argument('--branch', required=True, choices=BRANCHES)
     config.add_argument('--factory', action='store_true', help='Configuration of a prebuilt firmware, with the packages of this checkout')
+    config.add_argument('--values-from-env', action='store_true', help=f'Own values as a JSON object in the environment variable {VALUES_ENV}, so passwords do not show up in the process list')
     args = parser.parse_args()
 
     if args.command == 'options':
@@ -465,11 +541,18 @@ def cli():
             ],
             'audio_host': AUDIO_HOST,
             'default_audio_package': DEFAULT_AUDIO_PACKAGE,
+            'values': [{'key': key, **spec} for key, spec in CUSTOM_VALUES.items()],
         }))
     elif args.command == 'config':
         if not is_valid_combination(args.bus, args.host, args.api_variant, args.firmware, args.audio_package):
             parser.error('This combination of options is not available')
-        print(generate_yaml_content(args.host, args.api_variant, args.firmware, args.branch, args.factory, args.bus, args.audio_package))
+        try:
+            values = json.loads(os.environ.get(VALUES_ENV) or '{}') if args.values_from_env else {}
+            if not isinstance(values, dict):
+                raise ValueError('The own values have to be an object')
+            print(generate_yaml_content(args.host, args.api_variant, args.firmware, args.branch, args.factory, args.bus, args.audio_package, values))
+        except ValueError as error:
+            parser.error(str(error))
     else:
         main()
 
