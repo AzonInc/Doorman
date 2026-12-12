@@ -350,7 +350,7 @@ export default {
         },
         notes() {
             if(this.platform == 'doorman-ffi') {
-                return '<b>Doorman FFI</b> bekommt die Basis-Firmware: Er verbindet sich mit deinem WLAN und Smart Home, lässt sich aktualisieren und kann als Nuki Bridge dienen, hat aber noch keine Bus- und Gegensprech-Funktionen. Das Board hat keinen USB-Anschluss, zum Installieren schließt du es über seine seriellen Testpunkte an einen USB-Seriell-Adapter an.';
+                return '<b>Doorman FFI</b> hat keinen USB-Anschluss, zum Installieren schließt du ihn über seine seriellen Testpunkte an einen USB-Seriell-Adapter an.';
             }
             if(this.integration == 'mqtt') {
                 return 'Die Firmware benötigt nach dem flashen noch etwas Handarbeit. Schau dir dazu bitte die Anleitung zur <a href="./mqtt#setup">MQTT Einrichtung</a> an.';

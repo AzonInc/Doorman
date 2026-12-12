@@ -354,7 +354,7 @@ export default {
         },
         notes() {
             if(this.platform == 'doorman-ffi') {
-                return '<b>Doorman FFI</b> gets the basic firmware: it connects to your Wi-Fi and smart home, can be updated and can act as a Nuki Bridge, but it has no bus and intercom functions yet. The board has no USB port, connect it through its serial test points with a USB serial adapter to install the firmware.';
+                return '<b>Doorman FFI</b> has no USB port, connect it through its serial test points with a USB serial adapter to install the firmware.';
             }
             if(this.integration == 'mqtt') {
                 return 'The firmware requires further setup after flashing! Please take a look at the <a href="./mqtt#setup">MQTT Setup instructions</a>.';
