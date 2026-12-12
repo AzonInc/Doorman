@@ -344,20 +344,65 @@ export default {
 </style>
 
 <style scoped>
-/* Planning table: what the open orders need of each component. A normal table of the page, numbers at the right. */
+/* Planning: what the open orders need of each component. Looks like an order card with its sections. */
 .production {
-    margin: 14px 0 0;
+    margin-top: 14px;
+    padding: 15px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+    color: var(--vp-c-text-2);
 }
 
-.production th:not(:first-child),
-.production td:not(:first-child) {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+.production_title {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
 }
 
-.production_new {
-    color: var(--vp-c-text-3);
+.production_parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.production_part {
+    flex: 1 1 200px;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 10px;
+    background-color: var(--vp-custom-block-info-bg);
+}
+
+.production_part > b {
+    font-size: 14px;
+    color: var(--vp-c-text-1);
+}
+
+.production_rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.production_rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    line-height: 17px;
+}
+
+.production_rows span:last-child {
+    font-weight: 500;
+    color: var(--vp-c-text-1);
+}
+
+.production_rows .total {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--vp-c-gray-3);
 }
 
 /* Filter of the order list: the search next to the title, below it one chip per status with its number of orders */
@@ -655,19 +700,19 @@ textarea {
 <div style="margin-bottom: 25px;">
     <div v-if="user">
         <span>There are currently <b>{{ openOrderCount }}</b> open {{ openOrderCount == 1 ? 'order' : 'orders' }} containing <b>{{ openOrderItemCount }}</b> {{ openOrderItemCount == 1 ? 'item' : 'items' }}. <b>{{ reservedOrderItemCount }}</b> {{ reservedOrderItemCount == 1 ? 'item is' : 'items are' }} reserved.</span>
-        <table class="production">
-            <thead>
-                <tr><th>Component</th><th>Ordered</th><th>In stock</th><th>To produce</th></tr>
-            </thead>
-            <tbody>
-                <tr v-for="part in production" :key="part.key">
-                    <td>{{ part.name }}</td>
-                    <td>{{ part.ordered }}<span v-if="part.fresh" class="production_new"> ({{ part.fresh }} new)</span></td>
-                    <td>{{ part.stock }}</td>
-                    <td><Badge :type="part.missing > 0 ? 'danger' : 'tip'" :text="String(part.missing)" /></td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="production">
+            <div class="production_title">TO PRODUCE</div>
+            <div class="production_parts">
+                <div v-for="part in production" :key="part.key" class="production_part">
+                    <b>{{ part.name }}</b>
+                    <div class="production_rows">
+                        <div><span>Ordered<template v-if="part.fresh"> ({{ part.fresh }} new)</template></span><span>{{ part.ordered }}</span></div>
+                        <div><span>In stock</span><span>{{ part.stock }}</span></div>
+                        <div class="total"><span><b>To produce</b></span><span><b>{{ part.missing }}</b></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
     <span v-else>Welcome to the Order Management Service! Please login to manage the orders.</span>
 </div>
