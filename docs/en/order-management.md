@@ -622,7 +622,7 @@ textarea {
 <div style="display: flex;justify-content: space-between;align-items:center;">
     <h1 class="firmware_title_row" style="margin-bottom: 10px;margin-top: 10px;">Order Management <Badge v-if="printerState.connected" type="tip" text="Printer connected" style="cursor: pointer;" title="Label printer" @click="$refs.printer?.show()" /></h1>
     <div v-if="user" class="page-actions">
-        <VPButton theme="alt" type="button" :text="view === 'settings' ? '‹ Orders' : '⚙️ Settings'" @click="view = view === 'settings' ? 'orders' : 'settings'" />
+        <VPButton theme="alt" type="button" :text="view === 'settings' ? '‹ Orders' : '⚙️'" :title="view === 'settings' ? 'Back to the orders' : 'Settings'" :aria-label="view === 'settings' ? 'Back to the orders' : 'Settings'" @click="view = view === 'settings' ? 'orders' : 'settings'" />
         <VPButton theme="alt" type="button" text="Logout" @click="logout" />
     </div>
 </div>
