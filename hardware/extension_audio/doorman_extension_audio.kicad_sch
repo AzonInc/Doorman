@@ -6196,7 +6196,7 @@
 		(uuid "14adfe89-2138-4f09-ba3e-2769af7f3e94")
 	)
 	(junction
-		(at 167.64 35.56)
+		(at 171.45 35.56)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "156be977-6328-4f60-969c-ab9c4de041cf")
@@ -6218,12 +6218,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "224aad65-f2d2-4971-8f4b-333c0501371e")
-	)
-	(junction
-		(at 88.9 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "393bf890-02bc-49d9-81de-aa377fd3b73e")
 	)
 	(junction
 		(at 247.65 54.61)
@@ -6465,6 +6459,16 @@
 	)
 	(wire
 		(pts
+			(xy 165.1 33.02) (xy 156.21 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "062b36b3-551e-4aff-ab9f-01d7d1b405de")
+	)
+	(wire
+		(pts
 			(xy 332.74 58.42) (xy 340.36 58.42)
 		)
 		(stroke
@@ -6472,16 +6476,6 @@
 			(type default)
 		)
 		(uuid "0682f13b-a476-4075-bbc6-0f6829e43a33")
-	)
-	(wire
-		(pts
-			(xy 171.45 43.18) (xy 156.21 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09c2a97a-d456-4f04-a365-1e919c102e92")
 	)
 	(wire
 		(pts
@@ -6495,6 +6489,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 38.1) (xy 172.72 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0aee4bb1-58da-40cb-9df9-be2e4c3635e3")
+	)
+	(wire
+		(pts
 			(xy 335.28 166.37) (xy 335.28 175.26)
 		)
 		(stroke
@@ -6502,16 +6506,6 @@
 			(type default)
 		)
 		(uuid "0be1e149-fabf-41c0-b7a6-ba7297b4246d")
-	)
-	(wire
-		(pts
-			(xy 171.45 45.72) (xy 156.21 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0c96864b-088a-4f8c-8c06-5637ef00a155")
 	)
 	(wire
 		(pts
@@ -6532,16 +6526,6 @@
 			(type dash)
 		)
 		(uuid "0e3fac17-6a12-447a-87cd-1ebd16afbcbf")
-	)
-	(wire
-		(pts
-			(xy 156.21 35.56) (xy 167.64 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e5dc99f-eed5-40e1-b0e6-ef460fdd4da7")
 	)
 	(wire
 		(pts
@@ -6615,16 +6599,6 @@
 	)
 	(wire
 		(pts
-			(xy 171.45 40.64) (xy 156.21 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "191e5f67-301b-45d5-a855-fd337a9fc423")
-	)
-	(wire
-		(pts
 			(xy 335.28 157.48) (xy 354.33 157.48)
 		)
 		(stroke
@@ -6652,6 +6626,16 @@
 			(type default)
 		)
 		(uuid "1b25f72c-df91-4e90-890d-10a2e767cabc")
+	)
+	(wire
+		(pts
+			(xy 156.21 53.34) (xy 172.72 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b813c1e-d18c-40ba-af67-8b7864434399")
 	)
 	(wire
 		(pts
@@ -6705,13 +6689,13 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 35.56) (xy 171.45 35.56)
+			(xy 156.21 50.8) (xy 172.72 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "230b45f7-06dd-4bcf-b7c4-86ab30646b3d")
+		(uuid "22d4348e-b400-45b3-9365-a2c48ab22fce")
 	)
 	(wire
 		(pts
@@ -6755,26 +6739,6 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 26.67) (xy 167.64 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26a57508-513d-466d-90d8-aceeb36fbb0b")
-	)
-	(wire
-		(pts
-			(xy 88.9 105.41) (xy 88.9 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26ce5a28-9811-432e-ae04-65af9503cdf2")
-	)
-	(wire
-		(pts
 			(xy 247.65 39.37) (xy 232.41 39.37)
 		)
 		(stroke
@@ -6815,16 +6779,6 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 50.8) (xy 171.45 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c0f3e4d-e92b-4ba1-8976-663be38da564")
-	)
-	(wire
-		(pts
 			(xy 265.43 21.59) (xy 265.43 22.86)
 		)
 		(stroke
@@ -6832,16 +6786,6 @@
 			(type default)
 		)
 		(uuid "2c4232f3-56b6-4a12-abfb-e113506cc4d0")
-	)
-	(wire
-		(pts
-			(xy 158.75 33.02) (xy 156.21 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2cd9f258-c1ea-4d27-8b2a-fa8df24b0083")
 	)
 	(wire
 		(pts
@@ -7025,7 +6969,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 34.29) (xy 167.64 35.56)
+			(xy 171.45 31.75) (xy 171.45 35.56)
 		)
 		(stroke
 			(width 0)
@@ -7092,6 +7036,16 @@
 			(type default)
 		)
 		(uuid "3e9c7fd7-ce8a-4f7f-a956-6c5ebc89e3e0")
+	)
+	(wire
+		(pts
+			(xy 156.21 55.88) (xy 172.72 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f5ca09a-73ec-4808-a26f-55533b65419a")
 	)
 	(wire
 		(pts
@@ -7255,6 +7209,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 43.18) (xy 172.72 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c82b1d3-04d5-4bca-a829-5052935fd14e")
+	)
+	(wire
+		(pts
 			(xy 337.82 133.35) (xy 337.82 132.08)
 		)
 		(stroke
@@ -7412,16 +7376,6 @@
 			(type default)
 		)
 		(uuid "5a3bcc3b-e974-4b7a-8864-f1f4b374cbea")
-	)
-	(wire
-		(pts
-			(xy 83.82 95.25) (xy 88.9 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a94c163-4667-4f4d-b9c6-17b00e1561e7")
 	)
 	(wire
 		(pts
@@ -7635,6 +7589,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 35.56) (xy 172.72 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70aafa0d-964b-47df-a5ad-d53e2d17348d")
+	)
+	(wire
+		(pts
 			(xy 251.46 62.23) (xy 247.65 62.23)
 		)
 		(stroke
@@ -7672,16 +7636,6 @@
 			(type default)
 		)
 		(uuid "76e2e816-c673-43df-8b45-de17b78ffe01")
-	)
-	(wire
-		(pts
-			(xy 90.17 95.25) (xy 88.9 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7851c8b3-88ae-415d-8c5e-2080c003e34d")
 	)
 	(wire
 		(pts
@@ -7732,6 +7686,16 @@
 			(type default)
 		)
 		(uuid "7c97fa82-a4a7-4070-8a75-6d7eca1ef02b")
+	)
+	(wire
+		(pts
+			(xy 165.1 31.75) (xy 165.1 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f1ccf01-6e0a-4a1f-800b-d1460cc16f6a")
 	)
 	(wire
 		(pts
@@ -7795,16 +7759,6 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 53.34) (xy 171.45 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8873ca4e-bc42-4a73-a1ce-862c1e8dfd5e")
-	)
-	(wire
-		(pts
 			(xy 237.49 77.47) (xy 240.03 77.47)
 		)
 		(stroke
@@ -7852,16 +7806,6 @@
 			(type default)
 		)
 		(uuid "8e6eb1c2-f8ac-4a2b-ae83-cf140c22738f")
-	)
-	(wire
-		(pts
-			(xy 171.45 55.88) (xy 156.21 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "916e63fc-1e69-4762-8dbc-674d7f5f2acf")
 	)
 	(wire
 		(pts
@@ -8023,16 +7967,6 @@
 		)
 		(uuid "a3272bb3-8b56-4375-8b02-e489a3ed7e4d")
 	)
-	(wire
-		(pts
-			(xy 171.45 48.26) (xy 156.21 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a48d9515-7d79-4542-9c05-ea3152fb9a6e")
-	)
 	(polyline
 		(pts
 			(xy 15.24 15.24) (xy 190.5 15.24)
@@ -8112,6 +8046,16 @@
 			(type default)
 		)
 		(uuid "b04a353c-681e-4b4f-a370-f92b4cd991c8")
+	)
+	(wire
+		(pts
+			(xy 156.21 48.26) (xy 172.72 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b092b39f-f348-4793-ad91-2b5586c8b81d")
 	)
 	(wire
 		(pts
@@ -8293,16 +8237,6 @@
 		)
 		(uuid "bdf6a95a-19f4-4e7f-a229-95d0c2b5cd61")
 	)
-	(wire
-		(pts
-			(xy 171.45 38.1) (xy 156.21 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be3f638c-ab8c-46b3-abda-e7001b7e76df")
-	)
 	(polyline
 		(pts
 			(xy 193.04 162.56) (xy 281.94 162.56)
@@ -8445,6 +8379,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 45.72) (xy 172.72 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd85def7-0c1a-4901-8c81-213af4b4f566")
+	)
+	(wire
+		(pts
 			(xy 62.23 95.25) (xy 64.77 95.25)
 		)
 		(stroke
@@ -8563,16 +8507,6 @@
 		)
 		(uuid "dc4c28bf-beff-49cc-979d-a2d1b4545985")
 	)
-	(wire
-		(pts
-			(xy 99.06 95.25) (xy 97.79 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dee12bc2-d086-4f8c-8ecd-353307943484")
-	)
 	(polyline
 		(pts
 			(xy 403.86 91.44) (xy 403.86 208.28)
@@ -8625,16 +8559,6 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 95.25) (xy 88.9 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e70acac5-f949-42f6-a73c-c52abad270b3")
-	)
-	(wire
-		(pts
 			(xy 33.02 53.34) (xy 33.02 55.88)
 		)
 		(stroke
@@ -8682,6 +8606,16 @@
 			(type default)
 		)
 		(uuid "e889d9e3-1d4a-4998-aab4-77df1b707043")
+	)
+	(wire
+		(pts
+			(xy 156.21 40.64) (xy 172.72 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e926fd7e-da9f-443d-b971-42c6c7a0171a")
 	)
 	(polyline
 		(pts
@@ -8975,7 +8909,7 @@
 	)
 	(global_label "AUDIO_IN_P"
 		(shape input)
-		(at 171.45 38.1 0)
+		(at 172.72 38.1 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8985,7 +8919,7 @@
 		)
 		(uuid "03658af1-e175-4f77-af34-a0d52ec657ba")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 186.1677 38.1 0)
+			(at 187.4377 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8999,7 +8933,7 @@
 	)
 	(global_label "DACVREF"
 		(shape input)
-		(at 171.45 48.26 0)
+		(at 172.72 48.26 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9009,7 +8943,7 @@
 		)
 		(uuid "084aa86a-bca5-44d5-a89d-8e03d5af3948")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.66 48.26 0)
+			(at 183.93 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9023,7 +8957,7 @@
 	)
 	(global_label "AUDIO_OUT_P"
 		(shape input)
-		(at 171.45 53.34 0)
+		(at 172.72 53.34 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9033,7 +8967,7 @@
 		)
 		(uuid "0a3bd27f-68fd-4b7b-99e1-95cc5253b1cf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 186.8934 53.34 0)
+			(at 188.1634 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9071,7 +9005,7 @@
 	)
 	(global_label "I2C_DAT"
 		(shape input)
-		(at 171.45 35.56 0)
+		(at 172.72 35.56 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9081,7 +9015,7 @@
 		)
 		(uuid "0f262741-de3e-440b-a7ff-9cf08e286c84")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 181.8133 35.56 0)
+			(at 183.0833 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9191,7 +9125,7 @@
 	)
 	(global_label "AUDIO_IN_N"
 		(shape input)
-		(at 171.45 40.64 0)
+		(at 172.72 40.64 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9201,7 +9135,7 @@
 		)
 		(uuid "25616e7f-400a-4275-b090-9a8be26a9bbb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 186.4096 40.64 0)
+			(at 187.6796 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9402,30 +9336,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "CE"
-		(shape input)
-		(at 158.75 33.02 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "465ef220-0c37-4b9d-b11d-490c348e1f24")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 175.4029 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -9887,7 +9797,7 @@
 	)
 	(global_label "VMID"
 		(shape input)
-		(at 171.45 43.18 0)
+		(at 172.72 43.18 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9897,7 +9807,7 @@
 		)
 		(uuid "94bb0422-726f-4851-ba5a-35e27ae0dd87")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 188.1029 43.18 0)
+			(at 189.3729 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10007,7 +9917,7 @@
 	)
 	(global_label "ADCVREF"
 		(shape input)
-		(at 171.45 45.72 0)
+		(at 172.72 45.72 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10017,7 +9927,7 @@
 		)
 		(uuid "9e6893d9-7713-4749-b81d-9bfb82aa4d99")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.66 45.72 0)
+			(at 183.93 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10487,7 +10397,7 @@
 	)
 	(global_label "AVDD"
 		(shape input)
-		(at 171.45 55.88 0)
+		(at 172.72 55.88 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10497,7 +10407,7 @@
 		)
 		(uuid "e800aa12-2df4-43c7-9ff9-821cbe923cf2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 188.1029 55.88 0)
+			(at 189.3729 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10511,7 +10421,7 @@
 	)
 	(global_label "AUDIO_OUT_N"
 		(shape input)
-		(at 171.45 50.8 0)
+		(at 172.72 50.8 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10521,7 +10431,7 @@
 		)
 		(uuid "edfbbf80-f9ef-4fac-a30c-79233c7da89a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 186.9539 50.8 0)
+			(at 188.2239 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10653,30 +10563,6 @@
 			)
 		)
 	)
-	(global_label "CE"
-		(shape input)
-		(at 83.82 95.25 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "fc1c9517-75ae-4d1f-90a7-8101679c6f95")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.4158 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "I2S_DAT_IN"
 		(shape input)
 		(at 48.26 144.78 180)
@@ -10703,7 +10589,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 167.64 30.48 0)
+		(at 171.45 27.94 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -10714,7 +10600,7 @@
 		(dnp no)
 		(uuid "0092928d-7df3-4bc9-8d89-c4905d67c846")
 		(property "Reference" "R13"
-			(at 170.688 30.48 0)
+			(at 174.498 27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10724,7 +10610,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 167.64 30.48 90)
+			(at 171.45 27.94 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10734,7 +10620,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 169.418 30.48 90)
+			(at 173.228 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10745,7 +10631,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/lcsc/2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF5101TCE_C25905.pdf"
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10756,7 +10642,7 @@
 			)
 		)
 		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10767,7 +10653,7 @@
 			)
 		)
 		(property "LCSC" "C25804"
-			(at 167.64 30.48 90)
+			(at 171.45 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10778,7 +10664,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1002T5E"
-			(at 167.64 30.48 90)
+			(at 171.45 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10789,7 +10675,7 @@
 			)
 		)
 		(property "Height" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10800,7 +10686,7 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10811,7 +10697,7 @@
 			)
 		)
 		(property "Mouser Price/Stock" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10822,7 +10708,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 167.64 30.48 90)
+			(at 171.45 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10833,7 +10719,7 @@
 			)
 		)
 		(property "Price" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10844,7 +10730,7 @@
 			)
 		)
 		(property "Cheap Version" ""
-			(at 167.64 30.48 90)
+			(at 171.45 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10855,7 +10741,7 @@
 			)
 		)
 		(property "Expensive Version" ""
-			(at 167.64 30.48 90)
+			(at 171.45 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10866,7 +10752,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 167.64 30.48 90)
+			(at 171.45 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10877,7 +10763,7 @@
 			)
 		)
 		(property "Manufacturer_Name" ""
-			(at 167.64 30.48 90)
+			(at 171.45 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10888,7 +10774,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" ""
-			(at 167.64 30.48 90)
+			(at 171.45 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10899,7 +10785,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10910,7 +10796,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10921,7 +10807,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10932,7 +10818,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10943,7 +10829,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10954,7 +10840,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10965,7 +10851,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10976,7 +10862,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10987,7 +10873,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10998,7 +10884,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11009,7 +10895,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11020,7 +10906,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11031,7 +10917,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 167.64 30.48 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13363,85 +13249,6 @@
 			(project "doorman_extension_audio"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "C29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_name "GND_7")
-		(lib_id "power:GND")
-		(at 88.9 105.41 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2157fd48-85cd-4bfc-8c1f-2c4757ee9f2f")
-		(property "Reference" "#PWR023"
-			(at 88.9 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 88.9 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 88.9 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 88.9 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0b232286-0497-4089-a871-d51b74090f18")
-		)
-		(instances
-			(project "doorman_extension_audio"
-				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -20450,359 +20257,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 88.9 100.33 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6e8e6bc3-1a0c-42d9-a8f0-75148cc8b49b")
-		(property "Reference" "R5"
-			(at 91.44 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Value" "10K"
-			(at 88.9 100.33 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 87.122 100.33 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/lcsc/2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF5101TCE_C25905.pdf"
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 88.9 100.33 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 88.9 100.33 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Price/Stock" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "0603"
-			(at 91.948 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Price" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Cheap Version" ""
-			(at 88.9 100.33 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Expensive Version" ""
-			(at 88.9 100.33 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 88.9 100.33 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" ""
-			(at 88.9 100.33 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 88.9 100.33 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Attrition Qty" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Capacitance" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Category" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Class" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Qty" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Process" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Temperature Coefficient" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage Rated" ""
-			(at 88.9 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6d87abd9-efa0-4b0b-bbcd-697555d265a4")
-		)
-		(pin "2"
-			(uuid "d6a919e3-2c88-4b82-90a2-81aaa2c267bd")
-		)
-		(instances
-			(project "doorman_extension_audio"
-				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3.3V")
 		(at 50.8 269.24 180)
 		(unit 1)
@@ -24706,7 +24160,7 @@
 	(symbol
 		(lib_name "+3.3V_2")
 		(lib_id "power:+3.3V")
-		(at 167.64 25.4 0)
+		(at 171.45 24.13 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -24717,7 +24171,7 @@
 		(dnp no)
 		(uuid "9995590b-357a-4cb9-bb19-66ddbac93617")
 		(property "Reference" "#PWR051"
-			(at 167.64 29.21 0)
+			(at 171.45 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24728,7 +24182,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 167.64 21.59 0)
+			(at 171.45 20.066 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24738,7 +24192,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 167.64 25.4 0)
+			(at 171.45 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24749,7 +24203,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 25.4 0)
+			(at 171.45 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24760,7 +24214,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 167.64 25.4 0)
+			(at 171.45 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25218,7 +24672,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 93.98 95.25 90)
+		(at 165.1 27.94 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25228,7 +24682,7 @@
 		(dnp no)
 		(uuid "9d624d0f-e949-4d5a-9364-f2870e4cd0fe")
 		(property "Reference" "R12"
-			(at 93.853 91.821 90)
+			(at 162.306 27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25238,7 +24692,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25248,7 +24702,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 93.98 97.028 90)
+			(at 166.878 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25259,7 +24713,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.lcsc.com/lcsc/2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF5101TCE_C25905.pdf"
-			(at 93.98 95.25 0)
+			(at 165.1 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25270,7 +24724,7 @@
 			)
 		)
 		(property "Description" "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
-			(at 93.98 95.25 0)
+			(at 165.1 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25281,7 +24735,7 @@
 			)
 		)
 		(property "LCSC" "C25804"
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25292,7 +24746,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1002T5E"
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25303,7 +24757,7 @@
 			)
 		)
 		(property "Height" ""
-			(at 93.98 95.25 0)
+			(at 165.1 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25314,7 +24768,7 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 93.98 95.25 0)
+			(at 165.1 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25325,7 +24779,7 @@
 			)
 		)
 		(property "Mouser Price/Stock" ""
-			(at 93.98 95.25 0)
+			(at 165.1 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25336,7 +24790,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 93.98 93.218 90)
+			(at 162.052 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25346,7 +24800,7 @@
 			)
 		)
 		(property "Price" ""
-			(at 93.98 95.25 0)
+			(at 165.1 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25357,7 +24811,7 @@
 			)
 		)
 		(property "Cheap Version" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25368,7 +24822,7 @@
 			)
 		)
 		(property "Expensive Version" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25379,7 +24833,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25390,7 +24844,7 @@
 			)
 		)
 		(property "Manufacturer_Name" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25401,7 +24855,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25412,7 +24866,7 @@
 			)
 		)
 		(property "Attrition Qty" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25423,7 +24877,7 @@
 			)
 		)
 		(property "Capacitance" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25434,7 +24888,7 @@
 			)
 		)
 		(property "Category" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25445,7 +24899,7 @@
 			)
 		)
 		(property "Class" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25456,7 +24910,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25467,7 +24921,7 @@
 			)
 		)
 		(property "Minimum Qty" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25478,7 +24932,7 @@
 			)
 		)
 		(property "Part" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25489,7 +24943,7 @@
 			)
 		)
 		(property "Process" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25500,7 +24954,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25511,7 +24965,7 @@
 			)
 		)
 		(property "Stock" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25522,7 +24976,7 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25533,7 +24987,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25544,7 +24998,7 @@
 			)
 		)
 		(property "Voltage Rated" ""
-			(at 93.98 95.25 90)
+			(at 165.1 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27303,7 +26757,7 @@
 	(symbol
 		(lib_name "+3.3V_2")
 		(lib_id "power:+3.3V")
-		(at 99.06 95.25 270)
+		(at 165.1 24.13 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27313,7 +26767,7 @@
 		(dnp no)
 		(uuid "b052afcb-2d58-4f74-a5a1-a1407ed211ca")
 		(property "Reference" "#PWR015"
-			(at 95.25 95.25 0)
+			(at 165.1 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27324,7 +26778,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 103.124 95.25 0)
+			(at 165.1 20.066 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27334,7 +26788,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 95.25 0)
+			(at 165.1 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27345,7 +26799,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 95.25 0)
+			(at 165.1 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27356,7 +26810,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 99.06 95.25 0)
+			(at 165.1 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33640,7 +33094,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 350.52 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -33662,7 +33116,7 @@
 				)
 			)
 		)
-		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "50V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 350.52 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -33673,7 +33127,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C14663"
 			(at 350.52 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -33684,7 +33138,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
 			(at 350.52 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -33695,7 +33149,7 @@
 				)
 			)
 		)
-		(property "Package" "0402"
+		(property "Package" "0603"
 			(at 350.52 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -33706,7 +33160,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 350.52 30.48 90)
 			(hide yes)
 			(show_name no)
