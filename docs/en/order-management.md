@@ -143,11 +143,10 @@ export default {
             };
             const reserved = need('reserved');
             const fresh = need('pending_review');
-            // A component nobody ordered and that is not in stock says nothing
             return (this.product_data?.components || []).map(c => {
                 const ordered = (reserved[c.key] || 0) + (fresh[c.key] || 0);
                 return { key: c.key, name: c.name, stock: c.stock, reserved: reserved[c.key] || 0, fresh: fresh[c.key] || 0, ordered, missing: Math.max(0, ordered - c.stock) };
-            }).filter(part => part.ordered > 0 || part.stock > 0);
+            });
         },
         // Names of the components by key, for the order cards
         componentNames() {
@@ -344,7 +343,6 @@ export default {
 .production_part {
     flex: 1 1 200px;
     min-width: 0;
-    max-width: 360px;
     padding: 15px;
     border-radius: 12px;
     background-color: var(--vp-c-bg-soft);
@@ -734,7 +732,7 @@ textarea {
             <p class="custom-block-title">SORRY</p>
             <p>No order matches your filter!<template v-if="searchedOrders.length > 0 && statusFilter !== 'all'">{{ ' ' }}<a href="#" @click.prevent="statusFilter = 'all'">Show the {{ searchedOrders.length }} {{ searchedOrders.length === 1 ? 'match' : 'matches' }} in all orders</a></template></p>
         </div>
-        <OrderCard v-for="order in paginatedOrders" :key="order.id" :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @back="stepBack(order)" @cancel="cancelOrder(order)" @delete="deleteOrder(order)" @note="saveNote(order, $event)" />
+        <OrderCard v-for="order in paginatedOrders" :key="order.id" collapsible :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @back="stepBack(order)" @cancel="cancelOrder(order)" @delete="deleteOrder(order)" @note="saveNote(order, $event)" />
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px;">
             <div style="display: flex; align-items: center; gap: 10px;">
                 Show:

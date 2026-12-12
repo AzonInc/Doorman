@@ -13,6 +13,9 @@ import PepiconsPopHash from '~icons/pepicons-pop/hash'
 import PhCpuBold from '~icons/ph/cpu-bold'
 import IconMdiUpdate from '~icons/mdi/update'
 import IconMdiUndoVariant from '~icons/mdi/undo-variant'
+import IconMdiChevronDown from '~icons/mdi/chevron-down'
+import IconMdiPackageVariantClosed from '~icons/mdi/package-variant-closed'
+import IconMdiNoteTextOutline from '~icons/mdi/note-text-outline'
 
 const props = defineProps<{
   // The order with product_details, shipping_details, payment_details and country_details
@@ -22,6 +25,8 @@ const props = defineProps<{
   processing?: boolean
   // Without own background, for use inside another card
   flat?: boolean
+  // In a list: only the head is shown until the card is opened
+  collapsible?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -35,6 +40,10 @@ const emit = defineEmits<{
 }>()
 
 const state = computed(() => orderStatus(props.order.status))
+
+// A collapsible card starts closed, its head says what was ordered
+const open = ref(!props.collapsible)
+const content = computed(() => props.order.amount + ' × ' + (props.order.product_details?.name || props.order.product))
 const firstName = computed(() => String(props.order.fullname || '').split(' ')[0].toUpperCase())
 const productPrice = computed(() => (props.order.product_details?.price || 0) * props.order.amount)
 const shippingPrice = computed(() => props.order.shipping_details?.price || 0)
@@ -86,18 +95,20 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
 </script>
 
 <template>
-  <div class="order-card" :class="{ flat }">
+  <div class="order-card" :class="{ flat, collapsible, closed: !open }">
     <div class="header">
       <!-- Inside another card the customer, number, contact and status are already shown there -->
-      <div v-if="!flat" class="title">
-        <div class="name">ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge></div>
+      <div v-if="!flat" class="title" :role="collapsible ? 'button' : undefined" :tabindex="collapsible ? 0 : undefined" :aria-expanded="collapsible ? open : undefined" @click="collapsible && (open = !open)" @keydown.enter.self="collapsible && (open = !open)">
+        <div class="name"><IconMdiChevronDown v-if="collapsible" class="chevron" /> ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge></div>
         <div v-if="!flat" class="meta">
+          <span v-if="collapsible"><IconMdiPackageVariantClosed /> {{ content }}</span>
           <span><MingcuteTimeFill /> {{ order.timestamp ? dayjs.unix(order.timestamp).format('DD.MM.YYYY') : 'Date unknown' }}</span>
-          <span v-if="order.email"><IonMail /> <a :href="'mailto:' + order.email">{{ order.email }}</a></span>
+          <span v-if="order.email"><IonMail /> <a :href="'mailto:' + order.email" @click.stop>{{ order.email }}</a></span>
           <span v-if="order.discord"><IcBaselineDiscord /> {{ order.discord }}</span>
           <span v-if="order.model"><PhCpuBold /> {{ order.model }}</span>
           <span><PepiconsPopHash /> {{ order.hash }}</span>
           <span><IconMdiUpdate /> {{ waiting }}</span>
+          <span v-if="collapsible && order.note" class="meta-note"><IconMdiNoteTextOutline /> {{ order.note }}</span>
         </div>
       </div>
       <div class="actions">
@@ -109,7 +120,7 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
       </div>
     </div>
     <div v-if="flat" class="waiting"><IconMdiUpdate /> {{ waiting }}</div>
-    <div class="details">
+    <div v-show="open" class="details">
       <div class="section">
         <b>Summary</b>
         <div class="summary">
@@ -245,6 +256,38 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
   white-space: nowrap;
   text-align: center;
   text-decoration: none;
+}
+
+.collapsible .title {
+  cursor: pointer;
+}
+
+.collapsible.closed .header {
+  margin-bottom: 0;
+}
+
+.chevron {
+  display: inline-block;
+  vertical-align: -4px;
+  font-size: 18px;
+  transition: transform 0.25s;
+}
+
+.closed .chevron {
+  transform: rotate(-90deg);
+}
+
+/* The note in the head of a closed card stays in one line */
+.meta .meta-note {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta .meta-note svg {
+  vertical-align: -2px;
 }
 
 .back {
