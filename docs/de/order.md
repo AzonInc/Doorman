@@ -47,7 +47,7 @@ import IconMdiUpdate from '~icons/mdi/update';
 
 <script lang="ts">
 import axios from 'axios'
-import { advanceOrder, stepBackOrder, cancelOrder, deleteOrder, saveOrderNote, sendOrderMail, dismissMailProblem } from '../.vitepress/theme/orderAdmin'
+import { advanceOrder, stepBackOrder, cancelOrder, deleteOrder, saveOrderNote, sendOrderMail, dismissMailProblem, resendOrderMail, changeOrderEmail } from '../.vitepress/theme/orderAdmin'
 
 const api = axios.create({
    withCredentials: true,
@@ -966,6 +966,29 @@ export default {
                 this.showModal("Oops!", this.getErrorMessage(error, 'Failed to send the mail!'));
             } finally {
                 this.processing = false;
+            }
+        },
+        async adminResend() {
+            this.processing = true;
+            try {
+                if (await resendOrderMail(api, this.status, this.ask)) {
+                    this.status.mail_problem = null;
+                    this.showModal("Sent!", "The mail was sent again.");
+                }
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to send the mail again!'));
+            } finally {
+                this.processing = false;
+            }
+        },
+        async adminEmail() {
+            try {
+                const email = await changeOrderEmail(api, this.status, this.ask);
+                if (email === false) return;
+                this.status.email = email;
+                this.status.mail_problem = null;
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to change the mail address!'));
             }
         },
         async adminDismissProblem() {
@@ -1967,7 +1990,7 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
     </div>
 </div>
 <div v-if="user && status.id > 0" class="info custom-block admin_panel">
-    <OrderCard flat :order="admin_order" :component-names="admin_component_names" :processing="processing" @next="adminNext" @back="adminBack" @cancel="adminCancel" @delete="adminDelete" @note="adminNote" @mail="adminMail" @dismiss-problem="adminDismissProblem">
+    <OrderCard flat :order="admin_order" :component-names="admin_component_names" :processing="processing" @next="adminNext" @back="adminBack" @cancel="adminCancel" @delete="adminDelete" @note="adminNote" @mail="adminMail" @dismiss-problem="adminDismissProblem" @resend="adminResend" @email="adminEmail">
         <template #actions>
             <VPButton theme="alt" text="All orders" href="/order-management" />
         </template>

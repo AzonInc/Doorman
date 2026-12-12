@@ -15,7 +15,7 @@ function ask(q: OrderQuestion): Promise<string | false> {
   // A question that is still open counts as dismissed
   answer?.(false)
   question.value = q
-  text.value = ''
+  text.value = q.input?.value || ''
   nextTick(() => field.value?.focus())
   return new Promise(resolve => { answer = resolve })
 }
@@ -47,7 +47,7 @@ defineExpose({ ask })
       <p class="order-dialog-text">{{ question?.text }}</p>
       <div v-if="question?.input" class="order-dialog-input">
         <label for="order-dialog-field">{{ question.input.label }}</label>
-        <input id="order-dialog-field" ref="field" v-model="text" type="text" maxlength="100" :placeholder="question.input.placeholder" @keydown.enter.prevent="confirm" />
+        <input id="order-dialog-field" ref="field" v-model="text" type="text" maxlength="254" :placeholder="question.input.placeholder" @keydown.enter.prevent="confirm" />
       </div>
     </template>
     <template #footer>

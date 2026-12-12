@@ -24,7 +24,7 @@ import { printerState } from '../.vitepress/theme/labelPrinter'
 <script lang="ts">
 import axios from 'axios'
 // Cancelling and deleting get other names here: the template would call the imports in place of the methods below
-import { advanceOrder, stepBackOrder, cancelOrder as cancelManagedOrder, deleteOrder as deleteManagedOrder, saveOrderNote, sendOrderMail, dismissMailProblem, ORDER_STATUS, TODO_STATUS } from '../.vitepress/theme/orderAdmin'
+import { advanceOrder, stepBackOrder, cancelOrder as cancelManagedOrder, deleteOrder as deleteManagedOrder, saveOrderNote, sendOrderMail, dismissMailProblem, resendOrderMail, changeOrderEmail, ORDER_STATUS, TODO_STATUS } from '../.vitepress/theme/orderAdmin'
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -329,6 +329,30 @@ export default {
                 this.showModal("Oops!", this.getErrorMessage(error, 'Failed to send the mail!'));
             } finally {
                 this.processing = false;
+            }
+        },
+        // Only the mail goes out again, the list is not reloaded for it
+        async resendMail(order) {
+            this.processing = true;
+            try {
+                if (await resendOrderMail(api, order, this.ask)) {
+                    order.mail_problem = null;
+                    this.showModal("Sent!", "The mail was sent again.");
+                }
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to send the mail again!'));
+            } finally {
+                this.processing = false;
+            }
+        },
+        async changeEmail(order) {
+            try {
+                const email = await changeOrderEmail(api, order, this.ask);
+                if (email === false) return;
+                order.email = email;
+                order.mail_problem = null;
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to change the mail address!'));
             }
         },
         async dismissProblem(order) {
@@ -763,7 +787,7 @@ textarea {
             <p class="custom-block-title">SORRY</p>
             <p>No order matches your filter!<template v-if="searchedOrders.length > 0 && statusFilter !== 'all'">{{ ' ' }}<a href="#" @click.prevent="statusFilter = 'all'">Show the {{ searchedOrders.length }} {{ searchedOrders.length === 1 ? 'match' : 'matches' }} in all orders</a></template></p>
         </div>
-        <OrderCard v-for="order in paginatedOrders" :key="order.id" collapsible :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @back="stepBack(order)" @cancel="cancelOrder(order)" @delete="deleteOrder(order)" @note="saveNote(order, $event)" @mail="(subject, message) => sendMail(order, subject, message)" @dismiss-problem="dismissProblem(order)" />
+        <OrderCard v-for="order in paginatedOrders" :key="order.id" collapsible :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @back="stepBack(order)" @cancel="cancelOrder(order)" @delete="deleteOrder(order)" @note="saveNote(order, $event)" @mail="(subject, message) => sendMail(order, subject, message)" @dismiss-problem="dismissProblem(order)" @resend="resendMail(order)" @email="changeEmail(order)" />
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px;">
             <div style="display: flex; align-items: center; gap: 10px;">
                 Show:

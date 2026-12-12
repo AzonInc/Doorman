@@ -4,7 +4,7 @@
 import { computed, ref, watch } from 'vue'
 import { VPButton } from 'vitepress/theme'
 import dayjs from 'dayjs'
-import { mailProblemText, orderStatus, previousStatus } from '../orderAdmin'
+import { canResendMail, mailProblemText, orderStatus, previousStatus } from '../orderAdmin'
 
 import MingcuteTimeFill from '~icons/mingcute/time-fill'
 import IonMail from '~icons/ion/mail'
@@ -42,6 +42,10 @@ const emit = defineEmits<{
   mail: [subject: string, message: string]
   // The mark of a mail that did not arrive is taken away
   'dismiss-problem': []
+  // The mail of the current status is sent once more
+  resend: []
+  // The mail address is corrected
+  email: []
 }>()
 
 const state = computed(() => orderStatus(props.order.status))
@@ -149,7 +153,11 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
           <span>{{ mailProblemText(order.mail_problem) }} The customer may know nothing about the state of this order.</span>
           <span class="problem-reason">{{ dayjs.unix(order.mail_problem.at).format('DD.MM.YYYY') }}<template v-if="order.mail_problem.subject"> · "{{ order.mail_problem.subject }}"</template> · {{ order.mail_problem.reason }}</span>
         </div>
-        <VPButton size="medium" theme="alt" :disabled="processing" type="button" text="Dismiss" @click="emit('dismiss-problem')" />
+        <div class="problem-actions">
+          <VPButton size="medium" :disabled="processing" type="button" text="Correct address" @click="emit('email')" />
+          <VPButton v-if="canResendMail(order)" size="medium" theme="alt" :disabled="processing" type="button" text="Send mail again" @click="emit('resend')" />
+          <VPButton size="medium" theme="alt" :disabled="processing" type="button" text="Dismiss" @click="emit('dismiss-problem')" />
+        </div>
       </div>
       <div class="section">
         <b>Summary</b>
@@ -201,8 +209,10 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
           <VPButton size="medium" theme="alt" type="button" text="Discard" @click="mailOpen = false" />
         </div>
       </div>
-      <div v-if="(order.email && !mailOpen) || (!order.note && !noteOpen)" class="add-links">
+      <div class="add-links">
         <button v-if="order.email && !mailOpen" type="button" class="add-note" @click="startMail">+ Write a mail</button>
+        <button v-if="canResendMail(order)" type="button" class="add-note" :disabled="processing" @click="emit('resend')">Send last mail again</button>
+        <button type="button" class="add-note" :disabled="processing" @click="emit('email')">{{ order.email ? 'Correct mail address' : 'Add mail address' }}</button>
         <button v-if="!order.note && !noteOpen" type="button" class="add-note" @click="noteOpen = true">+ Internal note</button>
       </div>
       <div v-if="order.note || noteOpen" class="section full-row own-note">
@@ -449,6 +459,12 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
 
 .problem-text b {
   color: var(--vp-c-text-1);
+}
+
+.problem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .problem-reason {

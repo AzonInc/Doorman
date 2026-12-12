@@ -41,7 +41,7 @@ export interface OrderQuestion {
     // Something that cannot be taken back
     danger?: boolean
     // A text that has to be entered to go ahead
-    input?: { label: string, placeholder?: string }
+    input?: { label: string, placeholder?: string, value?: string }
 }
 
 // Answers false when the question was dismissed, otherwise the entered text ('' without input)
@@ -131,6 +131,47 @@ export function mailProblemText(problem: { kind: string } | null | undefined) {
 export async function sendOrderMail(api: AxiosInstance, order: any, subject: string, message: string): Promise<any[]> {
     const { data } = await post(api, order, 'mail', { subject, message })
     return data.messages
+}
+
+// The mail an order in this status got last, '' when there is none to send again
+const STATUS_MAIL: Record<string, string> = {
+    pending_review: 'the confirmation of the request',
+    reserved: 'the mail that a unit is reserved',
+    pending_payment: 'the payment instructions',
+    pending_shipment: 'the mail that the payment arrived',
+    shipped: 'the mail that the order is on its way',
+    closed: 'the mail that the order is complete',
+}
+
+export function canResendMail(order: any) {
+    return !!order.email && !!STATUS_MAIL[order.status]
+}
+
+// Sends the mail of the current status once more, nothing else changes. Answers whether it was sent.
+export async function resendOrderMail(api: AxiosInstance, order: any, ask: Ask) {
+    const answer = await ask({
+        title: 'Send the mail again?',
+        text: order.email + ' gets ' + STATUS_MAIL[order.status] + ' once more. Nothing else changes about the order.',
+        confirm: 'Send again',
+    })
+    if (answer === false) return false
+
+    await post(api, order, 'resend')
+    return true
+}
+
+// Corrects the mail address of an order, no mail is sent. Answers the stored address, or false.
+export async function changeOrderEmail(api: AxiosInstance, order: any, ask: Ask): Promise<string | false> {
+    const answer = await ask({
+        title: 'Correct the mail address',
+        text: 'Only the address is changed, no mail is sent. Use "Send mail again" afterwards if the customer should get the last mail.',
+        confirm: 'Save address',
+        input: { label: 'Mail address', value: order.email },
+    })
+    if (answer === false) return false
+
+    const { data } = await api.put('/order/' + order.id + '/email', { email: answer }, { withCredentials: true })
+    return data.email
 }
 
 // Takes the mark of a mail that did not arrive from an order
