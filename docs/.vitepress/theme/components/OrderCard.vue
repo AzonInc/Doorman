@@ -57,8 +57,10 @@ const lines = computed(() => {
 // How long the order is in its status, and for an order that waits for payment how far the reminders are
 const waiting = computed(() => {
   const order = props.order
-  const days = Math.max(0, dayjs().diff(dayjs.unix(order.updated_timestamp || order.timestamp), 'day'))
-  const parts = [state.value.label + (days === 0 ? ' since today' : ' for ' + days + (days === 1 ? ' day' : ' days'))]
+  // Orders taken over from the old list have no dates
+  const since = order.updated_timestamp || order.timestamp
+  const days = Math.max(0, dayjs().diff(dayjs.unix(since), 'day'))
+  const parts = [state.value.label + (!since ? '' : days === 0 ? ' since today' : ' for ' + days + (days === 1 ? ' day' : ' days'))]
   const payment = order.payment_state
   if (order.status === 'pending_payment' && payment) {
     if (payment.exempt) {
@@ -90,7 +92,7 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
       <div v-if="!flat" class="title">
         <div class="name">ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge></div>
         <div v-if="!flat" class="meta">
-          <span><MingcuteTimeFill /> {{ dayjs.unix(order.timestamp).format('DD.MM.YYYY') }}</span>
+          <span><MingcuteTimeFill /> {{ order.timestamp ? dayjs.unix(order.timestamp).format('DD.MM.YYYY') : 'Date unknown' }}</span>
           <span v-if="order.email"><IonMail /> <a :href="'mailto:' + order.email">{{ order.email }}</a></span>
           <span v-if="order.discord"><IcBaselineDiscord /> {{ order.discord }}</span>
           <span v-if="order.model"><PhCpuBold /> {{ order.model }}</span>
