@@ -1,6 +1,9 @@
 ---
 description: Testseite des Firmware Build-Service. Wähle deine Optionen und lass den Server deine Doorman Firmware bauen.
 search: false
+layout: orderpage
+editLink: false
+lastUpdated: false
 ---
 
 <script setup>

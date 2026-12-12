@@ -483,12 +483,14 @@ Verbinde deinen **Doorman S3** per USB-C und nutze den Konfigurationsassistenten
 Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assistant API und ermöglicht es dir, zukünftige Community-Updates ganz einfach zu übernehmen.
 
 <div v-if="web_serial_available" class="fw_wizard">
-    <div class="fw_wizard_tabs">
-        <a v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" @click="go_to(index)"><icon-ph-cpu-bold v-if="s === 'platform'" class="fw_inline_icon" /><icon-mdi-puzzle-outline v-else-if="s === 'extension'" class="fw_inline_icon" /><icon-mdi-transit-connection-variant v-else-if="s === 'bus'" class="fw_inline_icon" /><icon-ic-round-other-houses v-else-if="s === 'integration'" class="fw_inline_icon" /><icon-mdi-package-variant-plus v-else-if="s === 'variant'" class="fw_inline_icon" /><icon-line-md-uploading-loop v-else class="fw_inline_icon" /> {{ step_labels[s] }}</a>
+    <div class="stepper_box short">
+        <ol class="order_stepper">
+            <li v-for="(s, index) in steps" :key="s" :class="{ active: index === step_index, done: index < step_index, reachable: index <= max_step }" :aria-current="index === step_index ? 'step' : undefined" @click="go_to(index)"><span class="dot">{{ index < step_index ? '✓' : index + 1 }}</span><span class="label">{{ step_labels[s] }}</span></li>
+        </ol>
     </div>
-    <div class="tip custom-block fw_wizard_intro">
-        <p class="custom-block-title">{{ step_titles[current_step] }}</p>
-        <p v-html="step_descriptions[current_step]"></p>
+    <div class="wizard_intro">
+        <b>{{ step_titles[current_step] }}</b>
+        <span v-html="step_descriptions[current_step]"></span>
     </div>
     <template v-if="current_step !== 'summary'">
     <div v-for="(group, group_index) in option_groups(current_step)" :key="current_step + group_index" class="firmware_option_row" :class="{ fw_option_group: group_index > 0, half: group.length === 4 }">

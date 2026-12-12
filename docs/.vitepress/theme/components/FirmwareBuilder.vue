@@ -15,7 +15,27 @@ const de = computed(() => lang.value.startsWith('de'))
 
 const t = computed(() => de.value
   ? {
-      steps: { bus: 'System', host: 'Hardware', api_variant: 'Smart Home', firmware: 'Firmware', audio_package: 'Audio-Paket' },
+      steps: { bus: 'System', host: 'Hardware', api_variant: 'Smart Home', firmware: 'Firmware', audio_package: 'Audio', build: 'Bauen' },
+      titles: {
+        bus: 'Welches System nutzt deine Gegensprechanlage?',
+        host: 'Welche Hardware nutzt du?',
+        api_variant: 'Nutzt du ein Smart-Home-System?',
+        firmware: 'Welche Firmware brauchst du?',
+        audio_package: 'Was soll das Audio können?',
+        build: 'Bereit zum Bauen'
+      },
+      descriptions: {
+        bus: 'Doorman muss wissen, wie deine Gegensprechanlage kommuniziert.',
+        host: 'Wähle das Board, für das die Firmware gebaut wird. Beim Doorman S3 entscheidet die Hardware-Revision.',
+        api_variant: 'Das legt fest, wie sich Doorman mit deinem Smart Home verbindet.',
+        firmware: 'Standard deckt die Grundfunktionen ab, die anderen Varianten bringen Extras mit.',
+        audio_package: 'Die Audio Erweiterung lässt sich auf verschiedene Arten nutzen.',
+        build: 'Prüfe deine Auswahl und starte den Build. Er dauert einige Minuten.'
+      },
+      configuration: 'Deine Firmware',
+      open: 'noch offen',
+      back: 'Zurück',
+      next: 'Weiter',
       unreachable: 'Der Build-Service ist gerade nicht erreichbar.',
       retry: 'Erneut versuchen',
       email: 'E-Mail-Adresse (optional)',
@@ -47,7 +67,27 @@ const t = computed(() => de.value
       log: 'Ende des Build-Protokolls'
     }
   : {
-      steps: { bus: 'System', host: 'Hardware', api_variant: 'Smart Home', firmware: 'Firmware', audio_package: 'Audio package' },
+      steps: { bus: 'System', host: 'Hardware', api_variant: 'Smart Home', firmware: 'Firmware', audio_package: 'Audio', build: 'Build' },
+      titles: {
+        bus: 'Which system does your intercom use?',
+        host: 'Which hardware do you use?',
+        api_variant: 'Do you use any smart home system?',
+        firmware: 'Which firmware do you need?',
+        audio_package: 'What should the audio do?',
+        build: 'Ready to build'
+      },
+      descriptions: {
+        bus: 'Doorman has to know how your intercom communicates.',
+        host: 'Choose the board the firmware is built for. For a Doorman S3, the hardware revision decides.',
+        api_variant: 'This decides how Doorman connects to your smart home.',
+        firmware: 'Standard covers the basic features, the other variants add extras.',
+        audio_package: 'The audio extension can be used in different ways.',
+        build: 'Check your selection and start the build. It takes a few minutes.'
+      },
+      configuration: 'Your firmware',
+      open: 'not chosen yet',
+      back: 'Back',
+      next: 'Next',
       unreachable: 'The build service is not reachable right now.',
       retry: 'Try again',
       email: 'Mail address (optional)',
@@ -133,6 +173,34 @@ function choices(step: Step): string[] {
 }
 
 const visibleSteps = computed(() => STEPS.filter((step) => step !== 'audio_package' || choices(step).length > 1))
+
+// The selection one step at a time, the last step starts the build
+type WizardStep = Step | 'build'
+const wizardSteps = computed<WizardStep[]>(() => [...visibleSteps.value, 'build'])
+const stepIndex = ref(0)
+const maxStep = ref(0)
+const currentStep = computed<WizardStep>(() => wizardSteps.value[Math.min(stepIndex.value, wizardSteps.value.length - 1)])
+
+function goTo(index: number, force = false) {
+  if (index < 0 || index >= wizardSteps.value.length) return
+  if (!force && index > maxStep.value) return
+  stepIndex.value = index
+  maxStep.value = Math.max(maxStep.value, index)
+}
+
+// A step can appear or vanish with the selection before it
+watch(wizardSteps, (steps) => {
+  if (stepIndex.value >= steps.length) stepIndex.value = steps.length - 1
+  if (maxStep.value >= steps.length) maxStep.value = steps.length - 1
+})
+
+// What is chosen so far, for the summary next to the steps
+const configuration = computed(() => visibleSteps.value.map((step, index) => ({
+  step,
+  index,
+  name: t.value.steps[step],
+  value: index <= maxStep.value ? label(step, selected.value[step]).title : ''
+})))
 
 // A selection that does not fit any more falls back to the first option
 function fixSelection() {
@@ -223,6 +291,8 @@ function reset() {
   clearTimeout(timer)
   build.value = null
   error.value = ''
+  stepIndex.value = 0
+  maxStep.value = 0
   setBuildInUrl(null)
 }
 
@@ -325,34 +395,64 @@ onBeforeUnmount(() => clearTimeout(timer))
       <p class="custom-layout"><button type="button" class="btn" @click="loadOptions">{{ t.retry }}</button></p>
     </div>
 
-    <!-- Selection -->
-    <form v-else-if="options" class="fw_wizard firmware-builder-form" @submit.prevent="startBuild">
-      <div v-if="error" class="danger custom-block"><p>{{ error }}</p></div>
+    <!-- Selection, one step at a time, with what is chosen so far next to it -->
+    <div v-else-if="options" class="firmware-builder-layout">
+      <form class="fw_wizard firmware-builder-form" @submit.prevent="currentStep === 'build' ? startBuild() : goTo(stepIndex + 1, true)">
+        <div class="stepper_box short">
+          <ol class="order_stepper">
+            <li v-for="(step, index) in wizardSteps" :key="step" :class="{ active: index === stepIndex, done: index < stepIndex, reachable: index <= maxStep }" :aria-current="index === stepIndex ? 'step' : undefined" @click="goTo(index)"><span class="dot">{{ index < stepIndex ? '✓' : index + 1 }}</span><span class="label">{{ t.steps[step] }}</span></li>
+          </ol>
+        </div>
+        <div class="wizard_intro">
+          <b>{{ t.titles[currentStep] }}</b>
+          <span>{{ t.descriptions[currentStep] }}</span>
+        </div>
+        <div v-if="error" class="danger custom-block"><p>{{ error }}</p></div>
 
-      <template v-for="step in visibleSteps" :key="step">
-        <h2>{{ t.steps[step] }}</h2>
-        <div class="firmware_option_row">
-          <label v-for="key in choices(step)" :key="key" class="firmware_option">
-            <input type="radio" class="reset_default" :name="'firmware_builder_' + step" :value="key" v-model="selected[step]">
+        <div v-if="currentStep !== 'build'" :key="currentStep" class="firmware_option_row" :class="{ half: choices(currentStep).length === 4 || choices(currentStep).length === 2 }">
+          <label v-for="key in choices(currentStep)" :key="key" class="firmware_option">
+            <input type="radio" class="reset_default" :name="'firmware_builder_' + currentStep" :value="key" v-model="selected[currentStep]">
             <span class="checkmark">
-              <div v-if="label(step, key).overline" class="fw_overline">{{ label(step, key).overline }}</div>
-              <div class="title">{{ label(step, key).title }}</div>
-              <div v-if="label(step, key).details" class="details">{{ label(step, key).details }}</div>
+              <div v-if="label(currentStep, key).overline" class="fw_overline">{{ label(currentStep, key).overline }}</div>
+              <div class="title">{{ label(currentStep, key).title }}</div>
+              <div v-if="label(currentStep, key).details" class="details">{{ label(currentStep, key).details }}</div>
             </span>
           </label>
         </div>
-      </template>
+        <template v-else>
+          <table class="fw_wizard_summary">
+            <tbody>
+              <tr v-for="line in configuration" :key="line.step">
+                <td>{{ line.name }}</td>
+                <td><strong>{{ line.value }}</strong></td>
+                <td><a @click="goTo(line.index)">{{ de ? 'Ändern' : 'Change' }}</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <template v-if="options.mail">
+            <label class="firmware-builder-label" for="firmware-builder-email">{{ t.email }}</label>
+            <input id="firmware-builder-email" v-model="email" type="email" class="firmware-builder-email" maxlength="254" autocomplete="email" placeholder="name@example.com">
+            <p class="firmware-builder-hint">{{ t.emailHint }}</p>
+          </template>
+        </template>
 
-      <template v-if="options.mail">
-        <h2>{{ t.email }}</h2>
-        <input v-model="email" type="email" class="firmware-builder-email" maxlength="254" autocomplete="email" placeholder="name@example.com">
-        <p class="firmware-builder-hint">{{ t.emailHint }}</p>
-      </template>
+        <div class="fw_wizard_nav custom-layout">
+          <a class="btn alt" :class="{ hidden: stepIndex === 0 }" @click="goTo(stepIndex - 1)">‹ {{ t.back }}</a>
+          <a v-if="currentStep !== 'build'" class="btn" @click="goTo(stepIndex + 1, true)">{{ t.next }} ›</a>
+          <button v-else type="submit" class="btn" :disabled="sending">{{ sending ? t.sending : t.build }}</button>
+        </div>
+      </form>
 
-      <p class="custom-layout firmware-builder-submit">
-        <button type="submit" class="btn" :disabled="sending">{{ sending ? t.sending : t.build }}</button>
-      </p>
-    </form>
+      <aside v-if="currentStep !== 'build'" class="firmware-builder-aside">
+        <b>{{ t.configuration }}</b>
+        <ul>
+          <li v-for="line in configuration" :key="line.step" :class="{ open: !line.value, current: line.index === stepIndex }">
+            <span>{{ line.name }}</span>
+            <span>{{ line.value || t.open }}</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
   </div>
 </template>
 
@@ -373,6 +473,120 @@ onBeforeUnmount(() => clearTimeout(timer))
   padding-top: 4px;
   line-height: 20px;
   font-size: 13px;
+}
+
+/* Steps on the left, the configuration on the right. Too narrow for that, it follows below the steps. */
+.firmware-builder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 256px;
+  align-items: start;
+  gap: 48px;
+  margin-top: 24px;
+}
+
+.firmware-builder-layout:not(:has(.firmware-builder-aside)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.firmware-builder-layout .fw_wizard {
+  min-width: 0;
+  margin-top: 0;
+}
+
+/* Looks like the "On this page" outline of the other pages */
+.firmware-builder-aside {
+  position: sticky;
+  top: calc(var(--vp-nav-height) + 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 1px solid var(--vp-c-divider);
+  padding-left: 16px;
+  font-size: 13px;
+}
+
+.firmware-builder-aside > b {
+  line-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .firmware-builder-aside ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .firmware-builder-aside li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 6px 0;
+  line-height: 20px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .firmware-builder-aside li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.firmware-builder-aside li span:first-child {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.firmware-builder-aside li span:last-child {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.firmware-builder-aside li.open span:last-child {
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+}
+
+.firmware-builder-aside li.current span:first-child {
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 1100px) {
+  .firmware-builder-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .firmware-builder-aside {
+    position: static;
+    border-left: 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--vp-c-divider);
+  }
+
+  .vp-doc .firmware-builder-aside ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px 24px;
+  }
+
+  .vp-doc .firmware-builder-aside li {
+    padding: 0;
+    border-top: 0;
+  }
+}
+
+.firmware-builder-label {
+  display: block;
+  margin: 24px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.firmware-builder .fw_wizard_nav button.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .firmware-builder-summary {
@@ -443,10 +657,6 @@ onBeforeUnmount(() => clearTimeout(timer))
   margin-top: 8px;
   font-size: 13px;
   color: var(--vp-c-text-2);
-}
-
-.firmware-builder-submit {
-  margin-top: 32px;
 }
 
 .firmware-builder-spinner {

@@ -1,6 +1,9 @@
 ---
 description: Test page of the firmware build service. Pick your options and let the server build your Doorman firmware.
 search: false
+layout: orderpage
+editLink: false
+lastUpdated: false
 ---
 
 <script setup>

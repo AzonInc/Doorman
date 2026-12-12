@@ -1178,22 +1178,6 @@ export default {
     }
 }
 
-.wizard_intro {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin: 20px 0;
-    line-height: 22px;
-    font-size: 14px;
-    color: var(--vp-c-text-2);
-}
-
-.wizard_intro b {
-    font-size: 18px;
-    line-height: 28px;
-    color: var(--vp-c-text-1);
-}
-
 .how_steps .number {
     display: flex;
     align-items: center;
@@ -1662,95 +1646,6 @@ export default {
 @media (max-width: 480px) {
     .kit_summary {
         grid-template-columns: 110px minmax(0, 1fr);
-    }
-}
-
-/* Steps of the form: numbered dots joined by a line that fills up as you go */
-.order_stepper {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    padding: 4px 0 0;
-    list-style: none;
-}
-
-.order_stepper li {
-    display: flex;
-    flex: 1 1 auto;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    font-size: 14px;
-    font-weight: 500;
-    white-space: nowrap;
-    color: var(--vp-c-text-3);
-}
-
-.order_stepper li:last-child {
-    flex: none;
-}
-
-.order_stepper li:not(:last-child)::after {
-    flex: 1 1 auto;
-    min-width: 8px;
-    height: 2px;
-    margin: 0 8px 0 2px;
-    border-radius: 2px;
-    background-color: var(--vp-c-divider);
-    content: '';
-    transition: background-color .25s;
-}
-
-.order_stepper .dot {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background-color: var(--vp-c-default-soft);
-    font-size: 13px;
-    font-weight: 600;
-    transition: color .25s, background-color .25s;
-}
-
-.order_stepper li.reachable {
-    cursor: pointer;
-    color: var(--vp-c-text-2);
-}
-
-.order_stepper li.reachable:hover .label {
-    color: var(--vp-c-text-1);
-}
-
-.order_stepper li.done .dot {
-    background-color: var(--vp-c-brand-soft);
-    color: var(--vp-c-brand-1);
-}
-
-.order_stepper li.done::after {
-    background-color: var(--vp-c-brand-1);
-}
-
-.order_stepper li.active {
-    color: var(--vp-c-text-1);
-}
-
-.order_stepper li.active .dot {
-    background-color: var(--vp-button-brand-bg);
-    color: var(--vp-button-brand-text);
-}
-
-/* The steps are measured against their own box, so nothing else in the form is affected */
-.stepper_box {
-    container-type: inline-size;
-}
-
-/* Too narrow for all the names, whether the sidebar is next to the form or not: only the current step keeps its name */
-@container (max-width: 840px) {
-    .order_stepper li:not(.active) .label {
-        display: none;
     }
 }
 
