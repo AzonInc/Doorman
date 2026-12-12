@@ -133,6 +133,9 @@ export default {
         openOrderCount() {
             return this.orders.filter(x => this.matchesStatus(x, 'ongoing')).length;
         },
+        openOrderItemCount() {
+            return this.orders.filter(x => this.matchesStatus(x, 'ongoing')).reduce((sum, order) => sum + order.amount, 0);
+        },
         // What has to be produced: per component what the open orders need, less what is in stock.
         // Orders that wait for payment or shipment took their parts from the stock already.
         production() {
@@ -682,7 +685,7 @@ textarea {
 </div>
 <div style="margin-bottom: 25px;">
     <div v-if="user">
-        <span>There {{ openOrderCount == 1 ? 'is' : 'are' }} currently <b>{{ openOrderCount }}</b> open {{ openOrderCount == 1 ? 'order' : 'orders' }}.</span>
+        <span>There {{ openOrderCount == 1 ? 'is' : 'are' }} currently <b>{{ openOrderCount }}</b> open {{ openOrderCount == 1 ? 'order' : 'orders' }} containing <b>{{ openOrderItemCount }}</b> {{ openOrderItemCount == 1 ? 'item' : 'items' }}.</span>
         <div class="production_parts">
                 <div v-for="part in production" :key="part.key" class="production_part">
                     <b>{{ part.name }}</b>
