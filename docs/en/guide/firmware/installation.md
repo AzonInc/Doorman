@@ -149,7 +149,6 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Plug-in gateway for the Smart Slot of TCS TASTA and SENSO, Koch 60 and 70 indoor stations.',
-                    requirement: 'Basic firmware: system, Wi-Fi, updates, smart home connection and Nuki Bridge, no intercom functions yet',
                     // What the basic firmware exists for
                     integrations: ['ha', 'mqtt', 'custom'],
                     extensions: null

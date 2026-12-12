@@ -145,7 +145,6 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Steck-Gateway für den Smart Slot von TCS TASTA und SENSO, Koch 60 und 70 Innenstationen.',
-                    requirement: 'Basis-Firmware: System, WLAN, Updates, Smart-Home-Anbindung und Nuki Bridge, noch keine Funktionen der Gegensprechanlage',
                     // What the basic firmware exists for
                     integrations: ['ha', 'mqtt', 'custom'],
                     extensions: null
