@@ -45,7 +45,7 @@ import IconMdiUpdate from '~icons/mdi/update';
 
 <script lang="ts">
 import axios from 'axios'
-import { advanceOrder, stepBackOrder, cancelOrder, deleteOrder, saveOrderNote } from '../.vitepress/theme/orderAdmin'
+import { advanceOrder, stepBackOrder, cancelOrder, deleteOrder, saveOrderNote, sendOrderMail, dismissMailProblem } from '../.vitepress/theme/orderAdmin'
 
 const api = axios.create({
    withCredentials: true,
@@ -954,6 +954,24 @@ export default {
                 this.status.note = await saveOrderNote(api, this.status, text);
             } catch (error) {
                 this.showModal("Oops!", this.getErrorMessage(error, 'Failed to save the note!'));
+            }
+        },
+        async adminMail(subject, message) {
+            this.processing = true;
+            try {
+                this.status.messages = await sendOrderMail(api, this.status, subject, message);
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to send the mail!'));
+            } finally {
+                this.processing = false;
+            }
+        },
+        async adminDismissProblem() {
+            try {
+                await dismissMailProblem(api, this.status);
+                this.status.mail_problem = null;
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to dismiss the mark!'));
             }
         },
         async resetOrder() {
@@ -1946,7 +1964,7 @@ It comes with the [Doorman Firmware](guide/firmware/installation) pre-installed 
     </div>
 </div>
 <div v-if="user && status.id > 0" class="info custom-block admin_panel">
-    <OrderCard flat :order="admin_order" :component-names="admin_component_names" :processing="processing" @next="adminNext" @back="adminBack" @cancel="adminCancel" @delete="adminDelete" @note="adminNote">
+    <OrderCard flat :order="admin_order" :component-names="admin_component_names" :processing="processing" @next="adminNext" @back="adminBack" @cancel="adminCancel" @delete="adminDelete" @note="adminNote" @mail="adminMail" @dismiss-problem="adminDismissProblem">
         <template #actions>
             <VPButton theme="alt" text="All orders" href="/order-management" />
         </template>

@@ -118,6 +118,26 @@ export async function deleteOrder(api: AxiosInstance, order: any, ask: Ask) {
     return true
 }
 
+// Why a mail to the customer did not arrive, as the service reports it with an order
+export function mailProblemText(problem: { kind: string } | null | undefined) {
+    if (!problem) return ''
+    if (problem.kind == 'address') return 'The mail address does not exist.'
+    if (problem.kind == 'domain') return 'The mail server of the address was not found, the part after the @ is probably misspelled.'
+    if (problem.kind == 'send') return 'The mail could not be sent.'
+    return 'The mail server of the customer refused the mail.'
+}
+
+// Sends a text of the management to the customer, answers the mails written for the order so far
+export async function sendOrderMail(api: AxiosInstance, order: any, subject: string, message: string): Promise<any[]> {
+    const { data } = await post(api, order, 'mail', { subject, message })
+    return data.messages
+}
+
+// Takes the mark of a mail that did not arrive from an order
+export async function dismissMailProblem(api: AxiosInstance, order: any) {
+    await api.delete('/order/' + order.id + '/mail-problem', { withCredentials: true })
+}
+
 // Stores the note of the management on an order, answers the note as it was stored
 export async function saveOrderNote(api: AxiosInstance, order: any, note: string): Promise<string> {
     const { data } = await api.put('/order/' + order.id + '/note', { note }, { withCredentials: true })

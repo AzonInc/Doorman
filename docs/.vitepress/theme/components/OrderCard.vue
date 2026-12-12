@@ -4,7 +4,7 @@
 import { computed, ref, watch } from 'vue'
 import { VPButton } from 'vitepress/theme'
 import dayjs from 'dayjs'
-import { orderStatus, previousStatus } from '../orderAdmin'
+import { mailProblemText, orderStatus, previousStatus } from '../orderAdmin'
 
 import MingcuteTimeFill from '~icons/mingcute/time-fill'
 import IonMail from '~icons/ion/mail'
@@ -16,6 +16,7 @@ import IconMdiUndoVariant from '~icons/mdi/undo-variant'
 import IconMdiChevronDown from '~icons/mdi/chevron-down'
 import IconMdiPackageVariantClosed from '~icons/mdi/package-variant-closed'
 import IconMdiNoteTextOutline from '~icons/mdi/note-text-outline'
+import IconMdiEmailAlertOutline from '~icons/mdi/email-alert-outline'
 
 const props = defineProps<{
   // The order with product_details, shipping_details, payment_details and country_details
@@ -37,6 +38,10 @@ const emit = defineEmits<{
   back: []
   // The note of the management was changed
   note: [text: string]
+  // A mail to the customer was written
+  mail: [subject: string, message: string]
+  // The mark of a mail that did not arrive is taken away
+  'dismiss-problem': []
 }>()
 
 const state = computed(() => orderStatus(props.order.status))
@@ -91,6 +96,22 @@ watch(() => [props.order.id, props.order.note], () => { note.value = props.order
 const noteOpen = ref(false)
 const noteChanged = computed(() => note.value.trim() !== (props.order.note || ''))
 
+// A mail to the customer. The text starts with the greeting and ends with the name, as the
+// customer reads it: nothing is added when it is sent.
+const mailOpen = ref(false)
+const mailSubject = ref('')
+const mailText = ref('')
+function startMail() {
+  const name = String(props.order.fullname || '').trim().split(/\s+/)[0]
+  const german = props.order.language === 'de'
+  mailSubject.value = 'Doorman #' + props.order.hash
+  mailText.value = 'Hey' + (name ? ' ' + name : '') + ',\n\n\n\n' + (german ? 'Beste Grüße' : 'Best regards') + '\nFlo'
+  mailOpen.value = true
+}
+const mailReady = computed(() => mailSubject.value.trim() !== '' && mailText.value.trim() !== '')
+// The form closes when the mail is on its way, a failed one stays to be sent again
+watch(() => [props.order.id, props.order.messages?.length], () => { mailOpen.value = false })
+
 const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(props.order.status))
 </script>
 
@@ -99,7 +120,7 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
     <div class="header">
       <!-- Inside another card the customer, number, contact and status are already shown there -->
       <div v-if="!flat" class="title" :role="collapsible ? 'button' : undefined" :tabindex="collapsible ? 0 : undefined" :aria-expanded="collapsible ? open : undefined" @click="collapsible && (open = !open)" @keydown.enter.self="collapsible && (open = !open)">
-        <div class="name"><IconMdiChevronDown v-if="collapsible" class="chevron" /> ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge></div>
+        <div class="name"><IconMdiChevronDown v-if="collapsible" class="chevron" /> ORDER FROM {{ firstName }} <Badge :type="state.color">{{ state.label }}</Badge><Badge v-if="order.mail_problem" type="danger" :title="mailProblemText(order.mail_problem)">Mail not delivered</Badge></div>
         <div v-if="!flat" class="meta">
           <span v-if="collapsible"><IconMdiPackageVariantClosed /> {{ content }}</span>
           <span><MingcuteTimeFill /> {{ order.timestamp ? dayjs.unix(order.timestamp).format('DD.MM.YYYY') : 'Date unknown' }}</span>
@@ -121,6 +142,15 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
     </div>
     <div v-if="flat" class="waiting"><IconMdiUpdate /> {{ waiting }}</div>
     <div v-show="open" class="details">
+      <div v-if="order.mail_problem" class="section full-row mail-problem">
+        <IconMdiEmailAlertOutline class="problem-icon" />
+        <div class="problem-text">
+          <b>A mail to {{ order.mail_problem.email }} did not arrive</b>
+          <span>{{ mailProblemText(order.mail_problem) }} The customer may know nothing about the state of this order.</span>
+          <span class="problem-reason">{{ dayjs.unix(order.mail_problem.at).format('DD.MM.YYYY') }}<template v-if="order.mail_problem.subject"> · "{{ order.mail_problem.subject }}"</template> · {{ order.mail_problem.reason }}</span>
+        </div>
+        <VPButton size="medium" theme="alt" :disabled="processing" type="button" text="Dismiss" @click="emit('dismiss-problem')" />
+      </div>
       <div class="section">
         <b>Summary</b>
         <div class="summary">
@@ -155,8 +185,27 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
         <b>Notes</b>
         <div class="lines notes">{{ order.message }}</div>
       </div>
-      <button v-if="!order.note && !noteOpen" type="button" class="add-note" @click="noteOpen = true">+ Internal note</button>
-      <div v-else class="section full-row own-note">
+      <div v-if="order.messages?.length" class="section full-row">
+        <b>Your mails to the customer</b>
+        <div v-for="(message, idx) in order.messages" :key="idx" class="sent-mail">
+          <span class="sent-head">{{ dayjs.unix(message.at).format('DD.MM.YYYY HH:mm') }} · {{ message.subject }}</span>
+          <div class="lines notes">{{ message.message }}</div>
+        </div>
+      </div>
+      <div v-if="mailOpen" class="section full-row own-note">
+        <label :for="'mail-subject-' + order.id"><b>Mail to {{ order.email }}</b> <span>sent as written here, the customer wrote in {{ order.language === 'de' ? 'German' : 'English' }}</span></label>
+        <input :id="'mail-subject-' + order.id" v-model="mailSubject" type="text" maxlength="200" placeholder="Subject" aria-label="Subject" />
+        <textarea v-model="mailText" rows="6" maxlength="10000" aria-label="Text of the mail"></textarea>
+        <div class="note-actions">
+          <VPButton size="medium" :disabled="processing || !mailReady" type="button" text="Send mail" @click="emit('mail', mailSubject.trim(), mailText.trim())" />
+          <VPButton size="medium" theme="alt" type="button" text="Discard" @click="mailOpen = false" />
+        </div>
+      </div>
+      <div v-if="(order.email && !mailOpen) || (!order.note && !noteOpen)" class="add-links">
+        <button v-if="order.email && !mailOpen" type="button" class="add-note" @click="startMail">+ Write a mail</button>
+        <button v-if="!order.note && !noteOpen" type="button" class="add-note" @click="noteOpen = true">+ Internal note</button>
+      </div>
+      <div v-if="order.note || noteOpen" class="section full-row own-note">
         <label :for="'note-' + order.id"><b>Internal note</b> <span>only you see it</span></label>
         <textarea :id="'note-' + order.id" v-model="note" rows="1" maxlength="2000" placeholder="e.g. asked for the model, waits for an answer"></textarea>
         <div v-if="noteChanged" class="note-actions">
@@ -327,8 +376,14 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
   margin-bottom: 6px;
 }
 
-.add-note {
+.add-links {
   flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.add-note {
   text-align: left;
   font-size: 13px;
   font-weight: 500;
@@ -347,6 +402,75 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
 
 .own-note label span {
   margin-left: 4px;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.own-note input {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.own-note input:focus {
+  border-color: var(--vp-c-brand-1);
+  outline: none;
+}
+
+.section.mail-problem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  background-color: var(--vp-custom-block-danger-bg);
+}
+
+.problem-icon {
+  flex: none;
+  font-size: 24px;
+  color: var(--vp-c-danger-1);
+}
+
+.problem-text {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.problem-text b {
+  color: var(--vp-c-text-1);
+}
+
+.problem-reason {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--vp-c-text-3);
+}
+
+.name .VPBadge + .VPBadge {
+  margin-left: 4px;
+}
+
+.sent-mail {
+  margin-top: 8px;
+}
+
+.sent-mail + .sent-mail {
+  padding-top: 8px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.sent-head {
   font-size: 12px;
   color: var(--vp-c-text-3);
 }

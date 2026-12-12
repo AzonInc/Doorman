@@ -24,7 +24,7 @@ import { printerState } from '../.vitepress/theme/labelPrinter'
 <script lang="ts">
 import axios from 'axios'
 // Cancelling and deleting get other names here: the template would call the imports in place of the methods below
-import { advanceOrder, stepBackOrder, cancelOrder as cancelManagedOrder, deleteOrder as deleteManagedOrder, saveOrderNote, ORDER_STATUS, TODO_STATUS } from '../.vitepress/theme/orderAdmin'
+import { advanceOrder, stepBackOrder, cancelOrder as cancelManagedOrder, deleteOrder as deleteManagedOrder, saveOrderNote, sendOrderMail, dismissMailProblem, ORDER_STATUS, TODO_STATUS } from '../.vitepress/theme/orderAdmin'
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -97,6 +97,7 @@ export default {
             const filters = [
                 { key: 'todo', label: 'To do' },
                 { key: 'ongoing', label: 'Ongoing' },
+                { key: 'mail', label: 'Mail not delivered' },
                 ...Object.entries(ORDER_STATUS).map(([key, status]) => ({ key, label: status.label })),
                 { key: 'all', label: 'All' },
             ].map(f => ({ ...f, count: found.filter(x => this.matchesStatus(x, f.key)).length }));
@@ -198,6 +199,8 @@ export default {
         matchesStatus(order, filter) {
             if (filter === 'all') return true;
             if (filter === 'todo') return TODO_STATUS.includes(order.status);
+            // Finished orders need no mail any more
+            if (filter === 'mail') return !!order.mail_problem && !['closed', 'cancelled'].includes(order.status);
             if (filter === 'ongoing') return order.status != 'closed' && order.status != 'cancelled';
             return order.status === filter;
         },
@@ -315,6 +318,25 @@ export default {
                 order.note = await saveOrderNote(api, order, text);
             } catch (error) {
                 this.showModal("Oops!", this.getErrorMessage(error, 'Failed to save the note!'));
+            }
+        },
+        // The form of the card closes when the order has the new mail
+        async sendMail(order, subject, message) {
+            this.processing = true;
+            try {
+                order.messages = await sendOrderMail(api, order, subject, message);
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to send the mail!'));
+            } finally {
+                this.processing = false;
+            }
+        },
+        async dismissProblem(order) {
+            try {
+                await dismissMailProblem(api, order);
+                order.mail_problem = null;
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to dismiss the mark!'));
             }
         },
         getErrorMessage(error, defaultMessage = "Something went wrong.") {
@@ -741,7 +763,7 @@ textarea {
             <p class="custom-block-title">SORRY</p>
             <p>No order matches your filter!<template v-if="searchedOrders.length > 0 && statusFilter !== 'all'">{{ ' ' }}<a href="#" @click.prevent="statusFilter = 'all'">Show the {{ searchedOrders.length }} {{ searchedOrders.length === 1 ? 'match' : 'matches' }} in all orders</a></template></p>
         </div>
-        <OrderCard v-for="order in paginatedOrders" :key="order.id" collapsible :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @back="stepBack(order)" @cancel="cancelOrder(order)" @delete="deleteOrder(order)" @note="saveNote(order, $event)" />
+        <OrderCard v-for="order in paginatedOrders" :key="order.id" collapsible :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @back="stepBack(order)" @cancel="cancelOrder(order)" @delete="deleteOrder(order)" @note="saveNote(order, $event)" @mail="(subject, message) => sendMail(order, subject, message)" @dismiss-problem="dismissProblem(order)" />
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px;">
             <div style="display: flex; align-items: center; gap: 10px;">
                 Show:
