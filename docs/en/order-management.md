@@ -344,34 +344,21 @@ export default {
 </style>
 
 <style scoped>
-/* Planning: what the open orders need of each component. Looks like an order card with its sections. */
-.production {
-    margin-top: 14px;
-    padding: 15px;
-    border-radius: 12px;
-    background-color: var(--vp-c-bg-soft);
-    color: var(--vp-c-text-2);
-}
-
-.production_title {
-    margin-bottom: 12px;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 20px;
-}
-
+/* Planning: what the open orders need of each component, one box each in the look of the order cards */
 .production_parts {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
+    margin-top: 14px;
+    color: var(--vp-c-text-2);
 }
 
 .production_part {
     flex: 1 1 200px;
     min-width: 0;
-    padding: 12px;
-    border-radius: 10px;
-    background-color: var(--vp-custom-block-info-bg);
+    padding: 15px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
 }
 
 .production_part > b {
@@ -700,18 +687,16 @@ textarea {
 <div style="margin-bottom: 25px;">
     <div v-if="user">
         <span>There are currently <b>{{ openOrderCount }}</b> open {{ openOrderCount == 1 ? 'order' : 'orders' }} containing <b>{{ openOrderItemCount }}</b> {{ openOrderItemCount == 1 ? 'item' : 'items' }}. <b>{{ reservedOrderItemCount }}</b> {{ reservedOrderItemCount == 1 ? 'item is' : 'items are' }} reserved.</span>
-        <div class="production">
-            <div class="production_title">TO PRODUCE</div>
-            <div class="production_parts">
+        <div class="production_parts">
                 <div v-for="part in production" :key="part.key" class="production_part">
                     <b>{{ part.name }}</b>
                     <div class="production_rows">
-                        <div><span>Ordered<template v-if="part.fresh"> ({{ part.fresh }} new)</template></span><span>{{ part.ordered }}</span></div>
+                        <div title="In orders that are reserved and wait for stock"><span>Reserved</span><span>{{ part.reserved }}</span></div>
+                        <div title="In new requests that are not reviewed yet"><span>New requests</span><span>{{ part.fresh }}</span></div>
                         <div><span>In stock</span><span>{{ part.stock }}</span></div>
                         <div class="total"><span><b>To produce</b></span><span><b>{{ part.missing }}</b></span></div>
                     </div>
                 </div>
-            </div>
         </div>
     </div>
     <span v-else>Welcome to the Order Management Service! Please login to manage the orders.</span>
