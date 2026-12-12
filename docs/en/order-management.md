@@ -344,6 +344,22 @@ export default {
 </style>
 
 <style scoped>
+/* Planning table: what the open orders need of each component. A normal table of the page, numbers at the right. */
+.production {
+    margin: 14px 0 0;
+}
+
+.production th:not(:first-child),
+.production td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.production_new {
+    color: var(--vp-c-text-3);
+}
+
 /* Filter of the order list: the search next to the title, below it one chip per status with its number of orders */
 .order_filter {
     margin: 25px 0;
@@ -639,9 +655,19 @@ textarea {
 <div style="margin-bottom: 25px;">
     <div v-if="user">
         <span>There are currently <b>{{ openOrderCount }}</b> open {{ openOrderCount == 1 ? 'order' : 'orders' }} containing <b>{{ openOrderItemCount }}</b> {{ openOrderItemCount == 1 ? 'item' : 'items' }}. <b>{{ reservedOrderItemCount }}</b> {{ reservedOrderItemCount == 1 ? 'item is' : 'items are' }} reserved.</span>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-            <Badge v-for="part in production" :key="part.key" :type="part.missing > 0 ? 'danger' : part.stock > 0 ? 'tip' : 'info'" :text="part.name + ': ' + part.missing + ' to produce · ' + part.stock + ' in stock'" :title="part.ordered + ' ordered (' + part.reserved + ' reserved, ' + part.fresh + ' new), ' + part.stock + ' in stock'" />
-        </div>
+        <table class="production">
+            <thead>
+                <tr><th>Component</th><th>Ordered</th><th>In stock</th><th>To produce</th></tr>
+            </thead>
+            <tbody>
+                <tr v-for="part in production" :key="part.key">
+                    <td>{{ part.name }}</td>
+                    <td>{{ part.ordered }}<span v-if="part.fresh" class="production_new"> ({{ part.fresh }} new)</span></td>
+                    <td>{{ part.stock }}</td>
+                    <td><Badge :type="part.missing > 0 ? 'danger' : 'tip'" :text="String(part.missing)" /></td>
+                </tr>
+            </tbody>
+        </table>
     </div>
     <span v-else>Welcome to the Order Management Service! Please login to manage the orders.</span>
 </div>
