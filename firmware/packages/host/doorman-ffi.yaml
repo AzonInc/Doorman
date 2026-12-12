@@ -1,0 +1,21 @@
+# Board Setup: Doorman FFI
+# ESP32-PICO-MINI-02 with 8 MB flash and 2 MB PSRAM
+esp32:
+  variant: esp32
+  flash_size: 8MB
+  toolchain: esp-idf
+  framework:
+    type: esp-idf
+    version: recommended
+
+# The PSRAM is part of the module, its pins are not led out
+psram:
+  mode: quad
+  speed: 40MHz
+
+substitutions:
+  # The only LED of the board, see common/status-led.doorman-ffi.yaml
+  led_pin: "GPIO27"
+  # Bus of regular TASTA models, not used by the basic firmware yet
+  tc_rx_pin: "GPIO25"
+  tc_tx_pin: "GPIO4"

@@ -89,7 +89,7 @@ jobs:
     needs: [prepare-release, build-webserver]
     strategy:
       matrix:
-        chip: [esp32, esp32-s3, esp32-s3-quad, doorman-s3, doorman-s3-rev2, doorman-s3-rev2-audio]
+        chip: [esp32, esp32-s3, esp32-s3-quad, doorman-s3, doorman-s3-rev2, doorman-s3-rev2-audio, doorman-ffi]
         bus: [tc-bus, scs-bus, siedle-in-home-bus, siedle-1n, siedle-6n]
         variant: [standard, nuki-bridge]
         integration: [ha, mqtt, homekit, custom]
@@ -102,6 +102,19 @@ jobs:
           # Not enough flash for the Audio Extension Board together with Nuki Bridge
           - chip: doorman-s3-rev2-audio
             variant: nuki-bridge
+          # Doorman FFI: basic firmware only, without bus and intercom functions
+          - chip: doorman-ffi
+            variant: nuki-bridge
+          - chip: doorman-ffi
+            integration: homekit
+          - chip: doorman-ffi
+            bus: scs-bus
+          - chip: doorman-ffi
+            bus: siedle-in-home-bus
+          - chip: doorman-ffi
+            bus: siedle-1n
+          - chip: doorman-ffi
+            bus: siedle-6n
           # scs-bus: only for the Doorman S3 2.x.x core board
           - bus: scs-bus
             chip: esp32

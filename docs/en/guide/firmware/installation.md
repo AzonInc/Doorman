@@ -140,8 +140,8 @@ export default {
                     extensions: null
                 },
                 {
-                    // Gets its own firmware without audio and relay, not available yet
-                    key: 'doorman-smart-slot',
+                    // Basic firmware without bus functions, audio and relay
+                    key: 'doorman-ffi',
                     group: 'doorman',
                     brand: 'Smart Slot',
                     title: 'Doorman FFI',
@@ -149,8 +149,10 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Plug-in gateway for the Smart Slot of TCS TASTA and SENSO, Koch 60 and 70 indoor stations.',
-                    requirement: 'Firmware not available yet',
-                    disabled: true,
+                    requirement: 'Basic firmware: system, Wi-Fi, updates and smart home connection, no intercom functions yet',
+                    // What the basic firmware exists for
+                    integrations: ['ha', 'mqtt', 'custom'],
+                    variants: ['standard'],
                     extensions: null
                 },
                 {
@@ -240,6 +242,14 @@ export default {
             localStorage.setItem("fw_platform", newPlatform);
 
             const selectedPlatform = this.platform_options.find(p => p.key === newPlatform);
+
+            // A board without every firmware falls back to what it has
+            if (selectedPlatform?.integrations && this.integration && !selectedPlatform.integrations.includes(this.integration)) {
+                this.integration = selectedPlatform.integrations[0];
+            }
+            if (selectedPlatform?.variants && !selectedPlatform.variants.includes(this.variant)) {
+                this.variant = selectedPlatform.variants[0];
+            }
 
             if (!selectedPlatform?.extensions) {
                 this.extension = 'none';
@@ -345,6 +355,9 @@ export default {
             return this.platform && this.integration && this.variant;
         },
         notes() {
+            if(this.platform == 'doorman-ffi') {
+                return '<b>Doorman FFI</b> gets the basic firmware: it connects to your Wi-Fi and smart home and can be updated, but it has no bus and intercom functions yet. The board has no USB port, connect it through its serial test points with a USB serial adapter to install the firmware.';
+            }
             if(this.integration == 'mqtt') {
                 return 'The firmware requires further setup after flashing! Please take a look at the <a href="./mqtt#setup">MQTT Setup instructions</a>.';
             }
@@ -368,6 +381,14 @@ export default {
                 audio: ['nuki-bridge'],
             };
             return (variant) => {
+                // The option itself can be a smart home system or an extra the board has no firmware for
+                const board = this.selected_platform;
+                const is_integration = this.integration_options.some(opt => opt.key === variant);
+                const limited = is_integration ? board?.integrations : board?.variants;
+                if (limited && !limited.includes(variant)) {
+                    return board.name;
+                }
+                if (is_integration) return null;
                 if (this.extension && incompat_extension[this.extension]?.includes(variant)) {
                     return this.platform_extensions?.find(opt => opt.key === this.extension)?.name || this.extension;
                 }
@@ -418,7 +439,7 @@ export default {
             return groups;
         },
         is_option_disabled(step, option) {
-            return !!option.disabled || (step === 'variant' && !this.is_variant_allowed(option.key));
+            return !!option.disabled || ((step === 'variant' || step === 'integration') && !this.is_variant_allowed(option.key));
         },
         next_step() {
             if (!this.can_continue) return;
@@ -641,6 +662,8 @@ esphome run <yamlfile.yaml>
 | Relay          | GPIO 42       | GPIO 42       | GPIO 42  | GPIO 21  |
 | External Button| GPIO 41       | GPIO 41       | GPIO 41  | GPIO 20  |
 
+Doorman FFI has its own pins, see the [Doorman FFI reference](../../reference/smart-slot#gpio).
+
 
 ### Standard Firmware
 The configurations are shown for <b>{{ selectedSystemName }}</b>, the intercom system selected in the sidebar.
@@ -708,6 +731,19 @@ The configurations are shown for <b>{{ selectedSystemName }}</b>, the intercom s
 ```
 ```yaml [Custom]
 <!--@include: ../../../../firmware/configurations/doorman-s3-quad.custom.standard.master.yaml-->
+```
+:::
+
+::: details Doorman FFI (basic firmware)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-ffi.ha.standard.master.yaml-->
+```
+```yaml [MQTT]
+<!--@include: ../../../../firmware/configurations/doorman-ffi.mqtt.standard.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-ffi.custom.standard.master.yaml-->
 ```
 :::
 

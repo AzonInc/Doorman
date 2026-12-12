@@ -1,0 +1,17 @@
+# Base of the Doorman FFI
+# The system that all boards share. The FFI is plugged into the Smart Slot of the indoor
+# station: it has no bus voltage input, no connector for an external button and no ET input,
+# and its only LED is the status LED (common/status-led.doorman-ffi.yaml).
+# The basic firmware has no bus functions yet.
+
+packages:
+  system_common: !include system.common.yaml
+
+web_server:
+  sorting_groups:
+    - id: !extend sorting_group_rgb_status_led
+      name: "System: Status LED"
+
+number:
+  - id: !extend doorman_rgb_status_led_brightness
+    name: "Status LED: Brightness"

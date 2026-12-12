@@ -1,0 +1,32 @@
+# Doorman Basic Firmware (Home Assistant)
+# Base Board DOORMAN-FFI
+
+# You can change a few options here.
+substitutions:
+  name: "doorman-ffi"
+  friendly_name: "Doorman FFI"
+  ap_password: "Op3n-Sesame!"
+  # DO NOT CHANGE - INTERNALLY USED
+  branch: "master"
+  firmware_type: "standard"
+  api_variant: "ha"
+  host_platform: "doorman-ffi"
+
+esphome:
+  name: "${name}"
+  friendly_name: "${friendly_name}"
+
+dashboard_import:
+  package_import_url: github://azoninc/doorman/firmware/configurations/${host_platform}.${api_variant}.${firmware_type}.${branch}.yaml@${branch}
+  import_full_config: true
+
+packages:
+  host: !include ../packages/host/${host_platform}.yaml
+  status_led: !include ../packages/common/status-led.doorman-ffi.yaml
+  external_components: !include ../packages/common/external-components.yaml
+  system: !include ../packages/base/system.doorman-ffi.yaml
+  wifi: !include ../packages/common/wifi.yaml
+  wifi_psram: !include ../packages/common/wifi.psram.yaml
+  ota_esphome: !include ../packages/ota/esphome.yaml
+  ota_http: !include ../packages/ota/http.yaml
+  api: !include ../packages/api/homeassistant.yaml

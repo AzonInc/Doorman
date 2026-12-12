@@ -1,0 +1,148 @@
+# Status LED of the Doorman FFI
+# The board has a single red LED instead of the RGB LED of the other boards. It takes the
+# place of the RGB status LED, so everything that shows a status keeps working: a colour
+# becomes the brightness of its strongest part, the states differ by how the LED blinks.
+
+globals:
+  - id: ffi_status_led_red
+    type: float
+    restore_value: no
+    initial_value: '0'
+  - id: ffi_status_led_green
+    type: float
+    restore_value: no
+    initial_value: '0'
+  - id: ffi_status_led_blue
+    type: float
+    restore_value: no
+    initial_value: '0'
+
+script:
+  - id: ffi_status_led_apply
+    mode: restart
+    then:
+      - lambda: |-
+          float level = std::max(id(ffi_status_led_red), std::max(id(ffi_status_led_green), id(ffi_status_led_blue)));
+          id(ffi_status_led_output).set_level(level);
+
+output:
+  - platform: ledc
+    pin: ${led_pin}
+    id: ffi_status_led_output
+
+  - platform: template
+    id: ffi_status_led_red_output
+    type: float
+    write_action:
+      - lambda: id(ffi_status_led_red) = state;
+      - script.execute: ffi_status_led_apply
+  - platform: template
+    id: ffi_status_led_green_output
+    type: float
+    write_action:
+      - lambda: id(ffi_status_led_green) = state;
+      - script.execute: ffi_status_led_apply
+  - platform: template
+    id: ffi_status_led_blue_output
+    type: float
+    write_action:
+      - lambda: id(ffi_status_led_blue) = state;
+      - script.execute: ffi_status_led_apply
+
+light:
+  - platform: rgb
+    id: doorman_rgb_status_led
+    name: Status LED
+    icon: "mdi:led-on"
+    internal: true
+    restore_mode: ALWAYS_OFF
+    red: ffi_status_led_red_output
+    green: ffi_status_led_green_output
+    blue: ffi_status_led_blue_output
+    gamma_correct: 1
+    default_transition_length: 1s
+    effects:
+      - lambda:
+          name: pulse
+          update_interval: 250ms
+          lambda: |-
+            static bool on_ = false;
+
+            auto call = id(doorman_rgb_status_led).make_call();
+            call.set_state(true);
+            // A brightness of exactly 0 is forced back to 1.0 on turn-on, so stay just above it
+            call.set_brightness(on_ ? (id(doorman_rgb_status_led_brightness).state / 100) : 0.001f);
+            call.set_transition_length(250);
+            on_ = !on_;
+
+            // don't tell HA every change
+            call.set_publish(false);
+            call.set_save(false);
+            call.perform();
+
+      - lambda:
+          name: slow_pulse
+          update_interval: 2s
+          lambda: |-
+            static bool on_ = false;
+
+            auto call = id(doorman_rgb_status_led).make_call();
+            call.set_state(true);
+            call.set_brightness(on_ ? (id(doorman_rgb_status_led_brightness).state / 100) : 0.001f);
+            call.set_transition_length(2500);
+            on_ = !on_;
+
+            call.set_publish(false);
+            call.set_save(false);
+            call.perform();
+
+      - lambda:
+          name: ring_to_open
+          update_interval: 2s
+          lambda: |-
+            static bool on_ = false;
+
+            auto call = id(doorman_rgb_status_led).make_call();
+            call.set_state(true);
+            call.set_brightness(on_ ? (id(doorman_rgb_status_led_brightness).state / 100) : 0.001f);
+            call.set_transition_length(4000);
+            on_ = !on_;
+
+            call.set_publish(false);
+            call.set_save(false);
+            call.perform();
+
+      # The other boards change the colour for an error. One LED blinks twice and pauses instead.
+      - lambda:
+          name: error_api
+          update_interval: 200ms
+          lambda: |-
+            static uint8_t step_ = 0;
+
+            auto call = id(doorman_rgb_status_led).make_call();
+            call.set_state(true);
+            bool on = step_ == 0 || step_ == 2;
+            call.set_brightness(on ? (id(doorman_rgb_status_led_brightness).state / 100) : 0.001f);
+            call.set_transition_length(0);
+            step_ = (step_ + 1) % 8;
+
+            call.set_publish(false);
+            call.set_save(false);
+            call.perform();
+
+      - lambda:
+          name: error_wifi
+          update_interval: 200ms
+          lambda: |-
+            static uint8_t step_ = 0;
+
+            auto call = id(doorman_rgb_status_led).make_call();
+            call.set_state(true);
+            bool on = step_ == 0 || step_ == 2 || step_ == 4;
+            call.set_brightness(on ? (id(doorman_rgb_status_led_brightness).state / 100) : 0.001f);
+            call.set_transition_length(0);
+            step_ = (step_ + 1) % 10;
+
+            call.set_publish(false);
+            call.set_save(false);
+            call.perform();

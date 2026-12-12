@@ -1,0 +1,395 @@
+# Bus and board independent system (logging, web interface, buttons, diagnostics, status)
+# Part of every Doorman firmware through the base of its board:
+#   base/system.yaml              Doorman S3 and the generic ESP32 boards
+#   base/system.doorman-ffi.yaml  Doorman FFI
+# The status uses the light doorman_rgb_status_led, which the board brings along
+# (common/rgb-status-led.yaml or common/status-led.doorman-ffi.yaml).
+
+esphome:
+  name: "${name}"
+  friendly_name: "${friendly_name}"
+  min_version: "2026.11.0"
+  project:
+    name: AzonInc.Doorman Standard
+    version: 2026.12.1
+  name_add_mac_suffix: false
+  on_boot:
+    - priority: 500.0
+      then:
+        - script.execute: boot_component_init
+
+# Enable logging
+
+logger:
+  id: esphome_logger
+  level: DEBUG
+  initial_level: INFO
+  runtime_tag_levels: true
+
+web_server:
+  js_url: "${ 'https://doorman.azon.ai/firmware/esphome-webserver/www.js' if branch == 'master' else 'https://dev.doorman.azon.ai/firmware/esphome-webserver/www.js' if branch.startswith('dev') or branch == 'local' else 'https://experimental.doorman.azon.ai/firmware/esphome-webserver/www.js' }"
+  css_url: "${ 'https://doorman.azon.ai/firmware/esphome-webserver/www.css' if branch == 'master' else 'https://dev.doorman.azon.ai/firmware/esphome-webserver/www.css' if branch.startswith('dev') or branch == 'local' else 'https://experimental.doorman.azon.ai/firmware/esphome-webserver/www.css' }"
+  version: 3
+  local: false
+  sorting_groups:
+    - id: sorting_group_controls
+      name: "Quick Actions"
+      sorting_weight: -100
+
+    - id: sorting_group_setup_status
+      name: "Setup"
+      sorting_weight: -99
+
+    - id: sorting_group_settings
+      name: "Setup: Outdoor Stations"
+      sorting_weight: 2
+
+    - id: sorting_group_setup_indoor_station
+      name: "Setup: Indoor Station"
+      sorting_weight: 4
+
+    - id: sorting_group_indoor_station_settings
+      name: "Indoor Station"
+      sorting_weight: -89
+
+    - id: sorting_group_indoor_station_ringtone
+      name: "Indoor Station: Ringtone"
+      sorting_weight: 1
+
+    - id: sorting_group_indoor_station_volume
+      name: "Indoor Station: Volume"
+      sorting_weight: 2
+
+    - id: sorting_group_settings_advanced
+      name: "Advanced"
+      sorting_weight: -55
+
+    - id: sorting_group_system
+      name: "System"
+      sorting_weight: -51
+
+    - id: sorting_group_rgb_status_led
+      name: "System: RGB Status LED"
+      sorting_weight: 1
+
+    - id: sorting_group_red_status_led
+      name: "System: Red Status LED"
+      sorting_weight: 2
+
+    - id: sorting_group_debug_tools
+      name: "Debug"
+      sorting_weight: -30
+
+    - id: sorting_group_debug_log_level
+      name: "Debug: Log Level"
+      sorting_weight: 1
+
+    - id: sorting_group_debug_discovery
+      name: "Debug: Discovery"
+      sorting_weight: 2
+
+    - id: sorting_group_updates
+      name: "Updates"
+      sorting_weight: 0
+
+    - id: sorting_group_information
+      name: "Diagnostics"
+      sorting_weight: -5
+
+    - id: sorting_group_diagnostics_device_info
+      name: "Diagnostics: Device Info"
+      sorting_weight: 1
+
+    - id: sorting_group_diagnostics_bus_status
+      name: "Diagnostics: Bus Status"
+      sorting_weight: 2
+
+    - id: sorting_group_diagnostics_listeners
+      name: "Diagnostics: Listeners"
+      sorting_weight: 3
+
+    - id: sorting_group_diagnostics_memory
+      name: "Diagnostics: Memory"
+      sorting_weight: 4
+
+# Setup Improv Serial
+
+improv_serial:
+
+number:
+  - platform: template
+    id: doorman_rgb_status_led_brightness
+    name: "RGB Status LED: Brightness"
+    icon: "mdi:brightness-7"
+    mode: slider
+    restore_value: true
+    initial_value: '100'
+    max_value: 100
+    min_value: 10
+    step: 1
+    optimistic: true
+    disabled_by_default: true
+    entity_category: CONFIG
+    web_server:
+      sorting_group_id: sorting_group_rgb_status_led
+      sorting_weight: 1
+
+text_sensor:
+  - platform: hardware
+    model:
+      id: doorman_model
+      name: "Model"
+      icon: "mdi:package-variant"
+      disabled_by_default: true
+      entity_category: DIAGNOSTIC
+      web_server:
+        sorting_group_id: sorting_group_diagnostics_device_info
+        sorting_weight: -20
+    revision:
+      id: doorman_revision
+      name: "Revision"
+      icon: "mdi:chip"
+      disabled_by_default: true
+      entity_category: DIAGNOSTIC
+      web_server:
+        sorting_group_id: sorting_group_diagnostics_device_info
+        sorting_weight: -19
+
+  - platform: version
+    id: esphome_version
+    name: "ESPHome Version"
+    icon: mdi:information-box
+    hide_timestamp: true
+    hide_hash: true
+    entity_category: DIAGNOSTIC
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_updates
+      sorting_weight: 0
+
+  - platform: template
+    id: doorman_firmware_version
+    name: "Doorman Version"
+    icon: mdi:information-box
+    lambda: |-
+      return { ESPHOME_PROJECT_VERSION };
+    entity_category: DIAGNOSTIC
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_updates
+      sorting_weight: 1
+
+button:
+  # System Actions
+  - platform: restart
+    id: doorman_restart
+    name: Restart
+    icon: mdi:restart
+    entity_category: CONFIG
+    #disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_system
+      sorting_weight: 10
+
+  - platform: factory_reset
+    id: doorman_factory_reset
+    name: Restore Factory Settings
+    entity_category: CONFIG
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_system
+      sorting_weight: 12
+
+sensor:
+  - platform: uptime
+    id: doorman_uptime
+    name: Uptime
+    disabled_by_default: true
+    entity_category: DIAGNOSTIC
+    web_server:
+      sorting_group_id: sorting_group_information
+      sorting_weight: -7
+
+  - platform: wifi_signal
+    id: doorman_wifi_signal_db
+    update_interval: 60s
+    internal: true
+
+  - platform: copy
+    id: doorman_wifi_signal
+    name: "WiFi Signal"
+    icon: "mdi:wifi"
+    source_id: doorman_wifi_signal_db
+    filters:
+      - lambda: return min(max(2 * (x + 100.0), 0.0), 100.0);
+    unit_of_measurement: "%"
+    entity_category: DIAGNOSTIC
+    disabled_by_default: true
+    device_class: ""
+    web_server:
+      sorting_group_id: sorting_group_information
+      sorting_weight: -5
+
+binary_sensor:
+  - platform: gpio
+    id: doorman_boot_button
+    pin:
+      number: GPIO0
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+      ignore_strapping_warning: true
+    internal: true
+    on_multi_click:
+      # Single press
+      - timing:
+          - ON for at most 0.5s
+          - OFF for at least 1.8s
+        then:
+          - event.trigger:
+              id: doorman_boot_button_event
+              event_type: single_press
+      # Double press
+      - timing:
+          - ON for at most 0.5s
+          - OFF for at most 1s
+          - ON for at most 0.5s
+          - OFF for at least 1.7s
+        then:
+          - event.trigger:
+              id: doorman_boot_button_event
+              event_type: double_press
+      # Long press
+      - timing:
+          - ON for at least 5s
+        then:
+          - event.trigger:
+              id: doorman_boot_button_event
+              event_type: long_press
+
+select:
+  - platform: template
+    id: esphome_logger_level
+    name: "ESPHome Log Level"
+    icon: "mdi:math-log"
+    optimistic: true
+    options:
+      - "Disabled"
+      - "Error"
+      - "Warning"
+      - "Info"
+      - "Configuration"
+      - "Debug"
+    initial_option: "Info"
+    restore_value: true
+    entity_category: CONFIG
+    on_value:
+      - lambda: |-
+          id(esphome_logger).set_log_level(i);
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: sorting_group_debug_log_level
+      sorting_weight: 5
+
+event:
+  - platform: template
+    id: doorman_boot_button_event
+    name: "Flash Button"
+    icon: "mdi:gesture-tap"
+    device_class: BUTTON
+    disabled_by_default: true
+    event_types:
+      - "single_press"
+      - "double_press"
+      - "long_press"
+    web_server:
+      sorting_group_id: sorting_group_diagnostics_listeners
+      sorting_weight: 260
+
+script:
+  - id: boot_component_init
+    then:
+      - logger.log: "Running boot_component_init script"
+
+  - id: boot_after_api
+    then:
+      - logger.log: "Running boot_after_api script"
+
+status_indicator:
+  on_turn_off:
+    then:
+      #- logger.log: "SI: LED OFF"
+      - light.turn_off:
+          id: doorman_rgb_status_led
+          transition_length: 1s
+  on_wifi_ap_enabled:
+    then:
+      #- logger.log: "SI: WiFi AP Enabled"
+      - light.turn_on:
+          id: doorman_rgb_status_led
+          effect: pulse
+          red: 100%
+          green: 65%
+          blue: 0%
+  on_wifi_ap_disabled:
+    then:
+      #- logger.log: "SI: WiFi AP Disabled"
+      - light.turn_on:
+          id: doorman_rgb_status_led
+          effect: slow_pulse
+          red: 100%
+          green: 65%
+          blue: 0%
+  on_network_disconnected:
+    then:
+      #- logger.log: "SI: Network Disconnected"
+      - light.turn_on:
+          id: doorman_rgb_status_led
+          effect: slow_pulse
+          red: 100%
+          green: 65%
+          blue: 0%
+  on_custom_status:
+    - trigger_id: api_connecting
+      priority: 550
+      group: api
+      then:
+        #- logger.log: "SI: API connecting"
+        # Regular blue pulse while connecting
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            effect: slow_pulse
+            red: 0%
+            green: 22%
+            blue: 100%
+
+    - trigger_id: api_wait_for_configuration
+      priority: 551
+      group: api
+      then:
+        #- logger.log: "SI: API wait for configuration"
+        # Red/Blue pulse because broker data is not set
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            effect: error_api
+
+    - trigger_id: api_configured
+      priority: 552
+      group: api
+      then:
+        #- logger.log: "SI: API configured"
+
+    - trigger_id: api_connected
+      priority: 553
+      group: api
+      then:
+        #- logger.log: "SI: API connected"
+        - light.turn_on:
+            id: doorman_rgb_status_led
+            effect: none
+            red: 0%
+            green: 22%
+            blue: 100%
+            #transition_length: 1s
+            brightness: !lambda return id(doorman_rgb_status_led_brightness).state / 100;

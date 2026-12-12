@@ -180,6 +180,7 @@ const LABELS: Record<Step, Record<string, { title: string, overline?: string, en
     'doorman-s3-rev2-audio': { title: 'Doorman S3 2.x.x + Audio', overline: 'Core Board', en: 'With the audio extension board.', de: 'Mit der Audio Erweiterung.' },
     'doorman-s3': { title: 'Doorman S3 1.x.x', overline: 'Core Board', en: 'Not for revision 1.4.0.', de: 'Nicht für Revision 1.4.0.' },
     'doorman-s3-quad': { title: 'Doorman S3 1.4.0', overline: 'Core Board' },
+    'doorman-ffi': { title: 'Doorman FFI', overline: 'Smart Slot', en: 'Basic firmware without intercom functions.', de: 'Basis-Firmware ohne Funktionen der Gegensprechanlage.' },
     'esp32-s3': { title: 'ESP32-S3 (Octal)', overline: 'Generic' },
     'esp32-s3-quad': { title: 'ESP32-S3 (Quad)', overline: 'Generic' },
     'esp32': { title: 'ESP32', overline: 'Generic' }

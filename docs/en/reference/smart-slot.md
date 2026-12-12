@@ -6,7 +6,7 @@ description: Doorman FFI reference, the plug-in gateway for the Smart Slot, with
 Doorman FFI is a compact plug-in gateway with an ESP32. It plugs directly into the Smart Slot of the indoor station and is powered by it, so no wiring to the bus terminals is needed.
 
 ::: warning IN DEVELOPMENT
-The firmware for Doorman FFI is a work in progress and not available yet.
+Doorman FFI has a basic firmware so far: system, Wi-Fi, updates and the smart home connection (Home Assistant, MQTT or standalone). The bus and intercom functions are a work in progress. You find it in the [web installer](../guide/firmware/installation) and the [firmware build service](../guide/firmware/build-service).
 :::
 
 ## GPIO
@@ -19,7 +19,7 @@ The firmware for Doorman FFI is a work in progress and not available yet.
 | GPIO15 | Smart Slot signal |
 | GPIO25 | Bus RX, regular TASTA models only |
 | GPIO26 | Bus RX (connected to GPIO25) |
-| GPIO27 | Status LED |
+| GPIO27 | Status LED (red). It shows the states the RGB LED of the Core Board shows with colours by how it blinks. |
 | GPIO33 | Smart Slot signal |
 | RXD0 / TXD0 | Serial interface for flashing, available as test points |
 
