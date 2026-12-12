@@ -129,6 +129,10 @@ export default {
         totalPages() {
             return Math.ceil(this.filteredOrders.length / this.ordersPerPage) || 1;
         },
+        // Every order that is neither closed nor cancelled, the same as the filter "Ongoing"
+        openOrderCount() {
+            return this.orders.filter(x => this.matchesStatus(x, 'ongoing')).length;
+        },
         // What has to be produced: per component what the open orders need, less what is in stock.
         // Orders that wait for payment or shipment took their parts from the stock already.
         production() {
@@ -337,6 +341,7 @@ export default {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
+    margin-top: 14px;
     color: var(--vp-c-text-2);
 }
 
@@ -677,6 +682,7 @@ textarea {
 </div>
 <div style="margin-bottom: 25px;">
     <div v-if="user">
+        <span>There {{ openOrderCount == 1 ? 'is' : 'are' }} currently <b>{{ openOrderCount }}</b> open {{ openOrderCount == 1 ? 'order' : 'orders' }}.</span>
         <div class="production_parts">
                 <div v-for="part in production" :key="part.key" class="production_part">
                     <b>{{ part.name }}</b>
