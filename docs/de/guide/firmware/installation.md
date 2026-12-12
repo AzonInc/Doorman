@@ -145,10 +145,9 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Steck-Gateway für den Smart Slot von TCS TASTA und SENSO, Koch 60 und 70 Innenstationen.',
-                    requirement: 'Basis-Firmware: System, WLAN, Updates und Smart-Home-Anbindung, noch keine Funktionen der Gegensprechanlage',
+                    requirement: 'Basis-Firmware: System, WLAN, Updates, Smart-Home-Anbindung und Nuki Bridge, noch keine Funktionen der Gegensprechanlage',
                     // What the basic firmware exists for
                     integrations: ['ha', 'mqtt', 'custom'],
-                    variants: ['standard'],
                     extensions: null
                 },
                 {
@@ -352,7 +351,7 @@ export default {
         },
         notes() {
             if(this.platform == 'doorman-ffi') {
-                return '<b>Doorman FFI</b> bekommt die Basis-Firmware: Er verbindet sich mit deinem WLAN und Smart Home und lässt sich aktualisieren, hat aber noch keine Bus- und Gegensprech-Funktionen. Das Board hat keinen USB-Anschluss, zum Installieren schließt du es über seine seriellen Testpunkte an einen USB-Seriell-Adapter an.';
+                return '<b>Doorman FFI</b> bekommt die Basis-Firmware: Er verbindet sich mit deinem WLAN und Smart Home, lässt sich aktualisieren und kann als Nuki Bridge dienen, hat aber noch keine Bus- und Gegensprech-Funktionen. Das Board hat keinen USB-Anschluss, zum Installieren schließt du es über seine seriellen Testpunkte an einen USB-Seriell-Adapter an.';
             }
             if(this.integration == 'mqtt') {
                 return 'Die Firmware benötigt nach dem flashen noch etwas Handarbeit. Schau dir dazu bitte die Anleitung zur <a href="./mqtt#setup">MQTT Einrichtung</a> an.';
@@ -964,6 +963,16 @@ Die Konfigurationen gelten für <b>{{ selectedSystemName }}</b>, das in der Seit
 ```
 ```yaml [Custom]
 <!--@include: ../../../../firmware/configurations/doorman-s3-quad.custom.nuki-bridge.master.yaml-->
+```
+:::
+
+::: details Doorman FFI (Basis-Firmware)
+::: code-group
+```yaml [Home Assistant]
+<!--@include: ../../../../firmware/configurations/doorman-ffi.ha.nuki-bridge.master.yaml-->
+```
+```yaml [Custom]
+<!--@include: ../../../../firmware/configurations/doorman-ffi.custom.nuki-bridge.master.yaml-->
 ```
 :::
 

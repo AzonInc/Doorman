@@ -124,7 +124,7 @@ HOSTS = {
         'buses': ['tc-bus'],
         # HomeKit has nothing to show without the bus
         'api_variants': ['ha', 'mqtt', 'custom'],
-        'firmwares': ['standard'],
+        'firmwares': ['standard', 'nuki-bridge'],
     },
 }
 
@@ -404,7 +404,7 @@ def generate_yaml_content(host, api_variant, firmware, branch, factory=False, bu
         device_friendly_name = board_name
 
     content = [
-        f'# Doorman {bus_config["name"] + " " if bus_config["prefix"] else ""}{"Basic" if host_config.get("basic") else "Nuki Bridge" if firmware == "nuki-bridge" else "Standard"} Firmware ({api_variant_desc})',
+        f'# Doorman {bus_config["name"] + " " if bus_config["prefix"] else ""}{"Basic " if host_config.get("basic") and firmware == "nuki-bridge" else ""}{"Basic" if host_config.get("basic") and firmware != "nuki-bridge" else "Nuki Bridge" if firmware == "nuki-bridge" else "Standard"} Firmware ({api_variant_desc})',
         f'# Base Board {host.upper()}',
         *([ 
             '',

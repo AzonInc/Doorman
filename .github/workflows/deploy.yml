@@ -102,9 +102,7 @@ jobs:
           # Not enough flash for the Audio Extension Board together with Nuki Bridge
           - chip: doorman-s3-rev2-audio
             variant: nuki-bridge
-          # Doorman FFI: basic firmware only, without bus and intercom functions
-          - chip: doorman-ffi
-            variant: nuki-bridge
+          # Doorman FFI: basic firmware without bus and intercom functions
           - chip: doorman-ffi
             integration: homekit
           - chip: doorman-ffi
