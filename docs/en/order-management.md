@@ -129,18 +129,6 @@ export default {
         totalPages() {
             return Math.ceil(this.filteredOrders.length / this.ordersPerPage) || 1;
         },
-        openOrderCount() {
-            return this.orders.filter(x => { return x.status == 'pending_review' || x.status == 'reserved'; }).length;
-        },
-        openOrderItemCount() {
-            return this.orders.filter(x => { return x.status == 'pending_review' || x.status == 'reserved'; }).reduce((sum, order) => sum + order.amount, 0);
-        },
-        reservedOrderCount() {
-            return this.orders.filter(x => { return x.status == 'reserved'; }).length;
-        },
-        reservedOrderItemCount() {
-            return this.orders.filter(x => { return x.status == 'reserved'; }).reduce((sum, order) => sum + order.amount, 0);
-        },
         // What has to be produced: per component what the open orders need, less what is in stock.
         // Orders that wait for payment or shipment took their parts from the stock already.
         production() {
@@ -155,10 +143,11 @@ export default {
             };
             const reserved = need('reserved');
             const fresh = need('pending_review');
+            // A component nobody ordered and that is not in stock says nothing
             return (this.product_data?.components || []).map(c => {
                 const ordered = (reserved[c.key] || 0) + (fresh[c.key] || 0);
                 return { key: c.key, name: c.name, stock: c.stock, reserved: reserved[c.key] || 0, fresh: fresh[c.key] || 0, ordered, missing: Math.max(0, ordered - c.stock) };
-            });
+            }).filter(part => part.ordered > 0 || part.stock > 0);
         },
         // Names of the components by key, for the order cards
         componentNames() {
@@ -349,13 +338,13 @@ export default {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
-    margin-top: 14px;
     color: var(--vp-c-text-2);
 }
 
 .production_part {
     flex: 1 1 200px;
     min-width: 0;
+    max-width: 360px;
     padding: 15px;
     border-radius: 12px;
     background-color: var(--vp-c-bg-soft);
@@ -384,6 +373,10 @@ export default {
 .production_rows span:last-child {
     font-weight: 500;
     color: var(--vp-c-text-1);
+}
+
+.production_rows .total.covered span:last-child {
+    color: var(--vp-c-text-3);
 }
 
 .production_rows .total {
@@ -686,7 +679,6 @@ textarea {
 </div>
 <div style="margin-bottom: 25px;">
     <div v-if="user">
-        <span>There are currently <b>{{ openOrderCount }}</b> open {{ openOrderCount == 1 ? 'order' : 'orders' }} containing <b>{{ openOrderItemCount }}</b> {{ openOrderItemCount == 1 ? 'item' : 'items' }}. <b>{{ reservedOrderItemCount }}</b> {{ reservedOrderItemCount == 1 ? 'item is' : 'items are' }} reserved.</span>
         <div class="production_parts">
                 <div v-for="part in production" :key="part.key" class="production_part">
                     <b>{{ part.name }}</b>
@@ -694,7 +686,7 @@ textarea {
                         <div title="In orders that are reserved and wait for stock"><span>Reserved</span><span>{{ part.reserved }}</span></div>
                         <div title="In new requests that are not reviewed yet"><span>New requests</span><span>{{ part.fresh }}</span></div>
                         <div><span>In stock</span><span>{{ part.stock }}</span></div>
-                        <div class="total"><span><b>To produce</b></span><span><b>{{ part.missing }}</b></span></div>
+                        <div class="total" :class="{ covered: part.missing == 0 }"><span><b>To produce</b></span><span><b>{{ part.missing }}</b></span></div>
                     </div>
                 </div>
         </div>
