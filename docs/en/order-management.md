@@ -141,6 +141,25 @@ export default {
         reservedOrderItemCount() {
             return this.orders.filter(x => { return x.status == 'reserved'; }).reduce((sum, order) => sum + order.amount, 0);
         },
+        // What has to be produced: per component what the open orders need, less what is in stock.
+        // Orders that wait for payment or shipment took their parts from the stock already.
+        production() {
+            const need = (status) => {
+                const sum = {};
+                for (const order of this.orders.filter(x => x.status == status)) {
+                    for (const [key, quantity] of Object.entries(order.product_details?.components || {})) {
+                        sum[key] = (sum[key] || 0) + quantity * order.amount;
+                    }
+                }
+                return sum;
+            };
+            const reserved = need('reserved');
+            const fresh = need('pending_review');
+            return (this.product_data?.components || []).map(c => {
+                const ordered = (reserved[c.key] || 0) + (fresh[c.key] || 0);
+                return { key: c.key, name: c.name, stock: c.stock, reserved: reserved[c.key] || 0, fresh: fresh[c.key] || 0, ordered, missing: Math.max(0, ordered - c.stock) };
+            });
+        },
         // Names of the components by key, for the order cards
         componentNames() {
             return Object.fromEntries((this.product_data?.components || []).map(c => [c.key, c.name]));
@@ -619,9 +638,9 @@ textarea {
 </div>
 <div style="margin-bottom: 25px;">
     <div v-if="user">
-        <span>There are currently <b>{{ openOrderCount }}</b> open {{ openOrderCount == 1 ? 'order' : 'orders' }} containing <b>{{ openOrderItemCount }}</b> {{ openOrderItemCount == 1 ? 'item' : 'items' }}. <b>{{ reservedOrderItemCount }}</b> {{ reservedOrderItemCount == 1 ? 'item' : 'items' }} are reserved.</span>
+        <span>There are currently <b>{{ openOrderCount }}</b> open {{ openOrderCount == 1 ? 'order' : 'orders' }} containing <b>{{ openOrderItemCount }}</b> {{ openOrderItemCount == 1 ? 'item' : 'items' }}. <b>{{ reservedOrderItemCount }}</b> {{ reservedOrderItemCount == 1 ? 'item is' : 'items are' }} reserved.</span>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-            <Badge v-for="component in product_data?.components || []" :key="component.key" :type="component.available_units > 0 ? 'tip' : 'danger'" :text="component.name + ': ' + component.available_units + ' available'" />
+            <Badge v-for="part in production" :key="part.key" :type="part.missing > 0 ? 'danger' : part.stock > 0 ? 'tip' : 'info'" :text="part.name + ': ' + part.missing + ' to produce · ' + part.stock + ' in stock'" :title="part.ordered + ' ordered (' + part.reserved + ' reserved, ' + part.fresh + ' new), ' + part.stock + ' in stock'" />
         </div>
     </div>
     <span v-else>Welcome to the Order Management Service! Please login to manage the orders.</span>
