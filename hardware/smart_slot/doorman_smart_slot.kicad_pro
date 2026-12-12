@@ -259,7 +259,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "1.0.1"
+      "sch_revision": "1.1.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -843,7 +843,7 @@
         "uuid": "12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
       }
     ],
-    "used_designators": "J2-3",
+    "used_designators": "#PWR34,D4,J2-3,R6,TP12",
     "variants": []
   },
   "sheets": [

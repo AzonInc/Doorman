@@ -7,7 +7,7 @@
 	(title_block
 		(title "Doorman FFI")
 		(date "2026-12-11")
-		(rev "1.0.1")
+		(rev "1.1.0")
 		(comment 2 "Koch 60 series, Koch 70 series")
 		(comment 3 "TCS TASTA series, TCS SENSO series")
 		(comment 4 "Intercom Gateway for")
@@ -3057,6 +3057,185 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "easyeda2kicad:XL-1010RGBC-WS2812B"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "XL-1010RGBC-WS2812B"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "footprints:LED-SMD_4P-L1.0-W1.0-TL_XL-1010RGBC-WS2812B"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C5349953.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C5349953"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Light Emitting Diodes (LED)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "XL-1010RGBC-WS2812B_0_1"
+				(rectangle
+					(start -7.62 3.81)
+					(end 7.62 -3.81)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(circle
+					(center -6.35 2.54)
+					(radius 0.38)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin unspecified line
+					(at -10.16 1.27 0)
+					(length 2.54)
+					(name "DOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 10.16 1.27 180)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at -10.16 -1.27 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 10.16 -1.27 180)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3.3V"
 			(power global)
 			(pin_numbers
@@ -3580,7 +3759,7 @@
 	)
 	(rectangle
 		(start 15.24 157.48)
-		(end 82.55 179.07)
+		(end 82.55 194.31)
 		(stroke
 			(width 0)
 			(type default)
@@ -3616,7 +3795,7 @@
 	)
 	(rectangle
 		(start 86.36 157.48)
-		(end 132.08 179.07)
+		(end 149.86 194.31)
 		(stroke
 			(width 0)
 			(type default)
@@ -3675,6 +3854,12 @@
 			)
 		)
 		(uuid "e2649674-9c7b-4e47-b529-edb796ccf672")
+	)
+	(junction
+		(at 120.65 168.91)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1e477f62-167b-43a7-a7d7-10669f19bc2e")
 	)
 	(junction
 		(at 173.99 52.07)
@@ -3743,7 +3928,7 @@
 		(uuid "9b3a09a4-8418-408b-ab04-18ffd023971f")
 	)
 	(junction
-		(at 100.33 168.91)
+		(at 107.95 166.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9cdb1532-63f4-49d9-a611-7cbb74c1a5b7")
@@ -3759,6 +3944,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a4537ed8-d296-4d4e-bcc0-99050422b7c3")
+	)
+	(junction
+		(at 100.33 181.61)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b2e934d9-e353-4698-918d-112b4e34f1a9")
 	)
 	(junction
 		(at 227.33 52.07)
@@ -3791,6 +3982,10 @@
 		(uuid "ec235323-d6d4-4bdc-96d4-8d4fd3f166a6")
 	)
 	(no_connect
+		(at 143.51 168.91)
+		(uuid "09a6ab41-95dd-4087-a6ab-2b7d47f4069b")
+	)
+	(no_connect
 		(at 58.42 124.46)
 		(uuid "1dae5be9-9075-4010-9338-7d9db2408b15")
 	)
@@ -3813,10 +4008,6 @@
 	(no_connect
 		(at 39.37 67.31)
 		(uuid "4fb933eb-db3e-4909-ac82-97cfcb610291")
-	)
-	(no_connect
-		(at 69.85 77.47)
-		(uuid "50c4a15a-0c29-4515-b262-b537037846f4")
 	)
 	(no_connect
 		(at 69.85 64.77)
@@ -3867,12 +4058,12 @@
 		(uuid "a346715c-49bc-467f-99ef-076d7d0c74ae")
 	)
 	(no_connect
-		(at 58.42 139.7)
-		(uuid "e04805a5-e1e9-45e2-ba21-08f7e037982f")
+		(at 69.85 59.69)
+		(uuid "cb296e49-222b-4398-ac84-930be7cfda18")
 	)
 	(no_connect
-		(at 69.85 59.69)
-		(uuid "eb2dd635-fd5a-42f9-a391-3e9c689ee233")
+		(at 58.42 139.7)
+		(uuid "e04805a5-e1e9-45e2-ba21-08f7e037982f")
 	)
 	(no_connect
 		(at 58.42 132.08)
@@ -3927,6 +4118,16 @@
 			(type default)
 		)
 		(uuid "182741d0-cfa6-4567-bf94-22cb874876f5")
+	)
+	(wire
+		(pts
+			(xy 100.33 181.61) (xy 99.06 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b746bb3-74af-447e-80f4-0fa29622bfd4")
 	)
 	(wire
 		(pts
@@ -3990,6 +4191,16 @@
 	)
 	(wire
 		(pts
+			(xy 120.65 168.91) (xy 120.65 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "357a8120-b621-4e6e-bdc7-6836d2f79c8b")
+	)
+	(wire
+		(pts
 			(xy 227.33 59.69) (xy 227.33 64.77)
 		)
 		(stroke
@@ -3997,6 +4208,16 @@
 			(type default)
 		)
 		(uuid "35bcc3e4-0cfd-4fc2-9ad9-645b210291cb")
+	)
+	(wire
+		(pts
+			(xy 143.51 166.37) (xy 146.05 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36069cb7-9fd5-45d5-9bb9-201cec669f3e")
 	)
 	(wire
 		(pts
@@ -4047,6 +4268,16 @@
 			(type default)
 		)
 		(uuid "42b5bdf9-b148-4e12-8288-e377519c6938")
+	)
+	(wire
+		(pts
+			(xy 123.19 168.91) (xy 120.65 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42cf41b0-6ece-472a-9175-da3d27d5e204")
 	)
 	(wire
 		(pts
@@ -4110,6 +4341,16 @@
 	)
 	(wire
 		(pts
+			(xy 146.05 166.37) (xy 146.05 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dca08d1-a5aa-4ebb-a65f-30fb4ca77977")
+	)
+	(wire
+		(pts
 			(xy 151.13 118.11) (xy 151.13 128.27)
 		)
 		(stroke
@@ -4137,6 +4378,16 @@
 			(type default)
 		)
 		(uuid "74d375e2-4002-4cd6-a857-f7a939db86ae")
+	)
+	(wire
+		(pts
+			(xy 111.76 168.91) (xy 120.65 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "751cb6a2-d7b2-4f46-95c7-d2225d26ecba")
 	)
 	(wire
 		(pts
@@ -4180,7 +4431,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 168.91) (xy 101.6 168.91)
+			(xy 107.95 166.37) (xy 123.19 166.37)
 		)
 		(stroke
 			(width 0)
@@ -4217,6 +4468,16 @@
 			(type default)
 		)
 		(uuid "8ca04185-220b-4d1e-aaf2-819fcf5fce33")
+	)
+	(wire
+		(pts
+			(xy 111.76 168.91) (xy 111.76 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8eed2a79-3500-4d14-a418-0c18b4870f33")
 	)
 	(wire
 		(pts
@@ -4320,6 +4581,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 181.61) (xy 100.33 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8ddafd1-9047-454a-aaca-d70ae22de81d")
+	)
+	(wire
+		(pts
 			(xy 245.11 54.61) (xy 245.11 52.07)
 		)
 		(stroke
@@ -4327,6 +4598,16 @@
 			(type default)
 		)
 		(uuid "bbfac1db-608a-4d3c-adf1-e8f32e6291a2")
+	)
+	(wire
+		(pts
+			(xy 100.33 184.15) (xy 100.33 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bdefd302-652a-41b3-bf3b-324fb27fb8cb")
 	)
 	(wire
 		(pts
@@ -4347,16 +4628,6 @@
 			(type default)
 		)
 		(uuid "c2334d37-1725-4d16-90e2-1c52590d8a06")
-	)
-	(wire
-		(pts
-			(xy 109.22 168.91) (xy 110.49 168.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c2d27244-328f-404a-8564-8b7382a2171f")
 	)
 	(wire
 		(pts
@@ -4430,7 +4701,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 168.91) (xy 100.33 168.91)
+			(xy 106.68 166.37) (xy 107.95 166.37)
 		)
 		(stroke
 			(width 0)
@@ -4510,7 +4781,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 171.45) (xy 100.33 168.91)
+			(xy 107.95 168.91) (xy 107.95 166.37)
 		)
 		(stroke
 			(width 0)
@@ -4547,16 +4818,6 @@
 			(type default)
 		)
 		(uuid "f79ad5a2-9f7f-4032-98d5-e2420d6745b2")
-	)
-	(wire
-		(pts
-			(xy 118.11 168.91) (xy 123.19 168.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8b13328-24b0-450e-b109-05f690931b9b")
 	)
 	(wire
 		(pts
@@ -4598,16 +4859,6 @@
 		)
 		(uuid "fde39749-c4e9-4283-a0b3-548715c74d96")
 	)
-	(wire
-		(pts
-			(xy 123.19 170.18) (xy 123.19 168.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "feee4614-6f81-4066-a8da-9ddd9ada80d5")
-	)
 	(global_label "GPIO14"
 		(shape input)
 		(at 38.1 137.16 180)
@@ -4629,6 +4880,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "LED_RGB"
+		(shape input)
+		(at 69.85 77.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "305c457d-bd8c-4242-972f-34ca368eb10c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 79.7295 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -4824,9 +5099,9 @@
 			)
 		)
 	)
-	(global_label "LED"
+	(global_label "LED_RGB"
 		(shape input)
-		(at 99.06 168.91 180)
+		(at 106.68 166.37 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4836,7 +5111,7 @@
 		)
 		(uuid "89d1b1ff-9edf-41f9-851c-a186f5224a02")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 89.1805 168.91 0)
+			(at 96.8005 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4909,6 +5184,30 @@
 		(uuid "9618aa81-7231-43d7-bdcf-fd74a4ee898c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 29.4905 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "LED_RED"
+		(shape input)
+		(at 99.06 181.61 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9838aaed-c17f-4e79-a4df-f4f5df593888")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 89.1805 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5040,7 +5339,7 @@
 			)
 		)
 	)
-	(global_label "LED"
+	(global_label "LED_RED"
 		(shape input)
 		(at 69.85 74.93 0)
 		(fields_autoplaced yes)
@@ -5359,7 +5658,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 123.19 170.18 0)
+		(at 146.05 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5370,7 +5669,7 @@
 		(fields_autoplaced yes)
 		(uuid "049e7f95-dbdb-4b52-b3aa-718688c66d43")
 		(property "Reference" "#PWR07"
-			(at 123.19 176.53 0)
+			(at 146.05 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5381,7 +5680,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 123.19 175.26 0)
+			(at 146.05 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5391,7 +5690,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 123.19 170.18 0)
+			(at 146.05 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5402,7 +5701,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 123.19 170.18 0)
+			(at 146.05 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5413,7 +5712,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 123.19 170.18 0)
+			(at 146.05 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6107,6 +6406,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+5V")
+		(at 111.76 170.18 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2970d6c3-dc48-4818-9540-fe42dabd09b7")
+		(property "Reference" "#PWR032"
+			(at 111.76 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 109.474 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 111.76 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 111.76 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c08f3f0a-0052-4914-872f-3e796c8c9979")
+		)
+		(instances
+			(project "doorman_smart_slot"
+				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
+					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:D_Zener")
 		(at 163.83 135.89 180)
 		(unit 1)
@@ -6367,132 +6744,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 105.41 168.91 270)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3145ff0b-0e9b-455d-a0ab-083fa87c1aa4")
-		(property "Reference" "R6"
-			(at 105.41 166.624 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1K"
-			(at 105.41 168.91 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 105.41 170.688 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 105.41 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 105.41 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C11702"
-			(at 105.41 168.91 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 105.41 168.91 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 105.41 168.91 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 105.41 168.91 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fc92da78-2880-4735-845d-2861f0f87e1e")
-		)
-		(pin "2"
-			(uuid "3a1127f2-98ac-4400-a749-c6832cc76a9e")
-		)
-		(instances
-			(project "doorman_smart_slot"
-				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
-					(reference "R6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 148.59 167.64 0)
+		(at 190.5 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6503,7 +6756,7 @@
 		(fields_autoplaced yes)
 		(uuid "330f6af5-3eed-4273-a206-fc0df302bea3")
 		(property "Reference" "#FLG02"
-			(at 148.59 165.735 0)
+			(at 190.5 151.765 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6514,7 +6767,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 148.59 162.56 0)
+			(at 190.5 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6524,7 +6777,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 148.59 167.64 0)
+			(at 190.5 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6535,7 +6788,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 148.59 167.64 0)
+			(at 190.5 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6546,7 +6799,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 148.59 167.64 0)
+			(at 190.5 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7641,7 +7894,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 160.02 167.64 0)
+		(at 201.93 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7652,7 +7905,7 @@
 		(fields_autoplaced yes)
 		(uuid "569beff4-6226-45e2-b0ab-6b3d68616dbc")
 		(property "Reference" "#FLG01"
-			(at 160.02 165.735 0)
+			(at 201.93 151.765 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7663,7 +7916,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 160.02 162.56 0)
+			(at 201.93 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7673,7 +7926,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 167.64 0)
+			(at 201.93 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7684,7 +7937,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 167.64 0)
+			(at 201.93 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7695,7 +7948,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 160.02 167.64 0)
+			(at 201.93 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8277,7 +8530,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 148.59 167.64 180)
+		(at 190.5 153.67 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8288,7 +8541,7 @@
 		(fields_autoplaced yes)
 		(uuid "699e7704-53f3-4145-b2ba-1759422b486f")
 		(property "Reference" "#PWR08"
-			(at 148.59 163.83 0)
+			(at 190.5 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8299,7 +8552,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 148.59 172.72 0)
+			(at 190.5 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8309,7 +8562,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 148.59 167.64 0)
+			(at 190.5 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8320,7 +8573,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 148.59 167.64 0)
+			(at 190.5 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8331,7 +8584,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 148.59 167.64 0)
+			(at 190.5 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9294,6 +9547,130 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 105.41 181.61 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "80f4d8e0-346d-47ae-baf7-2c2a16f40c94")
+		(property "Reference" "R6"
+			(at 105.41 179.324 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1K"
+			(at 105.41 181.61 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 105.41 183.388 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 105.41 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C11702"
+			(at 105.41 181.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 105.41 181.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 105.41 181.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 105.41 181.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b297b8e3-6865-4da0-9be3-7bd8c29b6b75")
+		)
+		(pin "2"
+			(uuid "7f983f7d-cb35-4d16-9820-af19a6a53d7d")
+		)
+		(instances
+			(project "doorman_smart_slot"
+				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 142.24 66.04 0)
 		(unit 1)
@@ -10038,8 +10415,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:LED")
-		(at 114.3 168.91 180)
+		(lib_id "power:GND")
+		(at 116.84 181.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10047,9 +10424,11 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9646387b-a1d0-4835-b2d1-11e6fb4abcd4")
-		(property "Reference" "D1"
-			(at 114.554 162.814 0)
+		(fields_autoplaced yes)
+		(uuid "961f6713-89e8-457d-a55a-a4fa351d9245")
+		(property "Reference" "#PWR034"
+			(at 116.84 187.96 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10058,8 +10437,8 @@
 				)
 			)
 		)
-		(property "Value" "Red"
-			(at 114.554 165.354 0)
+		(property "Value" "GND"
+			(at 116.84 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10068,8 +10447,8 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 114.3 168.91 0)
+		(property "Footprint" ""
+			(at 116.84 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10080,7 +10459,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 168.91 0)
+			(at 116.84 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10090,8 +10469,8 @@
 				)
 			)
 		)
-		(property "Description" "-40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS"
-			(at 114.3 168.91 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 116.84 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10101,8 +10480,53 @@
 				)
 			)
 		)
-		(property "LCSC" "C2286"
-			(at 114.3 168.91 0)
+		(pin "1"
+			(uuid "25c889ab-b8d0-4356-8a28-f41ce5d7aef5")
+		)
+		(instances
+			(project "doorman_smart_slot"
+				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
+					(reference "#PWR034")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 120.65 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "963cb7cb-512c-4123-9faf-72f7c93f0fc9")
+		(property "Reference" "C12"
+			(at 126.746 172.974 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 129.032 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 120.65 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10112,8 +10536,52 @@
 				)
 			)
 		)
-		(property "Sim.Pins" "1=K 2=A"
-			(at 114.3 168.91 0)
+		(property "Datasheet" ""
+			(at 120.65 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 120.65 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 120.65 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 120.65 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 120.65 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10124,7 +10592,108 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 114.3 168.91 0)
+			(at 120.65 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5b8862ad-d2ab-41c0-bde9-bf1238e2b127")
+		)
+		(pin "2"
+			(uuid "54d3fdf0-a8b5-4f0c-95b0-71e0a71e8b8f")
+		)
+		(instances
+			(project "doorman_smart_slot"
+				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "easyeda2kicad:XL-1010RGBC-WS2812B")
+		(at 133.35 167.64 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9646387b-a1d0-4835-b2d1-11e6fb4abcd4")
+		(property "Reference" "D1"
+			(at 133.35 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "XL-1010RGBC-WS2812B"
+			(at 133.35 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "footprints:LED-SMD_4P-L1.0-W1.0-TL_XL-1010RGBC-WS2812B"
+			(at 133.35 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5349953.pdf"
+			(at 133.35 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1.0mm x 1.0mm addressable RGB LED, WS2812B protocol, 800 kbit/s"
+			(at 133.35 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5349953"
+			(at 133.35 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 133.35 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10139,6 +10708,12 @@
 		)
 		(pin "2"
 			(uuid "1a24927b-be41-4240-a8e7-e7874cd1574c")
+		)
+		(pin "3"
+			(uuid "096b3c6e-3996-4cc1-b9ca-92e21d90ceeb")
+		)
+		(pin "4"
+			(uuid "71fd637f-1d9a-4932-9ed8-c360ea91febc")
 		)
 		(instances
 			(project "doorman_smart_slot"
@@ -11430,7 +12005,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 160.02 167.64 0)
+		(at 201.93 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11441,7 +12016,7 @@
 		(fields_autoplaced yes)
 		(uuid "c163d33d-c9d6-4f62-ac11-8798ca701d79")
 		(property "Reference" "#PWR01"
-			(at 160.02 173.99 0)
+			(at 201.93 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11452,7 +12027,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 160.02 172.72 0)
+			(at 201.93 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11462,7 +12037,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 167.64 0)
+			(at 201.93 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11473,7 +12048,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 167.64 0)
+			(at 201.93 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11484,7 +12059,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 160.02 167.64 0)
+			(at 201.93 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11501,6 +12076,84 @@
 			(project "doorman_smart_slot"
 				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
 					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 120.65 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c43ea50b-65db-4c3f-93ca-589d7aa9bbc9")
+		(property "Reference" "#PWR033"
+			(at 120.65 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 120.65 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120.65 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120.65 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 120.65 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8aa3b977-2b7d-4e5b-83a8-e0c1c446f3f5")
+		)
+		(instances
+			(project "doorman_smart_slot"
+				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -11952,7 +12605,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 100.33 171.45 180)
+		(at 107.95 168.91 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11960,10 +12613,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "db297448-be21-4692-81e9-f34a1428b6c9")
 		(property "Reference" "TP5"
-			(at 102.87 173.4819 0)
+			(at 102.362 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11974,7 +12626,7 @@
 			)
 		)
 		(property "Value" "LED TestPoint"
-			(at 102.87 176.0219 0)
+			(at 92.71 173.482 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11985,7 +12637,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 95.25 171.45 0)
+			(at 102.87 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11996,7 +12648,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 95.25 171.45 0)
+			(at 102.87 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12007,7 +12659,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 100.33 171.45 0)
+			(at 107.95 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12018,7 +12670,7 @@
 			)
 		)
 		(property "Sim.Device" ""
-			(at 100.33 171.45 0)
+			(at 107.95 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12029,7 +12681,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 100.33 171.45 0)
+			(at 107.95 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12040,7 +12692,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 100.33 171.45 0)
+			(at 107.95 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12372,6 +13024,383 @@
 			(project "doorman_smart_slot"
 				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
 					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 100.33 184.15 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f1ff03f9-903e-4b41-b8a7-f753b5f19d5a")
+		(property "Reference" "TP12"
+			(at 98.044 189.738 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED TestPoint"
+			(at 93.98 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 95.25 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 95.25 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 100.33 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 100.33 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 100.33 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 100.33 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "adb7c85b-b6b2-464c-9566-92d8370a93bb")
+		)
+		(instances
+			(project "doorman_smart_slot"
+				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
+					(reference "TP12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 113.03 181.61 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f54968a4-bf37-497e-b1e4-1121828491b9")
+		(property "Reference" "D4"
+			(at 112.776 177.546 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "Red"
+			(at 113.03 178.816 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-40℃~+85℃ 120° 2.4V 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS"
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2286"
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KT-0603R"
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Capacitance" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Category" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Class" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Process" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 113.03 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "13da608e-4093-4955-8d64-32a89e979f7e")
+		)
+		(pin "2"
+			(uuid "42eb6b63-8e27-471a-8d3f-e3e2832a9c16")
+		)
+		(instances
+			(project "doorman_smart_slot"
+				(path "/12a7b8b5-db1d-45bb-9a23-aeb533aa6ec4"
+					(reference "D4")
 					(unit 1)
 				)
 			)
