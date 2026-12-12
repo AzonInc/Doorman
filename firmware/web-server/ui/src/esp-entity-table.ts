@@ -105,6 +105,20 @@ function buildIdFetchUrl(basePath: string, id: string): string {
   return `${basePath}/${urlPath}?detail=all`;
 }
 
+export type CriticalAction = "restart" | "safe_mode" | "factory_reset";
+
+// Buttons that take the device offline and therefore ask for confirmation.
+const CRITICAL_BUTTONS: Record<string, CriticalAction> = {
+  "restart": "restart",
+  "safe mode": "safe_mode",
+  "restore factory settings": "factory_reset",
+};
+
+export function criticalActionOf(entity: entityConfig): CriticalAction | undefined {
+  if (entity.domain !== "button") return undefined;
+  return CRITICAL_BUTTONS[(entity.name || "").trim().toLowerCase()];
+}
+
 interface RestAction {
   restAction(entity?: entityConfig, action?: string): void;
 }
@@ -310,6 +324,20 @@ export class EntityTable extends LitElement implements RestAction {
     }
   }
 
+  // The uptime sensor comes either as seconds since boot or, with
+  // `type: timestamp`, as the Unix time of the boot. The web server does not
+  // send the device class, so the timestamp is recognised by the missing unit.
+  private _sensorValue(entity: entityConfig): unknown {
+    const value = entity.value as unknown;
+    if (typeof value === "number" && /\buptime\b/i.test(entity.name || "")) {
+      if (!entity.uom && value > 1e9) {
+        return new Date(value * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "medium" });
+      }
+      if (entity.uom === "s") return Math.floor(value);
+    }
+    return value ?? entity.state;
+  }
+
   hasAction(entity: entityConfig): boolean {
     return `render_${entity.domain}` in this._actionRenderer;
   }
@@ -323,6 +351,16 @@ export class EntityTable extends LitElement implements RestAction {
   }
 
   restAction(entity: entityConfig, action: string) {
+    const critical = action === "press" ? criticalActionOf(entity) : undefined;
+    if (critical) {
+      // The app asks for confirmation and sends the request itself.
+      this.dispatchEvent(new CustomEvent("critical-action", {
+        detail: { entity, kind: critical },
+        bubbles: true,
+        composed: true,
+      }));
+      return;
+    }
     fetch(buildEntityActionUrl(this._basePath, entity, action), {
       method: "POST",
       headers: {
@@ -448,7 +486,7 @@ export class EntityTable extends LitElement implements RestAction {
               ? html`<div>${(component as any).event_type}</div>`
               : html`<div class="state-empty">—</div>`
             : component.domain === "sensor" && component.state
-            ? html`<div class="sensor-state"><span class="sensor-value">${component.value ?? component.state}</span>${component.uom ? html`<span class="sensor-uom">${component.uom}</span>` : nothing}</div>`
+            ? html`<div class="sensor-state"><span class="sensor-value">${this._sensorValue(component)}</span>${component.uom ? html`<span class="sensor-uom">${component.uom}</span>` : nothing}</div>`
             : component.state
             ? html`<div>${component.state}</div>`
             : html`<div class="state-empty">—</div>`}

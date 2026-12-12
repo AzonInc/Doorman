@@ -22,13 +22,26 @@ export class DebugLog extends LitElement {
   @state() private filterLevels: Set<string> = new Set();
   @query(".logs") private logsEl?: HTMLDivElement;
   private shouldAutoScroll = true;
+  // Publishes the panel height so the page can keep that much room below its
+  // content and stays scrollable behind the open console.
+  private heightObserver = new ResizeObserver(() => {
+    if (this.fullscreen || this.standalone) return;
+    document.documentElement.style.setProperty('--log-height', `${this.offsetHeight}px`);
+  });
 
   constructor() {
     super();
   }
 
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.heightObserver.disconnect();
+    document.documentElement.style.removeProperty('--log-height');
+  }
+
   connectedCallback() {
     super.connectedCallback();
+    this.heightObserver.observe(this);
     window.source?.addEventListener("log", (e: Event) => {
       const container = this.logsEl;
       if (container) {
@@ -112,6 +125,11 @@ export class DebugLog extends LitElement {
   private clearFilters() {
     this.filterText = "";
     this.filterLevels = new Set();
+  }
+
+  private clearLogs() {
+    this.logs = [];
+    this.shouldAutoScroll = true;
   }
 
   private downloadLogs() {
@@ -232,12 +250,20 @@ export class DebugLog extends LitElement {
                 </button>
                 <div class="sep"></div>
                 <button
-                  class="download-btn"
+                  class="icon-btn"
                   ?disabled="${this.logs.length === 0}"
                   @click="${() => this.downloadLogs()}"
                   title="Download logs as TXT"
                 >
                   <iconify-icon icon="mdi:download" height="12px"></iconify-icon>
+                </button>
+                <button
+                  class="icon-btn"
+                  ?disabled="${this.logs.length === 0}"
+                  @click="${() => this.clearLogs()}"
+                  title="Clear logs"
+                >
+                  <iconify-icon icon="mdi:delete-outline" height="12px"></iconify-icon>
                 </button>
               </div>
             </div>
@@ -302,7 +328,7 @@ export class DebugLog extends LitElement {
           left: 0;
           right: 0;
           z-index: 100;
-          background-color: color-mix(in srgb, var(--c-bg, #1b1b1f) 50%, transparent);
+          background-color: var(--glass-bg);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
           border-top: 1px solid rgba(127, 127, 127, 0.15);
@@ -541,8 +567,8 @@ export class DebugLog extends LitElement {
           cursor: default;
         }
 
-        /* Download button */
-        .download-btn {
+        /* Icon buttons (download, clear logs) */
+        .icon-btn {
           display: flex;
           align-items: center;
           justify-content: center;
@@ -557,11 +583,11 @@ export class DebugLog extends LitElement {
           flex-shrink: 0;
           transition: color 0.15s ease, background 0.15s ease;
         }
-        .download-btn:not([disabled]):hover {
+        .icon-btn:not([disabled]):hover {
           color: rgba(200, 200, 200, 0.8);
           background: rgba(127, 127, 127, 0.1);
         }
-        .download-btn[disabled] {
+        .icon-btn[disabled] {
           opacity: 0.25;
           cursor: default;
         }

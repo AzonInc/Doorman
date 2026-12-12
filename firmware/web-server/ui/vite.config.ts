@@ -11,6 +11,29 @@ import replace from "@rollup/plugin-replace";
 
 const proxy_target = "http://10.10.0.79";
 
+// Keep the Host header of the dev server: ESPHome rejects requests whose
+// Origin does not match the Host, and Vite would rewrite the Host otherwise.
+const proxy = { target: proxy_target, changeOrigin: false };
+const proxy_paths = [
+  "/light",
+  "/select",
+  "/cover",
+  "/switch",
+  "/button",
+  "/fan",
+  "/lock",
+  "/number",
+  "/climate",
+  "/events",
+  "/text",
+  "/date",
+  "/time",
+  "/valve",
+  "/update",
+  "/water_heater",
+  "/infrared",
+];
+
 export default defineConfig({
   clearScreen: false,
   plugins: [
@@ -77,24 +100,6 @@ export default defineConfig({
     host: true, // dev on local and network
     port: 5001,
     strictPort: true,
-    proxy: {
-      "/light": proxy_target,
-      "/select": proxy_target,
-      "/cover": proxy_target,
-      "/switch": proxy_target,
-      "/button": proxy_target,
-      "/fan": proxy_target,
-      "/lock": proxy_target,
-      "/number": proxy_target,
-      "/climate": proxy_target,
-      "/events": proxy_target,
-      "/text": proxy_target,
-      "/date": proxy_target,
-      "/time": proxy_target,
-      "/valve": proxy_target,
-      "/update": proxy_target,
-      "/water_heater": proxy_target,
-      "/infrared": proxy_target,
-    },
+    proxy: Object.fromEntries(proxy_paths.map((path) => [path, proxy])),
   },
 });

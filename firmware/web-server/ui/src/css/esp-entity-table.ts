@@ -27,7 +27,7 @@ export default css`
     width: 100%;
     margin: 0 auto;
     flex: 1;
-    min-height: calc(100dvh - var(--page-offset, var(--header-height, 64px)));
+    min-height: calc(100dvh - var(--page-offset, var(--header-height, 64px)) - var(--log-height, 0px));
     position: relative;
   }
   .layout::after {
@@ -330,7 +330,7 @@ export default css`
       transition: background-color 0.2s ease;
     }
     .nav-group.is-stuck {
-      background-color: color-mix(in srgb, var(--c-bg, #1b1b1f) 50%, transparent);
+      background-color: var(--glass-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }

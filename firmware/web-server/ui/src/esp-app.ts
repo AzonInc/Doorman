@@ -1,7 +1,7 @@
 import { LitElement, html, css, PropertyValues, nothing } from "lit";
 import { customElement, state, query } from "lit/decorators.js";
 import { getBasePath, buildEntityActionUrl } from "./esp-entity-table";
-import type { entityConfig } from "./esp-entity-table";
+import type { entityConfig, CriticalAction } from "./esp-entity-table";
 
 import "./esp-entity-table";
 import "./esp-log";
@@ -14,6 +14,38 @@ import cssApp from "./css/app";
 import cssTab from "./css/tab";
 
 window.source = new EventSource(getBasePath() + "/events");
+
+interface CriticalRequest {
+  entity: entityConfig;
+  kind: CriticalAction;
+}
+
+const CRITICAL_TEXT: Record<CriticalAction, { title: string; body: string; confirm: string; icon: string }> = {
+  restart: {
+    title: "Restart Doorman?",
+    body: "Doorman will be offline for a few seconds and does not react to the doorbell during that time.",
+    confirm: "Restart",
+    icon: "mdi:restart",
+  },
+  safe_mode: {
+    title: "Restart in safe mode?",
+    body: "Doorman restarts with only the network and firmware updates running. Restart it again to return to normal operation.",
+    confirm: "Restart",
+    icon: "mdi:shield-refresh-outline",
+  },
+  factory_reset: {
+    title: "Restore factory settings?",
+    body: "All stored settings are erased and Doorman restarts. This cannot be undone. If the Wi-Fi was set up through the access point, its credentials are erased too and Doorman has to be set up again.",
+    confirm: "Erase and restart",
+    icon: "mdi:delete-alert-outline",
+  },
+};
+
+// How often and how long the app checks whether the device is back.
+const RESTART_POLL_MS = 1500;
+const RESTART_TIMEOUT_MS = 90000;
+// A reply this soon after the request may still come from before the reboot.
+const RESTART_ASSUME_DOWN_MS = 8000;
 
 interface Config {
   ota: boolean;
@@ -66,6 +98,12 @@ export default class EspApp extends LitElement {
   @state() infoDismissed: boolean = false;
   @state() showAll: boolean = localStorage.getItem('esp-show-all') === 'true';
   @state() pendingUpdates: entityConfig[] = [];
+  @state() private criticalRequest: CriticalRequest | null = null;
+  @state() private restartKind: CriticalAction | null = null;
+  @state() private restartPhase: "waiting" | "back" | "timeout" = "waiting";
+  @state() private restartSeconds: number = 0;
+  private _restartSawDown = false;
+  private _restartTimer?: number;
   private _hasJsonUptime: boolean = false;
   @query("#beat") beat!: HTMLSpanElement;
   @query("esp-log") logPanel!: any;
@@ -171,6 +209,7 @@ export default class EspApp extends LitElement {
     window.source.addEventListener("error", (e: Event) => {
       console.dir(e);
       //console.log("Lost event stream!")
+      this._restartSawDown = true;
       this.connected = false;
       this.requestUpdate();
     });
@@ -225,6 +264,132 @@ export default class EspApp extends LitElement {
       .replace(' ago', '');
   }
 
+
+  private _onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && this.criticalRequest) this.criticalRequest = null;
+  };
+
+  connectedCallback() {
+    super.connectedCallback();
+    window.addEventListener("keydown", this._onKeyDown);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    window.removeEventListener("keydown", this._onKeyDown);
+    window.clearTimeout(this._restartTimer);
+  }
+
+  private async _confirmCritical() {
+    const request = this.criticalRequest;
+    if (!request) return;
+    this.criticalRequest = null;
+    this._restartSawDown = false;
+    this.restartSeconds = 0;
+    this.restartPhase = "waiting";
+    this.restartKind = request.kind;
+    const started = Date.now();
+    try {
+      await fetch(buildEntityActionUrl(getBasePath(), request.entity, "press"), { method: "POST" });
+    } catch {
+      // The device may already be rebooting before it answers.
+    }
+    this._pollRestart(started);
+  }
+
+  private async _deviceResponds(): Promise<boolean> {
+    const abort = new AbortController();
+    const timeout = window.setTimeout(() => abort.abort(), RESTART_POLL_MS);
+    try {
+      const response = await fetch(`${getBasePath()}/text_sensor/ESPHome%20Version`, { cache: "no-store", signal: abort.signal });
+      // A proxy in front of the device (e.g. the dev server) answers with 5xx while it is down.
+      return response.status < 500;
+    } catch {
+      return false;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  private _pollRestart(started: number) {
+    this._restartTimer = window.setTimeout(async () => {
+      const up = await this._deviceResponds();
+      const elapsed = Date.now() - started;
+      this.restartSeconds = Math.round(elapsed / 1000);
+      if (!up) this._restartSawDown = true;
+      if (up && (this._restartSawDown || elapsed > RESTART_ASSUME_DOWN_MS)) {
+        this.restartPhase = "back";
+        // Reload so entities and the event stream start from a clean state.
+        window.setTimeout(() => location.reload(), 800);
+        return;
+      }
+      if (elapsed > RESTART_TIMEOUT_MS) {
+        this.restartPhase = "timeout";
+        return;
+      }
+      this._pollRestart(started);
+    }, RESTART_POLL_MS);
+  }
+
+  renderCriticalDialog() {
+    const request = this.criticalRequest;
+    if (!request) return nothing;
+    const text = CRITICAL_TEXT[request.kind];
+    return html`
+      <div class="modal-backdrop" @click="${() => { this.criticalRequest = null; }}">
+        <div class="modal ${request.kind === "factory_reset" ? "modal--danger" : ""}" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" @click="${(e: Event) => e.stopPropagation()}">
+          <div class="modal-head">
+            <div class="modal-icon"><iconify-icon icon="${text.icon}" height="22px"></iconify-icon></div>
+            <h2 id="modal-title">${text.title}</h2>
+          </div>
+          <p>${text.body}</p>
+          <div class="modal-actions">
+            <button class="modal-btn" @click="${() => { this.criticalRequest = null; }}">Cancel</button>
+            <button class="modal-btn ${request.kind === "factory_reset" ? "modal-btn--danger" : "modal-btn--primary"}" @click="${() => this._confirmCritical()}">${text.confirm}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderRestartOverlay() {
+    const kind = this.restartKind;
+    if (!kind) return nothing;
+    const factory = kind === "factory_reset";
+    let title = "Restarting Doorman…";
+    let body = `Waiting for Doorman to come back online (${this.restartSeconds} s).`;
+    if (factory && this.restartPhase === "waiting") {
+      title = "Restoring factory settings…";
+      body = `Waiting for Doorman to come back online (${this.restartSeconds} s). It only returns here if the Wi-Fi is part of its firmware configuration.`;
+    }
+    if (this.restartPhase === "back") {
+      title = "Doorman is back online";
+      body = "Reloading…";
+    }
+    if (this.restartPhase === "timeout") {
+      title = "Doorman did not come back";
+      body = factory
+        ? "If the Wi-Fi was set up through the access point, its credentials were erased with the reset. Connect to the setup access point of Doorman to configure it again."
+        : "No reply for 90 seconds. Check the power supply and the network, then reload this page.";
+    }
+    return html`
+      <div class="modal-backdrop">
+        <div class="modal" role="alertdialog" aria-modal="true" aria-live="polite" aria-labelledby="restart-title">
+          <div class="modal-head">
+            <div class="modal-icon"><iconify-icon icon="${this.restartPhase === "timeout" ? "mdi:lan-disconnect" : this.restartPhase === "back" ? "mdi:check-circle-outline" : "mdi:restart"}" height="22px"></iconify-icon></div>
+            <h2 id="restart-title">${title}</h2>
+          </div>
+          <p>${body}</p>
+          ${this.restartPhase === "timeout"
+            ? html`<div class="modal-actions">
+                <button class="modal-btn" @click="${() => { this.restartKind = null; }}">Close</button>
+                <button class="modal-btn modal-btn--primary" @click="${() => location.reload()}">Reload</button>
+              </div>`
+            : html`<div class="restart-bar ${this.restartPhase === "back" ? "restart-bar--done" : ""}"><div></div></div>`}
+        </div>
+      </div>
+    `;
+  }
 
   private _dismissInfo() {
     this.infoDismissed = true;
@@ -321,8 +486,11 @@ export default class EspApp extends LitElement {
         .showAll="${this.showAll}"
         @toggle-show-all="${() => { this.showAll = !this.showAll; localStorage.setItem('esp-show-all', String(this.showAll)); }}"
         @firmware-update="${(e: CustomEvent) => { this.pendingUpdates = e.detail; }}"
+        @critical-action="${(e: CustomEvent) => { this.criticalRequest = e.detail; }}"
       ></esp-entity-table>
       ${this.renderLog()}
+      ${this.renderCriticalDialog()}
+      ${this.renderRestartOverlay()}
     `;
   }
 

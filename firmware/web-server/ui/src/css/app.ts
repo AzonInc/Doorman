@@ -5,6 +5,7 @@ export default css`
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
   }
@@ -82,11 +83,170 @@ export default css`
     position: sticky;
     top: 0;
     z-index: 50;
-    background-color: color-mix(in srgb, var(--c-bg, #1b1b1f) 50%, transparent);
+    background-color: var(--glass-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(127, 127, 127, 0.15);
   }
+  /* ── Confirmation dialog and restart overlay ── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: modal-fade 0.18s ease both;
+  }
+  .modal {
+    width: 100%;
+    max-width: 380px;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(127, 127, 127, 0.16);
+    /* One step lighter than the page, so the dialog reads as raised. */
+    background-color: color-mix(in srgb, var(--c-bg, #1b1b1f) 95%, white);
+    box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.65);
+    animation: modal-pop 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal-icon {
+    flex-shrink: 0;
+    display: flex;
+    color: #9269fe;
+  }
+  .modal--danger .modal-icon {
+    color: #f14158;
+  }
+  .modal h2 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .modal p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 0;
+    opacity: 0.6;
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .modal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    margin: 0;
+    padding: 0 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(127, 127, 127, 0.22);
+    background: transparent;
+    background-image: none;
+    color: currentColor;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .modal-btn:hover {
+    background-color: rgba(127, 127, 127, 0.1);
+  }
+  .modal-btn:active {
+    transform: scale(0.97);
+  }
+  .modal-btn:focus-visible {
+    outline: 2px solid rgba(146, 105, 254, 0.6);
+    outline-offset: 2px;
+  }
+  .modal-btn--primary,
+  .modal-btn--danger {
+    border-color: transparent;
+    color: #fff;
+  }
+  .modal-btn--primary {
+    background-color: #7f56f0;
+  }
+  .modal-btn--primary:hover {
+    background-color: #9269fe;
+  }
+  .modal-btn--danger {
+    background-color: #d9364b;
+  }
+  .modal-btn--danger:hover {
+    background-color: #f14158;
+  }
+  .restart-bar {
+    position: relative;
+    height: 3px;
+    margin-top: 24px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(127, 127, 127, 0.16);
+  }
+  .restart-bar > div {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 35%;
+    border-radius: 999px;
+    background: #9269fe;
+    animation: restart-bar-slide 1.4s ease-in-out infinite;
+  }
+  .restart-bar--done > div {
+    left: 0;
+    width: 100%;
+    animation: none;
+  }
+  @keyframes restart-bar-slide {
+    from { left: -35%; }
+    to   { left: 100%; }
+  }
+  @keyframes modal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes modal-pop {
+    from { opacity: 0; transform: translateY(6px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modal-backdrop,
+    .modal {
+      animation: none;
+    }
+    .restart-bar > div {
+      left: 0;
+      width: 100%;
+      animation: none;
+      opacity: 0.5;
+    }
+  }
+  @media (max-width: 415px) {
+    .modal-actions {
+      flex-direction: column-reverse;
+    }
+    .modal-btn {
+      height: 40px;
+    }
+  }
+
   infobox {
     background-color: rgba(146, 105, 254, 0.08);
     padding: 10px max(12px, calc((100% - 960px) / 2 + 12px));

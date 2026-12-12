@@ -69,6 +69,9 @@ This release **will impact your current setup** and **requires** you to go throu
 - **TC:BUS Serial**  
    The [tc_bus_serial](https://doorman.azon.ai/reference/esphome-component-serial) component can be compiled again, ignores malformed telegrams and no longer blocks while no computer is connected. A dedicated UART can be used with `uart_id`.
 
+- **Web Interface**  
+   The Restart, Safe mode and Restore Factory Settings buttons ask for confirmation, and a progress dialog waits until Doorman is back online and then reloads the page. The log console got a button to clear the log, the page stays scrollable behind the open console, and the translucent bars stay readable in Firefox when it does not render the blur. The Uptime sensor is shown as date and time when it is a timestamp and as whole seconds otherwise.
+
 ### 🚨 Breaking Changes
 - **Restructured firmware packages**  
    The firmware packages are now split into a bus independent part and a bus specific part, so `TC:BUS`, `SCS:BUS` and `SIEDLE:IN-HOME-BUS` are built the same way. If your YAML configuration still lists the old packages, it will no longer work as before:

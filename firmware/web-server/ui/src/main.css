@@ -39,6 +39,25 @@
   }
 }
 
+/* Translucent bars (header, sticky nav, log console) sit over scrolling
+   content and rely on backdrop-filter to stay readable. */
+:root {
+  --glass-bg: color-mix(in srgb, var(--c-bg, #1b1b1f) 50%, transparent);
+}
+/* Firefox reports backdrop-filter support even on setups where it does not
+   render the blur, so give it a mostly opaque bar that reads fine either way. */
+@supports (-moz-appearance: none) {
+  :root {
+    --glass-bg: color-mix(in srgb, var(--c-bg, #1b1b1f) 85%, transparent);
+  }
+}
+/* No backdrop-filter at all: no translucency. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg: var(--c-bg, #1b1b1f);
+  }
+}
+
 html[color-scheme="dark"] img {
   filter: invert(100%);
 }
@@ -86,7 +105,8 @@ html, body {
 esp-app {
   display: block;
   margin: 0;
-  padding: 0;
+  /* Room for the log console, so the last rows can scroll out from behind it. */
+  padding: 0 0 var(--log-height, 0px);
 }
 
 html button, html .btn {
