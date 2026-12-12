@@ -20,6 +20,9 @@ export default {
             extension: '',
             bus: 'tc-bus',
             step_index: 0,
+            // Only known in the browser. Until then neither the assistant nor the hint is shown, so the
+            // page the server rendered and the one of the browser start out the same.
+            web_serial_available: null,
             max_step: 0,
             step_titles: { platform: 'Welche Hardware nutzt du?', extension: 'Hast du ein Erweiterungs Board?', bus: 'Welches System nutzt deine Gegensprechanlage?', integration: 'Nutzt du irgendein Smart Home System?', variant: 'Darf\'s vielleicht etwas mehr sein?', summary: 'Jetzt wird geflasht – und zwar mit Stil!' },
             step_labels: { platform: 'Hardware', extension: 'Erweiterung', bus: 'System', integration: 'Smart Home', variant: 'Extras', summary: 'Installieren' },
@@ -376,12 +379,6 @@ export default {
         variant_incompatibility_message() {
             return (variant) => `Diese Option lässt sich wegen technischer Einschränkungen leider nicht mit <b>${this.incompatible_option_name(variant)}</b> kombinieren.`;
         },
-        web_serial_available() {
-            if(inBrowser) {
-                return navigator.serial != undefined;
-            }
-            return false;
-        }
     },
     methods: {
         step_options(step) {
@@ -446,6 +443,7 @@ export default {
         }
     },
     async mounted() {
+        this.web_serial_available = navigator.serial != undefined;
         if (!this.platform && localStorage.getItem("fw_platform") != null) {
             this.platform = localStorage.getItem("fw_platform");
         }
@@ -550,7 +548,7 @@ Dieser geführte Prozess sorgt für eine nahtlose Integration mit der Home Assis
         </esp-web-install-button>
     </div>
 </div>
-<div v-else>
+<div v-else-if="web_serial_available === false">
     <div class="danger custom-block">
         <p class="custom-block-title">COMPUTER SAGT NEIN</p>
         <p>Da dein Browser kein Web Serial unterstützt, ist der Konfigurations Assistent leider nicht verfügbar! Bitte verwende einen Chromium-basierten Browser.</p>

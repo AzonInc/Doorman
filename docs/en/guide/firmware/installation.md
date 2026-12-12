@@ -24,6 +24,9 @@ export default {
             extension: '',
             bus: 'tc-bus',
             step_index: 0,
+            // Only known in the browser. Until then neither the assistant nor the hint is shown, so the
+            // page the server rendered and the one of the browser start out the same.
+            web_serial_available: null,
             max_step: 0,
             step_titles: { platform: 'Which hardware do you use?', extension: 'Do you have an extension board?', bus: 'Which system does your intercom use?', integration: 'Do you use any smart home system?', variant: 'What about some extras?', summary: 'Let\'s summon the firmware spirits!' },
             step_labels: { platform: 'Hardware', extension: 'Extension', bus: 'System', integration: 'Smart Home', variant: 'Extras', summary: 'Install' },
@@ -380,12 +383,6 @@ export default {
         variant_incompatibility_message() {
             return (variant) => `Unfortunately this option can't be used together with <b>${this.incompatible_option_name(variant)}</b> because of technical limitations.`;
         },
-        web_serial_available() {
-            if(inBrowser) {
-                return navigator.serial != undefined;
-            }
-            return false;
-        }
     },
     methods: {
         step_options(step) {
@@ -450,6 +447,7 @@ export default {
         }
     },
     async mounted() {
+        this.web_serial_available = navigator.serial != undefined;
         if (!this.platform && localStorage.getItem("fw_platform") != null) {
             this.platform = localStorage.getItem("fw_platform");
         }
@@ -554,7 +552,7 @@ This guided process ensures seamless integration with the Home Assistant API and
         </esp-web-install-button>
     </div>
 </div>
-<div v-else>
+<div v-else-if="web_serial_available === false">
     <div class="danger custom-block">
         <p class="custom-block-title">BROWSER INCOMPATIBLE</p>
         <p>Since your browser doesn't support Web Serial, the configuration assistant isn't available. Please use a Chromium-based browser instead.</p>
