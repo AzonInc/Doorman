@@ -1,4 +1,4 @@
-# Doorman Basic Nuki Bridge Firmware (Home Assistant)
+# Doorman Nuki Bridge Firmware (Home Assistant)
 # Base Board DOORMAN-FFI
 
 # You can change a few options here.
@@ -22,7 +22,7 @@ dashboard_import:
 
 packages:
   host: !include ../packages/host/${host_platform}.yaml
-  status_led: !include ../packages/common/status-led.doorman-ffi.yaml
+  rgb_status_led: !include ../packages/common/rgb-status-led.yaml
   external_components: !include ../packages/common/external-components.yaml
   system: !include ../packages/base/system.doorman-ffi.yaml
   wifi: !include ../packages/common/wifi.yaml

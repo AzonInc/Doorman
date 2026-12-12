@@ -6,7 +6,7 @@ description: Referenz zum Doorman FFI, dem Steck-Gateway für den Smart Slot, mi
 Doorman FFI ist ein kompaktes Steck-Gateway mit ESP32. Es wird direkt in den Smart Slot der Innenstation gesteckt und von ihr versorgt, eine Verkabelung an den Bus-Klemmen ist nicht nötig.
 
 ::: warning IN ENTWICKLUNG
-Doorman FFI hat bisher eine Basis-Firmware: System, WLAN, Updates und die Smart-Home-Anbindung (Home Assistant, MQTT oder eigenständig), auf Wunsch mit Nuki Bridge. Die Bus- und Gegensprech-Funktionen sind noch in Arbeit. Du findest sie im [Web-Installer](../guide/firmware/installation) und im [Firmware Build-Service](../guide/firmware/build-service).
+Die Firmware des Doorman FFI deckt bisher das System ab: WLAN, Updates und die Smart-Home-Anbindung (Home Assistant, MQTT oder eigenständig), auf Wunsch mit Nuki Bridge. Die Bus- und Gegensprech-Funktionen sind noch in Arbeit. Du findest sie im [Web-Installer](../guide/firmware/installation) und im [Firmware Build-Service](../guide/firmware/build-service).
 :::
 
 ## GPIO
@@ -19,7 +19,7 @@ Doorman FFI hat bisher eine Basis-Firmware: System, WLAN, Updates und die Smart-
 | GPIO15 | Smart-Slot-Signal |
 | GPIO25 | Bus RX, nur bei normalen TASTA Modellen |
 | GPIO26 | Bus RX (verbunden mit GPIO25) |
-| GPIO27 | Status-LED |
+| GPIO27 | RGB-Status-LED (WS2812B) |
 | GPIO33 | Smart-Slot-Signal |
 | RXD0 / TXD0 | Serielle Schnittstelle zum Flashen, als Testpunkte herausgeführt |
 

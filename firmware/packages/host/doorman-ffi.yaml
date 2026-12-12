@@ -14,8 +14,9 @@ psram:
   speed: 40MHz
 
 substitutions:
-  # The only LED of the board, see common/status-led.doorman-ffi.yaml
-  led_pin: "GPIO27"
-  # Bus of regular TASTA models, not used by the basic firmware yet
+  # The only LED of the board is the RGB status LED (WS2812B), see common/rgb-status-led.yaml
+  rgb_led_pin: "GPIO27"
+  rgb_led_type: "ws2812"
+  # Bus of regular TASTA models, not used by the firmware yet
   tc_rx_pin: "GPIO25"
   tc_tx_pin: "GPIO4"

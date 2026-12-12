@@ -1,4 +1,4 @@
-# Doorman Basic Nuki Bridge Firmware (Custom)
+# Doorman Nuki Bridge Firmware (Custom)
 # Base Board DOORMAN-FFI
 
 # ESPHome Dashboard import and remote logging are not
@@ -26,7 +26,7 @@ wifi:
 
 packages:
   host: !include ../packages/host/${host_platform}.yaml
-  status_led: !include ../packages/common/status-led.doorman-ffi.yaml
+  rgb_status_led: !include ../packages/common/rgb-status-led.yaml
   external_components: !include ../packages/common/external-components.local.yaml
   system: !include ../packages/base/system.doorman-ffi.yaml
   wifi: !include ../packages/common/wifi.yaml

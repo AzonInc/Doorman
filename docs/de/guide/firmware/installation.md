@@ -136,7 +136,7 @@ export default {
                     extensions: null
                 },
                 {
-                    // Basic firmware without bus functions, audio and relay
+                    // Own firmware, without bus functions, audio and relay so far
                     key: 'doorman-ffi',
                     group: 'doorman',
                     brand: 'Smart Slot',
@@ -145,7 +145,7 @@ export default {
                     icon: '',
                     iconColor: '',
                     details: 'Steck-Gateway für den Smart Slot von TCS TASTA und SENSO, Koch 60 und 70 Innenstationen.',
-                    // What the basic firmware exists for
+                    // What its firmware exists for
                     integrations: ['ha', 'mqtt', 'custom'],
                     extensions: null
                 },
@@ -727,7 +727,7 @@ Die Konfigurationen gelten für <b>{{ selectedSystemName }}</b>, das in der Seit
 ```
 :::
 
-::: details Doorman FFI (Basis-Firmware)
+::: details Doorman FFI
 ::: code-group
 ```yaml [Home Assistant]
 <!--@include: ../../../../firmware/configurations/doorman-ffi.ha.standard.master.yaml-->
@@ -965,7 +965,7 @@ Die Konfigurationen gelten für <b>{{ selectedSystemName }}</b>, das in der Seit
 ```
 :::
 
-::: details Doorman FFI (Basis-Firmware)
+::: details Doorman FFI
 ::: code-group
 ```yaml [Home Assistant]
 <!--@include: ../../../../firmware/configurations/doorman-ffi.ha.nuki-bridge.master.yaml-->

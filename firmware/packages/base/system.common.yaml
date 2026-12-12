@@ -2,8 +2,7 @@
 # Part of every Doorman firmware through the base of its board:
 #   base/system.yaml              Doorman S3 and the generic ESP32 boards
 #   base/system.doorman-ffi.yaml  Doorman FFI
-# The status uses the light doorman_rgb_status_led, which the board brings along
-# (common/rgb-status-led.yaml or common/status-led.doorman-ffi.yaml).
+# The status uses the light doorman_rgb_status_led (common/rgb-status-led.yaml).
 
 esphome:
   name: "${name}"
