@@ -1,38 +1,125 @@
 // What the order management and the order page share when an order is handled while logged in.
 import type { AxiosInstance } from 'axios'
 
-export const ORDER_STATUS: Record<string, { label: string, color: 'info' | 'tip' | 'warning' | 'danger', next: string }> = {
-    pending_review: { label: 'New', color: 'warning', next: 'Reserve' },
-    reserved: { label: 'Reserved', color: 'warning', next: 'Request payment' },
-    pending_payment: { label: 'Pending payment', color: 'warning', next: 'Confirm payment' },
-    pending_shipment: { label: 'Pending shipment', color: 'danger', next: 'Mark as shipped' },
-    shipped: { label: 'Waiting for arrival', color: 'danger', next: 'Mark as received' },
-    closed: { label: 'Closed', color: 'tip', next: '' },
-    cancelled: { label: 'Cancelled', color: 'info', next: '' },
+// next: the button that moves an order on from this status, effect: what that does
+export const ORDER_STATUS: Record<string, { label: string, color: 'info' | 'tip' | 'warning' | 'danger', next: string, effect: string }> = {
+    pending_review: { label: 'New', color: 'warning', next: 'Reserve', effect: 'The order is accepted and waits for stock. The customer gets a mail that a unit is reserved.' },
+    reserved: { label: 'Reserved', color: 'warning', next: 'Request payment', effect: 'The stock is taken for this order and the customer gets the payment instructions by mail. Without enough stock nothing happens.' },
+    pending_payment: { label: 'Pending payment', color: 'warning', next: 'Confirm payment', effect: 'The labels are printed and the customer gets a mail that the payment arrived.' },
+    pending_shipment: { label: 'Pending shipment', color: 'danger', next: 'Mark as shipped', effect: 'The customer gets a mail that the order is on its way.' },
+    shipped: { label: 'Waiting for arrival', color: 'danger', next: 'Mark as received', effect: 'The order is closed and the customer gets a last mail.' },
+    closed: { label: 'Closed', color: 'tip', next: '', effect: '' },
+    cancelled: { label: 'Cancelled', color: 'info', next: '', effect: '' },
+}
+
+// The orders that wait for the management, not for stock, the customer or the post
+export const TODO_STATUS = ['pending_review', 'pending_shipment']
+
+// The status a step back leads to. A cancelled order cannot be brought back.
+const PREVIOUS_STATUS: Record<string, string> = {
+    reserved: 'pending_review',
+    pending_payment: 'reserved',
+    pending_shipment: 'pending_payment',
+    shipped: 'pending_shipment',
+    closed: 'shipped',
 }
 
 export function orderStatus(status: string) {
-    return ORDER_STATUS[status] || { label: 'Unknown', color: 'info', next: '' }
+    return ORDER_STATUS[status] || { label: 'Unknown', color: 'info', next: '', effect: '' }
 }
+
+export function previousStatus(status: string) {
+    return PREVIOUS_STATUS[status] || ''
+}
+
+// A question to the management before something is done to an order
+export interface OrderQuestion {
+    title: string
+    text: string
+    // Label of the button that goes ahead
+    confirm: string
+    // Something that cannot be taken back
+    danger?: boolean
+    // A text that has to be entered to go ahead
+    input?: { label: string, placeholder?: string }
+}
+
+// Answers false when the question was dismissed, otherwise the entered text ('' without input)
+export type Ask = (question: OrderQuestion) => Promise<string | false>
+
+const post = (api: AxiosInstance, order: any, action: string, body: object = {}) =>
+    api.post('/order/' + order.id + '/' + action, body, { withCredentials: true })
 
 // Moves an order one step on. Confirming a payment prints the labels first; printLabels answers
 // false when the printer still has to be connected, then nothing is changed.
 // Answers whether the order was moved. Throws when printing or the service fails.
-export async function advanceOrder(api: AxiosInstance, order: any, printLabels: (order: any) => Promise<boolean>) {
-    const next = orderStatus(order.status).next
-    if (!next) return false
-    if (!confirm(next + ' - continue?')) return false
+export async function advanceOrder(api: AxiosInstance, order: any, printLabels: (order: any) => Promise<boolean>, ask: Ask) {
+    const state = orderStatus(order.status)
+    if (!state.next) return false
+
+    const needsTracking = order.shipping_method == 'tracking' && order.status == 'pending_shipment'
+    const answer = await ask({
+        title: state.next + '?',
+        text: state.effect,
+        confirm: state.next,
+        input: needsTracking ? { label: 'Tracking ID', placeholder: 'The number of the shipment' } : undefined,
+    })
+    if (answer === false) return false
 
     if (order.status == 'pending_payment') {
         if (!await printLabels(order)) return false
     }
 
-    let tracking = ''
-    if (order.shipping_method == 'tracking' && order.status == 'pending_shipment') {
-        tracking = prompt('Provide the Tracking ID:') || ''
-        if (!tracking) return false
-    }
-
-    await api.post('/order/' + order.id + '/next', { tracking }, { withCredentials: true })
+    await post(api, order, 'next', { tracking: answer })
     return true
+}
+
+// Takes the last step of an order back. Answers whether it was moved.
+export async function stepBackOrder(api: AxiosInstance, order: any, ask: Ask) {
+    const previous = previousStatus(order.status)
+    if (!previous) return false
+
+    const stock = order.status == 'pending_payment' ? ' The stock taken for it is given back.' : ''
+    const answer = await ask({
+        title: 'Take a step back?',
+        text: 'The order goes back from "' + orderStatus(order.status).label + '" to "' + orderStatus(previous).label + '".' + stock + ' The customer gets no mail about it.',
+        confirm: 'Back to ' + orderStatus(previous).label,
+    })
+    if (answer === false) return false
+
+    await post(api, order, 'previous')
+    return true
+}
+
+export async function cancelOrder(api: AxiosInstance, order: any, ask: Ask) {
+    const stock = ['pending_payment', 'pending_shipment'].includes(order.status) ? ' Its stock goes to the next reserved orders.' : ''
+    const answer = await ask({
+        title: 'Cancel this order?',
+        text: 'The customer gets a mail that the order was cancelled.' + stock + ' A cancelled order cannot be brought back.',
+        confirm: 'Cancel the order',
+        danger: true,
+    })
+    if (answer === false) return false
+
+    await post(api, order, 'cancel')
+    return true
+}
+
+export async function deleteOrder(api: AxiosInstance, order: any, ask: Ask) {
+    const answer = await ask({
+        title: 'Delete this order?',
+        text: 'The order of ' + (order.fullname || order.name) + ' and its note are removed for good. The customer gets no mail.',
+        confirm: 'Delete the order',
+        danger: true,
+    })
+    if (answer === false) return false
+
+    await post(api, order, 'delete')
+    return true
+}
+
+// Stores the note of the management on an order, answers the note as it was stored
+export async function saveOrderNote(api: AxiosInstance, order: any, note: string): Promise<string> {
+    const { data } = await api.put('/order/' + order.id + '/note', { note }, { withCredentials: true })
+    return data.note
 }

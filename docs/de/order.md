@@ -12,6 +12,7 @@ import { VPButton } from 'vitepress/theme'
 // Imported by hand: the automatic import of components does not reach the built pages
 import OrderCard from '../.vitepress/theme/components/OrderCard.vue'
 import LabelPrinter from '../.vitepress/theme/components/LabelPrinter.vue'
+import OrderDialog from '../.vitepress/theme/components/OrderDialog.vue'
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -46,7 +47,7 @@ import IconMdiUpdate from '~icons/mdi/update';
 
 <script lang="ts">
 import axios from 'axios'
-import { advanceOrder } from '../.vitepress/theme/orderAdmin'
+import { advanceOrder, stepBackOrder, cancelOrder, deleteOrder, saveOrderNote } from '../.vitepress/theme/orderAdmin'
 
 const api = axios.create({
    withCredentials: true,
@@ -917,44 +918,44 @@ export default {
             const { data } = await api.get('/order', { withCredentials: true });
             this.status = data;
         },
-        // Logged in: move the looked up order one step on. Confirming a payment prints the labels first.
-        async adminNext() {
+        // Logged in: asks before something is done to the looked up order, in a dialog that says what happens
+        ask(question) {
+            return this.$refs.dialog.ask(question);
+        },
+        // Runs one of the actions of the management on the looked up order, then shows it again
+        async adminAction(action, failed, done = () => this.refreshStatus()) {
             this.processing = true;
             try {
-                if (await advanceOrder(api, this.status, order => this.$refs.printer.printLabels(order))) {
-                    await this.refreshStatus();
-                }
+                if (await action()) await done();
             } catch (error) {
                 console.log(error);
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to update order status!'));
+                this.showModal("Oops!", this.getErrorMessage(error, failed));
             } finally {
                 this.processing = false;
             }
         },
-        async adminCancel() {
-            if (!confirm('Cancel this order? The customer is notified.')) return;
-            this.processing = true;
-            try {
-                await api.post('/order/' + this.status.id + '/cancel', {}, { withCredentials: true });
-                await this.refreshStatus();
-            } catch (error) {
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to cancel order!'));
-            } finally {
-                this.processing = false;
-            }
+        // Confirming a payment prints the labels first
+        adminNext() {
+            return this.adminAction(() => advanceOrder(api, this.status, order => this.$refs.printer.printLabels(order), this.ask), 'Failed to update order status!');
         },
-        // Logged in: delete the cancelled order, then go on in the order management
-        async adminDelete() {
-            if (!confirm('Are you sure you want to delete the order?')) return;
-            this.processing = true;
-            try {
-                await api.post('/order/' + this.status.id + '/delete', {}, { withCredentials: true });
+        adminBack() {
+            return this.adminAction(() => stepBackOrder(api, this.status, this.ask), 'Failed to move the order back!');
+        },
+        adminCancel() {
+            return this.adminAction(() => cancelOrder(api, this.status, this.ask), 'Failed to cancel order!');
+        },
+        // After deleting the cancelled order it goes on in the order management
+        adminDelete() {
+            return this.adminAction(() => deleteOrder(api, this.status, this.ask), 'Failed to delete order!', async () => {
                 await api.post('/order/reset', {}, { withCredentials: true }).catch(() => {});
                 window.location.href = '/order-management';
+            });
+        },
+        async adminNote(text) {
+            try {
+                this.status.note = await saveOrderNote(api, this.status, text);
             } catch (error) {
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to delete order!'));
-            } finally {
-                this.processing = false;
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to save the note!'));
             }
         },
         async resetOrder() {
@@ -1948,12 +1949,13 @@ Die [Doorman-Firmware](guide/firmware/installation) ist bereits vorinstalliert, 
     </div>
 </div>
 <div v-if="user && status.id > 0" class="info custom-block admin_panel">
-    <OrderCard flat :order="admin_order" :component-names="admin_component_names" :processing="processing" @next="adminNext" @cancel="adminCancel" @delete="adminDelete">
+    <OrderCard flat :order="admin_order" :component-names="admin_component_names" :processing="processing" @next="adminNext" @back="adminBack" @cancel="adminCancel" @delete="adminDelete" @note="adminNote">
         <template #actions>
             <VPButton theme="alt" text="All orders" href="/order-management" />
         </template>
     </OrderCard>
     <LabelPrinter ref="printer" @error="showModal" />
+    <OrderDialog ref="dialog" />
 </div>
 <div v-else-if="status.status == 'error'" class="danger custom-block">
     <p class="custom-block-title">SORRY</p>

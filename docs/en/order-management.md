@@ -16,13 +16,15 @@ import { VPButton } from 'vitepress/theme'
 import ShopSettings from '../.vitepress/theme/components/ShopSettings.vue'
 import OrderCard from '../.vitepress/theme/components/OrderCard.vue'
 import LabelPrinter from '../.vitepress/theme/components/LabelPrinter.vue'
+import OrderDialog from '../.vitepress/theme/components/OrderDialog.vue'
 
 import { printerState } from '../.vitepress/theme/labelPrinter'
 </script>
 
 <script lang="ts">
 import axios from 'axios'
-import { advanceOrder, ORDER_STATUS } from '../.vitepress/theme/orderAdmin'
+// Cancelling and deleting get other names here: the template would call the imports in place of the methods below
+import { advanceOrder, stepBackOrder, cancelOrder as cancelManagedOrder, deleteOrder as deleteManagedOrder, saveOrderNote, ORDER_STATUS, TODO_STATUS } from '../.vitepress/theme/orderAdmin'
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -48,8 +50,8 @@ export default {
 
             orders: [],
 
-            // 'ongoing', 'all' or one status
-            statusFilter: 'ongoing',
+            // 'todo', 'ongoing', 'all' or one status
+            statusFilter: 'todo',
             orderFilter: '',
 
             currentPage: 1,
@@ -93,11 +95,12 @@ export default {
         statusFilters() {
             const found = this.searchedOrders;
             const filters = [
+                { key: 'todo', label: 'To do' },
                 { key: 'ongoing', label: 'Ongoing' },
                 ...Object.entries(ORDER_STATUS).map(([key, status]) => ({ key, label: status.label })),
                 { key: 'all', label: 'All' },
             ].map(f => ({ ...f, count: found.filter(x => this.matchesStatus(x, f.key)).length }));
-            return filters.filter(f => f.count > 0 || f.key === this.statusFilter || f.key === 'ongoing' || f.key === 'all');
+            return filters.filter(f => f.count > 0 || f.key === this.statusFilter || ['todo', 'ongoing', 'all'].includes(f.key));
         },
         filteredOrders() {
             return this.searchedOrders.filter(x => this.matchesStatus(x, this.statusFilter)).sort((a, b) => {
@@ -180,6 +183,7 @@ export default {
     methods: {
         matchesStatus(order, filter) {
             if (filter === 'all') return true;
+            if (filter === 'todo') return TODO_STATUS.includes(order.status);
             if (filter === 'ongoing') return order.status != 'closed' && order.status != 'cancelled';
             return order.status === filter;
         },
@@ -258,59 +262,46 @@ export default {
                 this.processing = false;
             });
         },
-        // Next step of an order. Confirming a payment prints the labels first.
-        async updateOrderStatus(order) {
+        // Asks before something is done to an order, in a dialog that says what happens
+        ask(question) {
+            return this.$refs.dialog.ask(question);
+        },
+        // Runs one of the actions on an order and reloads the list when it was done
+        async handleOrder(action, done, failed) {
             this.processing = true;
             try {
-                if (await advanceOrder(api, order, o => this.$refs.printer.printLabels(o))) {
+                if (await action()) {
                     this.updateAvailability();
                     this.loadOrders();
-                    this.showModal("Updated!", "The order status was updated successfully.");
+                    this.showModal(done[0], done[1]);
                 }
             } catch (error) {
                 console.log(error);
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to update order status!'));
+                this.showModal("Oops!", this.getErrorMessage(error, failed));
             } finally {
                 this.processing = false;
             }
         },
-        async cancelOrder(id) {
-            if (!confirm('Are you sure you want to cancel the order?')) return;
-
-            this.processing = true;
-
-            api.post('/order/' + id + '/cancel', { 
-                withCredentials: true 
-            })
-            .then(response => {
-                this.updateAvailability();
-                this.loadOrders();
-                this.showModal("Cancelled!", "The order was cancelled successfully!");
-                this.processing = false;
-            })
-            .catch(error => {
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to cancel order!'));
-                this.processing = false;
-            });
+        // Next step of an order. Confirming a payment prints the labels first.
+        updateOrderStatus(order) {
+            return this.handleOrder(() => advanceOrder(api, order, o => this.$refs.printer.printLabels(o), this.ask), ["Updated!", "The order status was updated successfully."], 'Failed to update order status!');
         },
-        async deleteOrder(id) {
-            if (!confirm('Are you sure you want to delete the order?')) return;
-
-            this.processing = true;
-
-            api.post('/order/' + id + '/delete', { 
-                withCredentials: true 
-            })
-            .then(response => {
-                this.updateAvailability();
-                this.loadOrders();
-                this.showModal("Deleted!", "The order was deleted successfully!");
-                this.processing = false;
-            })
-            .catch(error => {
-                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to delete order!'));
-                this.processing = false;
-            });
+        stepBack(order) {
+            return this.handleOrder(() => stepBackOrder(api, order, this.ask), ["Moved back!", "The order is one step back, the customer was not notified."], 'Failed to move the order back!');
+        },
+        cancelOrder(order) {
+            return this.handleOrder(() => cancelManagedOrder(api, order, this.ask), ["Cancelled!", "The order was cancelled successfully!"], 'Failed to cancel order!');
+        },
+        deleteOrder(order) {
+            return this.handleOrder(() => deleteManagedOrder(api, order, this.ask), ["Deleted!", "The order was deleted successfully!"], 'Failed to delete order!');
+        },
+        // The note is stored right away, the list is not reloaded for it
+        async saveNote(order, text) {
+            try {
+                order.note = await saveOrderNote(api, order, text);
+            } catch (error) {
+                this.showModal("Oops!", this.getErrorMessage(error, 'Failed to save the note!'));
+            }
         },
         getErrorMessage(error, defaultMessage = "Something went wrong.") {
             if (!error) return defaultMessage;
@@ -658,6 +649,7 @@ textarea {
 </div>
 <div v-show="view === 'orders'">
     <LabelPrinter ref="printer" @error="showModal" />
+    <OrderDialog ref="dialog" />
     <div class="order_filter">
         <div class="order_filter_head">
             <h5 class="firmware_title_row">Orders <span class="order_count">{{ filteredOrders.length }}</span></h5>
@@ -675,7 +667,7 @@ textarea {
             <p class="custom-block-title">SORRY</p>
             <p>No order matches your filter!<template v-if="searchedOrders.length > 0 && statusFilter !== 'all'">{{ ' ' }}<a href="#" @click.prevent="statusFilter = 'all'">Show the {{ searchedOrders.length }} {{ searchedOrders.length === 1 ? 'match' : 'matches' }} in all orders</a></template></p>
         </div>
-        <OrderCard v-for="order in paginatedOrders" :key="order.id" :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @cancel="cancelOrder(order.id)" @delete="deleteOrder(order.id)" />
+        <OrderCard v-for="order in paginatedOrders" :key="order.id" :order="order" :component-names="componentNames" :processing="processing" @next="updateOrderStatus(order)" @back="stepBack(order)" @cancel="cancelOrder(order)" @delete="deleteOrder(order)" @note="saveNote(order, $event)" />
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px;">
             <div style="display: flex; align-items: center; gap: 10px;">
                 Show:

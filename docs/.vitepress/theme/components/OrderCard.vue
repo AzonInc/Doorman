@@ -1,16 +1,18 @@
 <script setup lang="ts">
 // One order as the management sees it: customer, status, actions and the details.
 // Used in the order list and for a looked up order on the order page.
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { VPButton } from 'vitepress/theme'
 import dayjs from 'dayjs'
-import { orderStatus } from '../orderAdmin'
+import { orderStatus, previousStatus } from '../orderAdmin'
 
 import MingcuteTimeFill from '~icons/mingcute/time-fill'
 import IonMail from '~icons/ion/mail'
 import IcBaselineDiscord from '~icons/ic/baseline-discord'
 import PepiconsPopHash from '~icons/pepicons-pop/hash'
 import PhCpuBold from '~icons/ph/cpu-bold'
+import IconMdiUpdate from '~icons/mdi/update'
+import IconMdiUndoVariant from '~icons/mdi/undo-variant'
 
 const props = defineProps<{
   // The order with product_details, shipping_details, payment_details and country_details
@@ -22,10 +24,14 @@ const props = defineProps<{
   flat?: boolean
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
   next: []
   cancel: []
   delete: []
+  // Take the last step back
+  back: []
+  // The note of the management was changed
+  note: [text: string]
 }>()
 
 const state = computed(() => orderStatus(props.order.status))
@@ -48,6 +54,32 @@ const lines = computed(() => {
   }))
 })
 
+// How long the order is in its status, and for an order that waits for payment how far the reminders are
+const waiting = computed(() => {
+  const order = props.order
+  const days = Math.max(0, dayjs().diff(dayjs.unix(order.updated_timestamp || order.timestamp), 'day'))
+  const parts = [state.value.label + (days === 0 ? ' since today' : ' for ' + days + (days === 1 ? ' day' : ' days'))]
+  const payment = order.payment_state
+  if (order.status === 'pending_payment' && payment) {
+    if (payment.exempt) {
+      parts.push('no reminders, not cancelled automatically')
+    } else {
+      parts.push(payment.reminders + ' of ' + payment.max_reminders + ' reminders sent')
+      parts.push('cancelled on ' + dayjs.unix(payment.cancel_at).format('DD.MM.YYYY') + ' at the earliest')
+    }
+  }
+  return parts.join(' · ')
+})
+
+const previous = computed(() => previousStatus(props.order.status))
+
+// The note is edited here and stored when it is saved
+const note = ref(props.order.note || '')
+watch(() => [props.order.id, props.order.note], () => { note.value = props.order.note || ''; noteOpen.value = false })
+// Without a note only a link to add one is shown, so the list stays short
+const noteOpen = ref(false)
+const noteChanged = computed(() => note.value.trim() !== (props.order.note || ''))
+
 const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(props.order.status))
 </script>
 
@@ -63,15 +95,18 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
           <span v-if="order.discord"><IcBaselineDiscord /> {{ order.discord }}</span>
           <span v-if="order.model"><PhCpuBold /> {{ order.model }}</span>
           <span><PepiconsPopHash /> {{ order.hash }}</span>
+          <span><IconMdiUpdate /> {{ waiting }}</span>
         </div>
       </div>
       <div class="actions">
         <VPButton v-if="state.next" :disabled="processing" type="button" :text="state.next" @click="$emit('next')" />
         <VPButton v-if="cancellable" theme="alt" :disabled="processing" type="button" text="Cancel" @click="$emit('cancel')" />
         <VPButton v-if="order.status == 'cancelled'" theme="alt" :disabled="processing" type="button" text="Delete" @click="$emit('delete')" />
+        <button v-if="previous" type="button" class="back" :disabled="processing" :title="'Take a step back to ' + orderStatus(previous).label" :aria-label="'Take a step back to ' + orderStatus(previous).label" @click="$emit('back')"><IconMdiUndoVariant /></button>
         <slot name="actions" />
       </div>
     </div>
+    <div v-if="flat" class="waiting"><IconMdiUpdate /> {{ waiting }}</div>
     <div class="details">
       <div class="section">
         <b>Summary</b>
@@ -106,6 +141,15 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
       <div v-if="order.message" class="section" :class="{ 'full-row': order.message.length > 100 }">
         <b>Notes</b>
         <div class="lines notes">{{ order.message }}</div>
+      </div>
+      <button v-if="!order.note && !noteOpen" type="button" class="add-note" @click="noteOpen = true">+ Internal note</button>
+      <div v-else class="section full-row own-note">
+        <label :for="'note-' + order.id"><b>Internal note</b> <span>only you see it</span></label>
+        <textarea :id="'note-' + order.id" v-model="note" rows="1" maxlength="2000" placeholder="e.g. asked for the model, waits for an answer"></textarea>
+        <div v-if="noteChanged" class="note-actions">
+          <VPButton size="medium" :disabled="processing" type="button" text="Save note" @click="emit('note', note.trim())" />
+          <VPButton size="medium" theme="alt" type="button" text="Discard" @click="note = order.note || ''; noteOpen = false" />
+        </div>
       </div>
     </div>
   </div>
@@ -199,6 +243,94 @@ const cancellable = computed(() => !['closed', 'cancelled', 'shipped'].includes(
   white-space: nowrap;
   text-align: center;
   text-decoration: none;
+}
+
+.back {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: var(--vp-button-alt-bg);
+  color: var(--vp-button-alt-text);
+  font-size: 18px;
+  transition: background-color 0.25s;
+}
+
+.back:hover:not(:disabled) {
+  background-color: var(--vp-button-alt-hover-bg);
+}
+
+.back:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+
+.own-note label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.add-note {
+  flex: 1 1 100%;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+  transition: color 0.25s;
+}
+
+.add-note:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.own-note label b {
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+}
+
+.own-note label span {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.own-note textarea {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg);
+  font-size: 14px;
+  line-height: 22px;
+  font-family: inherit;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.own-note textarea:focus {
+  border-color: var(--vp-c-brand-1);
+  outline: none;
+}
+
+.note-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 @media (max-width: 640px) {
