@@ -30,6 +30,19 @@ function extractFunctionBody(src, signature)
   throw new Error(`End of '${signature}' not found.`);
 }
 
+// Series are recognized by the article number in the model name
+const seriesPatterns = [
+  ["SENSO PRO",    /(ISWM|ISHM|IVWM|IVHM)7000/],
+  ["Serie 70 PRO", /(ISW7030|ISH7030|IVW7510|IVH7510)/],
+  ["TASTA PRO",    /(ISW6010|ISW6031|IVW6511)/],
+  ["TASTA",        /(ISW5010|ISW5020|ISW5031|ISW5033|IVW511x|IVW521x)/],
+];
+
+function seriesOf(name)
+{
+  return seriesPatterns.find(([, re]) => re.test(name))?.[0] ?? null;
+}
+
 export default {
   async load()
   {
@@ -131,6 +144,7 @@ export default {
     .map(([enumName, { deviceGroup, caps }]) => ({
         enum:        enumName,
         name:        modelNames.get(enumName) ?? enumName,
+        series:      seriesOf(modelNames.get(enumName) ?? enumName),
         deviceGroup,
         caps:        caps.map((c) => c.replace(/^CAP_SETTING_/, "").toLowerCase()),
     }));

@@ -10,6 +10,20 @@ description: Complete documentation for the TC:BUS Device ESPHome component, inc
   const outdoorStations = data.filter(m => m.deviceGroup === 2);
   const controllers = data.filter(m => m.deviceGroup === 4);
   const functionalExtensions = data.filter(m => m.deviceGroup === 6);
+  // Models of a series are listed together, all others follow at the end
+  const groupBySeries = (models) => {
+    const groups = [];
+    for (const m of models) {
+      const series = m.series ?? 'Other models';
+      let group = groups.find(g => g.series === series);
+      if (!group) {
+        group = { series, models: [] };
+        groups.push(group);
+      }
+      group.models.push(m);
+    }
+    return groups.sort((a, b) => (a.series === 'Other models') - (b.series === 'Other models') || a.series.localeCompare(b.series));
+  }
   const formatCaps = (caps) => {
     return caps.length == 0 ? 'None' : caps.map(c => `<code>${c}</code>`).join(', ');
   }
@@ -56,11 +70,24 @@ The `tc_bus_device` Number Input platform offers the following configuration opt
 | `address`                      | Address Number Input to set the address for the outdoor station.                                              | | |
 | `volume_handset_door_call`     | Door Call Handset Volume Number Input to set the handset volume for door calls of the indoor station.         | | |
 | `volume_handset_internal_call` | Internal Call Handset Volume Number Input to set the handset volume for internal calls of the indoor station. | | |
-| `volume_ringtone`              | Ringtone Volume Number Input to set the ringtone volume of the indoor station.                                | | |
+| `volume_ringtone`              | Ringtone Volume Number Input to set the ringtone volume of the indoor station. The number of volume levels depends on the model.                               | | |
 | `address_divider`              | Address Divider Input to set the address divider for the second outdoor station on the indoor station.        | | |
 | `door_readiness_duration`      | Door Readiness Duration Number Input to set the door readiness duration of the outdoor station.               | | |
 | `call_time_duration`           | Call Time Duration Number Input to set the call time duration of the outdoor station.                         | | |
 | `door_opener_duration`         | Door Opener Duration Number Input to set the door opener duration of the outdoor station.                     | | |
+| `vas_address_divider` | Address divider for the second video outdoor station on the indoor station. | | |
+| `parallel_serial_number_2` | Second parallel serial number of the indoor station. On some models it is the target of the internal call of the light button. | | |
+| `function_button_led_serial_number` | Serial number of the device whose control functions switch the LED of the function button. `1048575` uses the own serial number of the indoor station. | | |
+| `function_button_led_control_function_1` | First control function (0 to 255) the LED of the function button reacts to. | | |
+| `function_button_led_control_function_2` | Second control function (0 to 255) the LED of the function button reacts to. | | |
+| `function_button_serial_number` | Serial number which is used by the function button for call forwarding and internal calls. | | |
+| `video_duration` | Time in seconds until the video image turns off, `0` means unlimited. | | |
+| `video_brightness` | Brightness of the video image (0 to 7). | | |
+| `video_contrast` | Contrast of the video image (0 to 7). | | |
+| `video_hue` | Hue of the video image (0 to 7). | | |
+| `ring_duration` | Time in milliseconds the outdoor station rings, in steps of 500 ms. | | |
+| `volume_speech` | Speech volume of the outdoor station (0 to 7). | | |
+| `volume_acknowledge_tone` | Volume of the acknowledge tones of the outdoor station (0 to 7). | | |
 
 
 ## Select Inputs
@@ -70,10 +97,13 @@ The `tc_bus_device` Select platform offers the following configuration options:
 |--------------------------------------|----------------------------------------------------------------------------------------------------------------|----------|---------------|
 | `tc_bus_device_id`                   | ID of the related `tc_bus_device` instance.                                                                    | ✅ | |
 | `model`                              | Model Select to set the model of the device (used to read and write settings). Take a look at the [supported models and settings](#model-setting-availability).| ✅ | |
-| `ringtone_entrance_door_call`        | Select to set the entrance door call ringtone of the indoor station. | | |
-| `ringtone_second_entrance_door_call` | Select to set the second entrance door call ringtone of the indoor station. | | |
+| `ringtone_entrance_door_call`        | Select to set the entrance door call ringtone of the indoor station. The number of ringtones depends on the model. | | |
+| `ringtone_second_entrance_door_call` | Select to set the second entrance door call ringtone of the indoor station. Most models also offer `Same as Entrance Door Call`. | | |
 | `ringtone_floor_call`                | Select to set the floor call ringtone of the indoor station. | | |
 | `ringtone_internal_call`             | Select to set the internal call ringtone of the indoor station. | | |
+| `function_button_action` | Action of the function button: `Control Function 8`, `Door Opener Automatic`, `Call Forwarding` or `Internal Call`. | | |
+| `light_button_action` | Action of the light button: `Light`, `Control Function 9` or `Internal Call`. | | |
+| `acknowledge_tone` | Acknowledge tone behaviour of the outdoor station. | | |
 
 
 ## Switches
@@ -82,13 +112,30 @@ The `tc_bus_device` Switch platform offers the following configuration options:
 | Option                   | Description                                                                                                    | Required | Default       |
 |--------------------------|----------------------------------------------------------------------------------------------------------------|----------|---------------|
 | `tc_bus_device_id`       | ID of the related `tc_bus_device` instance.                                                                    | ✅ | |
-| `use_long_door_opener` | Always forces sending the long door opener telegram, including the serial number, instead of the short one. | | |
+| `use_long_door_opener_protocol` | Always forces sending the long door opener telegram, including the serial number, instead of the short one. | | |
 | `ringtone_mute`          | Switch to mute the ringtone of the  indoor station. | | |
 | `auto_answer_call`       | Switch to set the auto answer call setting of the indoor station. | | |
 | `address_lock`           | Switch to lock the address of the outdoor station. | | |
 | `calling_requires_door_readiness`     | Switch to set the requirement of door readiness for calls to the outdoor station. | | |
 | `door_opener_requires_door_readiness` | Switch to set the requirement of door readiness for opening the entrance door. | | |
 | `door_opener_requires_active_call`    | Switch to set the requirement of an active call for opening the entrance door. | | |
+| `call_time_unlimited` | Switch to disable the automatic end of a call on the indoor station. | | |
+| `ringtone_selection_lock` | Locks the ringtone selection on the indoor station. | | |
+| `ringtone_mute_button_lock` | Locks the ringtone mute button of the indoor station. | | |
+| `separate_call_volumes` | Uses separate handset volumes for door calls and internal calls. | | |
+| `push_to_talk` | Permanently enables push to talk (half duplex) on the indoor station. | | |
+| `door_opener_automatic_delay` | Delays the door opener automatic of the indoor station by three seconds. | | |
+| `floor_door_opener` | Enables the floor door opener function of the indoor station. | | |
+| `door_opener_led_blink_in_call` | Lets the door opener LED blink during a call. | | |
+| `ambient_light_in_standby` | Turns the ambient light on while the indoor station is in standby. | | |
+| `ambient_light_on_call` | Uses the ambient light as call indicator. | | |
+| `ambient_light_manual_lock` | Locks the manual control of the ambient light. | | |
+| `video_privacy_lock` | Only shows the video image on the indoor station that was called. | | |
+| `function_button_led` | Enables the LED of the function button, which is switched by control functions. | | |
+| `video_on_parallel_call` | Shows the video image on parallel calls. | | |
+| `floor_video` | Shows the video image on floor calls. | | |
+| `light_function` | Enables the light switching function of the outdoor station. | | |
+| `programming_lock` | Locks the programming mode of the outdoor station. | | |
 
 ## Buttons
 The `tc_bus_device` Button platform offers the following configuration options:
@@ -255,6 +302,14 @@ on_...:
 This action allows you to change the supported settings of any supported device on the bus.
 Take a look at the [supported models and settings](#model-setting-availability).
 
+On physical devices every write is verified, no matter if it is a single setting, a doorbell button or the complete memory: the written memory block is read back and compared, and the write is repeated up to six times. If the device does not confirm the change, it is discarded, an error is logged and the entities show the value the device really has. Other changes which are still queued are not affected.
+
+Some indoor stations are marked as not modifiable in their memory. Their settings cannot be changed, the attempt is rejected with an error in the log.
+
+The answer of the device to the selection of the memory page is evaluated as well. If the device rejects it, nothing is written and the log asks you to activate the programming mode of the device first. When writing the complete memory fails, the memory is read again from the device.
+
+Ringtones and volume levels depend on the model. Most indoor stations have 13 ringtones, the IVH3222 and IVH4222 have 7 and the TKM indoor stations have 15 plus an individual ringtone. Volumes usually range from 0 to 7, some models only have the levels 0 to 3 and the TC40 and VTC40 have 0 to 8. The ringtone selects and volume numbers are limited to what the selected model supports, and a value which is too high is reduced to the highest one of the model. Home Assistant picks up changed limits the next time it connects to the device.
+
 ```yaml
 on_...:
   - tc_bus_device.update_setting:
@@ -275,7 +330,12 @@ This feature is experimental, use with caution.
 - `none` — No action is assigned.
 - `door_call` — Triggers a door call.
 - `light` — Controls the light function.
-- `control_function` — Executes a custom control function.
+- `control_function` — Executes a custom control function. The payload is the number of the control function (0 to 255).
+- `door_opener` — Opens the door. Only available on the TCU3 and TCU4 keypad stations.
+
+The payload of a door call is the serial number of the indoor station to call.
+
+The secondary action assigns a second indoor station to the same button. It can only be `door_call` or `none` and requires `door_call` as primary action. For all other primary actions the secondary action is cleared.
 
 If no action is specified, the default value is `none`.
 If no payload is provided, it remains unset.
@@ -290,8 +350,8 @@ on_...:
       button_row: 1
       primary_action: door_call
       primary_payload: 798906
-      secondary_action: control_function
-      secondary_payload: 8
+      secondary_action: door_call
+      secondary_payload: 798907
 ```
 ```yaml [Matrix]
 on_...:
@@ -301,8 +361,8 @@ on_...:
       button_col: 4
       primary_action: door_call
       primary_payload: 798906
-      secondary_action: control_function
-      secondary_payload: 8
+      secondary_action: door_call
+      secondary_payload: 798907
 ```
 :::
 
@@ -715,7 +775,7 @@ struct ModelData {
     
     uint8_t device_group = 0;
     uint8_t memory_size = 0;
-    uint32_t capabilities = 0;
+    uint64_t capabilities = 0;
 };
 ```
 
@@ -726,6 +786,7 @@ Here are the available doorbell button actions you can use to update the doorbel
 - light <Badge type="tip" text="DOORBELL_BUTTON_ACTION_LIGHT" />
 - door_call <Badge type="tip" text="DOORBELL_BUTTON_ACTION_DOOR_CALL" />
 - control_function <Badge type="tip" text="DOORBELL_BUTTON_ACTION_CONTROL_FUNCTION" />
+- door_opener <Badge type="tip" text="DOORBELL_BUTTON_ACTION_DOOR_OPENER" />
 
 ## Setting Types
 Here are the available setting types you can use to update the settings of your bus devices.
@@ -745,6 +806,31 @@ Here are the available setting types you can use to update the settings of your 
 - ambient_light_in_standby <Badge type="tip" text="SETTING_AMBIENT_LIGHT_IN_STANDBY" />
 - call_time_unlimited <Badge type="tip" text="SETTING_CALL_TIME_UNLIMITED" />
 - auto_answer_call <Badge type="tip" text="SETTING_AUTO_ANSWER_CALL" />
+- parallel_serial_number <Badge type="tip" text="SETTING_PARALLEL_SERIAL_NUMBER" />
+- ringtone_selection_lock <Badge type="tip" text="SETTING_RINGTONE_SELECTION_LOCK" />
+- ringtone_mute_button_lock <Badge type="tip" text="SETTING_RINGTONE_MUTE_BUTTON_LOCK" />
+- separate_call_volumes <Badge type="tip" text="SETTING_SEPARATE_CALL_VOLUMES" />
+- push_to_talk <Badge type="tip" text="SETTING_PUSH_TO_TALK" />
+- door_opener_automatic_delay <Badge type="tip" text="SETTING_DOOR_OPENER_AUTOMATIC_DELAY" />
+- floor_door_opener <Badge type="tip" text="SETTING_FLOOR_DOOR_OPENER" />
+- door_opener_led_blink_in_call <Badge type="tip" text="SETTING_DOOR_OPENER_LED_BLINK_IN_CALL" />
+- ambient_light_on_call <Badge type="tip" text="SETTING_AMBIENT_LIGHT_ON_CALL" />
+- ambient_light_manual_lock <Badge type="tip" text="SETTING_AMBIENT_LIGHT_MANUAL_LOCK" />
+- video_privacy_lock <Badge type="tip" text="SETTING_VIDEO_PRIVACY_LOCK" />
+- video_on_parallel_call <Badge type="tip" text="SETTING_VIDEO_ON_PARALLEL_CALL" />
+- floor_video <Badge type="tip" text="SETTING_FLOOR_VIDEO" />
+- parallel_serial_number_2 <Badge type="tip" text="SETTING_PARALLEL_SERIAL_NUMBER_2" />
+- function_button_led <Badge type="tip" text="SETTING_FUNCTION_BUTTON_LED" />
+- function_button_led_serial_number <Badge type="tip" text="SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER" />
+- function_button_led_control_function_1 <Badge type="tip" text="SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1" />
+- function_button_led_control_function_2 <Badge type="tip" text="SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2" />
+- function_button_serial_number <Badge type="tip" text="SETTING_FUNCTION_BUTTON_SERIAL_NUMBER" />
+- video_duration <Badge type="tip" text="SETTING_VIDEO_DURATION" />
+- video_brightness <Badge type="tip" text="SETTING_VIDEO_BRIGHTNESS" />
+- video_contrast <Badge type="tip" text="SETTING_VIDEO_CONTRAST" />
+- video_hue <Badge type="tip" text="SETTING_VIDEO_HUE" />
+- function_button_action <Badge type="tip" text="SETTING_FUNCTION_BUTTON_ACTION" />
+- light_button_action <Badge type="tip" text="SETTING_LIGHT_BUTTON_ACTION" />
 
 ### Outdoor Station
 - address <Badge type="tip" text="SETTING_ADDRESS" />
@@ -757,6 +843,12 @@ Here are the available setting types you can use to update the settings of your 
 - door_readiness_duration <Badge type="tip" text="SETTING_DOOR_READINESS_DURATION" />
 - call_time_duration <Badge type="tip" text="SETTING_CALL_TIME_DURATION" />
 - has_code_lock <Badge type="tip" text="SETTING_HAS_CODE_LOCK" />
+- light_function <Badge type="tip" text="SETTING_LIGHT_FUNCTION" />
+- programming_lock <Badge type="tip" text="SETTING_PROGRAMMING_LOCK" />
+- ring_duration <Badge type="tip" text="SETTING_RING_DURATION" />
+- volume_speech <Badge type="tip" text="SETTING_VOLUME_SPEECH" />
+- volume_acknowledge_tone <Badge type="tip" text="SETTING_VOLUME_ACKNOWLEDGE_TONE" />
+- acknowledge_tone <Badge type="tip" text="SETTING_ACKNOWLEDGE_TONE" />
 
 ## Model Setting Availability
 In general, **all listed models** are supported.
@@ -773,10 +865,15 @@ Below is a list of available settings for specific classic indoor station models
     </tr>
   </thead>
   <tbody>
-    <tr v-for="m in classicIndoorStations" :key="m.enum">
-      <td>{{ m.name }}</td>
-      <td v-html="formatCaps(m.caps)"></td>
-    </tr>
+    <template v-for="g in groupBySeries(classicIndoorStations)" :key="g.series">
+      <tr>
+        <th colspan="2">{{ g.series }}</th>
+      </tr>
+      <tr v-for="m in g.models" :key="m.enum">
+        <td>{{ m.name }}</td>
+        <td v-html="formatCaps(m.caps)"></td>
+      </tr>
+    </template>
   </tbody>
 </table>
 
@@ -791,10 +888,15 @@ Below is a list of available settings for specific handsfree indoor station mode
     </tr>
   </thead>
   <tbody>
-    <tr v-for="m in handsfreeIndoorStations" :key="m.enum">
-      <td>{{ m.name }}</td>
-      <td v-html="formatCaps(m.caps)"></td>
-    </tr>
+    <template v-for="g in groupBySeries(handsfreeIndoorStations)" :key="g.series">
+      <tr>
+        <th colspan="2">{{ g.series }}</th>
+      </tr>
+      <tr v-for="m in g.models" :key="m.enum">
+        <td>{{ m.name }}</td>
+        <td v-html="formatCaps(m.caps)"></td>
+      </tr>
+    </template>
   </tbody>
 </table>
 

@@ -32,6 +32,36 @@ namespace esphome::tc_bus
         {SETTING_AUTO_ANSWER_CALL, "AUTO_ANSWER_CALL"},
         {SETTING_CALL_TIME_UNLIMITED, "CALL_TIME_UNLIMITED"},
         {SETTING_PARALLEL_SERIAL_NUMBER, "PARALLEL_SERIAL_NUMBER"},
+        {SETTING_RINGTONE_SELECTION_LOCK, "RINGTONE_SELECTION_LOCK"},
+        {SETTING_RINGTONE_MUTE_BUTTON_LOCK, "RINGTONE_MUTE_BUTTON_LOCK"},
+        {SETTING_AMBIENT_LIGHT_MANUAL_LOCK, "AMBIENT_LIGHT_MANUAL_LOCK"},
+        {SETTING_AMBIENT_LIGHT_ON_CALL, "AMBIENT_LIGHT_ON_CALL"},
+        {SETTING_SEPARATE_CALL_VOLUMES, "SEPARATE_CALL_VOLUMES"},
+        {SETTING_DOOR_OPENER_AUTOMATIC_DELAY, "DOOR_OPENER_AUTOMATIC_DELAY"},
+        {SETTING_FLOOR_DOOR_OPENER, "FLOOR_DOOR_OPENER"},
+        {SETTING_PUSH_TO_TALK, "PUSH_TO_TALK"},
+        {SETTING_VIDEO_PRIVACY_LOCK, "VIDEO_PRIVACY_LOCK"},
+        {SETTING_VIDEO_ON_PARALLEL_CALL, "VIDEO_ON_PARALLEL_CALL"},
+        {SETTING_DOOR_OPENER_LED_BLINK_IN_CALL, "DOOR_OPENER_LED_BLINK_IN_CALL"},
+        {SETTING_FLOOR_VIDEO, "FLOOR_VIDEO"},
+        {SETTING_VIDEO_BRIGHTNESS, "VIDEO_BRIGHTNESS"},
+        {SETTING_VIDEO_CONTRAST, "VIDEO_CONTRAST"},
+        {SETTING_VIDEO_HUE, "VIDEO_HUE"},
+        {SETTING_VIDEO_DURATION, "VIDEO_DURATION"},
+        {SETTING_FUNCTION_BUTTON_ACTION, "FUNCTION_BUTTON_ACTION"},
+        {SETTING_LIGHT_BUTTON_ACTION, "LIGHT_BUTTON_ACTION"},
+        {SETTING_FUNCTION_BUTTON_SERIAL_NUMBER, "FUNCTION_BUTTON_SERIAL_NUMBER"},
+        {SETTING_PARALLEL_SERIAL_NUMBER_2, "PARALLEL_SERIAL_NUMBER_2"},
+        {SETTING_LIGHT_FUNCTION, "LIGHT_FUNCTION"},
+        {SETTING_PROGRAMMING_LOCK, "PROGRAMMING_LOCK"},
+        {SETTING_ACKNOWLEDGE_TONE, "ACKNOWLEDGE_TONE"},
+        {SETTING_RING_DURATION, "RING_DURATION"},
+        {SETTING_VOLUME_SPEECH, "VOLUME_SPEECH"},
+        {SETTING_VOLUME_ACKNOWLEDGE_TONE, "VOLUME_ACKNOWLEDGE_TONE"},
+        {SETTING_FUNCTION_BUTTON_LED, "FUNCTION_BUTTON_LED"},
+        {SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER, "FUNCTION_BUTTON_LED_SERIAL_NUMBER"},
+        {SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1, "FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1"},
+        {SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2, "FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2"},
     };
 
     SettingType string_to_setting_type(const char* str)
@@ -75,6 +105,7 @@ namespace esphome::tc_bus
         {DOORBELL_BUTTON_ACTION_DOOR_CALL, "DOOR_CALL"},
         {DOORBELL_BUTTON_ACTION_LIGHT, "LIGHT"},
         {DOORBELL_BUTTON_ACTION_CONTROL_FUNCTION, "CONTROL_FUNCTION"},
+        {DOORBELL_BUTTON_ACTION_DOOR_OPENER, "DOOR_OPENER"},
     };
 
     DoorbellButtonAction string_to_doorbell_button_action(const char* str)
@@ -156,22 +187,22 @@ namespace esphome::tc_bus
         { MODEL_IS_VMH,             0xC01, 0, UINT16_MAX, 0 },
         { MODEL_IS_VML,             0xC00, 0, UINT16_MAX, 0 },
         { MODEL_IS_VMF,             0xC02, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0x180, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0x181, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0x182, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0x183, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0x184, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0x185, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0x186, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0x187, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0x188, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0x189, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0x18A, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0x18B, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0x18C, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0x18D, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0x18E, 0, UINT16_MAX, 0 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0x18F, 0, UINT16_MAX, 0 },
+        { MODEL_IS_ISH7030,         0x180, 0, UINT16_MAX, 0 },
+        { MODEL_IS_ISH7030,         0x181, 0, UINT16_MAX, 0 },
+        { MODEL_IS_ISH7030,         0x182, 0, UINT16_MAX, 0 },
+        { MODEL_IS_ISH7030,         0x183, 0, UINT16_MAX, 0 },
+        { MODEL_IS_ISH7030,         0x184, 0, UINT16_MAX, 0 },
+        { MODEL_IS_ISH7030,         0x185, 0, UINT16_MAX, 0 },
+        { MODEL_IS_ISH7030,         0x186, 0, UINT16_MAX, 0 },
+        { MODEL_IS_ISH7030,         0x187, 0, UINT16_MAX, 0 },
+        { MODEL_IS_IVH7510,         0x188, 0, UINT16_MAX, 0 },
+        { MODEL_IS_IVH7510,         0x189, 0, UINT16_MAX, 0 },
+        { MODEL_IS_IVH7510,         0x18A, 0, UINT16_MAX, 0 },
+        { MODEL_IS_IVH7510,         0x18B, 0, UINT16_MAX, 0 },
+        { MODEL_IS_IVH7510,         0x18C, 0, UINT16_MAX, 0 },
+        { MODEL_IS_IVH7510,         0x18D, 0, UINT16_MAX, 0 },
+        { MODEL_IS_IVH7510,         0x18E, 0, UINT16_MAX, 0 },
+        { MODEL_IS_IVH7510,         0x18F, 0, UINT16_MAX, 0 },
 
         // Group 1
         { MODEL_IS_ISW3030,         0x010, 0, UINT16_MAX, 1 },
@@ -222,20 +253,20 @@ namespace esphome::tc_bus
         { MODEL_IS_TASTA_VIDEO,     0x035, 0, UINT16_MAX, 1 },
         { MODEL_IS_TASTA_VIDEO,     0x036, 0, UINT16_MAX, 1 },
         { MODEL_IS_TASTA_VIDEO,     0x037, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_AUDIO,     0x028, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_AUDIO,     0x02B, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_AUDIO,     0x02F, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_AUDIO,     0x068, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_AUDIO,     0x06F, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_AUDIO,     0x060, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_VIDEO,     0x038, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_VIDEO,     0x039, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_VIDEO,     0x03A, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_VIDEO,     0x03B, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_VIDEO,     0x03C, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_VIDEO,     0x03D, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_VIDEO,     0x03E, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_VIDEO,     0x03F, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW5020,        0x028, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW5020,        0x02B, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW5020,        0x02F, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW5031,        0x068, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW5031,        0x06F, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW5033,        0x060, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVW521X,         0x038, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVW521X,         0x039, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVW521X,         0x03A, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVW521X,         0x03B, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVW521X,         0x03C, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVW521X,         0x03D, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVW521X,         0x03E, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVW521X,         0x03F, 0, UINT16_MAX, 1 },
         { MODEL_IS_TASTA_PRO_AUDIO, 0x070, 0, UINT16_MAX, 1 },
         { MODEL_IS_TASTA_PRO_AUDIO, 0x071, 0, UINT16_MAX, 1 },
         { MODEL_IS_TASTA_PRO_AUDIO, 0x072, 0, UINT16_MAX, 1 },
@@ -244,14 +275,14 @@ namespace esphome::tc_bus
         { MODEL_IS_TASTA_PRO_AUDIO, 0x075, 0, UINT16_MAX, 1 },
         { MODEL_IS_TASTA_PRO_AUDIO, 0x076, 0, UINT16_MAX, 1 },
         { MODEL_IS_TASTA_PRO_AUDIO, 0x077, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_PRO_AUDIO, 0x078, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_PRO_AUDIO, 0x079, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_PRO_AUDIO, 0x07A, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_PRO_AUDIO, 0x07B, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_PRO_AUDIO, 0x07C, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_PRO_AUDIO, 0x07D, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_PRO_AUDIO, 0x07E, 0, UINT16_MAX, 1 },
-        { MODEL_IS_TASTA_PRO_AUDIO, 0x07F, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW6010,        0x078, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW6010,        0x079, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW6010,        0x07A, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW6010,        0x07B, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW6010,        0x07C, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW6010,        0x07D, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW6010,        0x07E, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISW6010,        0x07F, 0, UINT16_MAX, 1 },
         { MODEL_IS_SENSO_PRO_AUDIO, 0x080, 0, UINT16_MAX, 1 },
         { MODEL_IS_SENSO_PRO_AUDIO, 0x081, 0, UINT16_MAX, 1 },
         { MODEL_IS_SENSO_PRO_AUDIO, 0x082, 0, UINT16_MAX, 1 },
@@ -284,22 +315,22 @@ namespace esphome::tc_bus
         { MODEL_IS_SENSO_PRO_AUDIO, 0xC75, 0, UINT16_MAX, 1 },
         { MODEL_IS_SENSO_PRO_AUDIO, 0xC76, 0, UINT16_MAX, 1 },
         { MODEL_IS_SENSO_PRO_AUDIO, 0xC77, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0xC90, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0xC91, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0xC92, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0xC93, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0xC94, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0xC95, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0xC96, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_AUDIO, 0xC97, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0xC80, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0xC81, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0xC82, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0xC83, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0xC84, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0xC85, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0xC86, 0, UINT16_MAX, 1 },
-        { MODEL_IS_SENSO_PRO_VIDEO, 0xC87, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISWM7000,        0xC90, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISWM7000,        0xC91, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISWM7000,        0xC92, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISWM7000,        0xC93, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISWM7000,        0xC94, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISWM7000,        0xC95, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISWM7000,        0xC96, 0, UINT16_MAX, 1 },
+        { MODEL_IS_ISWM7000,        0xC97, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVWM7000,        0xC80, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVWM7000,        0xC81, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVWM7000,        0xC82, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVWM7000,        0xC83, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVWM7000,        0xC84, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVWM7000,        0xC85, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVWM7000,        0xC86, 0, UINT16_MAX, 1 },
+        { MODEL_IS_IVWM7000,        0xC87, 0, UINT16_MAX, 1 },
 
         // Group 2
         { MODEL_AS_PUK,            0x420,    0, 2623,       2 },
@@ -379,12 +410,12 @@ namespace esphome::tc_bus
         {MODEL_IS_ISW3230, "TCS ISW3230 / Koch TC50 GFA"},
         {MODEL_IS_ISW3330, "TCS ISW3330 / Koch TC50 BW"},
         {MODEL_IS_ISW3340, "TCS ISW3340"},
-        {MODEL_IS_TASTA_AUDIO, "TCS TASTA Audio / Koch 60 Series Audio"},
-        {MODEL_IS_TASTA_PRO_AUDIO, "TCS TASTA PRO Audio"},
-        {MODEL_IS_TASTA_VIDEO, "TCS TASTA Video / Koch 60 Series Video / Scantron VIVO"},
-        {MODEL_IS_TASTA_PRO_VIDEO, "TCS TASTA PRO Video"},
-        {MODEL_IS_SENSO_PRO_AUDIO, "TCS SENSO PRO Audio / Koch 70 Series Audio"},
-        {MODEL_IS_SENSO_PRO_VIDEO, "TCS SENSO PRO Video / Koch 70 Series Video"},
+        {MODEL_IS_TASTA_AUDIO, "TCS ISW5010 / Koch TC60"},
+        {MODEL_IS_TASTA_PRO_AUDIO, "TCS ISW6031"},
+        {MODEL_IS_TASTA_VIDEO, "TCS IVW511x / Koch VTC60 / Scantron VIVO"},
+        {MODEL_IS_TASTA_PRO_VIDEO, "TCS IVW6511"},
+        {MODEL_IS_SENSO_PRO_AUDIO, "TCS ISW7030 / Koch TC70"},
+        {MODEL_IS_SENSO_PRO_VIDEO, "TCS IVW7510 / Koch VTC70"},
         {MODEL_IS_ECOOS, "TCS ECOOS / Koch ecoos / Scantron SLIM60T"},
         {MODEL_IS_ISW4100, "TCS ISW4100 / Koch TC31"},
         {MODEL_IS_IMM2100, "TCS IMM2100 / Koch TCE31"},
@@ -395,7 +426,7 @@ namespace esphome::tc_bus
         {MODEL_IS_TC2000, "TCS TC2000"},
         {MODEL_IS_TC20P, "TCS TC20P"},
         {MODEL_IS_TC20F, "TCS TC20F"},
-        {MODEL_IS_ISH3022, "TCS ISH3022"},
+        {MODEL_IS_ISH3022, "TCS ISH3022 / Koch TCH50P"},
         {MODEL_IS_ISH3130, "TCS ISH3130 / Koch TCH50P / Scantron LuxPlus"},
         {MODEL_IS_ISH3230, "TCS ISH3230 / Koch TCH50 GFA"},
         {MODEL_IS_ISH3030, "TCS ISH3030 / Koch TCH50 / Scantron Lux2"},
@@ -427,6 +458,15 @@ namespace esphome::tc_bus
         {MODEL_IS_IVW9110, "TCS IVW9110"},
         {MODEL_IS_IVW9030, "TCS IVW9030 / Scantron SLIM50T"},
         {MODEL_IS_IVE70, "TCS IVE70"},
+        {MODEL_IS_ISH7030, "TCS ISH7030 / Koch TCH70"},
+        {MODEL_IS_IVH7510, "TCS IVH7510 / Koch VTCH70"},
+        {MODEL_IS_ISWM7000, "TCS ISWM7000"},
+        {MODEL_IS_IVW521X, "TCS IVW521x"},
+        {MODEL_IS_ISW5020, "TCS ISW5020"},
+        {MODEL_IS_ISW5031, "TCS ISW5031"},
+        {MODEL_IS_ISW5033, "TCS ISW5033"},
+        {MODEL_IS_ISW6010, "TCS ISW6010"},
+        {MODEL_IS_IVWM7000, "TCS IVWM7000"},
         {MODEL_IS_DEBUG_0, "DEBUG IS Classic"},
         {MODEL_IS_DEBUG_1, "DEBUG IS Handsfree"},
         {MODEL_AS_DEBUG, "DEBUG AS"},
@@ -522,6 +562,7 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
                 break;
             case MODEL_IS_ISW3130: /* TC50P */
                 modelData.device_group = 1;
@@ -536,6 +577,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_ISW3230: /* TC50 GFA */
                 modelData.device_group = 1;
@@ -550,6 +595,7 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
                 break;
             case MODEL_IS_ISW3330: /* TC50 BW */
                 modelData.device_group = 1;
@@ -577,8 +623,12 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
                 break;
-            case MODEL_IS_TASTA_AUDIO: /* Koch 60 Series Audio */
-            case MODEL_IS_TASTA_PRO_AUDIO:
+            case MODEL_IS_TASTA_AUDIO: /* ISW5010, Koch 60 Series Audio */
+            case MODEL_IS_ISW5020:
+            case MODEL_IS_ISW5031:
+            case MODEL_IS_ISW5033:
+            case MODEL_IS_TASTA_PRO_AUDIO: /* ISW6031 */
+            case MODEL_IS_ISW6010:
                 modelData.device_group = 1;
                 modelData.memory_size = 32;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_ENTRANCE_DOOR_CALL;
@@ -588,18 +638,29 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_VOLUME_RINGTONE;
                 modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
                 modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_SEPARATE_CALL_VOLUMES;
                 modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_USE_LONG_DOOR_OPENER_PROTOCOL;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
                 modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_IN_STANDBY;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_ON_CALL;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_MANUAL_LOCK;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
                 modelData.capabilities |= CAP_INDIVIDUAL_RESET;
                 modelData.capabilities |= CAP_ALT_RINGTONE_ADDRESS;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER_2;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_LIGHT_BUTTON_ACTION;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
                 break;
-            case MODEL_IS_TASTA_VIDEO: /* Koch 60 Series Video */
-            case MODEL_IS_TASTA_PRO_VIDEO:
+            case MODEL_IS_TASTA_VIDEO: /* IVW511x, Koch 60 Series Video */
                 modelData.device_group = 1;
                 modelData.memory_size = 48;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_ENTRANCE_DOOR_CALL;
@@ -609,20 +670,125 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_VOLUME_RINGTONE;
                 modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
                 modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_SEPARATE_CALL_VOLUMES;
                 modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_VAS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_USE_LONG_DOOR_OPENER_PROTOCOL;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
                 modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_IN_STANDBY;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_ON_CALL;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_MANUAL_LOCK;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
                 modelData.capabilities |= CAP_INDIVIDUAL_RESET;
                 modelData.capabilities |= CAP_ALT_RINGTONE_ADDRESS;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER_2;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_LIGHT_BUTTON_ACTION;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_VIDEO_PRIVACY_LOCK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_VIDEO;
+                modelData.capabilities |= CAP_SETTING_VIDEO_BRIGHTNESS;
+                modelData.capabilities |= CAP_SETTING_VIDEO_CONTRAST;
+                modelData.capabilities |= CAP_SETTING_VIDEO_HUE;
                 break;
-            case MODEL_IS_SENSO_PRO_AUDIO:  /* Koch 70 Series Audio */
+            case MODEL_IS_IVW521X:
+                modelData.device_group = 1;
+                modelData.memory_size = 48;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_FLOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_RINGTONE;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_SEPARATE_CALL_VOLUMES;
+                modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
+                modelData.capabilities |= CAP_SETTING_VAS_ADDRESS_DIVIDER;
+                modelData.capabilities |= CAP_SETTING_USE_LONG_DOOR_OPENER_PROTOCOL;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_IN_STANDBY;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_ON_CALL;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_MANUAL_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
+                modelData.capabilities |= CAP_INDIVIDUAL_RESET;
+                modelData.capabilities |= CAP_ALT_RINGTONE_ADDRESS;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER_2;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_LIGHT_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
+                modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_VIDEO_PRIVACY_LOCK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_VIDEO;
+                modelData.capabilities |= CAP_SETTING_VIDEO_BRIGHTNESS;
+                modelData.capabilities |= CAP_SETTING_VIDEO_CONTRAST;
+                modelData.capabilities |= CAP_SETTING_VIDEO_HUE;
+                modelData.capabilities |= CAP_SETTING_VIDEO_ON_PARALLEL_CALL;
+                break;
+            case MODEL_IS_TASTA_PRO_VIDEO: /* IVW6511 */
+                modelData.device_group = 1;
+                modelData.memory_size = 48;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_FLOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_RINGTONE;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_SEPARATE_CALL_VOLUMES;
+                modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
+                modelData.capabilities |= CAP_SETTING_VAS_ADDRESS_DIVIDER;
+                modelData.capabilities |= CAP_SETTING_USE_LONG_DOOR_OPENER_PROTOCOL;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_IN_STANDBY;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_ON_CALL;
+                modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_MANUAL_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
+                modelData.capabilities |= CAP_INDIVIDUAL_RESET;
+                modelData.capabilities |= CAP_ALT_RINGTONE_ADDRESS;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER_2;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_LIGHT_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
+                modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_VIDEO_PRIVACY_LOCK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_VIDEO;
+                modelData.capabilities |= CAP_SETTING_VIDEO_BRIGHTNESS;
+                modelData.capabilities |= CAP_SETTING_VIDEO_CONTRAST;
+                modelData.capabilities |= CAP_SETTING_VIDEO_HUE;
+                modelData.capabilities |= CAP_SETTING_VIDEO_DURATION;
+                modelData.capabilities |= CAP_SETTING_VIDEO_ON_PARALLEL_CALL;
+                break;
+            case MODEL_IS_SENSO_PRO_AUDIO:  /* ISW7030, Koch 70 Series Audio */
+            case MODEL_IS_ISWM7000:
+                // The settings of the function button LED are stored on memory page 6
                 modelData.device_group = 1;
                 modelData.memory_size = 32;
+                modelData.memory_size_side = 16;
+                modelData.sides = 1;
+                modelData.side_pages[0] = 6;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_ENTRANCE_DOOR_CALL;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_INTERNAL_CALL;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_FLOOR_CALL;
@@ -630,18 +796,37 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_VOLUME_RINGTONE;
                 modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
                 modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_SEPARATE_CALL_VOLUMES;
                 modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_USE_LONG_DOOR_OPENER_PROTOCOL;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_LED_BLINK_IN_CALL;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
                 modelData.capabilities |= CAP_INDIVIDUAL_RESET;
                 modelData.capabilities |= CAP_ALT_RINGTONE_ADDRESS;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER_2;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_LIGHT_BUTTON_ACTION;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
                 break;
-            case MODEL_IS_SENSO_PRO_VIDEO:  /* Koch 70 Series Video */
+            case MODEL_IS_SENSO_PRO_VIDEO:  /* IVW7510, Koch 70 Series Video */
+                // The settings of the function button LED are stored on memory page 6
                 modelData.device_group = 1;
                 modelData.memory_size = 48;
+                modelData.memory_size_side = 16;
+                modelData.sides = 1;
+                modelData.side_pages[0] = 6;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_ENTRANCE_DOOR_CALL;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_INTERNAL_CALL;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_FLOOR_CALL;
@@ -649,15 +834,162 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_VOLUME_RINGTONE;
                 modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
                 modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_SEPARATE_CALL_VOLUMES;
                 modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_VAS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_USE_LONG_DOOR_OPENER_PROTOCOL;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_LED_BLINK_IN_CALL;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
                 modelData.capabilities |= CAP_INDIVIDUAL_RESET;
                 modelData.capabilities |= CAP_ALT_RINGTONE_ADDRESS;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER_2;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_LIGHT_BUTTON_ACTION;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_VIDEO_PRIVACY_LOCK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_VIDEO;
+                modelData.capabilities |= CAP_SETTING_VIDEO_BRIGHTNESS;
+                modelData.capabilities |= CAP_SETTING_VIDEO_CONTRAST;
+                modelData.capabilities |= CAP_SETTING_VIDEO_HUE;
+                modelData.capabilities |= CAP_SETTING_VIDEO_DURATION;
+                break;
+            case MODEL_IS_ISH7030:
+                // The settings of the function button LED are stored on memory page 6
+                modelData.device_group = 0;
+                modelData.memory_size = 32;
+                modelData.memory_size_side = 16;
+                modelData.sides = 1;
+                modelData.side_pages[0] = 6;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_FLOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_RINGTONE;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_SEPARATE_CALL_VOLUMES;
+                modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
+                modelData.capabilities |= CAP_SETTING_USE_LONG_DOOR_OPENER_PROTOCOL;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_LED_BLINK_IN_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
+                modelData.capabilities |= CAP_INDIVIDUAL_RESET;
+                modelData.capabilities |= CAP_ALT_RINGTONE_ADDRESS;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER_2;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_LIGHT_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
+                modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                break;
+            case MODEL_IS_IVH7510:
+                // The settings of the function button LED are stored on memory page 6
+                modelData.device_group = 0;
+                modelData.memory_size = 48;
+                modelData.memory_size_side = 16;
+                modelData.sides = 1;
+                modelData.side_pages[0] = 6;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_FLOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_RINGTONE;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_SEPARATE_CALL_VOLUMES;
+                modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
+                modelData.capabilities |= CAP_SETTING_VAS_ADDRESS_DIVIDER;
+                modelData.capabilities |= CAP_SETTING_USE_LONG_DOOR_OPENER_PROTOCOL;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_LED_BLINK_IN_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
+                modelData.capabilities |= CAP_INDIVIDUAL_RESET;
+                modelData.capabilities |= CAP_ALT_RINGTONE_ADDRESS;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER_2;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_LIGHT_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
+                modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_VIDEO_PRIVACY_LOCK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_VIDEO;
+                modelData.capabilities |= CAP_SETTING_VIDEO_BRIGHTNESS;
+                modelData.capabilities |= CAP_SETTING_VIDEO_CONTRAST;
+                modelData.capabilities |= CAP_SETTING_VIDEO_HUE;
+                modelData.capabilities |= CAP_SETTING_VIDEO_DURATION;
+                break;
+            case MODEL_IS_IVWM7000:
+                // The settings of the function button LED are stored on memory page 6,
+                // video settings and the VAS address divider on memory page 13
+                modelData.device_group = 1;
+                modelData.memory_size = 48;
+                modelData.memory_size_side = 16;
+                modelData.sides = 2;
+                modelData.side_pages[0] = 6;
+                modelData.side_pages[1] = 13;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2;
+                modelData.capabilities |= CAP_SETTING_VAS_ADDRESS_DIVIDER;
+                modelData.capabilities |= CAP_SETTING_VIDEO_BRIGHTNESS;
+                modelData.capabilities |= CAP_SETTING_VIDEO_CONTRAST;
+                modelData.capabilities |= CAP_SETTING_VIDEO_HUE;
+                modelData.capabilities |= CAP_SETTING_VIDEO_DURATION;
+                modelData.capabilities |= CAP_SETTING_FLOOR_VIDEO;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_FLOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_RINGTONE;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_INTERNAL_CALL;
+                modelData.capabilities |= CAP_SETTING_SEPARATE_CALL_VOLUMES;
+                modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
+                modelData.capabilities |= CAP_SETTING_USE_LONG_DOOR_OPENER_PROTOCOL;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_LED_BLINK_IN_CALL;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
+                modelData.capabilities |= CAP_INDIVIDUAL_RESET;
+                modelData.capabilities |= CAP_ALT_RINGTONE_ADDRESS;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER_2;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_LIGHT_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
+                modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_VIDEO_PRIVACY_LOCK;
                 break;
             case MODEL_IS_ECOOS:
                 modelData.device_group = 1;
@@ -675,6 +1007,8 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
                 // Supported? Not documented
                 //modelData.capabilities |= CAP_SETTING_VOLUME_HANDSET_DOOR_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
                 break;
             case MODEL_IS_ISW4100: /* TC31 */
                 modelData.device_group = 1;
@@ -688,6 +1022,11 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_IMM2100: /* TCE31 */
                 modelData.device_group = 1;
@@ -701,6 +1040,11 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_VTC42V2:
                 modelData.device_group = 1;
@@ -718,6 +1062,12 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_TC40V2:
                 modelData.device_group = 1;
@@ -734,6 +1084,12 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_VTC40:
                 modelData.device_group = 1;
@@ -751,6 +1107,11 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_TC40:
                 modelData.device_group = 1;
@@ -767,6 +1128,11 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_TC2000:
                 modelData.device_group = 1;
@@ -808,6 +1174,8 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
                 break;
             case MODEL_IS_IVW2221:
                 modelData.device_group = 1;
@@ -823,6 +1191,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_VIDEO;
+                modelData.capabilities |= CAP_SETTING_VIDEO_PRIVACY_LOCK;
                 break;
             case MODEL_IS_IVW3011:
                 modelData.device_group = 1;
@@ -838,6 +1210,8 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
                 break;
             case MODEL_IS_IVW3012:
                 modelData.device_group = 1;
@@ -853,6 +1227,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_VIDEO;
+                modelData.capabilities |= CAP_SETTING_VIDEO_PRIVACY_LOCK;
                 break;
             case MODEL_IS_TKM_IS:
                 modelData.device_group = 1;
@@ -868,6 +1246,7 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
                 modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_IN_STANDBY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
                 break;
             case MODEL_IS_TKM_ISV:
                 modelData.device_group = 1;
@@ -884,6 +1263,7 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
                 modelData.capabilities |= CAP_SETTING_AMBIENT_LIGHT_IN_STANDBY;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
                 break;
             case MODEL_IS_CAI2000:
                 modelData.device_group = 1;
@@ -899,6 +1279,9 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_VIDEO;
                 break;
             case MODEL_IS_CAIXXXX:
                 modelData.device_group = 1;
@@ -913,6 +1296,11 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
                 modelData.capabilities |= CAP_SETTING_AUTO_ANSWER_CALL;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_PUSH_TO_TALK;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_ISW42X0:
                 modelData.device_group = 1;
@@ -948,6 +1336,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_ISH3230: /* TCH50 GFA */
                 modelData.device_group = 0;
@@ -962,6 +1354,7 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
                 break;
             case MODEL_IS_ISH3030: /* TCH50 */
                 modelData.device_group = 0;
@@ -976,6 +1369,7 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
                 modelData.capabilities |= CAP_SETTING_CALL_TIME_UNLIMITED;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
                 break;
             case MODEL_IS_ISH1030: /* TTS25 */
                 modelData.device_group = 0;
@@ -1013,6 +1407,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_IMM1100: /* TCHE30 */
                 modelData.device_group = 0;
@@ -1026,6 +1424,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_IMM1300: /* VTCH30 */
                 modelData.device_group = 0;
@@ -1039,6 +1441,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_IMM1500:
                 modelData.device_group = 1;
@@ -1065,6 +1471,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_IMM1110: /* TCHEE30 */
                 modelData.device_group = 0;
@@ -1078,6 +1488,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_AS_ADDRESS_DIVIDER;
                 modelData.capabilities |= CAP_SETTING_RINGTONE_MUTE;
                 modelData.capabilities |= CAP_SETTING_PARALLEL_SERIAL_NUMBER;
+                modelData.capabilities |= CAP_SETTING_FLOOR_DOOR_OPENER;
+                modelData.capabilities |= CAP_SETTING_RINGTONE_SELECTION_LOCK;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_ACTION;
+                modelData.capabilities |= CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER;
                 break;
             case MODEL_IS_IVH3222: /* VTCH50 */
                 modelData.device_group = 0;
@@ -1185,6 +1599,10 @@ namespace esphome::tc_bus
 
                 modelData.capabilities |= CAP_SETTING_BUTTON_ROWS;
                 modelData.capabilities |= CAP_UPDATE_DOORBELL_BUTTON;
+                modelData.capabilities |= CAP_SETTING_LIGHT_FUNCTION;
+                modelData.capabilities |= CAP_SETTING_PROGRAMMING_LOCK;
+                modelData.capabilities |= CAP_SETTING_ACKNOWLEDGE_TONE;
+                modelData.capabilities |= CAP_SETTING_RING_DURATION;
                 break;
 
             case MODEL_AS_AMI1010X:
@@ -1203,6 +1621,27 @@ namespace esphome::tc_bus
                 break;
 
             case MODEL_AS_PUK:
+                modelData.device_group = 2;
+                modelData.memory_size = 128;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_DURATION;
+                modelData.capabilities |= CAP_SETTING_DOOR_READINESS_DURATION;
+                modelData.capabilities |= CAP_SETTING_CALL_TIME_DURATION;
+
+                modelData.capabilities |= CAP_SETTING_ADDRESS;
+                modelData.capabilities |= CAP_SETTING_ADDRESS_LOCK;
+
+                modelData.capabilities |= CAP_SETTING_CALLING_REQUIRES_DOOR_READINESS;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_REQUIRES_DOOR_READINESS;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_REQUIRES_ACTIVE_CALL;
+                
+                modelData.capabilities |= CAP_SETTING_BUTTON_ROWS;
+                modelData.capabilities |= CAP_UPDATE_DOORBELL_BUTTON;
+                modelData.capabilities |= CAP_SETTING_LIGHT_FUNCTION;
+                modelData.capabilities |= CAP_SETTING_PROGRAMMING_LOCK;
+                modelData.capabilities |= CAP_SETTING_ACKNOWLEDGE_TONE;
+                modelData.capabilities |= CAP_SETTING_RING_DURATION;
+                break;
+
             case MODEL_AS_PUK_DSP:
                 modelData.device_group = 2;
                 modelData.memory_size = 128;
@@ -1219,10 +1658,36 @@ namespace esphome::tc_bus
                 
                 modelData.capabilities |= CAP_SETTING_BUTTON_ROWS;
                 modelData.capabilities |= CAP_UPDATE_DOORBELL_BUTTON;
+                modelData.capabilities |= CAP_SETTING_LIGHT_FUNCTION;
+                modelData.capabilities |= CAP_SETTING_PROGRAMMING_LOCK;
+                modelData.capabilities |= CAP_SETTING_ACKNOWLEDGE_TONE;
+                modelData.capabilities |= CAP_SETTING_VOLUME_SPEECH;
+                modelData.capabilities |= CAP_SETTING_VOLUME_ACKNOWLEDGE_TONE;
                 break;
 
             case MODEL_AS_PDS0X:
             case MODEL_AS_PDS0X04:
+                modelData.device_group = 2;
+                modelData.memory_size = 128;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_DURATION;
+                modelData.capabilities |= CAP_SETTING_DOOR_READINESS_DURATION;
+                modelData.capabilities |= CAP_SETTING_CALL_TIME_DURATION;
+
+                modelData.capabilities |= CAP_SETTING_ADDRESS;
+                modelData.capabilities |= CAP_SETTING_ADDRESS_LOCK;
+
+                modelData.capabilities |= CAP_SETTING_CALLING_REQUIRES_DOOR_READINESS;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_REQUIRES_DOOR_READINESS;
+                modelData.capabilities |= CAP_SETTING_DOOR_OPENER_REQUIRES_ACTIVE_CALL;
+                
+                modelData.capabilities |= CAP_SETTING_BUTTON_ROWS;
+                modelData.capabilities |= CAP_SETTING_HAS_CODE_LOCK;
+                modelData.capabilities |= CAP_UPDATE_DOORBELL_BUTTON;
+                modelData.capabilities |= CAP_SETTING_LIGHT_FUNCTION;
+                modelData.capabilities |= CAP_SETTING_PROGRAMMING_LOCK;
+                modelData.capabilities |= CAP_SETTING_ACKNOWLEDGE_TONE;
+                break;
+
             case MODEL_AS_PES:
                 modelData.device_group = 2;
                 modelData.memory_size = 128;
@@ -1240,6 +1705,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_BUTTON_ROWS;
                 modelData.capabilities |= CAP_SETTING_HAS_CODE_LOCK;
                 modelData.capabilities |= CAP_UPDATE_DOORBELL_BUTTON;
+                modelData.capabilities |= CAP_SETTING_LIGHT_FUNCTION;
+                modelData.capabilities |= CAP_SETTING_PROGRAMMING_LOCK;
+                modelData.capabilities |= CAP_SETTING_ACKNOWLEDGE_TONE;
+                modelData.capabilities |= CAP_SETTING_RING_DURATION;
                 break;
 
             case MODEL_AS_TCU2:
@@ -1257,6 +1726,10 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_DOOR_OPENER_REQUIRES_ACTIVE_CALL;
                 
                 modelData.capabilities |= CAP_UPDATE_DOORBELL_BUTTON;
+                modelData.capabilities |= CAP_SETTING_LIGHT_FUNCTION;
+                modelData.capabilities |= CAP_SETTING_PROGRAMMING_LOCK;
+                modelData.capabilities |= CAP_SETTING_ACKNOWLEDGE_TONE;
+                modelData.capabilities |= CAP_SETTING_RING_DURATION;
                 break;
 
             case MODEL_AS_TCU3:
@@ -1283,6 +1756,9 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_DOOR_OPENER_REQUIRES_ACTIVE_CALL;
                 
                 modelData.capabilities |= CAP_UPDATE_DOORBELL_BUTTON;
+                modelData.capabilities |= CAP_SETTING_LIGHT_FUNCTION;
+                modelData.capabilities |= CAP_SETTING_PROGRAMMING_LOCK;
+                modelData.capabilities |= CAP_SETTING_ACKNOWLEDGE_TONE;
                 break;
 
             case MODEL_AS_TCU4:
@@ -1309,6 +1785,9 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_DOOR_OPENER_REQUIRES_ACTIVE_CALL;
 
                 modelData.capabilities |= CAP_UPDATE_DOORBELL_BUTTON;
+                modelData.capabilities |= CAP_SETTING_LIGHT_FUNCTION;
+                modelData.capabilities |= CAP_SETTING_PROGRAMMING_LOCK;
+                modelData.capabilities |= CAP_SETTING_ACKNOWLEDGE_TONE;
                 break;
 
             case MODEL_AS_TKM_AS:
@@ -1327,6 +1806,11 @@ namespace esphome::tc_bus
                 modelData.capabilities |= CAP_SETTING_DOOR_OPENER_REQUIRES_ACTIVE_CALL;
                 
                 modelData.capabilities |= CAP_UPDATE_DOORBELL_BUTTON;
+                modelData.capabilities |= CAP_SETTING_LIGHT_FUNCTION;
+                modelData.capabilities |= CAP_SETTING_PROGRAMMING_LOCK;
+                modelData.capabilities |= CAP_SETTING_ACKNOWLEDGE_TONE;
+                modelData.capabilities |= CAP_SETTING_VOLUME_SPEECH;
+                modelData.capabilities |= CAP_SETTING_VOLUME_ACKNOWLEDGE_TONE;
                 break;
 
             // Group 3
@@ -1510,6 +1994,13 @@ namespace esphome::tc_bus
                     data.start_bit = 5;
                     data.length = 6;
                 }
+                else if(model_data.model == MODEL_IS_IMM1000 || model_data.model == MODEL_IS_IMM1100 || model_data.model == MODEL_IS_IMM1300 ||
+                        model_data.model == MODEL_IS_IMM1310 || model_data.model == MODEL_IS_IMM1110)
+                {
+                    data.index = 16;
+                    data.start_bit = 7;
+                    data.length = 8;
+                }
                 else
                 {
                     data.index = 22;
@@ -1525,6 +2016,13 @@ namespace esphome::tc_bus
                     data.index = 32;
                     data.start_bit = 5;
                     data.length = 6;
+                }
+                else if(model_data.model == MODEL_IS_IVWM7000)
+                {
+                    data.page = 13;
+                    data.index = 0;
+                    data.start_bit = 7;
+                    data.length = 8;
                 }
                 else
                 {
@@ -1577,8 +2075,16 @@ namespace esphome::tc_bus
             }
             else if (setting == SETTING_AUTO_ANSWER_CALL && (model_data.capabilities & CAP_SETTING_AUTO_ANSWER_CALL))
             {
-                data.index = 15;
-                data.start_bit = 4;
+                if(model_data.model == MODEL_IS_ISW3330 || model_data.model == MODEL_IS_ISW3340)
+                {
+                    data.index = 23;
+                    data.start_bit = 7;
+                }
+                else
+                {
+                    data.index = 15;
+                    data.start_bit = 4;
+                }
                 data.valid = true;
             }
             else if (setting == SETTING_CALL_TIME_UNLIMITED && (model_data.capabilities & CAP_SETTING_CALL_TIME_UNLIMITED))
@@ -1592,6 +2098,237 @@ namespace esphome::tc_bus
                 data.index = 9;
                 data.start_bit = 3;
                 data.length = 20;
+                data.valid = true;
+            }
+            else if (setting == SETTING_RINGTONE_SELECTION_LOCK && (model_data.capabilities & CAP_SETTING_RINGTONE_SELECTION_LOCK))
+            {
+                data.index = 15;
+                data.start_bit = 5;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_RINGTONE_MUTE_BUTTON_LOCK && (model_data.capabilities & CAP_SETTING_RINGTONE_MUTE_BUTTON_LOCK))
+            {
+                data.index = 15;
+                data.start_bit = 6;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_AMBIENT_LIGHT_MANUAL_LOCK && (model_data.capabilities & CAP_SETTING_AMBIENT_LIGHT_MANUAL_LOCK))
+            {
+                data.index = 15;
+                data.start_bit = 7;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_AMBIENT_LIGHT_ON_CALL && (model_data.capabilities & CAP_SETTING_AMBIENT_LIGHT_ON_CALL))
+            {
+                data.index = 23;
+                data.start_bit = 3;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_SEPARATE_CALL_VOLUMES && (model_data.capabilities & CAP_SETTING_SEPARATE_CALL_VOLUMES))
+            {
+                data.index = 23;
+                data.start_bit = 2;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_DOOR_OPENER_AUTOMATIC_DELAY && (model_data.capabilities & CAP_SETTING_DOOR_OPENER_AUTOMATIC_DELAY))
+            {
+                data.index = 23;
+                data.start_bit = 5;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_FLOOR_DOOR_OPENER && (model_data.capabilities & CAP_SETTING_FLOOR_DOOR_OPENER))
+            {
+                data.index = 15;
+                data.start_bit = 0;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_PUSH_TO_TALK && (model_data.capabilities & CAP_SETTING_PUSH_TO_TALK))
+            {
+                data.index = 15;
+                data.start_bit = 3;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_VIDEO_PRIVACY_LOCK && (model_data.capabilities & CAP_SETTING_VIDEO_PRIVACY_LOCK))
+            {
+                data.index = 23;
+                data.start_bit = 7;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_VIDEO_ON_PARALLEL_CALL && (model_data.capabilities & CAP_SETTING_VIDEO_ON_PARALLEL_CALL))
+            {
+                data.index = 23;
+                data.start_bit = 6;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_DOOR_OPENER_LED_BLINK_IN_CALL && (model_data.capabilities & CAP_SETTING_DOOR_OPENER_LED_BLINK_IN_CALL))
+            {
+                data.index = 23;
+                data.start_bit = 6;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_VIDEO_CONTRAST && (model_data.capabilities & CAP_SETTING_VIDEO_CONTRAST))
+            {
+                if(model_data.model == MODEL_IS_IVWM7000)
+                {
+                    data.page = 13;
+                    data.index = 1;
+                }
+                else
+                {
+                    data.index = 17;
+                }
+                data.start_bit = 7;
+                data.length = 8;
+                data.valid = true;
+            }
+            else if (setting == SETTING_VIDEO_HUE && (model_data.capabilities & CAP_SETTING_VIDEO_HUE))
+            {
+                if(model_data.model == MODEL_IS_IVWM7000)
+                {
+                    data.page = 13;
+                    data.index = 2;
+                }
+                else
+                {
+                    data.index = 18;
+                }
+                data.start_bit = 7;
+                data.length = 8;
+                data.valid = true;
+            }
+            else if (setting == SETTING_VIDEO_BRIGHTNESS && (model_data.capabilities & CAP_SETTING_VIDEO_BRIGHTNESS))
+            {
+                if(model_data.model == MODEL_IS_IVWM7000)
+                {
+                    data.page = 13;
+                    data.index = 3;
+                }
+                else
+                {
+                    data.index = 19;
+                }
+                data.start_bit = 7;
+                data.length = 8;
+                data.valid = true;
+            }
+            else if (setting == SETTING_VIDEO_DURATION && (model_data.capabilities & CAP_SETTING_VIDEO_DURATION))
+            {
+                if(model_data.model == MODEL_IS_IVWM7000)
+                {
+                    data.page = 13;
+                    data.index = 4;
+                }
+                else
+                {
+                    data.index = 28;
+                }
+                data.start_bit = 7;
+                data.length = 8;
+                data.valid = true;
+            }
+            else if (setting == SETTING_LIGHT_BUTTON_ACTION && (model_data.capabilities & CAP_SETTING_LIGHT_BUTTON_ACTION))
+            {
+                data.index = 13;
+                data.start_bit = 2;
+                data.length = 2;
+                data.valid = true;
+            }
+            else if (setting == SETTING_FUNCTION_BUTTON_SERIAL_NUMBER && (model_data.capabilities & CAP_SETTING_FUNCTION_BUTTON_SERIAL_NUMBER))
+            {
+                data.index = 3;
+                data.start_bit = 3;
+                data.length = 20;
+                data.valid = true;
+            }
+            else if (setting == SETTING_PARALLEL_SERIAL_NUMBER_2 && (model_data.capabilities & CAP_SETTING_PARALLEL_SERIAL_NUMBER_2))
+            {
+                data.index = 6;
+                data.start_bit = 3;
+                data.length = 20;
+                data.valid = true;
+            }
+            else if (setting == SETTING_FUNCTION_BUTTON_LED && (model_data.capabilities & CAP_SETTING_FUNCTION_BUTTON_LED))
+            {
+                data.page = 6;
+                data.index = 11;
+                data.start_bit = 7;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER && (model_data.capabilities & CAP_SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER))
+            {
+                data.page = 6;
+                data.index = 11;
+                data.start_bit = 3;
+                data.length = 20;
+                data.valid = true;
+            }
+            else if (setting == SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1 && (model_data.capabilities & CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1))
+            {
+                data.page = 6;
+                data.index = 14;
+                data.start_bit = 7;
+                data.length = 8;
+                data.valid = true;
+            }
+            else if (setting == SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2 && (model_data.capabilities & CAP_SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2))
+            {
+                data.page = 6;
+                data.index = 15;
+                data.start_bit = 7;
+                data.length = 8;
+                data.valid = true;
+            }
+            else if (setting == SETTING_FLOOR_VIDEO && (model_data.capabilities & CAP_SETTING_FLOOR_VIDEO))
+            {
+                if(model_data.model == MODEL_IS_TASTA_VIDEO || model_data.model == MODEL_IS_IVW521X)
+                {
+                    data.index = 44;
+                    data.start_bit = 0;
+                }
+                else if(model_data.model == MODEL_IS_TASTA_PRO_VIDEO || model_data.model == MODEL_IS_SENSO_PRO_VIDEO || model_data.model == MODEL_IS_IVH7510)
+                {
+                    data.index = 45;
+                    data.start_bit = 7;
+                }
+                else if(model_data.model == MODEL_IS_IVWM7000)
+                {
+                    data.page = 13;
+                    data.index = 7;
+                    data.start_bit = 7;
+                }
+                else
+                {
+                    data.index = 15;
+                    data.start_bit = 5;
+                }
+                data.valid = true;
+            }
+            else if (setting == SETTING_FUNCTION_BUTTON_ACTION && (model_data.capabilities & CAP_SETTING_FUNCTION_BUTTON_ACTION))
+            {
+                // Handset models store the function in byte 14, the others in byte 13
+                if(model_data.device_group == 0 && !(model_data.capabilities & CAP_ALT_RINGTONE_ADDRESS))
+                {
+                    data.index = 14;
+                    data.start_bit = 1;
+                }
+                else
+                {
+                    data.index = 13;
+                    data.start_bit = 5;
+                }
+                data.length = 2;
                 data.valid = true;
             }
         }
@@ -1664,9 +2401,185 @@ namespace esphome::tc_bus
                 data.length = 8;
                 data.valid = true;
             }
+            else if (setting == SETTING_LIGHT_FUNCTION && (model_data.capabilities & CAP_SETTING_LIGHT_FUNCTION))
+            {
+                data.index = 4;
+                data.start_bit = 2;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_PROGRAMMING_LOCK && (model_data.capabilities & CAP_SETTING_PROGRAMMING_LOCK))
+            {
+                data.index = 4;
+                data.start_bit = 7;
+                data.length = 1;
+                data.valid = true;
+            }
+            else if (setting == SETTING_ACKNOWLEDGE_TONE && (model_data.capabilities & CAP_SETTING_ACKNOWLEDGE_TONE))
+            {
+                data.index = 3;
+                data.start_bit = 2;
+                data.length = 3;
+                data.valid = true;
+            }
+            else if (setting == SETTING_RING_DURATION && (model_data.capabilities & CAP_SETTING_RING_DURATION))
+            {
+                data.index = 3;
+                data.start_bit = 7;
+                data.length = 4;
+                data.valid = true;
+            }
+            else if (setting == SETTING_VOLUME_SPEECH && (model_data.capabilities & CAP_SETTING_VOLUME_SPEECH))
+            {
+                data.index = 113;
+                data.start_bit = 7;
+                data.length = 8;
+                data.valid = true;
+            }
+            else if (setting == SETTING_VOLUME_ACKNOWLEDGE_TONE && (model_data.capabilities & CAP_SETTING_VOLUME_ACKNOWLEDGE_TONE))
+            {
+                data.index = 114;
+                data.start_bit = 7;
+                data.length = 8;
+                data.valid = true;
+            }
         }
 
         return data;
+    }
+
+    uint8_t getPageNumber(const ModelData& model_data, uint8_t side)
+    {
+        // Side 0 is the base page, the side pages follow in the order they are stored in the memory buffer
+        if (side == 0)
+        {
+            return 0;
+        }
+
+        const uint8_t count = sizeof(model_data.side_pages) / sizeof(model_data.side_pages[0]);
+        if (side <= count && model_data.side_pages[side - 1] != 0)
+        {
+            return model_data.side_pages[side - 1];
+        }
+
+        return side;
+    }
+
+    uint8_t getPageSide(const ModelData& model_data, uint8_t page)
+    {
+        if (page == 0)
+        {
+            return 0;
+        }
+
+        const uint8_t count = sizeof(model_data.side_pages) / sizeof(model_data.side_pages[0]);
+        for (uint8_t i = 0; i < count; i++)
+        {
+            if (model_data.side_pages[i] == page)
+            {
+                return i + 1;
+            }
+        }
+
+        return page;
+    }
+
+    bool supportsRingtoneSameAsFirst(Model model)
+    {
+        switch (model)
+        {
+            case MODEL_NONE:
+            case MODEL_IS_ECOOS:
+            case MODEL_IS_IVW2220:
+            case MODEL_IS_IVW2221:
+            case MODEL_IS_IVW3011:
+            case MODEL_IS_IVW3012:
+            case MODEL_IS_CAI2000:
+            case MODEL_IS_TKM_IS:
+            case MODEL_IS_TKM_ISV:
+                return false;
+
+            default:
+                return true;
+        }
+    }
+
+    uint8_t getRingtoneCount(const ModelData& model_data)
+    {
+        switch (model_data.model)
+        {
+            case MODEL_IS_IVH3222:
+            case MODEL_IS_IVH4222:
+                return 7;
+
+            case MODEL_IS_TKM_IS:
+            case MODEL_IS_TKM_ISV:
+                // 15 ringtones and the individual ringtone
+                return 16;
+
+            default:
+                return 13;
+        }
+    }
+
+    uint32_t getSettingMaxValue(SettingType setting, const ModelData& model_data)
+    {
+        // Highest value of a setting as it is used by the entities, UINT32_MAX means no model specific limit
+        switch (setting)
+        {
+            case SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL:
+                if (supportsRingtoneSameAsFirst(model_data.model))
+                {
+                    return RINGTONE_SAME_AS_FIRST;
+                }
+                return getRingtoneCount(model_data) - 1;
+
+            case SETTING_RINGTONE_ENTRANCE_DOOR_CALL:
+            case SETTING_RINGTONE_FLOOR_CALL:
+            case SETTING_RINGTONE_INTERNAL_CALL:
+                return getRingtoneCount(model_data) - 1;
+
+            case SETTING_VOLUME_RINGTONE:
+                switch (model_data.model)
+                {
+                    case MODEL_IS_TC40:
+                    case MODEL_IS_VTC40:
+                        return 8;
+
+                    case MODEL_IS_TC40V2:
+                    case MODEL_IS_VTC42V2:
+                    case MODEL_IS_ISW42X0:
+                    case MODEL_IS_ECOOS:
+                    case MODEL_IS_IVW2220:
+                    case MODEL_IS_IVW2221:
+                    case MODEL_IS_IVW3011:
+                    case MODEL_IS_IVW3012:
+                    case MODEL_IS_CAI2000:
+                        return 3;
+
+                    default:
+                        return 7;
+                }
+
+            case SETTING_VOLUME_HANDSET_DOOR_CALL:
+                switch (model_data.model)
+                {
+                    case MODEL_IS_TC40:
+                    case MODEL_IS_VTC40:
+                    case MODEL_IS_TC40V2:
+                    case MODEL_IS_VTC42V2:
+                        return 3;
+
+                    default:
+                        return 7;
+                }
+
+            case SETTING_VOLUME_HANDSET_INTERNAL_CALL:
+                return 7;
+
+            default:
+                return UINT32_MAX;
+        }
     }
 
     uint8_t ringtone_to_int(const char* str)
@@ -1685,6 +2598,14 @@ namespace esphome::tc_bus
     {
         switch(type)
         {
+            case SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL:
+                if(value == RINGTONE_SAME_AS_FIRST && supportsRingtoneSameAsFirst(model))
+                {
+                    // Stored as the highest value of the memory cell
+                    value = (getModelData(model).capabilities & CAP_ALT_RINGTONE_ADDRESS) ? 255 : 15;
+                }
+                break;
+
             case SETTING_AS_ADDRESS_DIVIDER:
             case SETTING_VAS_ADDRESS_DIVIDER:
                 if(value > 63)
@@ -1726,6 +2647,59 @@ namespace esphome::tc_bus
                 }
                 break;
 
+            case SETTING_VIDEO_ON_PARALLEL_CALL:
+            case SETTING_DOOR_OPENER_LED_BLINK_IN_CALL:
+            case SETTING_FUNCTION_BUTTON_LED:
+                // Stored inverted
+                value = value ? 0 : 1;
+                break;
+
+            case SETTING_VIDEO_BRIGHTNESS:
+            case SETTING_VIDEO_CONTRAST:
+            case SETTING_VIDEO_HUE:
+            case SETTING_VOLUME_SPEECH:
+            case SETTING_VOLUME_ACKNOWLEDGE_TONE:
+                if(value > 7)
+                {
+                    value = 7;
+                }
+                break;
+
+            case SETTING_VIDEO_DURATION:
+                if(value > 255)
+                {
+                    value = 255;
+                }
+                break;
+
+            case SETTING_FUNCTION_BUTTON_ACTION:
+                if(value > 3)
+                {
+                    value = 0;
+                }
+                break;
+
+            case SETTING_LIGHT_BUTTON_ACTION:
+                if(value > 2)
+                {
+                    value = 0;
+                }
+                break;
+
+            case SETTING_ACKNOWLEDGE_TONE:
+                // 0 -> 000, 1 -> 001, 2 -> 010, 3 -> 100
+                value = (value == 3) ? 4 : ((value <= 2) ? value : 0);
+                break;
+
+            case SETTING_RING_DURATION:
+                // Milliseconds in steps of 500 ms
+                value = value / 500;
+                if(value > 15)
+                {
+                    value = 15;
+                }
+                break;
+
             default:
                 break;
         }
@@ -1736,6 +2710,14 @@ namespace esphome::tc_bus
     {
         switch(type)
         {
+            case SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL:
+                // The highest value of the memory cell means the same ringtone as the first entrance door call
+                if(supportsRingtoneSameAsFirst(model) && value == ((getModelData(model).capabilities & CAP_ALT_RINGTONE_ADDRESS) ? 255u : 15u))
+                {
+                    value = RINGTONE_SAME_AS_FIRST;
+                }
+                break;
+
             case SETTING_AS_ADDRESS_DIVIDER:
             case SETTING_VAS_ADDRESS_DIVIDER:
                 if(value > 63)
@@ -1775,6 +2757,44 @@ namespace esphome::tc_bus
                     // Invert the value
                     value = value ? 0 : 1; 
                 }
+                break;
+
+            case SETTING_VIDEO_ON_PARALLEL_CALL:
+            case SETTING_DOOR_OPENER_LED_BLINK_IN_CALL:
+            case SETTING_FUNCTION_BUTTON_LED:
+                // Stored inverted
+                value = value ? 0 : 1;
+                break;
+
+            case SETTING_VIDEO_BRIGHTNESS:
+            case SETTING_VIDEO_CONTRAST:
+            case SETTING_VIDEO_HUE:
+                if(value > 7)
+                {
+                    value = 7;
+                }
+                break;
+
+            case SETTING_VOLUME_SPEECH:
+            case SETTING_VOLUME_ACKNOWLEDGE_TONE:
+                // Only the lower three bits are used
+                value = value & 0x07;
+                break;
+
+            case SETTING_LIGHT_BUTTON_ACTION:
+                if(value > 2)
+                {
+                    value = 0;
+                }
+                break;
+
+            case SETTING_ACKNOWLEDGE_TONE:
+                // 000 -> 0, 001 -> 1, 010 -> 2, 100 -> 3
+                value = (value == 4) ? 3 : ((value <= 2) ? value : 0);
+                break;
+
+            case SETTING_RING_DURATION:
+                value = value * 500;
                 break;
 
             default:

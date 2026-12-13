@@ -41,13 +41,21 @@ namespace esphome::tc_bus
 
     static constexpr uint16_t ACK_TIMEOUT_MS = 30;
 
+    // Write verification: a written memory block is read back and compared
+    static constexpr uint8_t WRITE_VERIFY_MAX_TRIES = 6;
+    static constexpr uint32_t WRITE_VERIFY_TIMEOUT_MS = 3000;
+    static constexpr uint32_t WRITE_VERIFY_GROUP_DELAY_MS = 500;
+    static constexpr uint32_t WRITE_VERIFY_ACK_TIMEOUT_MS = 1500;
+    static constexpr uint8_t WRITE_VERIFY_MAX_BLOCKS = 3;
+
     enum FlowType
     {
         FLOW_NONE,
         FLOW_READ_MEMORY,
         FLOW_READ_MEMORY_UPDATE,
         FLOW_IDENTIFY_DEVICE,
-        FLOW_ERROR_PROTOCOL
+        FLOW_ERROR_PROTOCOL,
+        FLOW_WRITE_MEMORY_VERIFY
     };
 
     enum class CallState : uint8_t {
@@ -82,6 +90,8 @@ namespace esphome::tc_bus
     };
 #endif
 
+    struct TCBusDeviceFlowQueueItem;
+
     struct TCBusDeviceSettings
     {
         Model model;
@@ -109,6 +119,10 @@ namespace esphome::tc_bus
         SUB_SELECT(ringtone_second_entrance_door_call);
         SUB_SELECT(ringtone_floor_call);
         SUB_SELECT(ringtone_internal_call);
+
+        SUB_SELECT(function_button_action);
+        SUB_SELECT(light_button_action);
+        SUB_SELECT(acknowledge_tone);
 #endif
 #ifdef USE_NUMBER
         SUB_NUMBER(serial_number);
@@ -123,6 +137,20 @@ namespace esphome::tc_bus
         SUB_NUMBER(door_readiness_duration);
         SUB_NUMBER(call_time_duration);
         SUB_NUMBER(door_opener_duration);
+
+        SUB_NUMBER(vas_address_divider);
+        SUB_NUMBER(video_brightness);
+        SUB_NUMBER(video_contrast);
+        SUB_NUMBER(video_hue);
+        SUB_NUMBER(video_duration);
+        SUB_NUMBER(function_button_serial_number);
+        SUB_NUMBER(parallel_serial_number_2);
+        SUB_NUMBER(function_button_led_serial_number);
+        SUB_NUMBER(function_button_led_control_function_1);
+        SUB_NUMBER(function_button_led_control_function_2);
+        SUB_NUMBER(ring_duration);
+        SUB_NUMBER(volume_speech);
+        SUB_NUMBER(volume_acknowledge_tone);
 #endif
 #ifdef USE_SWITCH
         SUB_SWITCH(use_long_door_opener_protocol);
@@ -133,6 +161,23 @@ namespace esphome::tc_bus
         SUB_SWITCH(door_opener_requires_active_call);
         SUB_SWITCH(address_lock);
         SUB_SWITCH(call_time_unlimited);
+
+        SUB_SWITCH(ringtone_selection_lock);
+        SUB_SWITCH(ringtone_mute_button_lock);
+        SUB_SWITCH(ambient_light_in_standby);
+        SUB_SWITCH(ambient_light_manual_lock);
+        SUB_SWITCH(ambient_light_on_call);
+        SUB_SWITCH(separate_call_volumes);
+        SUB_SWITCH(door_opener_automatic_delay);
+        SUB_SWITCH(floor_door_opener);
+        SUB_SWITCH(push_to_talk);
+        SUB_SWITCH(video_privacy_lock);
+        SUB_SWITCH(function_button_led);
+        SUB_SWITCH(video_on_parallel_call);
+        SUB_SWITCH(door_opener_led_blink_in_call);
+        SUB_SWITCH(floor_video);
+        SUB_SWITCH(light_function);
+        SUB_SWITCH(programming_lock);
 #endif
 #ifdef USE_BUTTON
         SUB_BUTTON(read_memory);
@@ -211,6 +256,7 @@ namespace esphome::tc_bus
         bool update_setting(SettingType type, uint32_t new_value, bool reset = true, bool translate = true);
         void publish_settings();
 
+        uint8_t get_doorbell_button_rows();
         uint8_t get_doorbell_button_memory_index(uint8_t row, uint8_t col, uint8_t side = 0);
         DoorbellButtonConfig get_doorbell_button(uint8_t row) { return get_doorbell_button(row, 1, 0); }
         DoorbellButtonConfig get_doorbell_button(uint8_t row, uint8_t col, uint8_t side = 0);
@@ -218,8 +264,10 @@ namespace esphome::tc_bus
         bool update_doorbell_button(uint8_t row, uint8_t col, const DoorbellButtonConfig& data, uint8_t side = 0);
         void log_doorbell_button(const DoorbellButtonConfig& btn, uint8_t row, uint8_t col);
 
-        size_t get_page_offset(uint8_t side)
+        size_t get_page_offset(uint8_t page)
         {
+            // The pages of some models are not consecutive, the buffer stores them one after another
+            const uint8_t side = getPageSide(this->model_data_, page);
             if (side == 0)
             {
                 return 0;
@@ -227,6 +275,8 @@ namespace esphome::tc_bus
 
             return this->model_data_.memory_size + (side - 1) * this->model_data_.memory_size_side;
         }
+
+        void update_entity_limits();
 
         // Preferences
         void save_preferences();
@@ -359,6 +409,22 @@ namespace esphome::tc_bus
         uint8_t reading_memory_max_{0};
         uint8_t reading_memory_current_page_{0};
         uint8_t reading_memory_max_page_{0};
+
+        // Memory write verification
+        uint32_t write_verify_timeout_ = 0;
+        uint8_t write_verify_backup_[WRITE_VERIFY_MAX_BLOCKS * 4]{};
+        uint8_t write_verify_mask_[WRITE_VERIFY_MAX_BLOCKS * 4]{};
+        uint8_t write_verify_page_{0};
+        uint8_t write_verify_first_{0};
+        uint8_t write_verify_count_{0};
+        uint8_t write_verify_current_{0};
+        uint8_t write_verify_try_{0};
+        uint8_t write_verify_dirty_{0};
+        uint8_t write_verify_last_page_{0};
+        bool write_verify_reset_{true};
+        bool write_verify_full_{false};
+        bool write_verify_wait_group_{false};
+        bool write_verify_wait_ack_{false};
         bool memory_mode_{false};
         bool memory_buffer_ready_{false};
 
@@ -409,6 +475,16 @@ namespace esphome::tc_bus
         void execute_read_memory();
         void execute_read_memory_update(uint8_t index);
         void execute_identify_device();
+        void execute_write_memory_verify(const TCBusDeviceFlowQueueItem &flow);
+
+        // Memory write verification
+        TCBusDeviceFlowQueueItem begin_memory_write_(uint8_t page, uint8_t first_byte, uint8_t last_byte);
+        bool queue_memory_write_(TCBusDeviceFlowQueueItem &flow);
+        void write_verify_select_page_();
+        void write_verify_begin_blocks_();
+        void write_verify_block_();
+        void write_verify_mark_dirty_(const uint8_t *reference);
+        void write_verify_finish_(bool verified);
     };
 
     // Flow Queue
@@ -416,7 +492,16 @@ namespace esphome::tc_bus
     {
         FlowType type;
         TCBusDeviceComponent *component;
-        uint8_t index; // Only used for READ_MEMORY_UPDATE
+        uint8_t index; // Memory address, used for READ_MEMORY_UPDATE and WRITE_MEMORY_VERIFY
+
+        // Only used for WRITE_MEMORY_VERIFY
+        uint8_t page{0};
+        uint8_t block_count{0};
+        bool reset{true};
+        bool full{false}; // Write and verify the complete memory, without backup
+        uint8_t backup[WRITE_VERIFY_MAX_BLOCKS * 4]{}; // Content of the blocks before the change
+        uint8_t data[WRITE_VERIFY_MAX_BLOCKS * 4]{};   // Content of the blocks with the change
+        uint8_t mask[WRITE_VERIFY_MAX_BLOCKS * 4]{};   // Bits which belong to the change
     };
 
     static bool s_running_flow = false;                                         // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)

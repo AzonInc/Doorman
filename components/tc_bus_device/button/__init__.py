@@ -7,8 +7,8 @@ from esphome.const import (
 )
 from .. import CONF_TC_BUS_DEVICE_ID, TCBusDeviceComponent, tc_bus_ns
 
-IdentifyDeviceButton = tc_bus_ns.class_("IdentifyDeviceButton", button.Button, cg.Component)
-ReadMemoryButton = tc_bus_ns.class_("ReadMemoryButton", button.Button, cg.Component)
+IdentifyDeviceButton = tc_bus_ns.class_("IdentifyDeviceButton", button.Button)
+ReadMemoryButton = tc_bus_ns.class_("ReadMemoryButton", button.Button)
 
 CONF_IDENTIFY_DEVICE = "identify_device"
 CONF_READ_MEMORY = "read_memory"

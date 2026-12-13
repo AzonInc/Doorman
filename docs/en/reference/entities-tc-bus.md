@@ -74,6 +74,54 @@ Controls the Status LED for the [Ring To Open](../guide/features/ring-to-open) a
 ### Ringtone: Mute <Badge type="tip" text="indoor_station_ringtone_mute" />
 Mutes the indoor station ringtone.
 
+### Auto Answer after Internal Call <Badge type="tip" text="indoor_station_auto_answer_call" /> <Badge type="info" text="Disabled by default" />
+Automatically answers the call after an internal call.
+
+### Unlimited Call Time <Badge type="tip" text="indoor_station_call_time_unlimited" /> <Badge type="info" text="Disabled by default" />
+Disables the automatic end of a call.
+
+### Long Door Opener Protocol <Badge type="tip" text="indoor_station_use_long_door_opener_protocol" /> <Badge type="info" text="Disabled by default" />
+Lets the indoor station always send the long door opener telegram including its serial number.
+
+### Ringtone: Lock Selection <Badge type="tip" text="indoor_station_ringtone_selection_lock" /> <Badge type="info" text="Disabled by default" />
+Prevents the ringtones from being changed on the indoor station itself.
+
+### Ringtone: Lock Mute Button <Badge type="tip" text="indoor_station_ringtone_mute_button_lock" /> <Badge type="info" text="Disabled by default" />
+Disables the ringtone mute button of the indoor station.
+
+### Volume: Separate Door and Internal Call <Badge type="tip" text="indoor_station_separate_call_volumes" /> <Badge type="info" text="Disabled by default" />
+Uses separate handset volumes for door calls and internal calls.
+
+### Push to Talk <Badge type="tip" text="indoor_station_push_to_talk" /> <Badge type="info" text="Disabled by default" />
+Permanently enables push to talk instead of handsfree talking.
+
+### Door Opener Automatic: Delay <Badge type="tip" text="indoor_station_door_opener_automatic_delay" /> <Badge type="info" text="Disabled by default" />
+Delays the door opener automatic by three seconds.
+
+### Floor Door Opener <Badge type="tip" text="indoor_station_floor_door_opener" /> <Badge type="info" text="Disabled by default" />
+Enables the floor door opener function.
+
+### Door Opener LED: Blink on Call <Badge type="tip" text="indoor_station_door_opener_led_blink_in_call" /> <Badge type="info" text="Disabled by default" />
+Lets the door opener LED blink during a call.
+
+### Ambient Light: Standby <Badge type="tip" text="indoor_station_ambient_light_in_standby" /> <Badge type="info" text="Disabled by default" />
+Turns the ambient light on while the indoor station is in standby.
+
+### Ambient Light: Call Indicator <Badge type="tip" text="indoor_station_ambient_light_on_call" /> <Badge type="info" text="Disabled by default" />
+Uses the ambient light as call indicator.
+
+### Ambient Light: Lock Manual Control <Badge type="tip" text="indoor_station_ambient_light_manual_lock" /> <Badge type="info" text="Disabled by default" />
+Prevents the ambient light from being switched on the indoor station itself.
+
+### Video: Privacy Lock <Badge type="tip" text="indoor_station_video_privacy_lock" /> <Badge type="info" text="Disabled by default" />
+Only shows the video image when this indoor station was called.
+
+### Video: Show on Parallel Call <Badge type="tip" text="indoor_station_video_on_parallel_call" /> <Badge type="info" text="Disabled by default" />
+Shows the video image when the indoor station rings because of its parallel serial number.
+
+### Video: Show on Floor Call <Badge type="tip" text="indoor_station_floor_video" /> <Badge type="info" text="Disabled by default" />
+Shows the video image on floor calls.
+
 ### Use 32-Bit Door Protocol <Badge type="tip" text="use_32_open_door_protocol" /> <Badge type="info" text="Disabled by default" />
 This guarantees the long door opener telegram is used and adds a serial number to the short door opener telegram.
 
@@ -108,6 +156,36 @@ Sets the indoor station handset door call volume.
 
 ### Volume: Handset Internal Call <Badge type="tip" text="indoor_station_volume_handset_internal_call" /> <Badge type="info" text="Disabled by default" />
 Sets the indoor station handset internal call volume.
+
+### Parallel Serial Number 2 <Badge type="tip" text="indoor_station_parallel_serial_number_2" /> <Badge type="info" text="Disabled by default" />
+Sets the second parallel serial number. It is also the target of the internal call of the light button.
+
+### Function Button: LED <Badge type="tip" text="indoor_station_function_button_led" /> <Badge type="info" text="Disabled by default" />
+Enables the LED of the function button. It is switched by the two control functions below.
+
+### Function Button: LED Serial Number <Badge type="tip" text="indoor_station_function_button_led_serial_number" /> <Badge type="info" text="Disabled by default" />
+Sets the serial number of the device whose control functions switch the LED of the function button. `1048575` uses the own serial number of the indoor station.
+
+### Function Button: LED Control Function 1 <Badge type="tip" text="indoor_station_function_button_led_control_function_1" /> <Badge type="info" text="Disabled by default" />
+Sets the first control function the LED of the function button reacts to.
+
+### Function Button: LED Control Function 2 <Badge type="tip" text="indoor_station_function_button_led_control_function_2" /> <Badge type="info" text="Disabled by default" />
+Sets the second control function the LED of the function button reacts to.
+
+### Function Button: Serial Number <Badge type="tip" text="indoor_station_function_button_serial_number" /> <Badge type="info" text="Disabled by default" />
+Sets the serial number which the function button uses for call forwarding and internal calls.
+
+### Video: Duration <Badge type="tip" text="indoor_station_video_duration" /> <Badge type="info" text="Disabled by default" />
+Sets the time in seconds until the video image turns off. `0` means unlimited.
+
+### Video: Brightness <Badge type="tip" text="indoor_station_video_brightness" /> <Badge type="info" text="Disabled by default" />
+Sets the brightness of the video image.
+
+### Video: Contrast <Badge type="tip" text="indoor_station_video_contrast" /> <Badge type="info" text="Disabled by default" />
+Sets the contrast of the video image.
+
+### Video: Hue <Badge type="tip" text="indoor_station_video_hue" /> <Badge type="info" text="Disabled by default" />
+Sets the hue of the video image.
 
 
 ## Texts
@@ -246,6 +324,12 @@ Sets the indoor station ringtone for internal calls.
 
 ##### Options:
 - **Ringtone 1 ... 13**
+
+### Function Button: Action <Badge type="tip" text="indoor_station_function_button_action" /> <Badge type="info" text="Disabled by default" />
+Sets what the function button of the indoor station does.
+
+### Light Button: Action <Badge type="tip" text="indoor_station_light_button_action" /> <Badge type="info" text="Disabled by default" />
+Sets what the light button of the indoor station does.
 
 
 ## Locks

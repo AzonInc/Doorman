@@ -26,6 +26,9 @@ namespace esphome::tc_bus
     {
         ESP_LOGCONFIG(TAG, "Running setup");
 
+        // Limits of an unknown model until the model is set
+        this->update_entity_limits();
+
         if (this->tc_bus_->is_failed())
         {
             this->mark_failed(LOG_STR("TC:BUS failed to setup!"));
@@ -176,6 +179,64 @@ namespace esphome::tc_bus
         #endif
     }
 
+    void TCBusDeviceComponent::update_entity_limits()
+    {
+        // The limits are part of the entity description, Home Assistant picks them up with the next connection
+        #ifdef USE_SELECT
+        const uint8_t ringtone_count = getRingtoneCount(this->model_data_);
+        FixedVector<const char *> ringtone_options;
+        ringtone_options.init(ringtone_count);
+        for (uint8_t i = 0; i < ringtone_count; i++)
+        {
+            ringtone_options.push_back(ringtones[i]);
+        }
+
+        if (this->ringtone_entrance_door_call_select_ != nullptr)
+        {
+            this->ringtone_entrance_door_call_select_->traits.set_options(ringtone_options);
+        }
+        if (this->ringtone_second_entrance_door_call_select_ != nullptr)
+        {
+            // Most models can use the ringtone of the first entrance door call
+            const bool same_as_first = supportsRingtoneSameAsFirst(this->model_);
+            FixedVector<const char *> second_ringtone_options;
+            second_ringtone_options.init(ringtone_count + (same_as_first ? 1 : 0));
+            for (uint8_t i = 0; i < ringtone_count; i++)
+            {
+                second_ringtone_options.push_back(ringtones[i]);
+            }
+            if (same_as_first)
+            {
+                second_ringtone_options.push_back(RINGTONE_SAME_AS_FIRST_NAME);
+            }
+            this->ringtone_second_entrance_door_call_select_->traits.set_options(second_ringtone_options);
+        }
+        if (this->ringtone_floor_call_select_ != nullptr)
+        {
+            this->ringtone_floor_call_select_->traits.set_options(ringtone_options);
+        }
+        if (this->ringtone_internal_call_select_ != nullptr)
+        {
+            this->ringtone_internal_call_select_->traits.set_options(ringtone_options);
+        }
+        #endif
+
+        #ifdef USE_NUMBER
+        if (this->volume_ringtone_number_ != nullptr)
+        {
+            this->volume_ringtone_number_->traits.set_max_value(getSettingMaxValue(SETTING_VOLUME_RINGTONE, this->model_data_));
+        }
+        if (this->volume_handset_door_call_number_ != nullptr)
+        {
+            this->volume_handset_door_call_number_->traits.set_max_value(getSettingMaxValue(SETTING_VOLUME_HANDSET_DOOR_CALL, this->model_data_));
+        }
+        if (this->volume_handset_internal_call_number_ != nullptr)
+        {
+            this->volume_handset_internal_call_number_->traits.set_max_value(getSettingMaxValue(SETTING_VOLUME_HANDSET_INTERNAL_CALL, this->model_data_));
+        }
+        #endif
+    }
+
     void TCBusDeviceComponent::set_model(Model model, bool save)
     {
         bool changed = model != this->model_;
@@ -183,6 +244,9 @@ namespace esphome::tc_bus
 
         this->model_ = model;
         this->model_data_ = getModelData(model);
+
+        // Ringtones and volume levels depend on the model
+        this->update_entity_limits();
 
         // Save to flash
         if (save)
@@ -245,7 +309,7 @@ namespace esphome::tc_bus
                     // Fill side memory buffer with default values (0xFF)
                     for (uint8_t side = 1; side <= this->model_data_.sides; side++)
                     {
-                        size_t offset = get_page_offset(side);
+                        size_t offset = get_page_offset(getPageNumber(this->model_data_, side));
                         memset(&this->memory_buffer_[offset], 0xFF, this->model_data_.memory_size_side);
                     }
                 }
@@ -454,6 +518,22 @@ namespace esphome::tc_bus
         LOG_SWITCH("    ", "Door opener requires door readiness", this->door_opener_requires_door_readiness_switch_);
         LOG_SWITCH("    ", "Door opener requires active call", this->door_opener_requires_active_call_switch_);
         LOG_SWITCH("    ", "Address Lock", this->address_lock_switch_);
+        LOG_SWITCH("    ", "Ringtone Selection Lock", this->ringtone_selection_lock_switch_);
+        LOG_SWITCH("    ", "Ringtone Mute Button Lock", this->ringtone_mute_button_lock_switch_);
+        LOG_SWITCH("    ", "Ambient Light In Standby", this->ambient_light_in_standby_switch_);
+        LOG_SWITCH("    ", "Ambient Light Manual Lock", this->ambient_light_manual_lock_switch_);
+        LOG_SWITCH("    ", "Ambient Light On Call", this->ambient_light_on_call_switch_);
+        LOG_SWITCH("    ", "Separate Call Volumes", this->separate_call_volumes_switch_);
+        LOG_SWITCH("    ", "Door Opener Automatic Delay", this->door_opener_automatic_delay_switch_);
+        LOG_SWITCH("    ", "Floor Door Opener", this->floor_door_opener_switch_);
+        LOG_SWITCH("    ", "Push To Talk", this->push_to_talk_switch_);
+        LOG_SWITCH("    ", "Video Privacy Lock", this->video_privacy_lock_switch_);
+        LOG_SWITCH("    ", "Function Button LED", this->function_button_led_switch_);
+        LOG_SWITCH("    ", "Video On Parallel Call", this->video_on_parallel_call_switch_);
+        LOG_SWITCH("    ", "Door Opener Led Blink In Call", this->door_opener_led_blink_in_call_switch_);
+        LOG_SWITCH("    ", "Floor Video", this->floor_video_switch_);
+        LOG_SWITCH("    ", "Light Function", this->light_function_switch_);
+        LOG_SWITCH("    ", "Programming Lock", this->programming_lock_switch_);
         #endif
 
         #ifdef USE_NUMBER
@@ -468,6 +548,19 @@ namespace esphome::tc_bus
         LOG_NUMBER("    ", "Door Readiness Duration", this->door_readiness_duration_number_);
         LOG_NUMBER("    ", "Call Time Duration", this->call_time_duration_number_);
         LOG_NUMBER("    ", "Door Opener Duration", this->door_opener_duration_number_);
+        LOG_NUMBER("    ", "Vas Address Divider", this->vas_address_divider_number_);
+        LOG_NUMBER("    ", "Video Brightness", this->video_brightness_number_);
+        LOG_NUMBER("    ", "Video Contrast", this->video_contrast_number_);
+        LOG_NUMBER("    ", "Video Hue", this->video_hue_number_);
+        LOG_NUMBER("    ", "Video Duration", this->video_duration_number_);
+        LOG_NUMBER("    ", "Function Button Serial Number", this->function_button_serial_number_number_);
+        LOG_NUMBER("    ", "Parallel Serial Number 2", this->parallel_serial_number_2_number_);
+        LOG_NUMBER("    ", "Function Button LED Serial Number", this->function_button_led_serial_number_number_);
+        LOG_NUMBER("    ", "Function Button LED Control Function 1", this->function_button_led_control_function_1_number_);
+        LOG_NUMBER("    ", "Function Button LED Control Function 2", this->function_button_led_control_function_2_number_);
+        LOG_NUMBER("    ", "Ring Duration", this->ring_duration_number_);
+        LOG_NUMBER("    ", "Volume Speech", this->volume_speech_number_);
+        LOG_NUMBER("    ", "Volume Acknowledge Tone", this->volume_acknowledge_tone_number_);
         #endif
 
         #ifdef USE_SELECT
@@ -477,6 +570,9 @@ namespace esphome::tc_bus
         LOG_SELECT("    ", "Ringtone Second Entrance Door Call", this->ringtone_second_entrance_door_call_select_);
         LOG_SELECT("    ", "Ringtone Floor Call", this->ringtone_floor_call_select_);
         LOG_SELECT("    ", "Ringtone Internal Call", this->ringtone_internal_call_select_);
+        LOG_SELECT("    ", "Function Button Action", this->function_button_action_select_);
+        LOG_SELECT("    ", "Light Button Action", this->light_button_action_select_);
+        LOG_SELECT("    ", "Acknowledge Tone", this->acknowledge_tone_select_);
         #endif
     }
 
@@ -500,6 +596,29 @@ namespace esphome::tc_bus
             reading_memory_timeout_ = 0; // Reset
             ESP_LOGW(TAG, "Memory reading stuck - retry #%i", reading_memory_try_);
             read_selected_memory_block();
+        }
+
+        if (write_verify_timeout_ != 0 && now_millis > write_verify_timeout_)
+        {
+            write_verify_timeout_ = 0; // Reset
+
+            if (write_verify_wait_group_)
+            {
+                // The devices of the group had time to answer, now the page can be selected
+                write_verify_wait_group_ = false;
+                write_verify_select_page_();
+            }
+            else if (write_verify_wait_ack_)
+            {
+                // Not every device answers the page selection, the read back still verifies the result
+                ESP_LOGD(TAG, "No answer to the selection of memory page %i, continue anyway.", write_verify_page_);
+                write_verify_begin_blocks_();
+            }
+            else
+            {
+                ESP_LOGW(TAG, "No answer while verifying the written memory - try #%i", write_verify_try_);
+                write_verify_block_();
+            }
         }
 
         // Process flows for physical devices only
@@ -1048,6 +1167,39 @@ namespace esphome::tc_bus
             // Flow handling
             if (this->current_flow_ != FLOW_NONE)
             {
+                if (telegram_data.type == TELEGRAM_TYPE_ACK_STATUS && this->current_flow_ == FLOW_WRITE_MEMORY_VERIFY)
+                {
+                    if (write_verify_wait_group_)
+                    {
+                        // Answer to the selection of the device group, not relevant
+                        return true;
+                    }
+                    else if (write_verify_wait_ack_)
+                    {
+                        // Answer to the selection of the memory page
+                        if (telegram_data.payload == 0)
+                        {
+                            ESP_LOGE(TAG,   "The device rejected the selection of memory page %i.\n"
+                                            "  Please activate the programming mode of the device and try again.",
+                                            write_verify_page_);
+                            write_verify_finish_(false);
+                        }
+                        else
+                        {
+                            ESP_LOGD(TAG, "Memory page %i selected.", write_verify_page_);
+                            write_verify_begin_blocks_();
+                        }
+
+                        // Do not proceed
+                        return true;
+                    }
+                    else if (telegram_data.payload != 1)
+                    {
+                        // Answer to a write telegram, the read back decides about a retry
+                        ESP_LOGD(TAG, "The device did not confirm a memory write (status %" PRIX32 ").", static_cast<uint32_t>(telegram_data.payload));
+                    }
+                }
+
                 if(telegram_data.type == TELEGRAM_TYPE_ACK_DATA)
                 {
                     if (this->current_flow_ == FLOW_READ_MEMORY)
@@ -1070,7 +1222,7 @@ namespace esphome::tc_bus
                         // Save Data to memory buffer
                         if(this->memory_buffer_ != nullptr)
                         {
-                            size_t offset = get_page_offset(this->reading_memory_current_page_);
+                            size_t offset = get_page_offset(getPageNumber(this->model_data_, this->reading_memory_current_page_));
                             uint16_t write_index = offset + (reading_memory_count_ * 4);
                             if (write_index + 3 < this->memory_buffer_size_)
                             {
@@ -1158,7 +1310,7 @@ namespace esphome::tc_bus
                         // Save Data to memory Store
                         if(this->memory_buffer_ != nullptr)
                         {
-                            size_t offset = get_page_offset(this->reading_memory_current_page_);
+                            size_t offset = get_page_offset(getPageNumber(this->model_data_, this->reading_memory_current_page_));
                             uint16_t write_index = offset + (reading_memory_count_ * 4);
 
                             if (write_index + 3 < this->memory_buffer_size_)
@@ -1189,6 +1341,77 @@ namespace esphome::tc_bus
 
                         // Complete this request and process next in queue
                         this->complete_current_flow();
+
+                        // Do not proceed
+                        return true;
+                    }
+                    else if (current_flow_ == FLOW_WRITE_MEMORY_VERIFY)
+                    {
+                        if (write_verify_wait_group_ || write_verify_wait_ack_ || this->memory_buffer_ == nullptr)
+                        {
+                            // No block was requested yet
+                            return true;
+                        }
+
+                        write_verify_timeout_ = 0;
+
+                        const uint8_t address = write_verify_first_ + (write_verify_current_ * 4);
+                        const size_t index = get_page_offset(write_verify_page_) + address;
+                        const uint8_t actual[4] = {
+                            static_cast<uint8_t>((telegram_data.raw >> 24) & 0xFF),
+                            static_cast<uint8_t>((telegram_data.raw >> 16) & 0xFF),
+                            static_cast<uint8_t>((telegram_data.raw >> 8) & 0xFF),
+                            static_cast<uint8_t>(telegram_data.raw & 0xFF)
+                        };
+
+                        if (std::memcmp(&this->memory_buffer_[index], actual, 4) == 0)
+                        {
+                            ESP_LOGD(TAG, "Memory block at address %i verified.", address);
+
+                            write_verify_current_++;
+                            write_verify_try_ = 0;
+
+                            if (write_verify_current_ < write_verify_count_)
+                            {
+                                // Next block of this page
+                                if (write_verify_full_)
+                                {
+                                    write_verify_dirty_ = 0x03;
+                                }
+                                else
+                                {
+                                    write_verify_mark_dirty_(&write_verify_backup_[write_verify_current_ * 4]);
+                                }
+                                write_verify_block_();
+                            }
+                            else if (write_verify_full_ && write_verify_page_ != write_verify_last_page_)
+                            {
+                                // Next page of the complete memory
+                                write_verify_page_ = getPageNumber(this->model_data_, getPageSide(this->model_data_, write_verify_page_) + 1);
+                                write_verify_select_page_();
+                            }
+                            else
+                            {
+                                write_verify_finish_(true);
+                            }
+                        }
+                        else
+                        {
+                            ESP_LOGW(TAG,   "Memory block at address %i differs after writing:\n"
+                                            "  Expected: %02X %02X %02X %02X\n"
+                                            "  Device: %02X %02X %02X %02X",
+                                            address,
+                                            this->memory_buffer_[index], this->memory_buffer_[index + 1], this->memory_buffer_[index + 2], this->memory_buffer_[index + 3],
+                                            actual[0], actual[1], actual[2], actual[3]);
+
+                            // The device content is the state to continue with
+                            if (!write_verify_full_)
+                            {
+                                std::memcpy(&write_verify_backup_[write_verify_current_ * 4], actual, 4);
+                            }
+                            write_verify_mark_dirty_(actual);
+                            write_verify_block_();
+                        }
 
                         // Do not proceed
                         return true;
@@ -1751,7 +1974,8 @@ namespace esphome::tc_bus
             }
             if (supports_setting(SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL))
             {
-                ESP_LOGI(TAG, "    Second Entrance Door Call: %s", int_to_ringtone(get_setting(SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL)));
+                const uint32_t second_ringtone = get_setting(SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL);
+                ESP_LOGI(TAG, "    Second Entrance Door Call: %s", second_ringtone == RINGTONE_SAME_AS_FIRST ? RINGTONE_SAME_AS_FIRST_NAME : int_to_ringtone(second_ringtone));
             }
             if (supports_setting(SETTING_RINGTONE_INTERNAL_CALL))
             {
@@ -1807,7 +2031,8 @@ namespace esphome::tc_bus
             }
             if (this->ringtone_second_entrance_door_call_select_)
             {
-                this->ringtone_second_entrance_door_call_select_->publish_state(int_to_ringtone(get_setting(SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL)));
+                const uint32_t second_ringtone = get_setting(SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL);
+                this->ringtone_second_entrance_door_call_select_->publish_state(second_ringtone == RINGTONE_SAME_AS_FIRST ? RINGTONE_SAME_AS_FIRST_NAME : int_to_ringtone(second_ringtone));
             }
             if (this->ringtone_floor_call_select_)
             {
@@ -1816,6 +2041,24 @@ namespace esphome::tc_bus
             if (this->ringtone_internal_call_select_)
             {
                 this->ringtone_internal_call_select_->publish_state(int_to_ringtone(get_setting(SETTING_RINGTONE_INTERNAL_CALL)));
+            }
+            if (this->function_button_action_select_ != nullptr)
+            {
+                // Values without a matching option are kept in the device and not shown
+                size_t index = get_setting(SETTING_FUNCTION_BUTTON_ACTION);
+                if (this->function_button_action_select_->has_index(index))
+                {
+                    this->function_button_action_select_->publish_state(index);
+                }
+            }
+            if (this->light_button_action_select_ != nullptr)
+            {
+                // Values without a matching option are kept in the device and not shown
+                size_t index = get_setting(SETTING_LIGHT_BUTTON_ACTION);
+                if (this->light_button_action_select_->has_index(index))
+                {
+                    this->light_button_action_select_->publish_state(index);
+                }
             }
             #endif
 
@@ -1840,6 +2083,46 @@ namespace esphome::tc_bus
             {
                 this->volume_ringtone_number_->publish_state(get_setting(SETTING_VOLUME_RINGTONE));
             }
+            if (this->vas_address_divider_number_ != nullptr)
+            {
+                this->vas_address_divider_number_->publish_state(get_setting(SETTING_VAS_ADDRESS_DIVIDER));
+            }
+            if (this->video_brightness_number_ != nullptr)
+            {
+                this->video_brightness_number_->publish_state(get_setting(SETTING_VIDEO_BRIGHTNESS));
+            }
+            if (this->video_contrast_number_ != nullptr)
+            {
+                this->video_contrast_number_->publish_state(get_setting(SETTING_VIDEO_CONTRAST));
+            }
+            if (this->video_hue_number_ != nullptr)
+            {
+                this->video_hue_number_->publish_state(get_setting(SETTING_VIDEO_HUE));
+            }
+            if (this->video_duration_number_ != nullptr)
+            {
+                this->video_duration_number_->publish_state(get_setting(SETTING_VIDEO_DURATION));
+            }
+            if (this->function_button_serial_number_number_ != nullptr)
+            {
+                this->function_button_serial_number_number_->publish_state(get_setting(SETTING_FUNCTION_BUTTON_SERIAL_NUMBER));
+            }
+            if (this->parallel_serial_number_2_number_ != nullptr)
+            {
+                this->parallel_serial_number_2_number_->publish_state(get_setting(SETTING_PARALLEL_SERIAL_NUMBER_2));
+            }
+            if (this->function_button_led_serial_number_number_ != nullptr)
+            {
+                this->function_button_led_serial_number_number_->publish_state(get_setting(SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER));
+            }
+            if (this->function_button_led_control_function_1_number_ != nullptr)
+            {
+                this->function_button_led_control_function_1_number_->publish_state(get_setting(SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1));
+            }
+            if (this->function_button_led_control_function_2_number_ != nullptr)
+            {
+                this->function_button_led_control_function_2_number_->publish_state(get_setting(SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2));
+            }
             #endif
 
             #ifdef USE_SWITCH
@@ -1858,6 +2141,62 @@ namespace esphome::tc_bus
             if (this->call_time_unlimited_switch_)
             {
                 this->call_time_unlimited_switch_->publish_state(get_setting(SETTING_CALL_TIME_UNLIMITED) == 1);
+            }
+            if (this->ringtone_selection_lock_switch_ != nullptr)
+            {
+                this->ringtone_selection_lock_switch_->publish_state(get_setting(SETTING_RINGTONE_SELECTION_LOCK) == 1);
+            }
+            if (this->ringtone_mute_button_lock_switch_ != nullptr)
+            {
+                this->ringtone_mute_button_lock_switch_->publish_state(get_setting(SETTING_RINGTONE_MUTE_BUTTON_LOCK) == 1);
+            }
+            if (this->ambient_light_in_standby_switch_ != nullptr)
+            {
+                this->ambient_light_in_standby_switch_->publish_state(get_setting(SETTING_AMBIENT_LIGHT_IN_STANDBY) == 1);
+            }
+            if (this->ambient_light_manual_lock_switch_ != nullptr)
+            {
+                this->ambient_light_manual_lock_switch_->publish_state(get_setting(SETTING_AMBIENT_LIGHT_MANUAL_LOCK) == 1);
+            }
+            if (this->ambient_light_on_call_switch_ != nullptr)
+            {
+                this->ambient_light_on_call_switch_->publish_state(get_setting(SETTING_AMBIENT_LIGHT_ON_CALL) == 1);
+            }
+            if (this->separate_call_volumes_switch_ != nullptr)
+            {
+                this->separate_call_volumes_switch_->publish_state(get_setting(SETTING_SEPARATE_CALL_VOLUMES) == 1);
+            }
+            if (this->door_opener_automatic_delay_switch_ != nullptr)
+            {
+                this->door_opener_automatic_delay_switch_->publish_state(get_setting(SETTING_DOOR_OPENER_AUTOMATIC_DELAY) == 1);
+            }
+            if (this->floor_door_opener_switch_ != nullptr)
+            {
+                this->floor_door_opener_switch_->publish_state(get_setting(SETTING_FLOOR_DOOR_OPENER) == 1);
+            }
+            if (this->push_to_talk_switch_ != nullptr)
+            {
+                this->push_to_talk_switch_->publish_state(get_setting(SETTING_PUSH_TO_TALK) == 1);
+            }
+            if (this->video_privacy_lock_switch_ != nullptr)
+            {
+                this->video_privacy_lock_switch_->publish_state(get_setting(SETTING_VIDEO_PRIVACY_LOCK) == 1);
+            }
+            if (this->function_button_led_switch_ != nullptr)
+            {
+                this->function_button_led_switch_->publish_state(get_setting(SETTING_FUNCTION_BUTTON_LED) == 1);
+            }
+            if (this->video_on_parallel_call_switch_ != nullptr)
+            {
+                this->video_on_parallel_call_switch_->publish_state(get_setting(SETTING_VIDEO_ON_PARALLEL_CALL) == 1);
+            }
+            if (this->door_opener_led_blink_in_call_switch_ != nullptr)
+            {
+                this->door_opener_led_blink_in_call_switch_->publish_state(get_setting(SETTING_DOOR_OPENER_LED_BLINK_IN_CALL) == 1);
+            }
+            if (this->floor_video_switch_ != nullptr)
+            {
+                this->floor_video_switch_->publish_state(get_setting(SETTING_FLOOR_VIDEO) == 1);
             }
             #endif
         }
@@ -1913,7 +2252,7 @@ namespace esphome::tc_bus
                 }
             }
 
-            uint8_t button_rows = get_setting(SETTING_BUTTON_ROWS);
+            uint8_t button_rows = get_doorbell_button_rows();
             uint8_t button_cols = 1;
 
             if (this->model_ == MODEL_AS_TCU3     || this->model_ == MODEL_AS_TCU3_EX1 || this->model_ == MODEL_AS_TCU3_EX2 || 
@@ -2055,7 +2394,7 @@ namespace esphome::tc_bus
             }
             if (this->door_opener_duration_number_ != nullptr)
             {
-                this->door_opener_duration_number_->publish_state(get_setting(SETTING_DOOR_OPENER_DURATION) * 8);
+                this->door_opener_duration_number_->publish_state(get_setting(SETTING_DOOR_OPENER_DURATION));
             }
             if (this->call_time_duration_number_ != nullptr)
             {
@@ -2063,7 +2402,19 @@ namespace esphome::tc_bus
             }
             if (this->door_readiness_duration_number_ != nullptr)
             {
-                this->door_readiness_duration_number_->publish_state(get_setting(SETTING_DOOR_READINESS_DURATION));
+                this->door_readiness_duration_number_->publish_state(get_setting(SETTING_DOOR_READINESS_DURATION) * 8);
+            }
+            if (this->ring_duration_number_ != nullptr)
+            {
+                this->ring_duration_number_->publish_state(get_setting(SETTING_RING_DURATION));
+            }
+            if (this->volume_speech_number_ != nullptr)
+            {
+                this->volume_speech_number_->publish_state(get_setting(SETTING_VOLUME_SPEECH));
+            }
+            if (this->volume_acknowledge_tone_number_ != nullptr)
+            {
+                this->volume_acknowledge_tone_number_->publish_state(get_setting(SETTING_VOLUME_ACKNOWLEDGE_TONE));
             }
             #endif
 
@@ -2084,6 +2435,26 @@ namespace esphome::tc_bus
             {
                 this->door_opener_requires_active_call_switch_->publish_state(get_setting(SETTING_DOOR_OPENER_REQUIRES_ACTIVE_CALL) == 1);
             }
+            if (this->light_function_switch_ != nullptr)
+            {
+                this->light_function_switch_->publish_state(get_setting(SETTING_LIGHT_FUNCTION) == 1);
+            }
+            if (this->programming_lock_switch_ != nullptr)
+            {
+                this->programming_lock_switch_->publish_state(get_setting(SETTING_PROGRAMMING_LOCK) == 1);
+            }
+            #endif
+
+            #ifdef USE_SELECT
+            if (this->acknowledge_tone_select_ != nullptr)
+            {
+                // Values without a matching option are kept in the device and not shown
+                size_t index = get_setting(SETTING_ACKNOWLEDGE_TONE);
+                if (this->acknowledge_tone_select_->has_index(index))
+                {
+                    this->acknowledge_tone_select_->publish_state(index);
+                }
+            }
             #endif
         }
         else
@@ -2098,14 +2469,14 @@ namespace esphome::tc_bus
         ESP_LOGI(TAG, "    Button [%i,%i]:", row, col);
         
         ESP_LOGI(TAG, "      Primary Action: %s", doorbell_button_action_to_string(btn.primary_action));
-        if (btn.primary_action != DOORBELL_BUTTON_ACTION_NONE && btn.primary_action != DOORBELL_BUTTON_ACTION_LIGHT)
+        if (btn.primary_action == DOORBELL_BUTTON_ACTION_DOOR_CALL || btn.primary_action == DOORBELL_BUTTON_ACTION_CONTROL_FUNCTION)
         {
             ESP_LOGI(TAG, "        Payload: %" PRIu32, btn.primary_payload);
         }
         if (btn.primary_action == DOORBELL_BUTTON_ACTION_DOOR_CALL)
         {
             ESP_LOGI(TAG, "      Secondary Action: %s", doorbell_button_action_to_string(btn.secondary_action));
-            if (btn.secondary_action != DOORBELL_BUTTON_ACTION_NONE && btn.secondary_action != DOORBELL_BUTTON_ACTION_LIGHT)
+            if (btn.secondary_action == DOORBELL_BUTTON_ACTION_DOOR_CALL)
             {
                 ESP_LOGI(TAG, "        Payload: %" PRIu32, btn.secondary_payload);
             }
@@ -2301,6 +2672,9 @@ namespace esphome::tc_bus
             case FLOW_IDENTIFY_DEVICE:
                 flow.component->execute_identify_device();
                 break;
+            case FLOW_WRITE_MEMORY_VERIFY:
+                flow.component->execute_write_memory_verify(flow);
+                break;
             case FLOW_NONE:
             default:
                 ESP_LOGW(flow.component->TAG, "Invalid flow type %d, skipping.", flow.type);
@@ -2321,6 +2695,250 @@ namespace esphome::tc_bus
         current_flow_ = FLOW_NONE;
 
         s_last_flow_completion_time = millis();
+    }
+
+    void TCBusDeviceComponent::execute_write_memory_verify(const TCBusDeviceFlowQueueItem &flow)
+    {
+        write_verify_full_ = flow.full;
+        write_verify_page_ = flow.page;
+        write_verify_last_page_ = flow.full ? getPageNumber(this->model_data_, this->model_data_.sides) : flow.page;
+        write_verify_first_ = flow.index;
+        write_verify_count_ = flow.block_count;
+        write_verify_reset_ = flow.reset;
+        std::memcpy(write_verify_backup_, flow.backup, sizeof(write_verify_backup_));
+        std::memcpy(write_verify_mask_, flow.mask, sizeof(write_verify_mask_));
+
+        if (!write_verify_full_ && this->memory_buffer_ != nullptr)
+        {
+            // Apply the change again, an earlier write of the same block might have been discarded in the meantime
+            const size_t data_index = get_page_offset(flow.page) + flow.index;
+            for (size_t i = 0; i < static_cast<size_t>(flow.block_count) * 4 && i < sizeof(flow.data) && (data_index + i) < this->memory_buffer_size_; i++)
+            {
+                this->memory_buffer_[data_index + i] = (this->memory_buffer_[data_index + i] & ~flow.mask[i]) | (flow.data[i] & flow.mask[i]);
+            }
+        }
+
+        if (write_verify_full_)
+        {
+            ESP_LOGD(TAG, "Write the complete memory and verify it.");
+        }
+        else
+        {
+            ESP_LOGD(TAG, "Write memory of page %i, address %i to %i and verify it.", write_verify_page_, write_verify_first_, write_verify_first_ + (write_verify_count_ * 4) - 1);
+        }
+
+        send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_GROUP, 0, this->model_data_.device_group);
+
+        // The devices of the group answer the selection, the page is selected afterwards
+        // to be able to tell its answer apart
+        write_verify_wait_ack_ = false;
+        write_verify_wait_group_ = true;
+        write_verify_try_ = 0;
+        write_verify_timeout_ = millis() + WRITE_VERIFY_GROUP_DELAY_MS;
+    }
+
+    void TCBusDeviceComponent::write_verify_select_page_()
+    {
+        if (write_verify_full_)
+        {
+            // The complete page is written
+            const size_t page_size = (write_verify_page_ == 0) ? this->model_data_.memory_size : this->model_data_.memory_size_side;
+            write_verify_first_ = 0;
+            write_verify_count_ = page_size / 4;
+        }
+
+        write_verify_current_ = 0;
+        write_verify_try_ = 0;
+
+        if (write_verify_count_ == 0)
+        {
+            ESP_LOGE(TAG, "Memory page %i has no content to write.", write_verify_page_);
+            write_verify_finish_(false);
+            return;
+        }
+
+        send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE, write_verify_page_);
+
+        // The answer tells whether the device accepts changes, it is evaluated in on_receive
+        write_verify_wait_ack_ = true;
+        write_verify_timeout_ = millis() + WRITE_VERIFY_ACK_TIMEOUT_MS;
+    }
+
+    void TCBusDeviceComponent::write_verify_begin_blocks_()
+    {
+        write_verify_wait_ack_ = false;
+        write_verify_timeout_ = 0;
+
+        if (write_verify_full_)
+        {
+            write_verify_dirty_ = 0x03;
+        }
+        else
+        {
+            write_verify_mark_dirty_(write_verify_backup_);
+        }
+        write_verify_block_();
+    }
+
+    TCBusDeviceFlowQueueItem TCBusDeviceComponent::begin_memory_write_(uint8_t page, uint8_t first_byte, uint8_t last_byte)
+    {
+        // Has to be called before the memory buffer is changed, the backup is used to
+        // write only the changed words and to discard the change if the device rejects it
+        TCBusDeviceFlowQueueItem flow{};
+        flow.type = FLOW_WRITE_MEMORY_VERIFY;
+        flow.component = this;
+        flow.page = page;
+        flow.index = first_byte & ~0x03;
+        flow.block_count = (((last_byte & ~0x03) - flow.index) / 4) + 1;
+
+        const size_t backup_index = get_page_offset(page) + flow.index;
+        for (size_t i = 0; i < sizeof(flow.backup) && (backup_index + i) < this->memory_buffer_size_; i++)
+        {
+            flow.backup[i] = this->memory_buffer_[backup_index + i];
+        }
+
+        return flow;
+    }
+
+    bool TCBusDeviceComponent::queue_memory_write_(TCBusDeviceFlowQueueItem &flow)
+    {
+        // Has to be called after the memory buffer was changed, the content is applied again when the write starts
+        const size_t data_index = get_page_offset(flow.page) + flow.index;
+        for (size_t i = 0; i < sizeof(flow.data) && (data_index + i) < this->memory_buffer_size_; i++)
+        {
+            flow.data[i] = this->memory_buffer_[data_index + i];
+        }
+
+        if (flow.block_count == 0 || flow.block_count > WRITE_VERIFY_MAX_BLOCKS || !s_flow_queue.push(flow))
+        {
+            ESP_LOGE(TAG, "Unable to queue the memory write, the change is discarded.");
+
+            const size_t backup_index = get_page_offset(flow.page) + flow.index;
+            for (size_t i = 0; i < sizeof(flow.backup) && (backup_index + i) < this->memory_buffer_size_; i++)
+            {
+                this->memory_buffer_[backup_index + i] = flow.backup[i];
+            }
+            return false;
+        }
+
+        return true;
+    }
+
+    void TCBusDeviceComponent::write_verify_mark_dirty_(const uint8_t *reference)
+    {
+        // Only the two byte words which differ from the reference are written
+        const size_t index = get_page_offset(write_verify_page_) + write_verify_first_ + (write_verify_current_ * 4);
+
+        write_verify_dirty_ = 0;
+        if (this->memory_buffer_ == nullptr || index + 3 >= this->memory_buffer_size_)
+        {
+            return;
+        }
+
+        if (std::memcmp(&this->memory_buffer_[index], reference, 2) != 0)
+        {
+            write_verify_dirty_ |= 0x01;
+        }
+        if (std::memcmp(&this->memory_buffer_[index + 2], reference + 2, 2) != 0)
+        {
+            write_verify_dirty_ |= 0x02;
+        }
+    }
+
+    void TCBusDeviceComponent::write_verify_block_()
+    {
+        const uint8_t address = write_verify_first_ + (write_verify_current_ * 4);
+        const size_t index = get_page_offset(write_verify_page_) + address;
+
+        if (this->memory_buffer_ == nullptr || index + 3 >= this->memory_buffer_size_ || write_verify_try_ >= WRITE_VERIFY_MAX_TRIES)
+        {
+            write_verify_finish_(false);
+            return;
+        }
+
+        if (write_verify_dirty_ & 0x01)
+        {
+            send_telegram(TELEGRAM_TYPE_WRITE_MEMORY, address, (this->memory_buffer_[index] << 8) | this->memory_buffer_[index + 1]);
+        }
+        if (write_verify_dirty_ & 0x02)
+        {
+            send_telegram(TELEGRAM_TYPE_WRITE_MEMORY, address + 2, (this->memory_buffer_[index + 2] << 8) | this->memory_buffer_[index + 3]);
+        }
+
+        // Read the block back, the answer is compared in on_receive
+        send_telegram(TELEGRAM_TYPE_READ_MEMORY_BLOCK, address, 0, this->serial_number_);
+
+        write_verify_try_++;
+        write_verify_timeout_ = millis() + WRITE_VERIFY_TIMEOUT_MS;
+    }
+
+    void TCBusDeviceComponent::write_verify_finish_(bool verified)
+    {
+        write_verify_timeout_ = 0;
+        write_verify_wait_group_ = false;
+        write_verify_wait_ack_ = false;
+
+        if (verified)
+        {
+            ESP_LOGI(TAG, "The device confirmed the written memory.");
+        }
+        else
+        {
+            if (write_verify_try_ > 0)
+            {
+                ESP_LOGE(TAG,   "The written memory could not be verified after %i tries.\n"
+                                "  The device might require the programming mode or does not allow this change.",
+                                write_verify_try_);
+            }
+
+            if (write_verify_full_)
+            {
+                ESP_LOGE(TAG, "Writing the complete memory failed at page %i, the memory is read again.", write_verify_page_);
+            }
+            else
+            {
+                ESP_LOGE(TAG, "The change is discarded.");
+            }
+
+            // Blocks which were not confirmed fall back to the last known content of the device
+            for (uint8_t block = write_verify_current_; !write_verify_full_ && block < write_verify_count_; block++)
+            {
+                const size_t index = get_page_offset(write_verify_page_) + write_verify_first_ + (block * 4);
+                if (this->memory_buffer_ != nullptr && index + 3 < this->memory_buffer_size_)
+                {
+                    // Only the bits of this change, other queued changes of the same block are kept
+                    for (uint8_t i = 0; i < 4; i++)
+                    {
+                        const uint8_t mask = write_verify_mask_[block * 4 + i];
+                        this->memory_buffer_[index + i] = (this->memory_buffer_[index + i] & ~mask) | (write_verify_backup_[block * 4 + i] & mask);
+                    }
+                }
+            }
+        }
+
+        // Leave the memory mode of the device
+        if (write_verify_reset_)
+        {
+            if (!(this->model_data_.capabilities & CAP_INDIVIDUAL_RESET))
+            {
+                send_telegram(TELEGRAM_TYPE_RESET);
+            }
+            else
+            {
+                send_telegram(TELEGRAM_TYPE_CONTROL_FUNCTION, 0, 0xD7);
+            }
+        }
+
+        // Entities show the verified state
+        this->publish_settings();
+
+        this->complete_current_flow();
+
+        // Without a backup only the device knows the real content
+        if (!verified && write_verify_full_)
+        {
+            this->read_memory();
+        }
     }
 
     void TCBusDeviceComponent::read_memory()
@@ -2379,9 +2997,12 @@ namespace esphome::tc_bus
 
     void TCBusDeviceComponent::read_selected_memory_page()
     {
-        ESP_LOGD(TAG, "Read memory of page %i", reading_memory_current_page_);
+        // The pages of some models are not consecutive
+        const uint8_t page = getPageNumber(this->model_data_, reading_memory_current_page_);
 
-        send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE, reading_memory_current_page_);
+        ESP_LOGD(TAG, "Read memory of page %i", page);
+
+        send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE, page);
 
         reading_memory_try_ = 0;
         reading_memory_count_ = 0;
@@ -2442,6 +3063,39 @@ namespace esphome::tc_bus
         read_selected_memory_block();
     }
 
+    uint8_t TCBusDeviceComponent::get_doorbell_button_rows()
+    {
+        uint8_t button_rows = get_setting(SETTING_BUTTON_ROWS);
+
+        // The button count is only valid with this signature, otherwise the model default is used
+        const bool valid = get_memory_byte(126) == 0xAA && get_memory_byte(127) == 0x55;
+
+        switch (this->model_)
+        {
+            case MODEL_AS_PAKV2:
+                return valid ? button_rows : 8;
+
+            case MODEL_AS_PAKV3:
+                return valid ? button_rows : 3;
+
+            case MODEL_AS_PUK:
+            case MODEL_AS_PUK_DSP:
+                return valid ? button_rows : 10;
+
+            case MODEL_AS_PES:
+                // The number of buttons is stored, each row has two of them.
+                // Nothing is stored for 20 buttons because the last one uses these bytes.
+                if (valid && button_rows >= 4 && button_rows <= 20)
+                {
+                    return button_rows / 2;
+                }
+                return 10;
+
+            default:
+                return button_rows;
+        }
+    }
+
     uint8_t TCBusDeviceComponent::get_doorbell_button_memory_index(uint8_t row, uint8_t col, uint8_t side)
     {
         // Model-specific button index mappings
@@ -2464,14 +3118,11 @@ namespace esphome::tc_bus
         static const uint8_t pds0x_indices[][3] = {
             {}, {104}, {98, 104}, {98, 104, 110}
         };
-        static const uint8_t pds_indices[][3] = {
-            {}, {44}
-        };
         static const uint8_t pds0x04_indices[][3] = {
             {}, {86}, {92, 86}, {92, 86, 80}
         };
 
-        uint8_t button_rows = get_setting(SETTING_BUTTON_ROWS);
+        uint8_t button_rows = get_doorbell_button_rows();
 
         // Exceptions
         if (this->model_ == MODEL_AS_TCU2)
@@ -2480,7 +3131,7 @@ namespace esphome::tc_bus
             {
                 if (row >= 1 && row <= 4 && col >= 1 && col <= 4)
                 {
-                    return 98 - (row - 1) * 24 - (col - 5) * 6;
+                    return 98 - (row - 1) * 24 - (col - 1) * 6;
                 }
             }
             return 255;
@@ -2522,15 +3173,15 @@ namespace esphome::tc_bus
             }
 
             uint8_t offset = 0;
-            
-            // If button_rows <= 4, use offset to shift rows
-            if (button_rows <= 4)
+
+            // Stations with an integrated code lock and up to 6 rows only use the lower rows
+            if (get_setting(SETTING_HAS_CODE_LOCK) == 254 && button_rows <= 6)
             {
                 offset = 4;
             }
             else
             {
-                // For button_rows > 4, manually map first 4 rows
+                // Otherwise the first 4 rows are mapped manually
                 if (row <= 4)
                 {
                     static const uint8_t pes_first_4[][2] = {
@@ -2544,6 +3195,11 @@ namespace esphome::tc_bus
             static const uint8_t pes_dynamic[][2] = {
                 {68, 8}, {98, 38}, {104, 44}, {110, 50}, {116, 56}, {122, 62}
             };
+
+            if (row + offset < 5)
+            {
+                return 255;
+            }
 
             uint8_t dynamic_row = row + offset - 5;  // Convert to 0-based index
             if (dynamic_row < 6)
@@ -2612,20 +3268,20 @@ namespace esphome::tc_bus
             case MODEL_AS_PDS0X:
                 if (get_setting(SETTING_HAS_CODE_LOCK) == 254)
                 {
-                    indices = &pds_indices[0][0];
-                    max_buttons = 1;
+                    // Only one button next to the code lock
+                    return (row == 1) ? 44 : 255;
                 }
                 else
                 {
-                    indices = &pds0x04_indices[0][0];
+                    indices = &pds0x_indices[0][0];
                     max_buttons = 3;
                 }
                 break;
             case MODEL_AS_PDS0X04:
                 if (get_setting(SETTING_HAS_CODE_LOCK) == 254)
                 {
-                    indices = &pds_indices[0][0];
-                    max_buttons = 1;
+                    // Only one button next to the code lock
+                    return (row == 1) ? 44 : 255;
                 }
                 else
                 {
@@ -2675,7 +3331,7 @@ namespace esphome::tc_bus
 
         // First action
         uint8_t primary_action_value = (this->memory_buffer_[absolute_index] >> 4) & 0x0F;
-        if (primary_action_value == 0xF || primary_action_value == 0x0 || primary_action_value == 0x1 || primary_action_value == 0x2)
+        if (primary_action_value == 0xF || primary_action_value == 0x0 || primary_action_value == 0x1 || primary_action_value == 0x2 || primary_action_value == 0x3)
         {
             button.primary_action = static_cast<DoorbellButtonAction>(primary_action_value);
         }
@@ -2683,12 +3339,22 @@ namespace esphome::tc_bus
         {
             button.primary_action = DOORBELL_BUTTON_ACTION_NONE;
         }
-        button.primary_payload = ((this->memory_buffer_[absolute_index] & 0x0F) << 16) | (this->memory_buffer_[absolute_index + 1] << 8) | this->memory_buffer_[absolute_index + 2];
+
+        if (button.primary_action == DOORBELL_BUTTON_ACTION_CONTROL_FUNCTION)
+        {
+            // The number of the control function is stored in the second byte
+            button.primary_payload = this->memory_buffer_[absolute_index + 1];
+        }
+        else
+        {
+            button.primary_payload = ((this->memory_buffer_[absolute_index] & 0x0F) << 16) | (this->memory_buffer_[absolute_index + 1] << 8) | this->memory_buffer_[absolute_index + 2];
+        }
 
         // Second action
         uint8_t secondary_action_value = (this->memory_buffer_[absolute_index + 3] >> 4) & 0x0F;
-        if (secondary_action_value == 0xF || secondary_action_value == 0x0 || secondary_action_value == 0x1 || secondary_action_value == 0x2)
+        if (secondary_action_value == 0xF || secondary_action_value == 0x0)
         {
+            // The second assignment is either a door call or unused
             button.secondary_action = static_cast<DoorbellButtonAction>(secondary_action_value);
         }
         else
@@ -2731,45 +3397,98 @@ namespace esphome::tc_bus
         size_t offset = get_page_offset(side);
         size_t absolute_index = offset + base_index;
 
+        if (absolute_index + 5 >= this->memory_buffer_size_)
+        {
+            ESP_LOGE(TAG, "The button is outside of the memory buffer!");
+            return false;
+        }
+
+        // Only the stations with a keypad matrix can open the door with a button
+        if (button.primary_action == DOORBELL_BUTTON_ACTION_DOOR_OPENER &&
+            !(this->model_ == MODEL_AS_TCU3     || this->model_ == MODEL_AS_TCU3_EX1 || this->model_ == MODEL_AS_TCU3_EX2 ||
+              this->model_ == MODEL_AS_TCU3_EX3 || this->model_ == MODEL_AS_TCU3_EX4 || this->model_ == MODEL_AS_TCU3_EX5 ||
+              this->model_ == MODEL_AS_TCU3_EX6 || this->model_ == MODEL_AS_TCU4     || this->model_ == MODEL_AS_TCU4_EX1 ||
+              this->model_ == MODEL_AS_TCU4_EX2 || this->model_ == MODEL_AS_TCU4_EX3 || this->model_ == MODEL_AS_TCU4_EX4 ||
+              this->model_ == MODEL_AS_TCU4_EX5 || this->model_ == MODEL_AS_TCU4_EX6))
+        {
+            ESP_LOGE(TAG, "The door opener action is not supported by this model!");
+            return false;
+        }
+
+        if (button.primary_action == DOORBELL_BUTTON_ACTION_CONTROL_FUNCTION && button.primary_payload > 0xFF)
+        {
+            ESP_LOGE(TAG, "The control function has to be a number between 0 and 255!");
+            return false;
+        }
+
+        // The second assignment is a second door call, it is only used together with a door call
+        if (button.secondary_action != DOORBELL_BUTTON_ACTION_NONE && button.secondary_action != DOORBELL_BUTTON_ACTION_DOOR_CALL)
+        {
+            ESP_LOGE(TAG, "The secondary action can only be a door call or none!");
+            return false;
+        }
+
+        if (button.secondary_action == DOORBELL_BUTTON_ACTION_DOOR_CALL && button.primary_action != DOORBELL_BUTTON_ACTION_DOOR_CALL)
+        {
+            ESP_LOGE(TAG, "The secondary door call requires a door call as primary action!");
+            return false;
+        }
+
+        // Keep the content of the affected blocks to verify the change and to discard it if the device rejects it
+        TCBusDeviceFlowQueueItem flow = begin_memory_write_(side, base_index, base_index + 5);
+
+        // The six bytes of the button belong to this change
+        for (uint8_t i = 0; i < 6; i++)
+        {
+            flow.mask[(base_index - flow.index) + i] = 0xFF;
+        }
+
         // First action (bytes 0-2)
-        memory_buffer_[absolute_index] = (button.primary_action << 4) | ((button.primary_payload >> 16) & 0x0F);
-        memory_buffer_[absolute_index + 1] = (button.primary_payload >> 8) & 0xFF;
-        memory_buffer_[absolute_index + 2] = button.primary_payload & 0xFF;
+        if (button.primary_action == DOORBELL_BUTTON_ACTION_CONTROL_FUNCTION)
+        {
+            // The number of the control function is stored in the second byte
+            memory_buffer_[absolute_index] = (button.primary_action << 4) | (memory_buffer_[absolute_index] & 0x0F);
+            memory_buffer_[absolute_index + 1] = button.primary_payload & 0xFF;
+        }
+        else if (button.primary_action == DOORBELL_BUTTON_ACTION_LIGHT || button.primary_action == DOORBELL_BUTTON_ACTION_DOOR_OPENER)
+        {
+            // No payload
+            memory_buffer_[absolute_index] = (button.primary_action << 4) | (memory_buffer_[absolute_index] & 0x0F);
+        }
+        else
+        {
+            memory_buffer_[absolute_index] = (button.primary_action << 4) | ((button.primary_payload >> 16) & 0x0F);
+            memory_buffer_[absolute_index + 1] = (button.primary_payload >> 8) & 0xFF;
+            memory_buffer_[absolute_index + 2] = button.primary_payload & 0xFF;
+        }
 
         // Second action (bytes 3-5)
-        memory_buffer_[absolute_index + 3] = (button.secondary_action << 4) | ((button.secondary_payload >> 16) & 0x0F);
-        memory_buffer_[absolute_index + 4] = (button.secondary_payload >> 8) & 0xFF;
-        memory_buffer_[absolute_index + 5] = button.secondary_payload & 0xFF;
+        if (button.primary_action == DOORBELL_BUTTON_ACTION_DOOR_CALL || button.primary_action == DOORBELL_BUTTON_ACTION_NONE)
+        {
+            memory_buffer_[absolute_index + 3] = (button.secondary_action << 4) | ((button.secondary_payload >> 16) & 0x0F);
+            memory_buffer_[absolute_index + 4] = (button.secondary_payload >> 8) & 0xFF;
+            memory_buffer_[absolute_index + 5] = button.secondary_payload & 0xFF;
+        }
+        else
+        {
+            // Unused
+            memory_buffer_[absolute_index + 3] = (DOORBELL_BUTTON_ACTION_NONE << 4) | (memory_buffer_[absolute_index + 3] & 0x0F);
+        }
 
         if(!this->virtual_)
         {
-            // Prepare Transmission
-            // Select device group
-            send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_GROUP, 0, this->model_data_.device_group);
+            ESP_LOGI(TAG,   "Write doorbell button to %s:\n"
+                            "  Model: %s\n"
+                            "  Serial Number: %" PRIu32 "\n"
+                            "  Page: %i\n"
+                            "  Address: %i",
+                            device_group_to_string(this->model_data_.device_group), model_to_string(this->model_), this->serial_number_, side, base_index);
 
-            // Select memory page %i of serial number %i
-            send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE, side);
-
-            // Transfer new button assignments (2 bytes per transmission)
-            uint16_t value1 = (memory_buffer_[absolute_index] << 8) | memory_buffer_[absolute_index + 1];
-            uint16_t value2 = (memory_buffer_[absolute_index + 2] << 8) | memory_buffer_[absolute_index + 3];
-            uint16_t value3 = (memory_buffer_[absolute_index + 4] << 8) | memory_buffer_[absolute_index + 5];
-
-            send_telegram(TELEGRAM_TYPE_WRITE_MEMORY, absolute_index, value1);
-            send_telegram(TELEGRAM_TYPE_WRITE_MEMORY, absolute_index + 2, value2);
-            send_telegram(TELEGRAM_TYPE_WRITE_MEMORY, absolute_index + 4, value3);
-
-            // Reset
-            if (!(this->model_data_.capabilities & CAP_INDIVIDUAL_RESET))
-            {
-                send_telegram(TELEGRAM_TYPE_RESET);
-            }
-            else
-            {
-                send_telegram(TELEGRAM_TYPE_CONTROL_FUNCTION, 0, 0xD7);
-            }
+            // The blocks are written to the selected page, read back and compared by a queued flow
+            return queue_memory_write_(flow);
         }
-        
+
+
         return true;
     }
 
@@ -3027,7 +3746,7 @@ namespace esphome::tc_bus
             return 0;
         }
 
-        uint32_t raw_value = get_memory_bits(cellData.index, cellData.start_bit, cellData.length);
+        uint32_t raw_value = get_memory_bits(cellData.index, cellData.start_bit, cellData.length, cellData.page);
 
         // Translate raw memory value to setting value if necessary
         if(translate)
@@ -3128,19 +3847,22 @@ namespace esphome::tc_bus
         if (!this->memory_buffer_ready_)
         {
             ESP_LOGE(TAG, "Memory buffer is empty. Please read memory before proceeding!");
-            return false;
+            // A virtual device keeps the value in its own state
+            return this->virtual_;
         }
 
         if (this->serial_number_ == 0)
         {
             ESP_LOGE(TAG, "Unable to update device setting without a serial number!");
-            return false;
+            // A virtual device keeps the value in its own state
+            return this->virtual_;
         }
 
         if (this->model_ == MODEL_NONE)
         {
             ESP_LOGE(TAG, "Unable to update device setting without a model!");
-            return false;
+            // A virtual device keeps the value in its own state
+            return this->virtual_;
         }
 
         // Get Setting Cell Data by Model
@@ -3151,13 +3873,62 @@ namespace esphome::tc_bus
             {
                 ESP_LOGE(TAG, "Cannot write because setting %s is not available for model %s!", setting_type_to_string(type), model_to_string(this->model_));
             }
+            // A virtual device keeps the value in its own state
+            return this->virtual_;
+        }
+
+        // The manufacturer tool refuses to modify these indoor stations when the type nibble is 5
+        if (!this->virtual_ && this->memory_buffer_size_ > 0 && (this->memory_buffer_[0] >> 4) == 0x5 &&
+            ((this->model_data_.capabilities & CAP_ALT_RINGTONE_ADDRESS) ||
+             this->model_ == MODEL_IS_ISW3030 || this->model_ == MODEL_IS_ISW3130 || this->model_ == MODEL_IS_ISW3230 ||
+             this->model_ == MODEL_IS_ISW3330 || this->model_ == MODEL_IS_ISW3340 || this->model_ == MODEL_IS_ISH3030 ||
+             this->model_ == MODEL_IS_ISH3130 || this->model_ == MODEL_IS_ISH3230 || this->model_ == MODEL_IS_ISH3022))
+        {
+            ESP_LOGE(TAG, "This type of indoor station is marked as not modifiable, the setting is not changed.");
             return false;
         }
 
         // Translate setting value to memory format if necessary
         if(translate)
         {
+            // Not every model has the same number of ringtones and volume levels
+            const uint32_t max_value = getSettingMaxValue(type, this->model_data_);
+            if (new_value > max_value)
+            {
+                ESP_LOGW(TAG, "The value %" PRIu32 " of setting %s is too high for model %s, using %" PRIu32 ".", new_value, setting_type_to_string(type), model_to_string(this->model_), max_value);
+                new_value = max_value;
+            }
+
             new_value = translate_setting_to_memory(type, this->model_, new_value);
+        }
+
+        // The value has to fit into the memory cell, otherwise the upper bits would be cut off silently
+        if (cellData.length < 32 && new_value >= (static_cast<uint32_t>(1) << cellData.length))
+        {
+            ESP_LOGE(TAG, "The value %" PRIu32 " of setting %s does not fit into %i bits, the change is discarded.", new_value, setting_type_to_string(type), cellData.length);
+            // A virtual device keeps the value in its own state
+            return this->virtual_;
+        }
+
+        // Keep the content of the affected blocks to verify the change and to discard it if the device rejects it
+        TCBusDeviceFlowQueueItem flow = begin_memory_write_(cellData.page, cellData.index, cellData.index);
+        flow.reset = reset;
+
+        // Find the bits of this setting, they are applied again when the queued write starts
+        // and they are the only ones which are restored if the device rejects the change
+        const size_t mask_index = get_page_offset(cellData.page) + flow.index;
+        uint8_t all_bits_set[sizeof(flow.mask)]{};
+
+        set_memory_bits(cellData.index, cellData.start_bit, cellData.length, 0xFFFFFFFF, cellData.page);
+        for (size_t i = 0; i < sizeof(flow.mask) && (mask_index + i) < this->memory_buffer_size_; i++)
+        {
+            all_bits_set[i] = this->memory_buffer_[mask_index + i];
+        }
+
+        set_memory_bits(cellData.index, cellData.start_bit, cellData.length, 0, cellData.page);
+        for (size_t i = 0; i < sizeof(flow.mask) && (mask_index + i) < this->memory_buffer_size_; i++)
+        {
+            flow.mask[i] = all_bits_set[i] ^ this->memory_buffer_[mask_index + i];
         }
 
         uint8_t byte_index = set_memory_bits(cellData.index, cellData.start_bit, cellData.length, new_value, cellData.page);
@@ -3172,50 +3943,22 @@ namespace esphome::tc_bus
                             "  Value: %" PRIX32,
                             device_group_to_string(this->model_data_.device_group), model_to_string(this->model_), this->serial_number_, setting_type_to_string(type), new_value);
 
-            // Prepare Transmission
-            // Select device group
-            send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_GROUP, 0, this->model_data_.device_group);
-
-            // Select memory page %i of serial number %i
-            send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE, cellData.page);
-
-            size_t page_offset = get_page_offset(cellData.page);
-
-            // Determine which 2-byte blocks (even-aligned pairs) are dirty and send one
-            // WRITE_MEMORY telegram per block.
-            // The protocol always writes two consecutive bytes at an even address.
-            uint8_t first_byte = cellData.index;
-            uint8_t last_byte  = byte_index - 1;  // inclusive
-
-            // Align down to even address for first block
-            uint8_t block_start = first_byte & ~0x01;
-            uint8_t block_end   = last_byte  & ~0x01;
-
-            for (uint8_t blk = block_start; blk <= block_end; blk += 2)
+            if (byte_index == 0)
             {
-                size_t i0 = page_offset + blk;
-                size_t i1 = page_offset + blk + 1;
+                ESP_LOGE(TAG, "Unable to write the setting into the memory buffer!");
 
-                // bounds check
-                if (i1 >= this->memory_buffer_size_)
+                for (size_t i = 0; i < sizeof(flow.backup) && (mask_index + i) < this->memory_buffer_size_; i++)
                 {
-                    break;
+                    this->memory_buffer_[mask_index + i] = flow.backup[i];
                 }
-
-                uint16_t word = (this->memory_buffer_[i0] << 8) | this->memory_buffer_[i1];
-
-                send_telegram(TELEGRAM_TYPE_WRITE_MEMORY, blk, word);
+                return false;
             }
 
-            // Reset
-            if (!(this->model_data_.capabilities & CAP_INDIVIDUAL_RESET))
-            {
-                send_telegram(TELEGRAM_TYPE_RESET);
-            }
-            else
-            {
-                send_telegram(TELEGRAM_TYPE_CONTROL_FUNCTION, 0, 0xD7);
-            }
+            // The blocks are written, read back and compared by a queued flow
+            const uint8_t last_block = (byte_index - 1) & ~0x03;
+            flow.block_count = ((last_block - flow.index) / 4) + 1;
+
+            return queue_memory_write_(flow);
         }
         else
         {
@@ -3260,44 +4003,16 @@ namespace esphome::tc_bus
                         this->serial_number_,
                         this->model_data_.memory_size + (this->model_data_.sides * this->model_data_.memory_size_side));
 
-        // Prepare Transmission
-        send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_GROUP, 0, this->model_data_.device_group);
+        // Every page is selected, written block by block, read back and compared by a queued flow
+        TCBusDeviceFlowQueueItem flow{};
+        flow.type = FLOW_WRITE_MEMORY_VERIFY;
+        flow.component = this;
+        flow.full = true;
 
-        // Write page by page
-        size_t offset = 0;
-        for (uint8_t current_page = 0; current_page < this->model_data_.sides + 1; current_page++)
+        if (!s_flow_queue.push(flow))
         {
-            const size_t page_size = (current_page == 0) ? this->model_data_.memory_size : this->model_data_.memory_size_side;
-
-            const size_t safe_page_size = page_size & ~1;
-
-            // maybe add some delay after telegram
-            send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE, current_page);
-
-            // Transmit Memory
-            for (size_t address = 0; address < safe_page_size; address += 2)
-            {
-                if (offset + address + 1 >= this->memory_buffer_size_)
-                {
-                    break;
-                }
-
-                uint16_t new_value = (this->memory_buffer_[offset + address] << 8) | this->memory_buffer_[offset + address + 1];
-
-                send_telegram(TELEGRAM_TYPE_WRITE_MEMORY, address, new_value);
-            }
-
-            offset += page_size;
-        }
-
-        // Reset
-        if (!(this->model_data_.capabilities & CAP_INDIVIDUAL_RESET))
-        {
-            send_telegram(TELEGRAM_TYPE_RESET);
-        }
-        else
-        {
-            send_telegram(TELEGRAM_TYPE_CONTROL_FUNCTION, 0, 0xD7);
+            ESP_LOGE(TAG, "Unable to queue the memory write!");
+            return false;
         }
 
         return true;

@@ -135,8 +135,8 @@ SETTING_TYPES = {
     "ringtone_second_entrance_door_call": SETTING_TYPE.SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL,
     "ringtone_internal_call": SETTING_TYPE.SETTING_RINGTONE_INTERNAL_CALL,
     "volume_ringtone": SETTING_TYPE.SETTING_VOLUME_RINGTONE,
-    "volume_handset_door": SETTING_TYPE.SETTING_VOLUME_HANDSET_DOOR,
-    "volume_handset_internal": SETTING_TYPE.SETTING_VOLUME_HANDSET_INTERNAL,
+    "volume_handset_door_call": SETTING_TYPE.SETTING_VOLUME_HANDSET_DOOR_CALL,
+    "volume_handset_internal_call": SETTING_TYPE.SETTING_VOLUME_HANDSET_INTERNAL_CALL,
     "as_address_divider": SETTING_TYPE.SETTING_AS_ADDRESS_DIVIDER,
     "vas_address_divider": SETTING_TYPE.SETTING_VAS_ADDRESS_DIVIDER,
     "use_long_door_opener_protocol": SETTING_TYPE.SETTING_USE_LONG_DOOR_OPENER_PROTOCOL,
@@ -151,9 +151,40 @@ SETTING_TYPES = {
     "door_readiness_duration": SETTING_TYPE.SETTING_DOOR_READINESS_DURATION,
     "call_time_duration": SETTING_TYPE.SETTING_CALL_TIME_DURATION,
     "auto_answer_call": SETTING_TYPE.SETTING_AUTO_ANSWER_CALL,
-    "call_time_unlimited": SETTING_TYPE.CALL_TIME_UNLIMITED,
+    "call_time_unlimited": SETTING_TYPE.SETTING_CALL_TIME_UNLIMITED,
+    "parallel_serial_number": SETTING_TYPE.SETTING_PARALLEL_SERIAL_NUMBER,
     "button_rows": SETTING_TYPE.SETTING_BUTTON_ROWS,
     "has_code_lock": SETTING_TYPE.SETTING_HAS_CODE_LOCK,
+    "ringtone_selection_lock": SETTING_TYPE.SETTING_RINGTONE_SELECTION_LOCK,
+    "ringtone_mute_button_lock": SETTING_TYPE.SETTING_RINGTONE_MUTE_BUTTON_LOCK,
+    "ambient_light_manual_lock": SETTING_TYPE.SETTING_AMBIENT_LIGHT_MANUAL_LOCK,
+    "ambient_light_on_call": SETTING_TYPE.SETTING_AMBIENT_LIGHT_ON_CALL,
+    "separate_call_volumes": SETTING_TYPE.SETTING_SEPARATE_CALL_VOLUMES,
+    "door_opener_automatic_delay": SETTING_TYPE.SETTING_DOOR_OPENER_AUTOMATIC_DELAY,
+    "floor_door_opener": SETTING_TYPE.SETTING_FLOOR_DOOR_OPENER,
+    "push_to_talk": SETTING_TYPE.SETTING_PUSH_TO_TALK,
+    "video_privacy_lock": SETTING_TYPE.SETTING_VIDEO_PRIVACY_LOCK,
+    "video_on_parallel_call": SETTING_TYPE.SETTING_VIDEO_ON_PARALLEL_CALL,
+    "door_opener_led_blink_in_call": SETTING_TYPE.SETTING_DOOR_OPENER_LED_BLINK_IN_CALL,
+    "floor_video": SETTING_TYPE.SETTING_FLOOR_VIDEO,
+    "video_brightness": SETTING_TYPE.SETTING_VIDEO_BRIGHTNESS,
+    "video_contrast": SETTING_TYPE.SETTING_VIDEO_CONTRAST,
+    "video_hue": SETTING_TYPE.SETTING_VIDEO_HUE,
+    "video_duration": SETTING_TYPE.SETTING_VIDEO_DURATION,
+    "function_button_action": SETTING_TYPE.SETTING_FUNCTION_BUTTON_ACTION,
+    "light_button_action": SETTING_TYPE.SETTING_LIGHT_BUTTON_ACTION,
+    "function_button_serial_number": SETTING_TYPE.SETTING_FUNCTION_BUTTON_SERIAL_NUMBER,
+    "parallel_serial_number_2": SETTING_TYPE.SETTING_PARALLEL_SERIAL_NUMBER_2,
+    "light_function": SETTING_TYPE.SETTING_LIGHT_FUNCTION,
+    "programming_lock": SETTING_TYPE.SETTING_PROGRAMMING_LOCK,
+    "acknowledge_tone": SETTING_TYPE.SETTING_ACKNOWLEDGE_TONE,
+    "ring_duration": SETTING_TYPE.SETTING_RING_DURATION,
+    "volume_speech": SETTING_TYPE.SETTING_VOLUME_SPEECH,
+    "volume_acknowledge_tone": SETTING_TYPE.SETTING_VOLUME_ACKNOWLEDGE_TONE,
+    "function_button_led": SETTING_TYPE.SETTING_FUNCTION_BUTTON_LED,
+    "function_button_led_serial_number": SETTING_TYPE.SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER,
+    "function_button_led_control_function_1": SETTING_TYPE.SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1,
+    "function_button_led_control_function_2": SETTING_TYPE.SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2,
 }
 
 DOORBELL_BUTTON_ACTION = tc_bus_ns.enum("DoorbellButtonAction")
@@ -162,6 +193,7 @@ DOORBELL_BUTTON_ACTIONS = {
     "light": DOORBELL_BUTTON_ACTION.DOORBELL_BUTTON_ACTION_LIGHT,
     "door_call": DOORBELL_BUTTON_ACTION.DOORBELL_BUTTON_ACTION_DOOR_CALL,
     "control_function": DOORBELL_BUTTON_ACTION.DOORBELL_BUTTON_ACTION_CONTROL_FUNCTION,
+    "door_opener": DOORBELL_BUTTON_ACTION.DOORBELL_BUTTON_ACTION_DOOR_OPENER,
 }
 
 DEVICE_GROUP = tc_bus_ns.enum("DeviceGroup")
@@ -178,12 +210,12 @@ CONF_MODEL_IS = [
     "TCS ISW3230 / Koch TC50 GFA",
     "TCS ISW3330 / Koch TC50 BW",
     "TCS ISW3340",
-    "TCS TASTA Audio / Koch 60 Series Audio",
-    "TCS TASTA PRO Audio",
-    "TCS TASTA Video / Koch 60 Series Video / Scantron VIVO",
-    "TCS TASTA PRO Video",
-    "TCS SENSO PRO Audio / Koch 70 Series Audio",
-    "TCS SENSO PRO Video / Koch 70 Series Video",
+    "TCS ISW5010 / Koch TC60",
+    "TCS ISW6031",
+    "TCS IVW511x / Koch VTC60 / Scantron VIVO",
+    "TCS IVW6511",
+    "TCS ISW7030 / Koch TC70",
+    "TCS IVW7510 / Koch VTC70",
     "TCS ECOOS / Koch ecoos / Scantron SLIM60T",
     "TCS ISW4100 / Koch TC31",
     "TCS IMM2100 / Koch TCE31",
@@ -226,6 +258,15 @@ CONF_MODEL_IS = [
     "TCS IVW9110",
     "TCS IVW9030 / Scantron SLIM50T",
     "TCS IVE70",
+    "TCS ISH7030 / Koch TCH70",
+    "TCS IVH7510 / Koch VTCH70",
+    "TCS ISWM7000",
+    "TCS IVW521x",
+    "TCS ISW5020",
+    "TCS ISW5031",
+    "TCS ISW5033",
+    "TCS ISW6010",
+    "TCS IVWM7000",
     "DEBUG IS Classic",
     "DEBUG IS Handsfree",
 ]
@@ -270,7 +311,7 @@ CONF_MODEL_CTRL = [
 ]
 
 CONF_MODEL_EXT = [
-    "TCS BRE2",
+    "TCS BRE2-SG",
     "TCS BRE2-EB",
     "TCS TRE2",
     "TCS TOER2-EB",
@@ -292,8 +333,13 @@ CONF_RINGTONES = [
     "Ringtone 10",
     "Ringtone 11",
     "Ringtone 12",
-    "Ringtone 13"
+    "Ringtone 13",
+    "Ringtone 14",
+    "Ringtone 15",
+    "Individual Ringtone"
 ]
+
+CONF_RINGTONE_SAME_AS_FIRST = "Same as Entrance Door Call"
 
 CONF_TC_BUS_DEVICE = "tc_bus_device"
 CONF_TC_BUS_DEVICE_ID = "tc_bus_device_id"

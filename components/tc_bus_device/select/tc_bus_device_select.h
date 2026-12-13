@@ -45,4 +45,28 @@ namespace esphome::tc_bus
         void control(const std::string &value) override;
     };
 
+    class FunctionButtonActionSelect final : public select::Select, public Parented<TCBusDeviceComponent> {
+      public:
+        FunctionButtonActionSelect() = default;
+
+      protected:
+        void control(size_t index) override;
+    };
+
+    class LightButtonActionSelect final : public select::Select, public Parented<TCBusDeviceComponent> {
+      public:
+        LightButtonActionSelect() = default;
+
+      protected:
+        void control(size_t index) override;
+    };
+
+    class AcknowledgeToneSelect final : public select::Select, public Parented<TCBusDeviceComponent> {
+      public:
+        AcknowledgeToneSelect() = default;
+
+      protected:
+        void control(size_t index) override;
+    };
+
 }

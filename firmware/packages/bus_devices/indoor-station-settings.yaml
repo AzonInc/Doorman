@@ -14,6 +14,193 @@ switch:
         sorting_group_id: sorting_group_indoor_station_ringtone
         sorting_weight: -81
 
+    ringtone_selection_lock:
+      id: indoor_station_ringtone_selection_lock
+      device_id: tc_bus_is
+      name: "Ringtone: Lock Selection"
+      icon: "mdi:lock"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_ringtone
+        sorting_weight: -76
+
+    ringtone_mute_button_lock:
+      id: indoor_station_ringtone_mute_button_lock
+      device_id: tc_bus_is
+      name: "Ringtone: Lock Mute Button"
+      icon: "mdi:lock"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_ringtone
+        sorting_weight: -75
+
+    separate_call_volumes:
+      id: indoor_station_separate_call_volumes
+      device_id: tc_bus_is
+      name: "Volume: Separate Door and Internal Call"
+      icon: "mdi:volume-equal"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_volume
+        sorting_weight: -67
+
+    auto_answer_call:
+      id: indoor_station_auto_answer_call
+      device_id: tc_bus_is
+      name: "Auto Answer after Internal Call"
+      icon: "mdi:phone-in-talk"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 10
+
+    call_time_unlimited:
+      id: indoor_station_call_time_unlimited
+      device_id: tc_bus_is
+      name: "Unlimited Call Time"
+      icon: "mdi:timer-off"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 11
+
+    push_to_talk:
+      id: indoor_station_push_to_talk
+      device_id: tc_bus_is
+      name: "Push to Talk"
+      icon: "mdi:account-voice"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 12
+
+    use_long_door_opener_protocol:
+      id: indoor_station_use_long_door_opener_protocol
+      device_id: tc_bus_is
+      name: "Long Door Opener Protocol"
+      icon: "mdi:flash-alert"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 13
+
+    door_opener_automatic_delay:
+      id: indoor_station_door_opener_automatic_delay
+      device_id: tc_bus_is
+      name: "Door Opener Automatic: Delay"
+      icon: "mdi:timer-sand"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 14
+
+    floor_door_opener:
+      id: indoor_station_floor_door_opener
+      device_id: tc_bus_is
+      name: "Floor Door Opener"
+      icon: "mdi:door-open"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 15
+
+    door_opener_led_blink_in_call:
+      id: indoor_station_door_opener_led_blink_in_call
+      device_id: tc_bus_is
+      name: "Door Opener LED: Blink on Call"
+      icon: "mdi:led-on"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 16
+
+    ambient_light_in_standby:
+      id: indoor_station_ambient_light_in_standby
+      device_id: tc_bus_is
+      name: "Ambient Light: Standby"
+      icon: "mdi:lightbulb-night"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 17
+
+    ambient_light_on_call:
+      id: indoor_station_ambient_light_on_call
+      device_id: tc_bus_is
+      name: "Ambient Light: Call Indicator"
+      icon: "mdi:lightbulb-on"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 18
+
+    ambient_light_manual_lock:
+      id: indoor_station_ambient_light_manual_lock
+      device_id: tc_bus_is
+      name: "Ambient Light: Lock Manual Control"
+      icon: "mdi:lock"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 19
+
+    video_privacy_lock:
+      id: indoor_station_video_privacy_lock
+      device_id: tc_bus_is
+      name: "Video: Privacy Lock"
+      icon: "mdi:eye-off"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 30
+
+    function_button_led:
+      id: indoor_station_function_button_led
+      device_id: tc_bus_is
+      name: "Function Button: LED"
+      icon: "mdi:led-on"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 30
+
+    video_on_parallel_call:
+      id: indoor_station_video_on_parallel_call
+      device_id: tc_bus_is
+      name: "Video: Show on Parallel Call"
+      icon: "mdi:video"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 31
+
+    floor_video:
+      id: indoor_station_floor_video
+      device_id: tc_bus_is
+      name: "Video: Show on Floor Call"
+      icon: "mdi:video"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 32
+
 select:
   - platform: tc_bus_device
     id: tc_bus_is_selects
@@ -74,6 +261,28 @@ select:
         sorting_group_id: sorting_group_indoor_station_ringtone
         sorting_weight: -77
 
+    function_button_action:
+      id: indoor_station_function_button_action
+      device_id: tc_bus_is
+      name: "Function Button: Action"
+      icon: "mdi:gesture-tap-button"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 20
+
+    light_button_action:
+      id: indoor_station_light_button_action
+      device_id: tc_bus_is
+      name: "Light Button: Action"
+      icon: "mdi:gesture-tap-button"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 23
+
 number:
   - platform: tc_bus_device
     tc_bus_device_id: tc_bus_indoor_station
@@ -120,7 +329,106 @@ number:
       web_server:
         sorting_group_id: sorting_group_indoor_station_volume
         sorting_weight: -68
-      
+
+    parallel_serial_number_2:
+      id: indoor_station_parallel_serial_number_2
+      device_id: tc_bus_is
+      name: "Parallel Serial Number 2"
+      icon: "mdi:barcode-scan"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 22
+
+    function_button_led_serial_number:
+      id: indoor_station_function_button_led_serial_number
+      device_id: tc_bus_is
+      name: "Function Button: LED Serial Number"
+      icon: "mdi:barcode-scan"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 22
+
+    function_button_led_control_function_1:
+      id: indoor_station_function_button_led_control_function_1
+      device_id: tc_bus_is
+      name: "Function Button: LED Control Function 1"
+      icon: "mdi:led-on"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 22
+
+    function_button_led_control_function_2:
+      id: indoor_station_function_button_led_control_function_2
+      device_id: tc_bus_is
+      name: "Function Button: LED Control Function 2"
+      icon: "mdi:led-off"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 22
+
+    function_button_serial_number:
+      id: indoor_station_function_button_serial_number
+      device_id: tc_bus_is
+      name: "Function Button: Serial Number"
+      icon: "mdi:barcode-scan"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 21
+
+    video_duration:
+      id: indoor_station_video_duration
+      device_id: tc_bus_is
+      name: "Video: Duration"
+      icon: "mdi:timer"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 33
+
+    video_brightness:
+      id: indoor_station_video_brightness
+      device_id: tc_bus_is
+      name: "Video: Brightness"
+      icon: "mdi:brightness-6"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 34
+
+    video_contrast:
+      id: indoor_station_video_contrast
+      device_id: tc_bus_is
+      name: "Video: Contrast"
+      icon: "mdi:contrast-box"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 35
+
+    video_hue:
+      id: indoor_station_video_hue
+      device_id: tc_bus_is
+      name: "Video: Hue"
+      icon: "mdi:palette"
+      entity_category: CONFIG
+      disabled_by_default: true
+      web_server:
+        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_weight: 36
+
 # Read Memory before reading and writing
 button:
   - platform: tc_bus_device
@@ -162,3 +470,32 @@ script:
           id(indoor_station_volume_ringtone)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_VOLUME_RINGTONE));
           id(indoor_station_volume_handset_door_call)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_VOLUME_HANDSET_DOOR_CALL));
           id(indoor_station_volume_handset_internal_call)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_VOLUME_HANDSET_INTERNAL_CALL));
+
+          id(indoor_station_ringtone_selection_lock)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_RINGTONE_SELECTION_LOCK));
+          id(indoor_station_ringtone_mute_button_lock)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_RINGTONE_MUTE_BUTTON_LOCK));
+          id(indoor_station_separate_call_volumes)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_SEPARATE_CALL_VOLUMES));
+          id(indoor_station_auto_answer_call)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_AUTO_ANSWER_CALL));
+          id(indoor_station_call_time_unlimited)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_CALL_TIME_UNLIMITED));
+          id(indoor_station_push_to_talk)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_PUSH_TO_TALK));
+          id(indoor_station_use_long_door_opener_protocol)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_USE_LONG_DOOR_OPENER_PROTOCOL));
+          id(indoor_station_door_opener_automatic_delay)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_DOOR_OPENER_AUTOMATIC_DELAY));
+          id(indoor_station_floor_door_opener)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_FLOOR_DOOR_OPENER));
+          id(indoor_station_door_opener_led_blink_in_call)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_DOOR_OPENER_LED_BLINK_IN_CALL));
+          id(indoor_station_ambient_light_in_standby)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_AMBIENT_LIGHT_IN_STANDBY));
+          id(indoor_station_ambient_light_on_call)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_AMBIENT_LIGHT_ON_CALL));
+          id(indoor_station_ambient_light_manual_lock)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_AMBIENT_LIGHT_MANUAL_LOCK));
+          id(indoor_station_video_privacy_lock)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_VIDEO_PRIVACY_LOCK));
+          id(indoor_station_video_on_parallel_call)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_VIDEO_ON_PARALLEL_CALL));
+          id(indoor_station_floor_video)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_FLOOR_VIDEO));
+          id(indoor_station_parallel_serial_number_2)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_PARALLEL_SERIAL_NUMBER_2));
+          id(indoor_station_function_button_led)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_FUNCTION_BUTTON_LED));
+          id(indoor_station_function_button_led_serial_number)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_FUNCTION_BUTTON_LED_SERIAL_NUMBER));
+          id(indoor_station_function_button_led_control_function_1)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_1));
+          id(indoor_station_function_button_led_control_function_2)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_FUNCTION_BUTTON_LED_CONTROL_FUNCTION_2));
+          id(indoor_station_function_button_serial_number)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_FUNCTION_BUTTON_SERIAL_NUMBER));
+          id(indoor_station_video_duration)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_VIDEO_DURATION));
+          id(indoor_station_video_brightness)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_VIDEO_BRIGHTNESS));
+          id(indoor_station_video_contrast)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_VIDEO_CONTRAST));
+          id(indoor_station_video_hue)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_VIDEO_HUE));
+          id(indoor_station_function_button_action)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_FUNCTION_BUTTON_ACTION));
+          id(indoor_station_light_button_action)->set_internal(!id(tc_bus_indoor_station).supports_setting(SETTING_LIGHT_BUTTON_ACTION));

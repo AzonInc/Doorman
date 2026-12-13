@@ -85,4 +85,108 @@ namespace esphome::tc_bus
         void control(float value) override;
     };
 
+    class VasAddressDividerNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        VasAddressDividerNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class VideoBrightnessNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        VideoBrightnessNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class VideoContrastNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        VideoContrastNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class VideoHueNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        VideoHueNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class VideoDurationNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        VideoDurationNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class FunctionButtonSerialNumberNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        FunctionButtonSerialNumberNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class ParallelSerialNumber2Number final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        ParallelSerialNumber2Number() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class FunctionButtonLedSerialNumberNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        FunctionButtonLedSerialNumberNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class FunctionButtonLedControlFunction1Number final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        FunctionButtonLedControlFunction1Number() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class FunctionButtonLedControlFunction2Number final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        FunctionButtonLedControlFunction2Number() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class RingDurationNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        RingDurationNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class VolumeSpeechNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        VolumeSpeechNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
+    class VolumeAcknowledgeToneNumber final : public number::Number, public Parented<TCBusDeviceComponent> {
+      public:
+        VolumeAcknowledgeToneNumber() = default;
+
+      protected:
+        void control(float value) override;
+    };
+
 }
