@@ -297,6 +297,26 @@ on_...:
       id: my_tc_bus_indoor_station_device
 ```
 
+### Read Setting <Badge type="tip" text="tc_bus_device.read_setting" /> <Badge type="warning" text="Only physical" />
+This action reads a single setting from the device and updates it in the memory buffer, without reading the complete memory. Only the memory blocks which contain the setting are requested. Take a look at the [setting types](#setting-types).
+
+The memory has to be read completely once before, either from the device or from the [memory cache](#memory-cache). The entities are updated as soon as the device answered.
+
+```yaml
+on_...:
+  - tc_bus_device.read_setting:
+      id: my_tc_bus_indoor_station_device
+      type: volume_ringtone
+```
+
+In a lambda you can use the `read_setting` method. The value is available with `get_setting` after the device answered, not right after the call.
+
+```yaml
+on_...:
+  - lambda: |-
+      id(my_tc_bus_indoor_station_device).read_setting(SETTING_VOLUME_RINGTONE);
+```
+
 ### Identify devices <Badge type="tip" text="tc_bus_device.identify" /> <Badge type="warning" text="Only physical" />
 This action allows you to automatically detect the model of a supported device on the bus.
 

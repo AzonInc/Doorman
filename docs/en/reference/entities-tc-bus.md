@@ -83,10 +83,10 @@ Disables the automatic end of a call.
 ### Long Door Opener Protocol <Badge type="tip" text="indoor_station_use_long_door_opener_protocol" /> <Badge type="info" text="Disabled by default" />
 Lets the indoor station always send the long door opener telegram including its serial number.
 
-### Ringtone: Lock Selection <Badge type="tip" text="indoor_station_ringtone_selection_lock" /> <Badge type="info" text="Disabled by default" />
+### Ringtone: Prevent Changes <Badge type="tip" text="indoor_station_ringtone_selection_lock" /> <Badge type="info" text="Disabled by default" />
 Prevents the ringtones from being changed on the indoor station itself.
 
-### Ringtone: Lock Mute Button <Badge type="tip" text="indoor_station_ringtone_mute_button_lock" /> <Badge type="info" text="Disabled by default" />
+### Ringtone: Prevent Muting <Badge type="tip" text="indoor_station_ringtone_mute_button_lock" /> <Badge type="info" text="Disabled by default" />
 Disables the ringtone mute button of the indoor station.
 
 ### Volume: Separate Door and Internal Call <Badge type="tip" text="indoor_station_separate_call_volumes" /> <Badge type="info" text="Disabled by default" />
@@ -110,7 +110,7 @@ Turns the ambient light on while the indoor station is in standby.
 ### Ambient Light: Call Indicator <Badge type="tip" text="indoor_station_ambient_light_on_call" /> <Badge type="info" text="Disabled by default" />
 Uses the ambient light as call indicator.
 
-### Ambient Light: Lock Manual Control <Badge type="tip" text="indoor_station_ambient_light_manual_lock" /> <Badge type="info" text="Disabled by default" />
+### Ambient Light: Prevent Manual Control <Badge type="tip" text="indoor_station_ambient_light_manual_lock" /> <Badge type="info" text="Disabled by default" />
 Prevents the ambient light from being switched on the indoor station itself.
 
 ### Video: Privacy Lock <Badge type="tip" text="indoor_station_video_privacy_lock" /> <Badge type="info" text="Disabled by default" />

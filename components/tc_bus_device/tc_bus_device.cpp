@@ -1522,6 +1522,17 @@ namespace esphome::tc_bus
                             return true;
                         }
 
+                        // More blocks belong to this request
+                        if (reading_memory_count_ < reading_memory_update_last_)
+                        {
+                            reading_memory_count_++;
+                            read_selected_memory_block();
+                            return true;
+                        }
+
+                        reading_memory_count_ = 0;
+                        reading_memory_current_page_ = 0;
+
                         this->save_memory_cache_(false);
 
                         this->publish_settings();
@@ -1841,6 +1852,24 @@ namespace esphome::tc_bus
 
     void TCBusDeviceComponent::read_selected_memory_block()
     {
+        if (reading_memory_try_ == 3 && this->current_flow_ == FLOW_READ_MEMORY_UPDATE)
+        {
+            // Only a part was requested, the rest of the memory buffer is still valid
+            reading_memory_try_ = 0;
+            reading_memory_count_ = 0;
+            reading_memory_current_page_ = 0;
+
+            ESP_LOGE(TAG, "Memory block reading cancelled after timeout, the memory buffer is kept.");
+
+            #ifdef USE_READ_MEMORY_FAILED_CALLBACK
+            this->read_memory_failed_callback_.call();
+            #endif
+
+            this->complete_current_flow();
+
+            return;
+        }
+
         if (reading_memory_try_ == 3)
         {
             // Timeout - reset
@@ -2854,7 +2883,7 @@ namespace esphome::tc_bus
                 flow.component->execute_read_memory();
                 break;
             case FLOW_READ_MEMORY_UPDATE:
-                flow.component->execute_read_memory_update(flow.index);
+                flow.component->execute_read_memory_update(flow.index, flow.page, flow.block_count);
                 break;
             case FLOW_IDENTIFY_DEVICE:
                 flow.component->execute_identify_device();
@@ -3209,7 +3238,7 @@ namespace esphome::tc_bus
         read_selected_memory_block();
     }
 
-    void TCBusDeviceComponent::read_memory_update(uint8_t index)
+    void TCBusDeviceComponent::read_memory_update(uint8_t index, uint8_t page, uint8_t block_count)
     {
         if (this->virtual_)
         {
@@ -3239,22 +3268,86 @@ namespace esphome::tc_bus
             return;
         }
 
-        enqueue_flow(FLOW_READ_MEMORY_UPDATE, this, index);
+        TCBusDeviceFlowQueueItem flow;
+        flow.type = FLOW_READ_MEMORY_UPDATE;
+        flow.component = this;
+        flow.index = index;
+        flow.page = page;
+        flow.block_count = block_count == 0 ? 1 : block_count;
+
+        if (!s_flow_queue.push(flow))
+        {
+            ESP_LOGE(TAG, "Flow queue is full! Flow dropped.");
+            return;
+        }
+
+        ESP_LOGD(TAG, "Flow enqueued.");
     }
 
-    void TCBusDeviceComponent::execute_read_memory_update(uint8_t index)
+    bool TCBusDeviceComponent::read_setting(SettingType type)
     {
-        ESP_LOGI(TAG,   "Read memory of %s after update:\n"
+        if (this->virtual_)
+        {
+            ESP_LOGW(TAG, "This method is only available for physical devices");
+            return false;
+        }
+
+        if (!this->memory_buffer_ready_)
+        {
+            // A part of an empty buffer would look like a complete memory
+            ESP_LOGE(TAG, "Memory buffer is empty. Please read memory before reading a single setting!");
+            return false;
+        }
+
+        const SettingCellData& cellData = getSettingCellData(type, this->model_data_);
+        if (!cellData.valid || cellData.start_bit > 7 || cellData.length == 0)
+        {
+            ESP_LOGE(TAG, "Cannot read because setting %s is not available for model %s!", setting_type_to_string(type), model_to_string(this->model_));
+            return false;
+        }
+
+        // The setting starts at start_bit of the first byte and continues in the following bytes
+        const uint8_t bits_in_first_byte = cellData.start_bit + 1;
+        uint8_t last_byte = cellData.index;
+        if (cellData.length > bits_in_first_byte)
+        {
+            last_byte += (cellData.length - bits_in_first_byte + 7) / 8;
+        }
+
+        const uint8_t first_block = cellData.index / 4;
+        const uint8_t last_block = last_byte / 4;
+
+        const uint16_t page_size = getPageSide(this->model_data_, cellData.page) == 0 ? this->model_data_.memory_size : this->model_data_.memory_size_side;
+        if (last_byte >= page_size)
+        {
+            ESP_LOGE(TAG, "Cannot read because setting %s is outside of the memory of model %s!", setting_type_to_string(type), model_to_string(this->model_));
+            return false;
+        }
+
+        ESP_LOGD(TAG, "Schedule flow: Reading setting %s (page %i, address %i to %i)", setting_type_to_string(type), cellData.page, first_block * 4, (last_block * 4) + 3);
+
+        this->read_memory_update(first_block * 4, cellData.page, (last_block - first_block) + 1);
+        return true;
+    }
+
+    void TCBusDeviceComponent::execute_read_memory_update(uint8_t index, uint8_t page, uint8_t block_count)
+    {
+        ESP_LOGI(TAG,   "Read memory block of %s:\n"
                         "  Model: %s\n"
                         "  Serial Number: %" PRIu32 "\n"
-                        "  Sides: %i",
-                        device_group_to_string(this->model_data_.device_group), model_to_string(this->model_), this->serial_number_, this->model_data_.sides);
+                        "  Page: %i\n"
+                        "  Address: %i to %i",
+                        device_group_to_string(this->model_data_.device_group), model_to_string(this->model_), this->serial_number_,
+                        page, index, index + (block_count * 4) - 1);
 
         send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_GROUP, 0, this->model_data_.device_group);
-        send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE, 0);
+        send_telegram(TELEGRAM_TYPE_SELECT_DEVICE_MEMORY_PAGE, page);
 
+        // The received blocks are stored relative to this page
+        reading_memory_current_page_ = getPageSide(this->model_data_, page);
         reading_memory_try_ = 0;
         reading_memory_count_ = (index / 4);
+        reading_memory_update_last_ = reading_memory_count_ + (block_count == 0 ? 0 : block_count - 1);
 
         // Read current memory block
         read_selected_memory_block();

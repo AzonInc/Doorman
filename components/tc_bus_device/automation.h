@@ -85,6 +85,17 @@ namespace esphome::tc_bus
     };
 
     template<typename... Ts>
+    class TCBusDeviceReadSettingAction : public Action<Ts...>, public Parented<TCBusDeviceComponent>
+    {
+        TEMPLATABLE_VALUE(SettingType, type)
+
+        public:
+            void play(const Ts &...x) override {
+                this->parent_->read_setting(this->type_.value(x...));
+            }
+    };
+
+    template<typename... Ts>
     class TCBusDeviceIdentifyAction : public Action<Ts...>, public Parented<TCBusDeviceComponent>
     {
         public:

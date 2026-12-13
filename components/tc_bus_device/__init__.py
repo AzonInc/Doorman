@@ -42,6 +42,12 @@ TCBusDeviceReadMemoryAction = tc_bus_ns.class_(
     cg.Parented.template(TCBusDeviceComponent)
 )
 
+TCBusDeviceReadSettingAction = tc_bus_ns.class_(
+    "TCBusDeviceReadSettingAction",
+    automation.Action,
+    cg.Parented.template(TCBusDeviceComponent)
+)
+
 TCBusDeviceIdentifyAction = tc_bus_ns.class_(
     "TCBusDeviceIdentifyAction",
     automation.Action,
@@ -678,6 +684,30 @@ async def tc_bus_device_read_memory_to_code(config, action_id, template_args, ar
     var = cg.new_Pvariable(action_id, template_args)
     await cg.register_parented(var, config[CONF_ID])
     
+    return var
+
+
+TC_BUS_DEVICE_READ_SETTING_SCHEMA = cv.All(
+    cv.Schema(
+    {
+        cv.GenerateID(CONF_ID): cv.use_id(TCBusDeviceComponent),
+        cv.Required(CONF_TYPE): cv.templatable(cv.enum(SETTING_TYPES, upper=False))
+    })
+)
+
+@automation.register_action(
+    "tc_bus_device.read_setting",
+    TCBusDeviceReadSettingAction,
+    TC_BUS_DEVICE_READ_SETTING_SCHEMA,
+    synchronous=True
+)
+async def tc_bus_device_read_setting_to_code(config, action_id, template_args, args):
+    var = cg.new_Pvariable(action_id, template_args)
+    await cg.register_parented(var, config[CONF_ID])
+
+    type_template = await cg.templatable(config[CONF_TYPE], args, SETTING_TYPE)
+    cg.add(var.set_type(type_template))
+
     return var
 
 

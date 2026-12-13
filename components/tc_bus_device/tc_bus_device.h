@@ -251,7 +251,8 @@ namespace esphome::tc_bus
 
         // Flow: Memory reading
         void read_memory();
-        void read_memory_update(uint8_t index);
+        void read_memory_update(uint8_t index, uint8_t page = 0, uint8_t block_count = 1);
+        bool read_setting(SettingType type);
         void read_selected_memory_block();
         void read_selected_memory_page();
         bool write_memory();
@@ -439,6 +440,7 @@ namespace esphome::tc_bus
         uint8_t reading_memory_max_{0};
         uint8_t reading_memory_current_page_{0};
         uint8_t reading_memory_max_page_{0};
+        uint8_t reading_memory_update_last_{0}; // Last block of a partial reading
 
         // Memory write verification
         uint32_t write_verify_timeout_ = 0;
@@ -505,7 +507,7 @@ namespace esphome::tc_bus
     private:
         // Flow Queue Management
         void execute_read_memory();
-        void execute_read_memory_update(uint8_t index);
+        void execute_read_memory_update(uint8_t index, uint8_t page, uint8_t block_count);
         void execute_identify_device();
         void execute_write_memory_verify(const TCBusDeviceFlowQueueItem &flow);
 
@@ -541,9 +543,11 @@ namespace esphome::tc_bus
         TCBusDeviceComponent *component;
         uint8_t index; // Memory address, used for READ_MEMORY_UPDATE and WRITE_MEMORY_VERIFY
 
-        // Only used for WRITE_MEMORY_VERIFY
+        // Used for READ_MEMORY_UPDATE and WRITE_MEMORY_VERIFY
         uint8_t page{0};
         uint8_t block_count{0};
+
+        // Only used for WRITE_MEMORY_VERIFY
         bool reset{true};
         bool full{false}; // Write and verify the complete memory, without backup
         uint8_t backup[WRITE_VERIFY_MAX_BLOCKS * 4]{}; // Content of the blocks before the change

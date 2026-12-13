@@ -17,7 +17,7 @@ switch:
     ringtone_selection_lock:
       id: indoor_station_ringtone_selection_lock
       device_id: tc_bus_is
-      name: "Ringtone: Lock Selection"
+      name: "Ringtone: Prevent Changes"
       icon: "mdi:lock"
       entity_category: CONFIG
       disabled_by_default: true
@@ -28,7 +28,7 @@ switch:
     ringtone_mute_button_lock:
       id: indoor_station_ringtone_mute_button_lock
       device_id: tc_bus_is
-      name: "Ringtone: Lock Mute Button"
+      name: "Ringtone: Prevent Muting"
       icon: "mdi:lock"
       entity_category: CONFIG
       disabled_by_default: true
@@ -149,7 +149,7 @@ switch:
     ambient_light_manual_lock:
       id: indoor_station_ambient_light_manual_lock
       device_id: tc_bus_is
-      name: "Ambient Light: Lock Manual Control"
+      name: "Ambient Light: Prevent Manual Control"
       icon: "mdi:lock"
       entity_category: CONFIG
       disabled_by_default: true
