@@ -12,6 +12,18 @@ web_server:
       name: "Outdoor Station"
       sorting_weight: -88
 
+    - id: sorting_group_outdoor_station_volume
+      name: "Outdoor Station: Volume"
+      sorting_weight: 1
+
+    - id: sorting_group_outdoor_station_call
+      name: "Outdoor Station: Call"
+      sorting_weight: 2
+
+    - id: sorting_group_outdoor_station_door_opener
+      name: "Outdoor Station: Door Opener"
+      sorting_weight: 3
+
     - id: sorting_group_setup_outdoor_station
       name: "Setup: Outdoor Station"
       sorting_weight: 3
@@ -49,8 +61,8 @@ number:
       name: "Door readiness duration"
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 6
+        sorting_group_id: sorting_group_outdoor_station_door_opener
+        sorting_weight: 2
 
     call_time_duration:
       id: outdoor_station_call_time_duration
@@ -58,8 +70,8 @@ number:
       name: "Call time duration"
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 7
+        sorting_group_id: sorting_group_outdoor_station_call
+        sorting_weight: 1
 
     door_opener_duration:
       id: outdoor_station_door_opener_duration
@@ -67,8 +79,8 @@ number:
       name: "Door opener duration"
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 8
+        sorting_group_id: sorting_group_outdoor_station_door_opener
+        sorting_weight: 1
 
     ring_duration:
       id: outdoor_station_ring_duration
@@ -78,8 +90,8 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 9
+        sorting_group_id: sorting_group_outdoor_station_call
+        sorting_weight: 2
 
     volume_speech:
       id: outdoor_station_volume_speech
@@ -89,8 +101,8 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 10
+        sorting_group_id: sorting_group_outdoor_station_volume
+        sorting_weight: 1
 
     volume_acknowledge_tone:
       id: outdoor_station_volume_acknowledge_tone
@@ -100,8 +112,8 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 11
+        sorting_group_id: sorting_group_outdoor_station_volume
+        sorting_weight: 2
 
 select:
   - platform: tc_bus_device
@@ -125,8 +137,8 @@ select:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 12
+        sorting_group_id: sorting_group_outdoor_station_call
+        sorting_weight: 3
 
 switch:
   - platform: tc_bus_device
@@ -150,8 +162,8 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 3
+        sorting_group_id: sorting_group_outdoor_station_call
+        sorting_weight: 4
 
     door_opener_requires_active_call:
       id: outdoor_station_door_opener_requires_active_call
@@ -161,8 +173,8 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 4
+        sorting_group_id: sorting_group_outdoor_station_door_opener
+        sorting_weight: 3
 
     door_opener_requires_door_readiness:
       id: outdoor_station_door_opener_requires_door_readiness
@@ -172,8 +184,8 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_outdoor_station_settings
-        sorting_weight: 5
+        sorting_group_id: sorting_group_outdoor_station_door_opener
+        sorting_weight: 4
 
     light_function:
       id: outdoor_station_light_function

@@ -82,7 +82,7 @@ button:
           id: virtual_outdoor_station
     web_server:
       sorting_group_id: sorting_group_virtual_outdoor_station
-      sorting_weight: -90
+      sorting_weight: -89
 
   - platform: template
     device_id: tc_bus_vos
@@ -94,4 +94,4 @@ button:
           internal: true
     web_server:
       sorting_group_id: sorting_group_virtual_outdoor_station
-      sorting_weight: -89
+      sorting_weight: -90

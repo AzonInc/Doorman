@@ -55,7 +55,7 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_call
         sorting_weight: 10
 
     call_time_unlimited:
@@ -66,7 +66,7 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_call
         sorting_weight: 11
 
     push_to_talk:
@@ -77,7 +77,7 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_call
         sorting_weight: 12
 
     use_long_door_opener_protocol:
@@ -294,8 +294,8 @@ number:
       icon: "mdi:barcode-scan"
       #disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_setup_indoor_station
-        sorting_weight: -99
+        sorting_group_id: sorting_group_indoor_station_parallel_call
+        sorting_weight: 1
 
     volume_ringtone:
       id: indoor_station_volume_ringtone
@@ -338,8 +338,8 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
-        sorting_weight: 22
+        sorting_group_id: sorting_group_indoor_station_parallel_call
+        sorting_weight: 2
 
     function_button_led_serial_number:
       id: indoor_station_function_button_led_serial_number
