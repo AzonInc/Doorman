@@ -88,18 +88,18 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_door_opener
         sorting_weight: 13
 
     door_opener_automatic_delay:
       id: indoor_station_door_opener_automatic_delay
       device_id: tc_bus_is
-      name: "Door Opener Automatic: Delay"
+      name: "Door Opener: Automatic Delay"
       icon: "mdi:timer-sand"
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_door_opener
         sorting_weight: 14
 
     floor_door_opener:
@@ -110,18 +110,18 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_door_opener
         sorting_weight: 15
 
     door_opener_led_blink_in_call:
       id: indoor_station_door_opener_led_blink_in_call
       device_id: tc_bus_is
-      name: "Door Opener LED: Blink on Call"
+      name: "Door Opener: LED Blink on Call"
       icon: "mdi:led-on"
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_door_opener
         sorting_weight: 16
 
     ambient_light_in_standby:
@@ -132,7 +132,7 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_ambient_light
         sorting_weight: 17
 
     ambient_light_on_call:
@@ -143,7 +143,7 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_ambient_light
         sorting_weight: 18
 
     ambient_light_manual_lock:
@@ -154,7 +154,7 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_ambient_light
         sorting_weight: 19
 
     video_privacy_lock:
@@ -165,7 +165,7 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_video
         sorting_weight: 30
 
     function_button_led:
@@ -176,8 +176,8 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
-        sorting_weight: 30
+        sorting_group_id: sorting_group_indoor_station_function_button
+        sorting_weight: 22
 
     video_on_parallel_call:
       id: indoor_station_video_on_parallel_call
@@ -187,7 +187,7 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_video
         sorting_weight: 31
 
     floor_video:
@@ -198,7 +198,7 @@ switch:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_video
         sorting_weight: 32
 
 select:
@@ -269,7 +269,7 @@ select:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_function_button
         sorting_weight: 20
 
     light_button_action:
@@ -280,7 +280,7 @@ select:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_light_button
         sorting_weight: 23
 
 number:
@@ -349,8 +349,8 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
-        sorting_weight: 22
+        sorting_group_id: sorting_group_indoor_station_function_button
+        sorting_weight: 23
 
     function_button_led_control_function_1:
       id: indoor_station_function_button_led_control_function_1
@@ -360,8 +360,8 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
-        sorting_weight: 22
+        sorting_group_id: sorting_group_indoor_station_function_button
+        sorting_weight: 24
 
     function_button_led_control_function_2:
       id: indoor_station_function_button_led_control_function_2
@@ -371,8 +371,8 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
-        sorting_weight: 22
+        sorting_group_id: sorting_group_indoor_station_function_button
+        sorting_weight: 25
 
     function_button_serial_number:
       id: indoor_station_function_button_serial_number
@@ -382,7 +382,7 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_function_button
         sorting_weight: 21
 
     video_duration:
@@ -393,7 +393,7 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_video
         sorting_weight: 33
 
     video_brightness:
@@ -404,7 +404,7 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_video
         sorting_weight: 34
 
     video_contrast:
@@ -415,7 +415,7 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_video
         sorting_weight: 35
 
     video_hue:
@@ -426,7 +426,7 @@ number:
       entity_category: CONFIG
       disabled_by_default: true
       web_server:
-        sorting_group_id: sorting_group_indoor_station_settings
+        sorting_group_id: sorting_group_indoor_station_video
         sorting_weight: 36
 
 # Read Memory before reading and writing

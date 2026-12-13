@@ -95,13 +95,13 @@ Uses separate handset volumes for door calls and internal calls.
 ### Push to Talk <Badge type="tip" text="indoor_station_push_to_talk" /> <Badge type="info" text="Disabled by default" />
 Permanently enables push to talk instead of handsfree talking.
 
-### Door Opener Automatic: Delay <Badge type="tip" text="indoor_station_door_opener_automatic_delay" /> <Badge type="info" text="Disabled by default" />
+### Door Opener: Automatic Delay <Badge type="tip" text="indoor_station_door_opener_automatic_delay" /> <Badge type="info" text="Disabled by default" />
 Delays the door opener automatic by three seconds.
 
 ### Floor Door Opener <Badge type="tip" text="indoor_station_floor_door_opener" /> <Badge type="info" text="Disabled by default" />
 Enables the floor door opener function.
 
-### Door Opener LED: Blink on Call <Badge type="tip" text="indoor_station_door_opener_led_blink_in_call" /> <Badge type="info" text="Disabled by default" />
+### Door Opener: LED Blink on Call <Badge type="tip" text="indoor_station_door_opener_led_blink_in_call" /> <Badge type="info" text="Disabled by default" />
 Lets the door opener LED blink during a call.
 
 ### Ambient Light: Standby <Badge type="tip" text="indoor_station_ambient_light_in_standby" /> <Badge type="info" text="Disabled by default" />

@@ -59,6 +59,26 @@ web_server:
       name: "Indoor Station: Volume"
       sorting_weight: 2
 
+    - id: sorting_group_indoor_station_door_opener
+      name: "Indoor Station: Door Opener"
+      sorting_weight: 3
+
+    - id: sorting_group_indoor_station_ambient_light
+      name: "Indoor Station: Ambient Light"
+      sorting_weight: 4
+
+    - id: sorting_group_indoor_station_function_button
+      name: "Indoor Station: Function Button"
+      sorting_weight: 5
+
+    - id: sorting_group_indoor_station_light_button
+      name: "Indoor Station: Light Button"
+      sorting_weight: 6
+
+    - id: sorting_group_indoor_station_video
+      name: "Indoor Station: Video"
+      sorting_weight: 7
+
     - id: sorting_group_settings_advanced
       name: "Advanced"
       sorting_weight: -55
