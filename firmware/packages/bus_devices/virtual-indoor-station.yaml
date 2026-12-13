@@ -44,6 +44,13 @@ number:
         sorting_group_id: sorting_group_setup_virtual_indoor_station
         sorting_weight: -99
 
+    parallel_serial_number_2:
+      device_id: tc_bus_vis
+      name: "Parallel Serial Number 2"
+      web_server:
+        sorting_group_id: sorting_group_setup_virtual_indoor_station
+        sorting_weight: -98
+
 select:
   - platform: tc_bus_device
     tc_bus_device_id: virtual_indoor_station
@@ -52,7 +59,7 @@ select:
       name: "Model"
       web_server:
         sorting_group_id: sorting_group_setup_virtual_indoor_station
-        sorting_weight: -98
+        sorting_weight: -97
 
 button:
   - platform: template

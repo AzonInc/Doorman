@@ -345,6 +345,7 @@ CONF_TC_BUS_DEVICE = "tc_bus_device"
 CONF_TC_BUS_DEVICE_ID = "tc_bus_device_id"
 
 CONF_AUTO_CONFIGURATION = "auto_configuration"
+CONF_MEMORY_CACHE_MAX_AGE = "memory_cache_max_age"
 CONF_VIRTUAL = "virtual"
 
 CONF_TELEGRAM = "telegram"
@@ -398,7 +399,7 @@ def validate_config(config):
             path=[CONF_VIRTUAL]
         )
 
-    for key in [CONF_AUTO_CONFIGURATION, CONF_ON_READ_MEMORY_COMPLETE, CONF_ON_READ_MEMORY_FAILED,
+    for key in [CONF_AUTO_CONFIGURATION, CONF_MEMORY_CACHE_MAX_AGE, CONF_ON_READ_MEMORY_COMPLETE, CONF_ON_READ_MEMORY_FAILED,
                 CONF_ON_IDENTIFY, CONF_ON_IDENTIFY_COMPLETE, CONF_ON_IDENTIFY_UNKNOWN, CONF_ON_IDENTIFY_FAILED]:
         if key in config:
             raise cv.Invalid(f"'{key}' is not compatible with virtual devices.", path=[key])
@@ -416,6 +417,7 @@ CONFIG_SCHEMA = cv.Schema(
         cv.Optional(CONF_VIRTUAL, default="false"): cv.boolean,
         cv.Optional(CONF_TYPE, default="indoor_station"): cv.enum(DEVICE_GROUPS, upper=False),
         cv.Optional(CONF_AUTO_CONFIGURATION): cv.boolean,
+        cv.Optional(CONF_MEMORY_CACHE_MAX_AGE): cv.positive_time_period_seconds,
 
         cv.Optional(CONF_ON_READ_MEMORY_COMPLETE): automation.validate_automation(
             {
@@ -492,6 +494,9 @@ async def to_code(config):
 
     if CONF_AUTO_CONFIGURATION in config:
         cg.add(var.set_auto_configuration(config[CONF_AUTO_CONFIGURATION]))
+
+    if CONF_MEMORY_CACHE_MAX_AGE in config:
+        cg.add(var.set_memory_cache_max_age(config[CONF_MEMORY_CACHE_MAX_AGE].total_seconds))
 
     if CONF_ON_READ_MEMORY_COMPLETE in config:
         cg.add_define("USE_READ_MEMORY_COMPLETE_CALLBACK")

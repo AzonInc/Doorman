@@ -126,7 +126,8 @@ namespace esphome::tc_bus
 
     void ParallelSerialNumber2Number::control(float value)
     {
-        if (this->parent_->update_setting(SETTING_PARALLEL_SERIAL_NUMBER_2, value))
+        // A virtual device validates the value and updates the entity state in update_setting()
+        if (this->parent_->update_setting(SETTING_PARALLEL_SERIAL_NUMBER_2, value) && !this->parent_->is_virtual())
         {
             this->publish_state(value);
         }

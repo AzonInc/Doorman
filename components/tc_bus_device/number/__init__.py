@@ -316,7 +316,7 @@ async def to_code(config):
 
     if parallel_serial_number_2 := config.get(CONF_PARALLEL_SERIAL_NUMBER_2):
         n = await number.new_number(
-            parallel_serial_number_2, min_value=0, max_value=1048575, step=1
+            parallel_serial_number_2, min_value=0, max_value=1000000, step=1
         )
         await cg.register_parented(n, config[CONF_TC_BUS_DEVICE_ID])
         cg.add(tc_bus_device_component.set_parallel_serial_number_2_number(n))

@@ -10,6 +10,11 @@
 #include "esphome/core/helpers.h"
 #include "esphome/core/preferences.h"
 
+#include <cstring>
+#include <ctime>
+#include <memory>
+#include <new>
+
 #include <optional>
 #include <utility>
 #include <vector>
@@ -43,6 +48,7 @@ namespace esphome::tc_bus
 
         uint32_t hash = fnv1_hash("tc_bus_device_" + this->internal_id_);
         this->pref_ = global_preferences->make_preference<TCBusDeviceSettings>(hash, true);
+        this->pref_parallel_serial_number_2_ = global_preferences->make_preference<uint32_t>(fnv1_hash("tc_bus_device_parallel_2_" + this->internal_id_), true);
 
         // Register remote listener
         // Before loading settings because we need listener_id_
@@ -75,6 +81,12 @@ namespace esphome::tc_bus
         this->set_serial_number(recovered.serial_number, false);
 
         this->parallel_serial_number_ = recovered.parallel_serial_number;
+
+        uint32_t recovered_parallel_serial_number_2 = 1000000;
+        if (this->pref_parallel_serial_number_2_.load(&recovered_parallel_serial_number_2))
+        {
+            this->parallel_serial_number_2_ = recovered_parallel_serial_number_2;
+        }
         this->address_ = recovered.address;
         this->address_divider_ = recovered.address_divider;
         this->door_readiness_duration_ = recovered.door_readiness_duration;
@@ -280,6 +292,7 @@ namespace esphome::tc_bus
                 if(this->device_group_ == DEVICE_GROUP_INDOOR_STATION_CLASSIC || this->device_group_ == DEVICE_GROUP_INDOOR_STATION_HANDSFREE)
                 {
                     update_setting(SETTING_PARALLEL_SERIAL_NUMBER, this->parallel_serial_number_);
+                    update_setting(SETTING_PARALLEL_SERIAL_NUMBER_2, this->parallel_serial_number_2_);
                     update_setting(SETTING_RINGTONE_MUTE, 0);
                     update_setting(SETTING_RINGTONE_ENTRANCE_DOOR_CALL, 0);
                     update_setting(SETTING_RINGTONE_SECOND_ENTRANCE_DOOR_CALL, 0);
@@ -321,11 +334,19 @@ namespace esphome::tc_bus
             }
             else
             {
+                // The memory of the last reading survives a restart
+                const bool cached = !save && this->auto_configuration_ && this->load_memory_cache_();
+
                 // When model of physical device was changed
                 this->publish_settings();
 
                 // Automatic configuration
-                if(this->auto_configuration_)
+                if(cached)
+                {
+                    // The age is checked as soon as the time is known
+                    this->memory_cache_check_pending_ = true;
+                }
+                else if(this->auto_configuration_)
                 {
                     if(save)
                     {
@@ -447,6 +468,150 @@ namespace esphome::tc_bus
         return true;
     }
 
+    static uint32_t memory_cache_wall_time()
+    {
+        const time_t now = ::time(nullptr);
+        return now >= static_cast<time_t>(MEMORY_CACHE_MIN_VALID_TIME) ? static_cast<uint32_t>(now) : 0;
+    }
+
+    bool TCBusDeviceComponent::load_memory_cache_()
+    {
+        if (this->virtual_ || this->memory_cache_max_age_ == 0 || this->memory_buffer_ == nullptr || this->memory_buffer_size_ == 0 || this->serial_number_ == 0)
+        {
+            return false;
+        }
+
+        const size_t length = sizeof(TCBusDeviceMemoryCacheHeader) + this->memory_buffer_size_;
+        std::unique_ptr<uint8_t[]> data(new (std::nothrow) uint8_t[length]);
+        if (!data)
+        {
+            return false;
+        }
+
+        // The length is part of the stored entry, another model with another memory size does not load
+        ESPPreferenceObject pref = global_preferences->make_preference(length, fnv1_hash("tc_bus_device_memory_" + this->internal_id_), true);
+        if (!pref.load(data.get(), length))
+        {
+            ESP_LOGD(TAG, "No cached memory available.");
+            return false;
+        }
+
+        TCBusDeviceMemoryCacheHeader header;
+        std::memcpy(&header, data.get(), sizeof(header));
+        if (header.version != MEMORY_CACHE_VERSION || header.serial_number != this->serial_number_ ||
+            header.model != static_cast<uint8_t>(this->model_) || header.size != this->memory_buffer_size_)
+        {
+            ESP_LOGD(TAG, "The cached memory belongs to another device, it is not used.");
+            return false;
+        }
+
+        std::memcpy(this->memory_buffer_, data.get() + sizeof(header), this->memory_buffer_size_);
+        this->memory_buffer_ready_ = true;
+        this->memory_cache_timestamp_ = header.timestamp;
+
+        ESP_LOGI(TAG, "Restored the memory of %s from the cache.", device_group_to_string(this->model_data_.device_group));
+        return true;
+    }
+
+    void TCBusDeviceComponent::save_memory_cache_(bool fresh)
+    {
+        if (this->virtual_ || this->memory_cache_max_age_ == 0 || this->memory_buffer_ == nullptr || this->memory_buffer_size_ == 0 || !this->memory_buffer_ready_)
+        {
+            return;
+        }
+
+        if (fresh)
+        {
+            // The age counts from the last complete reading
+            this->memory_cache_check_pending_ = false;
+            this->memory_cache_read_millis_ = millis();
+            this->memory_cache_timestamp_ = memory_cache_wall_time();
+            // Without a valid time the timestamp is added later
+            this->memory_cache_stamp_pending_ = this->memory_cache_timestamp_ == 0;
+        }
+
+        const size_t length = sizeof(TCBusDeviceMemoryCacheHeader) + this->memory_buffer_size_;
+        std::unique_ptr<uint8_t[]> data(new (std::nothrow) uint8_t[length]);
+        if (!data)
+        {
+            ESP_LOGW(TAG, "Failed to cache the memory, not enough RAM.");
+            return;
+        }
+
+        TCBusDeviceMemoryCacheHeader header{};
+        header.serial_number = this->serial_number_;
+        header.timestamp = this->memory_cache_timestamp_;
+        header.size = this->memory_buffer_size_;
+        header.model = static_cast<uint8_t>(this->model_);
+        header.version = MEMORY_CACHE_VERSION;
+        std::memcpy(data.get(), &header, sizeof(header));
+        std::memcpy(data.get() + sizeof(header), this->memory_buffer_, this->memory_buffer_size_);
+
+        ESPPreferenceObject pref = global_preferences->make_preference(length, fnv1_hash("tc_bus_device_memory_" + this->internal_id_), true);
+        if (!pref.save(data.get(), length))
+        {
+            ESP_LOGW(TAG, "Failed to cache the memory in the flash memory.");
+        }
+    }
+
+    void TCBusDeviceComponent::invalidate_memory_cache_()
+    {
+        if (this->virtual_ || this->memory_cache_max_age_ == 0)
+        {
+            return;
+        }
+
+        this->memory_cache_check_pending_ = false;
+        this->memory_cache_stamp_pending_ = false;
+        this->memory_cache_timestamp_ = 0;
+
+        // An entry of another length does not load anymore
+        TCBusDeviceMemoryCacheHeader header{};
+        ESPPreferenceObject pref = global_preferences->make_preference(sizeof(header), fnv1_hash("tc_bus_device_memory_" + this->internal_id_), true);
+        pref.save(reinterpret_cast<const uint8_t *>(&header), sizeof(header));
+    }
+
+    void TCBusDeviceComponent::check_memory_cache_()
+    {
+        const uint32_t now = memory_cache_wall_time();
+
+        if (now == 0)
+        {
+            // The age of a restored memory stays unknown without a time
+            if (this->memory_cache_check_pending_ && millis() > MEMORY_CACHE_TIME_WAIT_MS)
+            {
+                this->memory_cache_check_pending_ = false;
+                ESP_LOGI(TAG, "No time available to check the age of the cached memory, the memory is read again.");
+                this->read_memory();
+            }
+            return;
+        }
+
+        if (this->memory_cache_stamp_pending_)
+        {
+            // The memory was read before the time was known
+            this->memory_cache_stamp_pending_ = false;
+            this->memory_cache_timestamp_ = now - ((millis() - this->memory_cache_read_millis_) / 1000);
+            this->save_memory_cache_(false);
+        }
+
+        if (this->memory_cache_check_pending_)
+        {
+            this->memory_cache_check_pending_ = false;
+
+            const uint32_t timestamp = this->memory_cache_timestamp_;
+            if (timestamp == 0 || timestamp > now || (now - timestamp) > this->memory_cache_max_age_)
+            {
+                ESP_LOGI(TAG, "The cached memory is outdated, the memory is read again.");
+                this->read_memory();
+            }
+            else
+            {
+                ESP_LOGI(TAG, "The cached memory is %u minutes old, it is used.", static_cast<unsigned>((now - timestamp) / 60));
+            }
+        }
+    }
+
     void TCBusDeviceComponent::save_preferences()
     {
         TCBusDeviceSettings settings{};
@@ -469,6 +634,12 @@ namespace esphome::tc_bus
         if (!this->pref_.save(&settings))
         {
             ESP_LOGW(TAG, "Failed to save settings to flash memory.");
+        }
+
+        const uint32_t parallel_serial_number_2 = this->parallel_serial_number_2_;
+        if (!this->pref_parallel_serial_number_2_.save(&parallel_serial_number_2))
+        {
+            ESP_LOGW(TAG, "Failed to save the second parallel serial number to flash memory.");
         }
     }
 
@@ -499,6 +670,10 @@ namespace esphome::tc_bus
         if (this->device_group_ == DEVICE_GROUP_INDOOR_STATION_CLASSIC || this->device_group_ == DEVICE_GROUP_INDOOR_STATION_HANDSFREE)
         {
             ESP_LOGCONFIG(TAG, "  Parallel Serial Number: %" PRIu32, this->parallel_serial_number_);
+            if (this->virtual_)
+            {
+                ESP_LOGCONFIG(TAG, "  Parallel Serial Number 2: %" PRIu32, this->parallel_serial_number_2_);
+            }
             ESP_LOGCONFIG(TAG, "  Always use long door opener protocol: %s", YESNO(this->use_long_door_opener_protocol_));
         }
 
@@ -590,6 +765,12 @@ namespace esphome::tc_bus
             }
         }
         #endif
+
+        if ((this->memory_cache_check_pending_ || this->memory_cache_stamp_pending_) && now_millis >= this->memory_cache_next_check_)
+        {
+            this->memory_cache_next_check_ = now_millis + 1000;
+            this->check_memory_cache_();
+        }
 
         if (reading_memory_timeout_ != 0 && now_millis > reading_memory_timeout_)
         {
@@ -738,7 +919,7 @@ namespace esphome::tc_bus
             {
                 if (telegram_data.type == TELEGRAM_TYPE_DOOR_CALL)
                 {
-                    if(telegram_data.serial_number == this->serial_number_ || telegram_data.serial_number == this->parallel_serial_number_)
+                    if(this->is_own_serial_number_(telegram_data.serial_number))
                     {
                         // 1. receive door call from outdoor station
                         // 2. send ACK STATUS
@@ -747,8 +928,9 @@ namespace esphome::tc_bus
                         // 4. receive acknowledge from outdoor station to initiate call
 
                         // Door call from outdoor station
-                        if(telegram_data.serial_number == this->parallel_serial_number_)
+                        if(this->is_parallel_serial_number_(telegram_data.serial_number))
                         {
+                            this->call_parallel_serial_number_ = telegram_data.serial_number;
                             this->call_from_parallel_sn_ = true;
                             ESP_LOGW(TAG, "Virtual device: Incoming door call for parallel device");
 
@@ -793,7 +975,7 @@ namespace esphome::tc_bus
                 {
                     ESP_LOGW(TAG, "Virtual device: Internal call sender serial number received (not used)");
                 }
-                else if (telegram_data.type == TELEGRAM_TYPE_INTERNAL_CALL && (telegram_data.serial_number == this->serial_number_ || telegram_data.serial_number == this->parallel_serial_number_))
+                else if (telegram_data.type == TELEGRAM_TYPE_INTERNAL_CALL && (this->is_own_serial_number_(telegram_data.serial_number)))
                 {
                     // 1. receive internal call from indoor station (address 63)
                     // 2. send ACK STATUS
@@ -803,8 +985,9 @@ namespace esphome::tc_bus
 
                     // Internal call from another indoor station
                     
-                    if(telegram_data.serial_number == this->parallel_serial_number_)
+                    if(this->is_parallel_serial_number_(telegram_data.serial_number))
                     {
+                        this->call_parallel_serial_number_ = telegram_data.serial_number;
                         this->call_from_parallel_sn_ = true;
                         ESP_LOGW(TAG, "Virtual device: Incoming internal call for parallel device");
 
@@ -839,7 +1022,7 @@ namespace esphome::tc_bus
                 {
                     if(this->call_state_ == CallState::IN_RINGING)
                     {
-                        if(telegram_data.serial_number == this->serial_number_ || telegram_data.serial_number == this->parallel_serial_number_)
+                        if(this->is_own_serial_number_(telegram_data.serial_number))
                         {
                             ESP_LOGW(TAG, "Virtual device: Cancel call (Call started on parallel device)");
                         }
@@ -903,7 +1086,7 @@ namespace esphome::tc_bus
                     {
                         if(this->call_state_ == CallState::IN_RINGING)
                         {
-                            if(telegram_data.serial_number == this->serial_number_ || telegram_data.serial_number == this->parallel_serial_number_)
+                            if(this->is_own_serial_number_(telegram_data.serial_number))
                             {
                                 ESP_LOGW(TAG, "Virtual device: Cancel call (Call started on parallel device)");
                             }
@@ -995,11 +1178,11 @@ namespace esphome::tc_bus
                         TelegramData telegram_data_cb;
                         if (this->call_internal_)
                         {
-                            telegram_data_cb = buildTelegram(TELEGRAM_TYPE_START_TALKING, this->call_address_, 0, this->call_from_parallel_sn_ ? this->parallel_serial_number_ : this->serial_number_);
+                            telegram_data_cb = buildTelegram(TELEGRAM_TYPE_START_TALKING, this->call_address_, 0, this->call_from_parallel_sn_ ? this->call_parallel_serial_number_ : this->serial_number_);
                         }
                         else
                         {
-                            telegram_data_cb = buildTelegram(TELEGRAM_TYPE_START_TALKING_DOOR_CALL, this->call_address_, this->door_readiness_active_ ? 1 : 0, this->call_from_parallel_sn_ ? this->parallel_serial_number_ : this->serial_number_);
+                            telegram_data_cb = buildTelegram(TELEGRAM_TYPE_START_TALKING_DOOR_CALL, this->call_address_, this->door_readiness_active_ ? 1 : 0, this->call_from_parallel_sn_ ? this->call_parallel_serial_number_ : this->serial_number_);
                         }
 
                         this->call_started_callback_.call(telegram_data_cb);
@@ -1268,6 +1451,8 @@ namespace esphome::tc_bus
                                 this->read_memory_complete_callback_.call();
                                 #endif
 
+                                this->save_memory_cache_(true);
+
                                 this->publish_settings();
 
                                 // Complete this request and process next in queue
@@ -1336,6 +1521,8 @@ namespace esphome::tc_bus
                             this->complete_current_flow();
                             return true;
                         }
+
+                        this->save_memory_cache_(false);
 
                         this->publish_settings();
 
@@ -1573,7 +1760,7 @@ namespace esphome::tc_bus
             {
                 if (telegram_data.type == TELEGRAM_TYPE_DOOR_CALL)
                 {
-                    if(telegram_data.serial_number == this->serial_number_ || telegram_data.serial_number == this->parallel_serial_number_)
+                    if(this->is_own_serial_number_(telegram_data.serial_number))
                     {
                         this->door_readiness_address_ = telegram_data.address;
                         this->door_readiness_active_ = true;
@@ -1881,7 +2068,7 @@ namespace esphome::tc_bus
             ESP_LOGI(TAG, "Virtual device: Answering call for this device");
         }
 
-        send_telegram(this->call_internal_ ? TELEGRAM_TYPE_START_TALKING : TELEGRAM_TYPE_START_TALKING_DOOR_CALL, this->call_address_, this->call_internal_ ? 0 : (this->door_readiness_active_ ? 1 : 0), this->call_from_parallel_sn_ ? this->parallel_serial_number_ : this->serial_number_);
+        send_telegram(this->call_internal_ ? TELEGRAM_TYPE_START_TALKING : TELEGRAM_TYPE_START_TALKING_DOOR_CALL, this->call_address_, this->call_internal_ ? 0 : (this->door_readiness_active_ ? 1 : 0), this->call_from_parallel_sn_ ? this->call_parallel_serial_number_ : this->serial_number_);
         this->call_state_ = CallState::IN_WAIT_FOR_INIT;
 
         // ack timeout
@@ -2932,6 +3119,16 @@ namespace esphome::tc_bus
         // Entities show the verified state
         this->publish_settings();
 
+        if (!verified && write_verify_full_)
+        {
+            // The content of the device is unknown until it is read again
+            this->invalidate_memory_cache_();
+        }
+        else
+        {
+            this->save_memory_cache_(false);
+        }
+
         this->complete_current_flow();
 
         // Without a backup only the device knows the real content
@@ -3681,6 +3878,10 @@ namespace esphome::tc_bus
             {
                 return this->parallel_serial_number_;
             }
+            else if (type == SETTING_PARALLEL_SERIAL_NUMBER_2)
+            {
+                return this->parallel_serial_number_2_;
+            }
             else if (type == SETTING_ADDRESS_LOCK)
             {
                 return this->address_lock_ ? 1 : 0;
@@ -3775,6 +3976,24 @@ namespace esphome::tc_bus
                 if (this->parallel_serial_number_number_ != nullptr)
                 {
                     this->parallel_serial_number_number_->publish_state(new_value);
+                }
+                #endif
+            }
+            else if (type == SETTING_PARALLEL_SERIAL_NUMBER_2)
+            {
+                if (new_value > 1000000)
+                {
+                    ESP_LOGW(TAG, "Invalid Serial Number, reset to 1000000.");
+                    new_value = 1000000;
+                }
+
+                this->parallel_serial_number_2_ = new_value;
+
+                // Update Entities
+                #ifdef USE_NUMBER
+                if (this->parallel_serial_number_2_number_ != nullptr)
+                {
+                    this->parallel_serial_number_2_number_->publish_state(new_value);
                 }
                 #endif
             }

@@ -92,6 +92,22 @@ namespace esphome::tc_bus
 
     struct TCBusDeviceFlowQueueItem;
 
+    // Stored in front of the cached device memory
+    struct TCBusDeviceMemoryCacheHeader
+    {
+        uint32_t serial_number;
+        uint32_t timestamp;
+        uint16_t size;
+        uint8_t model;
+        uint8_t version;
+    } __attribute__((packed));
+
+    static const uint8_t MEMORY_CACHE_VERSION = 1;
+    // Without a valid time the age of the cache is unknown, the memory is read after this uptime
+    static const uint32_t MEMORY_CACHE_TIME_WAIT_MS = 300000;
+    // 2025-01-01, everything before is no synchronized time
+    static const uint32_t MEMORY_CACHE_MIN_VALID_TIME = 1735689600UL;
+
     struct TCBusDeviceSettings
     {
         Model model;
@@ -193,7 +209,9 @@ namespace esphome::tc_bus
         void set_tc_bus_component(TCBusComponent *bus) { this->tc_bus_ = bus; }
         
         void set_auto_configuration(bool auto_configuration) { this->auto_configuration_ = auto_configuration; }
+        void set_memory_cache_max_age(uint32_t seconds) { this->memory_cache_max_age_ = seconds; }
         void set_virtual(bool virtual_device) { this->virtual_ = virtual_device; }
+        bool is_virtual() const { return this->virtual_; }
 
         void set_serial_number(uint32_t serial_number, bool save = true);
         void set_model(Model model, bool save = true);
@@ -370,10 +388,22 @@ namespace esphome::tc_bus
         ModelData model_data_;
         uint32_t serial_number_{0};
         uint32_t parallel_serial_number_{1000000};
+        // 1000000 = not used
+        uint32_t parallel_serial_number_2_{1000000};
+        // Serial number the current call of a virtual device was addressed to
+        uint32_t call_parallel_serial_number_{0};
         uint8_t address_{1};
         DeviceGroup device_group_{DEVICE_GROUP_INDOOR_STATION_CLASSIC};
         bool virtual_{false};
         bool auto_configuration_{false};
+
+        // Memory cache, 0 = the memory is read with every start
+        uint32_t memory_cache_max_age_{0};
+        uint32_t memory_cache_timestamp_{0};
+        uint32_t memory_cache_read_millis_{0};
+        uint32_t memory_cache_next_check_{0};
+        bool memory_cache_check_pending_{false};
+        bool memory_cache_stamp_pending_{false};
 
         bool address_lock_{false};
         bool use_long_door_opener_protocol_{false};
@@ -430,6 +460,8 @@ namespace esphome::tc_bus
 
         // Preferences
         ESPPreferenceObject pref_;
+        // Separate entry, so the stored settings of older versions stay valid
+        ESPPreferenceObject pref_parallel_serial_number_2_;
 
         // Automation Callbacks
         #ifdef USE_READ_MEMORY_COMPLETE_CALLBACK
@@ -485,6 +517,21 @@ namespace esphome::tc_bus
         void write_verify_block_();
         void write_verify_mark_dirty_(const uint8_t *reference);
         void write_verify_finish_(bool verified);
+
+        bool is_parallel_serial_number_(uint32_t serial_number) const
+        {
+            return serial_number == this->parallel_serial_number_ ||
+                   (this->parallel_serial_number_2_ != 0 && this->parallel_serial_number_2_ < 1000000 && serial_number == this->parallel_serial_number_2_);
+        }
+        bool is_own_serial_number_(uint32_t serial_number) const
+        {
+            return serial_number == this->serial_number_ || this->is_parallel_serial_number_(serial_number);
+        }
+
+        bool load_memory_cache_();
+        void save_memory_cache_(bool fresh);
+        void invalidate_memory_cache_();
+        void check_memory_cache_();
     };
 
     // Flow Queue

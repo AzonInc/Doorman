@@ -32,6 +32,7 @@ tc_bus_device:
   - id: tc_bus_outdoor_station
     type: outdoor_station
     auto_configuration: true
+    memory_cache_max_age: 1d
 
 number:
   - platform: tc_bus_device

@@ -44,6 +44,7 @@ The `tc_bus_device` component offers the following configuration options:
 | `virtual`                 | Enables the virtual device mode, assigning it a unique serial number/address based on the host MAC address so it can emulate or interact with other devices on the TC:BUS. | | `False` |
 | **Physical Device**       | | | |
 | `auto_configuration`      | When enabled, the component [automatically identifies](#automatic-configuration) the device using the serial number and reads device memory based on the device model. | | `False` |
+| `memory_cache_max_age`    | Keeps the memory that was read from the device in the flash memory, so it [survives a restart](#memory-cache). The memory is only read again when the cached copy is older than this time, e.g. `1d`. Only physical devices. | | Disabled |
 | `on_read_memory_complete` | Defines actions to be triggered when the memory reading is complete. | | |
 | `on_read_memory_failed`  | Defines actions to be triggered when the memory reading fails. | | |
 | `on_identify_complete`    | Defines actions to be triggered when the identification of the indoor station is complete. Returns a `ModelData` object as the `x` variable.  | | |
@@ -58,6 +59,20 @@ The `tc_bus_device` component offers the following configuration options:
 ## Automatic Configuration <Badge type="warning" text="Only physical" />
 If you enable the `auto_configuration` option, the component automatically attempts to identify the device model as soon as the serial number is set.
 Once the model is successfully identified, the component will automatically read the device memory to retrieve its current configuration and state.
+
+### Memory cache
+Without the `memory_cache_max_age` option the device memory is read from the bus with every start. When the option is set, the component stores the memory in the flash memory after every complete reading and after every verified write. After a restart the stored copy is used right away and the settings are available without any bus traffic.
+
+The copy is only used for the device it was read from: a different serial number or model discards it. As soon as the time is known, the age of the copy is checked, and the memory is read again when the last complete reading is older than `memory_cache_max_age`. This needs a [time source](https://esphome.io/components/time/) like `homeassistant` or `sntp`. If no time is available five minutes after the start, the memory is read again as well.
+
+Changes made directly at the device, like a different ringtone or volume, are not noticed while the cached copy is used. Use the `read_memory` button or action to read the memory at any time. The `on_read_memory_complete` callback is not triggered when the cached copy is used.
+
+```yaml
+tc_bus_device:
+  - id: my_indoor_station
+    auto_configuration: true
+    memory_cache_max_age: 1d
+```
 
 ## Number Inputs
 The `tc_bus_device` Number Input platform offers the following configuration options:
@@ -76,7 +91,7 @@ The `tc_bus_device` Number Input platform offers the following configuration opt
 | `call_time_duration`           | Call Time Duration Number Input to set the call time duration of the outdoor station.                         | | |
 | `door_opener_duration`         | Door Opener Duration Number Input to set the door opener duration of the outdoor station.                     | | |
 | `vas_address_divider` | Address divider for the second video outdoor station on the indoor station. | | |
-| `parallel_serial_number_2` | Second parallel serial number of the indoor station. On some models it is the target of the internal call of the light button. | | |
+| `parallel_serial_number_2` | Second parallel serial number of the indoor station. On some models it is the target of the internal call of the light button. A virtual indoor station also reacts to calls for this serial number. `1000000` means not used. | | |
 | `function_button_led_serial_number` | Serial number of the device whose control functions switch the LED of the function button. `1048575` uses the own serial number of the indoor station. | | |
 | `function_button_led_control_function_1` | First control function (0 to 255) the LED of the function button reacts to. | | |
 | `function_button_led_control_function_2` | Second control function (0 to 255) the LED of the function button reacts to. | | |
@@ -565,6 +580,9 @@ number:
     # Optional
     parallel_serial_number:
       name: "Parallel Serial Number"
+    # Optional, 1000000 = not used
+    parallel_serial_number_2:
+      name: "Parallel Serial Number 2"
     # If the calling address is > address divider,
     # it's the second outdoor station, otherwise the first.
     address_divider:
