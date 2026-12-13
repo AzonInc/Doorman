@@ -67,6 +67,13 @@ jobs:
           DEV_VERSION="${VERSION}-dev.${TIMESTAMP}"
           sed -i "/^  project:/,/^    version:/s/^    version: .*/    version: \"${DEV_VERSION}\"/" firmware/packages/base/system.common.yaml
 
+      - name: Use components of this branch
+        # The configurations load the components from the dev or master branch on GitHub.
+        # Other branches are built with their own components, otherwise packages and components do not match.
+        if: github.ref_name != 'master' && github.ref_name != 'dev'
+        run: |
+          cp firmware/packages/common/external-components.local.yaml firmware/packages/common/external-components.yaml
+
       - name: Build ESPHome firmware
         uses: esphome/build-action@v7.3.0
         id: esphome-build
